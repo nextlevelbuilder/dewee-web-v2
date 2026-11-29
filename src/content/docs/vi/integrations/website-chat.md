@@ -3,7 +3,7 @@ title: Gắn agent lên website của bạn
 description: "Đưa agent dewee lên bất kỳ website nào với dewee-webchat, widget chat mã nguồn mở: một thẻ script hoặc component React, Vue, Astro, kèm một backend handler nhỏ."
 section: integrations
 order: 3
-updated: 2026-10-10
+updated: 2026-11-09
 ---
 
 [dewee-webchat](https://github.com/nextlevelbuilder/dewee-webchat) là widget chat mã nguồn mở (MIT) giúp bạn đặt một agent lên chính website của mình. Khách truy cập trò chuyện với agent qua bong bóng chat nổi hoặc khung chat gắn trong trang, và thấy được agent làm việc: phần suy luận, các tool nó gọi cùng kết quả, và câu trả lời dạng Markdown. Gói này có trên npm với tên `dewee-webchat`.
@@ -94,6 +94,24 @@ Tuỳ chọn là thuộc tính kebab-case trên `<dewee-chat>`, thuộc tính `d
 | `persist` | Giữ cuộc trò chuyện khi tải lại trang |
 
 Từ script của bạn, có thể gọi `open()`, `close()`, `toggle()`, `send(text)`, `stop()`, `newConversation()`, và lắng nghe các sự kiện `dewee:ready`, `dewee:open`, `dewee:close`, `dewee:send`, `dewee:reply`, `dewee:error`.
+
+## Ảnh công khai trên Cloudflare Workers
+
+Khi phiên bản webchat đã triển khai hỗ trợ service binding cho ảnh công khai, Worker có thể tải ảnh từ thư mục được cho phép trên hostname cùng zone Cloudflare. Cấu hình cả nguồn ảnh và service binding trong handler phía server, đồng thời cho phép origin bên ngoài trong widget:
+
+```ts
+createDeweeHandler({
+  // Các tùy chọn backend khác, gồm thông tin xác thực của integration
+  imageSources: ["https://images.example.com/products/"],
+  cloudflarePublicImageServices: [
+    { id: "catalog-v1", binding: env.PUBLIC_IMAGES, prefixes: ["https://images.example.com/products/"] },
+  ],
+});
+```
+
+Cấu hình `PUBLIC_IMAGES` làm Worker service binding và thêm `https://images.example.com` vào `imageOrigins` của widget. Cả tiền tố nguồn và service đều phải cho phép ảnh. Mỗi service cần ID riêng và các tiền tố không được chồng lấn; đổi ID mỗi khi binding trỏ sang service khác để ticket cũ không truy cập service mới.
+
+Binding gọi trực tiếp Worker đích và bỏ qua các quy tắc bảo mật Cloudflare của hostname nguồn. Mọi thư mục được cấu hình phải công khai với tất cả khách chat; không liên kết service hoặc đường dẫn riêng tư. Worker đích nhận GET cho đường dẫn được phép, không có query gốc, cookie hay header xác thực. Phản hồi không hợp lệ bị từ chối, không gọi mạng dự phòng. Xem [cấu hình ảnh của package](https://github.com/nextlevelbuilder/dewee-webchat#markdown-images) để biết đầy đủ yêu cầu.
 
 ## Bảo mật
 
