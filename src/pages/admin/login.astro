@@ -7,7 +7,7 @@
 import AdminLayout from "~/components/admin/AdminLayout.astro";
 import Icon from "~/components/ui/Icon.astro";
 import { ADMIN } from "~/components/admin/admin-strings";
-import { clientIp, field, privateHeaders, safeNext } from "~/components/admin/admin-guard";
+import { clientIp, field, formReferrerPolicy, privateHeaders, privateRedirect, safeNext } from "~/components/admin/admin-guard";
 import { platformEnv, isProduction } from "~/lib/server/api/platform-env";
 import { adminSession, cfAccessConfigured } from "~/lib/server/auth/request-auth";
 import { emailLoginAvailable } from "~/lib/server/auth/login-mailer";
@@ -18,12 +18,13 @@ import { audit } from "~/lib/server/auth/audit-log";
 export const prerender = false;
 
 privateHeaders(Astro);
+formReferrerPolicy(Astro);
 const env = platformEnv();
 const ip = clientIp(Astro);
 let next = safeNext(Astro.url.searchParams.get("next"));
 
 const existing = await adminSession({ request: Astro.request, cookies: Astro.cookies, locals: Astro.locals, clientAddress: ip });
-if (existing) return Astro.redirect(next, 303);
+if (existing) return privateRedirect(next);
 
 const emailAvailable = emailLoginAvailable(env);
 const accessAvailable = cfAccessConfigured();
@@ -60,7 +61,7 @@ if (Astro.request.method === "POST") {
           const { token, expiresAt } = await createSession(env.DB, result.email, "email");
           setSessionCookie(Astro.cookies, token, expiresAt);
           await audit(env.DB, result.email, "auth.sign_in", null, { method: "email", ip });
-          return Astro.redirect(next, 303);
+          return privateRedirect(next);
         }
         message = { kind: "error", text: result.reason === "rate_limited" ? ADMIN.login.rateLimited : ADMIN.login.invalid };
       }

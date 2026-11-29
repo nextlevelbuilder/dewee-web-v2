@@ -15,6 +15,19 @@ export function privateHeaders(Astro: AstroGlobal): void {
   Astro.response.headers.set("referrer-policy", "same-origin");
 }
 
+/**
+ * Sign-in and OAuth consent forms: Astro's same-origin form check needs the Origin, but the page
+ * URL (with an OAuth `state` or `next`) must not leak in the Referer, so send the origin only.
+ */
+export function formReferrerPolicy(Astro: AstroGlobal): void {
+  Astro.response.headers.set("referrer-policy", "origin");
+}
+
+/** A 303 that is never cached and never forwards the current URL (codes, state) as a Referer. */
+export function privateRedirect(location: string): Response {
+  return new Response(null, { status: 303, headers: { location, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+}
+
 /** Client IP as seen by Cloudflare; a constant when unavailable so rate limits still apply. */
 export function clientIp(Astro: Pick<AstroGlobal, "request" | "clientAddress">): string {
   const header = Astro.request.headers.get("cf-connecting-ip");
@@ -38,7 +51,7 @@ export async function requireAdmin(Astro: AstroGlobal): Promise<AdminContext | R
   const session = await adminSession({ request: Astro.request, cookies: Astro.cookies, locals: Astro.locals, clientAddress: clientIp(Astro) });
   if (!session) {
     const next = safeNext(Astro.url.pathname + Astro.url.search);
-    return Astro.redirect(`/admin/login?next=${encodeURIComponent(next)}`, 303);
+    return privateRedirect(`/admin/login?next=${encodeURIComponent(next)}`);
   }
   return { session, csrf: await csrfTokenFor(session.token) };
 }

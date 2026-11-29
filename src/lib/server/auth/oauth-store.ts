@@ -84,10 +84,27 @@ export async function getClient(db: D1Database, id: string | null | undefined): 
   return row ? { id: row.id, name: row.name, redirectUris: JSON.parse(row.redirect_uris) as string[] } : null;
 }
 
-/** Requested scopes, defaulting to every scope when none are named. */
-export function requestedScopes(raw: string | null | undefined): ApiScope[] {
-  const scopes = parseScopes(raw ?? "");
-  return scopes.length ? scopes : [...API_SCOPES];
+/** Read-only scopes, ticked by default on the consent screen. Everything else starts unticked. */
+export const OAUTH_DEFAULT_SCOPES: readonly ApiScope[] = ["pages:read", "posts:read", "docs:read"];
+
+/**
+ * Scopes offered on the consent screen: the requested ones, or every scope when the client names
+ * none (the admin then picks). Null when a scope was named but none of them is known.
+ */
+export function requestedScopes(raw: string | null | undefined): ApiScope[] | null {
+  if (!raw || !raw.trim()) return [...API_SCOPES];
+  const scopes = parseScopes(raw);
+  return scopes.length ? scopes : null;
+}
+
+/** The scopes ticked by default among those offered. */
+export function defaultTickedScopes(offered: readonly ApiScope[]): ApiScope[] {
+  return offered.filter((s) => OAUTH_DEFAULT_SCOPES.includes(s));
+}
+
+/** What the admin ticked, limited to what the client asked for. */
+export function grantedScopes(offered: readonly ApiScope[], ticked: unknown): ApiScope[] {
+  return parseScopes(ticked).filter((s) => offered.includes(s));
 }
 
 export type AuthorizeRequest = { client: OAuthClient; redirectUri: string; state: string | null; codeChallenge: string; scopes: ApiScope[] };
@@ -111,7 +128,9 @@ export async function parseAuthorizeRequest(
   if (params.get("code_challenge_method") !== "S256" || !/^[A-Za-z0-9_-]{43}$/.test(codeChallenge)) {
     return fail("invalid_request", "PKCE with code_challenge_method=S256 is required.");
   }
-  return { ok: true, request: { client, redirectUri, state, codeChallenge, scopes: requestedScopes(params.get("scope")) } };
+  const scopes = requestedScopes(params.get("scope"));
+  if (!scopes) return fail("invalid_scope", "None of the requested scopes is supported.");
+  return { ok: true, request: { client, redirectUri, state, codeChallenge, scopes } };
 }
 
 export function redirectWith(redirectUri: string, params: Record<string, string | null | undefined>): string {
@@ -120,12 +139,16 @@ export function redirectWith(redirectUri: string, params: Record<string, string 
   return u.toString();
 }
 
-export async function issueCode(db: D1Database, req: AuthorizeRequest, email: string): Promise<string> {
+/** Issues a single-use code for the scopes the admin ticked; never more than the client requested. */
+export async function issueCode(db: D1Database, req: AuthorizeRequest, email: string, scopes: readonly ApiScope[]): Promise<string> {
   if (!isSuperAdmin(email)) throw new OAuthError("access_denied", "Only super admins can authorize MCP clients.", 403);
+  if (scopes.length === 0 || !scopes.every((s) => req.scopes.includes(s))) {
+    throw new OAuthError("invalid_scope", "Grant at least one of the requested scopes, and nothing else.");
+  }
   const code = randomAlphanumeric(48);
   await db
     .prepare("INSERT INTO oauth_grants (hash, kind, client_id, email, scopes, redirect_uri, code_challenge, expires_at) VALUES (?, 'code', ?, ?, ?, ?, ?, ?)")
-    .bind(await hashToken(code), req.client.id, email, req.scopes.join(" "), req.redirectUri, req.codeChallenge, new Date(Date.now() + CODE_TTL_S * 1000).toISOString())
+    .bind(await hashToken(code), req.client.id, email, scopes.join(" "), req.redirectUri, req.codeChallenge, new Date(Date.now() + CODE_TTL_S * 1000).toISOString())
     .run();
   return code;
 }
