@@ -71,7 +71,7 @@ const vi: Record<UiKey, string> = {
   menu: "Menu",
   close: "Đóng",
   talkToUs: "Trò chuyện",
-  tryNow: "Dùng thử ngay",
+  tryNow: "Dùng thử",
   getStarted: "Bắt đầu",
   bookDemo: "Đặt lịch demo",
   seePricing: "Xem bảng giá",
