@@ -126,6 +126,8 @@ Both features are off until you turn them on, and Chrome asks for website access
 - **Ask Dewee.** Select text on a web page and select **Ask Dewee**. The side panel opens with the quote, the page title and its address in the message box; nothing is sent until you press Send. It applies to pages opened after you turn it on. Turning it off removes the button; to remove site access too, use Chrome's extension settings.
 - **Connected browser.** Register this browser, then either share one tab with **Let the agent use this tab** (Dewee Cloud or a self-hosted gateway; the share ends when you stop, close the tab or leave the site, and within an hour at most), or, on a self-hosted gateway, allow chosen agents on chosen sites for 15 minutes to 8 hours, even when you ask them from Telegram or another channel. With a site grant, agents open, read and act only in tabs they open themselves, never in your other tabs. Risky clicks wait for your approval, password and payment fields are never read or typed, and pausing, stopping or revoking access is always one click away. Every tab an agent controls shows a glowing frame with a **Stop** button, tabs an agent opens are gathered in a **Dewee AI** tab group, and using one yourself pauses the agents. A workspace admin must also turn the feature on for the workspace.
 
+In the gateway dashboard's built-in tools, an administrator can open **Settings** for Browser and configure connected browsing using the existing form, even when its defaults are empty or only a workspace override exists. This does not change the authorization required to save settings.
+
 ## Troubleshooting
 
 | What you see | What to do |

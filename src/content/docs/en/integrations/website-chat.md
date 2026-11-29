@@ -3,7 +3,7 @@ title: Embed an agent on your website
 description: "Put a dewee agent on any website with dewee-webchat, the open-source chat widget: a script tag or a React, Vue or Astro component, plus a small backend handler."
 section: integrations
 order: 3
-updated: 2026-10-10
+updated: 2026-11-09
 ---
 
 [dewee-webchat](https://github.com/nextlevelbuilder/dewee-webchat) is an open-source (MIT) chat widget that puts one of your agents on your own website. Visitors chat with it in a floating bubble or an inline panel, and they see the agent work: its reasoning, the tools it calls and their results, and the answer in Markdown. The package is on npm as `dewee-webchat`.
@@ -94,6 +94,24 @@ Options are attributes on `<dewee-chat>` in kebab-case, `data-*` attributes on t
 | `persist` | Keep the conversation across page loads |
 
 From your own scripts you can call `open()`, `close()`, `toggle()`, `send(text)`, `stop()` and `newConversation()`, and listen for the `dewee:ready`, `dewee:open`, `dewee:close`, `dewee:send`, `dewee:reply` and `dewee:error` events.
+
+## Public images on Cloudflare Workers
+
+Where the deployed webchat package supports public image service bindings, a Worker can load images from an approved directory on a sibling hostname in the same Cloudflare zone. Configure both the image source and the service binding in the server handler, and allow the external origin in the widget:
+
+```ts
+createDeweeHandler({
+  // Other backend options, including the integration credentials
+  imageSources: ["https://images.example.com/products/"],
+  cloudflarePublicImageServices: [
+    { id: "catalog-v1", binding: env.PUBLIC_IMAGES, prefixes: ["https://images.example.com/products/"] },
+  ],
+});
+```
+
+Configure `PUBLIC_IMAGES` as a Worker service binding and include `https://images.example.com` in the widget's `imageOrigins`. Both source and service prefixes must allow the image. Service IDs must be unique and prefixes must not overlap; change the ID whenever a binding points to a different service, so existing tickets cannot reach it.
+
+The binding calls the target Worker directly and bypasses the source hostname's Cloudflare security rules. Every configured directory must be public to all chat visitors; do not bind private services or paths. The target receives a GET for the approved path without the original query, cookies or authorization headers. Invalid responses fail closed without a network fallback. See the [package image configuration](https://github.com/nextlevelbuilder/dewee-webchat#markdown-images) for the full requirements.
 
 ## Security
 
