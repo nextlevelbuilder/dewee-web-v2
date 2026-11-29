@@ -20,6 +20,12 @@ pages are out of scope.
      `DEWEE_WEB_URL=https://staging.dewee.sh` to try on staging first.
    - **MCP:** remote `https://dewee.sh/mcp` with `Authorization: Bearer <key>`, or the stdio
      bridge `npx -y dewee-web mcp`. `tools/list` shows only what your scopes allow.
+   - **ChatGPT or Claude connector:** add the URL `https://dewee.sh/mcp` and sign in with OAuth
+     (no key). The client registers itself; a super admin approves it at
+     `/admin/oauth/authorize`, where only the read scopes are ticked by default, so tick write
+     scopes only when the task needs them. Revoke a connection at `/admin/connections`.
+     This is the dewee.sh content server; a dewee runtime has its own MCP at
+     `<gateway-origin>/mcp/workspace` and `<gateway-origin>/mcp/server`.
 3. Read `https://dewee.sh/developers` once. The API reference is `/api/v1/openapi.json`.
 
 ## Workflow
