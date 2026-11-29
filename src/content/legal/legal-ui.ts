@@ -6,16 +6,29 @@
 import type { Bi } from "~/i18n/config";
 import type { LegalSlug } from "./types";
 
-/** ISO date of the current revision of all five documents */
-export const LEGAL_UPDATED = "2026-11-01";
+/** Revision dates are per document, so editing one policy does not redate the others. */
+type LegalRevision = { iso: string; en: { date: string; notebook: string }; vi: { date: string; notebook: string } };
+const ORIGINAL_REVISION: LegalRevision = {
+  iso: "2026-11-01",
+  en: { date: "1 November 2026", notebook: "Sunday, 1 November 2026" },
+  vi: { date: "1 tháng 11 năm 2026", notebook: "Chủ Nhật, ngày 1 tháng 11 năm 2026" },
+};
+const ANALYTICS_REVISION: LegalRevision = {
+  iso: "2026-11-29",
+  en: { date: "29 November 2026", notebook: "Sunday, 29 November 2026" },
+  vi: { date: "29 tháng 11 năm 2026", notebook: "Chủ Nhật, ngày 29 tháng 11 năm 2026" },
+};
+export const LEGAL_REVISIONS: Record<LegalSlug, LegalRevision> = {
+  terms: ORIGINAL_REVISION,
+  policy: ORIGINAL_REVISION,
+  privacy: ANALYTICS_REVISION,
+  cookies: ANALYTICS_REVISION,
+  gdpr: ANALYTICS_REVISION,
+};
 export const LEGAL_EMAIL = "hi@nextlevelbuilder.io";
 export const LEGAL_ORDER: LegalSlug[] = ["terms", "policy", "privacy", "cookies", "gdpr"];
 
 export type LegalUi = {
-  /** The revision date, written out */
-  updatedDate: string;
-  /** The date as you would write it at the top of a notebook page (decorative) */
-  notebookDate: string;
   shortLabel: string;
   next: { eyebrow: string; title: string; lede: string; primary: string; secondary: string };
   docs: Record<LegalSlug, { title: string; meta: string; icon: string }>;
@@ -23,8 +36,6 @@ export type LegalUi = {
 
 export const LEGAL_UI: Bi<LegalUi> = {
   en: {
-    updatedDate: "1 November 2026",
-    notebookDate: "Sunday, 1 November 2026",
     shortLabel: "The short version",
     next: {
       eyebrow: "Next step",
@@ -37,13 +48,11 @@ export const LEGAL_UI: Bi<LegalUi> = {
       terms: { title: "Terms of Service", meta: "The agreement between us", icon: "gavel" },
       policy: { title: "Policies & refunds", meta: "Refunds, licences, packages", icon: "receipt" },
       privacy: { title: "Privacy Policy", meta: "What we collect and why", icon: "fingerprint" },
-      cookies: { title: "Cookie Policy", meta: "Essential storage only", icon: "cookie" },
+      cookies: { title: "Cookie Policy", meta: "Essential storage; analytics only if you accept", icon: "cookie" },
       gdpr: { title: "GDPR", meta: "Your rights and how to use them", icon: "shield-check" },
     },
   },
   vi: {
-    updatedDate: "1 tháng 11 năm 2026",
-    notebookDate: "Chủ Nhật, ngày 1 tháng 11 năm 2026",
     shortLabel: "Nói ngắn gọn",
     next: {
       eyebrow: "Bước tiếp theo",
@@ -56,7 +65,7 @@ export const LEGAL_UI: Bi<LegalUi> = {
       terms: { title: "Điều khoản dịch vụ", meta: "Thoả thuận giữa hai bên", icon: "gavel" },
       policy: { title: "Chính sách & hoàn tiền", meta: "Hoàn tiền, license, package", icon: "receipt" },
       privacy: { title: "Quyền riêng tư", meta: "Chúng tôi thu thập gì, vì sao", icon: "fingerprint" },
-      cookies: { title: "Chính sách cookie", meta: "Chỉ lưu trữ thiết yếu", icon: "cookie" },
+      cookies: { title: "Chính sách cookie", meta: "Lưu trữ thiết yếu; phân tích chỉ khi bạn đồng ý", icon: "cookie" },
       gdpr: { title: "GDPR", meta: "Quyền của bạn và cách thực hiện", icon: "shield-check" },
     },
   },
