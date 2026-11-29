@@ -323,8 +323,8 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       title: "Plug your agent *straight in*.",
       lede: "A remote MCP server at https://dewee.sh/mcp speaks JSON-RPC 2.0 over streamable HTTP. It uses the same API keys, and tools/list shows only the tools your key's scopes allow.",
       remote: {
-        title: "Remote, with a header",
-        body: "For clients that support remote servers, such as Claude Code and Cursor.",
+        title: "Remote: a header or OAuth",
+        body: "For clients that support remote servers, such as Claude Code and Cursor. ChatGPT and Claude (claude.ai, desktop) connectors need no key: add the URL https://dewee.sh/mcp and sign in with OAuth. The client registers itself, a super admin approves it at /admin/oauth/authorize, where only the read scopes are ticked by default and write access, uploads and leads must be ticked by hand, and any connection can be revoked at /admin/connections. This is the content server for dewee.sh, not a dewee runtime: a dewee install serves its own MCP at <gateway-origin>/mcp/workspace and <gateway-origin>/mcp/server.",
         snippets: [
           { label: "Claude Code", code: CODE.claudeCode },
           { label: "Cursor: ~/.cursor/mcp.json", code: CODE.cursor },
@@ -539,8 +539,8 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       title: "Cắm agent của bạn *vào thẳng*.",
       lede: "MCP server từ xa tại https://dewee.sh/mcp dùng JSON-RPC 2.0 qua streamable HTTP. Server dùng chung API key, và tools/list chỉ hiện những công cụ mà scope của key cho phép.",
       remote: {
-        title: "Từ xa, kèm header",
-        body: "Cho các client hỗ trợ server từ xa, như Claude Code và Cursor.",
+        title: "Từ xa: header hoặc OAuth",
+        body: "Cho các client hỗ trợ server từ xa, như Claude Code và Cursor. Connector của ChatGPT và Claude (claude.ai, bản desktop) không cần key: thêm URL https://dewee.sh/mcp rồi đăng nhập bằng OAuth. Client tự đăng ký, một super admin duyệt tại /admin/oauth/authorize; ở đó chỉ các scope đọc được tick sẵn, quyền ghi, upload ảnh và leads phải tự tick, và mọi kết nối đều thu hồi được tại /admin/connections. Đây là server nội dung của dewee.sh, không phải runtime dewee: mỗi bản cài dewee có MCP riêng tại <gateway-origin>/mcp/workspace và <gateway-origin>/mcp/server.",
         snippets: [
           { label: "Claude Code", code: CODE.claudeCode },
           { label: "Cursor: ~/.cursor/mcp.json", code: CODE.cursor },
