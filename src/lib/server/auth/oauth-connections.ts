@@ -16,9 +16,6 @@ export type OAuthConnection = {
   expiresAt: string;
 };
 
-/** Clients with no grant left are kept this long, so a connector that registered can still sign in. */
-export const STALE_CLIENT_DAYS = 30;
-
 /** Host of the first redirect URI in a stored JSON array; "" when it cannot be read. */
 export function redirectHost(redirectUrisJson: string): string {
   try {
@@ -70,14 +67,12 @@ export async function revokeConnection(db: D1Database, clientId: string, email: 
   return deleted > 0 ? { clientHost: redirectHost(client.redirect_uris), deleted } : null;
 }
 
-/** Hourly: drop expired codes and tokens, then registered clients that never kept a grant. */
-export async function purgeOAuth(db: D1Database, now = new Date()): Promise<{ grants: number; clients: number }> {
-  const cutoff = new Date(now.getTime() - STALE_CLIENT_DAYS * 86_400_000).toISOString();
-  const [grants, clients] = await db.batch([
-    db.prepare("DELETE FROM oauth_grants WHERE expires_at <= ?").bind(now.toISOString()),
-    db
-      .prepare("DELETE FROM oauth_clients WHERE created_at < ? AND NOT EXISTS (SELECT 1 FROM oauth_grants g WHERE g.client_id = oauth_clients.id)")
-      .bind(cutoff),
-  ]);
-  return { grants: grants.meta.changes ?? 0, clients: clients.meta.changes ?? 0 };
+/**
+ * Hourly: drop expired codes and tokens. Registered clients are kept: a connector whose grant was
+ * revoked or whose refresh token expired reconnects with the same client_id, and registration is
+ * rate limited, so the table stays small.
+ */
+export async function purgeOAuth(db: D1Database, now = new Date()): Promise<{ grants: number }> {
+  const res = await db.prepare("DELETE FROM oauth_grants WHERE expires_at <= ?").bind(now.toISOString()).run();
+  return { grants: res.meta.changes ?? 0 };
 }

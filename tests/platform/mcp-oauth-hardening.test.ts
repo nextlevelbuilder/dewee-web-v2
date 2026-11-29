@@ -81,12 +81,12 @@ describe("MCP OAuth consent", () => {
     expect(refreshed.scope).toBe("pages:read");
   });
 
-  it("answers invalid_scope when no requested scope is known", async () => {
-    const { d1, client } = await setup();
-    const parsed = await parseAuthorizeRequest(d1, new URLSearchParams({
-      response_type: "code", client_id: client.id, redirect_uri: CALLBACK, code_challenge: await pkceChallenge(VERIFIER), code_challenge_method: "S256", scope: "admin root",
-    }));
-    expect(parsed).toMatchObject({ ok: false, redirect: true, error: "invalid_scope" });
+  it("ignores unknown scope names, and offers every scope when none is known", async () => {
+    const { request: onlyUnknown } = await setup("openid profile mcp");
+    expect(onlyUnknown.scopes).toHaveLength(8);
+    const { d1, request } = await setup("openid pages:read");
+    expect(request.scopes).toEqual(["pages:read"]);
+    await expect(issueCode(d1, request, ADMIN, ["pages:write"])).rejects.toSatisfy((e: unknown) => e instanceof OAuthError && e.code === "invalid_scope");
   });
 
   it("reports an error when Allow is pressed with nothing ticked, and issues nothing", async () => {
@@ -123,18 +123,36 @@ describe("MCP OAuth connections", () => {
     expect(await revokeConnection(d1, request.client.id, ADMIN)).toBeNull();
   });
 
-  it("purges expired tokens and grantless clients older than 30 days", async () => {
+  it("issues nothing alive when a revoke lands between consuming a refresh token and issuing new ones", async () => {
+    const { d1, request } = await setup();
+    const tokens = await approve(d1, request, ["pages:read"]);
+    // Run the revoke just before the token batch, after the old refresh token was consumed.
+    const racing = new Proxy(d1, {
+      get(target, prop, receiver) {
+        if (prop !== "batch") return Reflect.get(target, prop, receiver);
+        return async (stmts: D1PreparedStatement[]) => {
+          await revokeConnection(target, request.client.id, ADMIN);
+          return target.batch(stmts);
+        };
+      },
+    });
+    await expect(exchangeToken(racing, new URLSearchParams({ grant_type: "refresh_token", client_id: request.client.id, refresh_token: tokens.refresh_token }))).rejects.toSatisfy((e: unknown) => e instanceof OAuthError && e.code === "invalid_grant");
+    expect(await listConnections(d1)).toEqual([]);
+  });
+
+  it("purges expired tokens but keeps registered clients so revoked connectors can reconnect", async () => {
     const { d1, raw, request } = await setup();
     await approve(d1, request, ["pages:read"]);
-    const old = await registerClient(d1, { client_name: "Stale", redirect_uris: [CALLBACK] });
+    expect(await revokeConnection(d1, request.client.id, ADMIN)).not.toBeNull();
+    const idle = await registerClient(d1, { client_name: "Idle", redirect_uris: [CALLBACK] });
     raw.prepare("UPDATE oauth_clients SET created_at = '2000-01-01T00:00:00.000Z'").run();
+    const fresh = await approve(d1, request, ["pages:read"]);
     const later = new Date(Date.now() + 2 * 3600_000);
     const res = await purgeOAuth(d1, later);
     expect(res.grants).toBeGreaterThanOrEqual(2); // the used code and the expired access token
-    expect(res.clients).toBe(1);
-    const ids = (raw.prepare("SELECT id FROM oauth_clients").all() as { id: string }[]).map((r) => r.id);
-    expect(ids).toEqual([request.client.id]);
-    expect(ids).not.toContain(old.id);
+    const ids = (raw.prepare("SELECT id FROM oauth_clients").all() as { id: string }[]).map((r) => r.id).sort();
+    expect(ids).toEqual([request.client.id, idle.id].sort());
+    expect(fresh.refresh_token).toMatch(/^dwr_/);
   });
 });
 

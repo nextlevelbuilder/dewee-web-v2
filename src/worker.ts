@@ -1,7 +1,7 @@
 /**
  * Worker entry. Edge concerns (host canonicalisation, brand links, Markdown twins, R2 media,
  * the chat WebSocket) are answered here; everything else is rendered by Astro. The hourly cron syncs
- * the changelog, posts the daily website-chat digest and purges expired OAuth tokens and stale clients.
+ * the changelog, posts the daily website-chat digest and purges expired OAuth codes and tokens.
  */
 import astro from "@astrojs/cloudflare/entrypoints/server";
 import { handleEdge, withSecurityHeaders } from "./lib/server/edge-routes";

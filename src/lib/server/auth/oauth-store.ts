@@ -88,13 +88,12 @@ export async function getClient(db: D1Database, id: string | null | undefined): 
 export const OAUTH_DEFAULT_SCOPES: readonly ApiScope[] = ["pages:read", "posts:read", "docs:read"];
 
 /**
- * Scopes offered on the consent screen: the requested ones, or every scope when the client names
- * none (the admin then picks). Null when a scope was named but none of them is known.
+ * Scopes offered on the consent screen: the known requested ones. Unknown names (`openid`, `mcp`)
+ * are ignored, and when none is known every scope is offered and the admin picks.
  */
-export function requestedScopes(raw: string | null | undefined): ApiScope[] | null {
-  if (!raw || !raw.trim()) return [...API_SCOPES];
-  const scopes = parseScopes(raw);
-  return scopes.length ? scopes : null;
+export function requestedScopes(raw: string | null | undefined): ApiScope[] {
+  const scopes = parseScopes(raw ?? "");
+  return scopes.length ? scopes : [...API_SCOPES];
 }
 
 /** The scopes ticked by default among those offered. */
@@ -128,9 +127,7 @@ export async function parseAuthorizeRequest(
   if (params.get("code_challenge_method") !== "S256" || !/^[A-Za-z0-9_-]{43}$/.test(codeChallenge)) {
     return fail("invalid_request", "PKCE with code_challenge_method=S256 is required.");
   }
-  const scopes = requestedScopes(params.get("scope"));
-  if (!scopes) return fail("invalid_scope", "None of the requested scopes is supported.");
-  return { ok: true, request: { client, redirectUri, state, codeChallenge, scopes } };
+  return { ok: true, request: { client, redirectUri, state, codeChallenge, scopes: requestedScopes(params.get("scope")) } };
 }
 
 export function redirectWith(redirectUri: string, params: Record<string, string | null | undefined>): string {
@@ -168,16 +165,24 @@ async function consume(db: D1Database, hash: string): Promise<boolean> {
   return (res.meta.changes ?? 0) > 0;
 }
 
-async function issueTokens(db: D1Database, clientId: string, email: string, scopes: string): Promise<TokenResponse> {
+/**
+ * Issues an access and a refresh token in place of the consumed grant `parentHash`. The inserts
+ * only happen while that grant row still exists: revoking a connection deletes it, so a refresh
+ * racing a revoke either issues nothing or issues tokens the revoke then deletes. The batch runs
+ * as one transaction.
+ */
+async function issueTokens(db: D1Database, parentHash: string, clientId: string, email: string, scopes: string): Promise<TokenResponse> {
   const access = `dwo_${randomAlphanumeric(40)}`;
   const refresh = `dwr_${randomAlphanumeric(48)}`;
   const now = Date.now();
-  const insert = "INSERT INTO oauth_grants (hash, kind, client_id, email, scopes, expires_at) VALUES (?, ?, ?, ?, ?, ?)";
-  await db.batch([
-    db.prepare(insert).bind(await hashToken(access), "access", clientId, email, scopes, new Date(now + ACCESS_TTL_S * 1000).toISOString()),
-    db.prepare(insert).bind(await hashToken(refresh), "refresh", clientId, email, scopes, new Date(now + REFRESH_TTL_S * 1000).toISOString()),
+  const insert =
+    "INSERT INTO oauth_grants (hash, kind, client_id, email, scopes, expires_at) SELECT ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM oauth_grants WHERE hash = ?)";
+  const [a, r] = await db.batch([
+    db.prepare(insert).bind(await hashToken(access), "access", clientId, email, scopes, new Date(now + ACCESS_TTL_S * 1000).toISOString(), parentHash),
+    db.prepare(insert).bind(await hashToken(refresh), "refresh", clientId, email, scopes, new Date(now + REFRESH_TTL_S * 1000).toISOString(), parentHash),
     db.prepare("DELETE FROM oauth_grants WHERE expires_at <= ?").bind(new Date(now).toISOString()),
   ]);
+  if (!a.meta.changes || !r.meta.changes) throw new OAuthError("invalid_grant", "The grant was revoked.");
   return { access_token: access, token_type: "Bearer", expires_in: ACCESS_TTL_S, refresh_token: refresh, scope: scopes };
 }
 
@@ -203,7 +208,7 @@ export async function exchangeToken(db: D1Database, form: URLSearchParams): Prom
       throw new OAuthError("invalid_grant", "PKCE verification failed.");
     }
     if (!(await consume(db, row.hash))) throw new OAuthError("invalid_grant", "The authorization code was already used.");
-    return issueTokens(db, row.client_id, row.email, row.scopes);
+    return issueTokens(db, row.hash, row.client_id, row.email, row.scopes);
   }
   if (grantType === "refresh_token") {
     const row = await lookup(form.get("refresh_token"), "refresh");
@@ -212,7 +217,7 @@ export async function exchangeToken(db: D1Database, form: URLSearchParams): Prom
     const asked = form.get("scope");
     const scopes = asked ? parseScopes(asked).filter((s) => row.scopes.split(" ").includes(s)).join(" ") || row.scopes : row.scopes;
     if (!(await consume(db, row.hash))) throw new OAuthError("invalid_grant", "The refresh token was already used.");
-    return issueTokens(db, row.client_id, row.email, scopes);
+    return issueTokens(db, row.hash, row.client_id, row.email, scopes);
   }
   throw new OAuthError("unsupported_grant_type", "Only authorization_code and refresh_token are supported.");
 }
