@@ -14,13 +14,13 @@ const PAGES = { pricing: PRICING, install: INSTALL, terms: TERMS, policy: POLICY
 describe("pricing and legal content", () => {
   it("dates only the revised privacy, cookie and GDPR documents as updated", () => {
     for (const slug of ["privacy", "cookies", "gdpr"] as const) {
-      expect(LEGAL_REVISIONS[slug].iso).toBe("2026-11-08");
+      expect(LEGAL_REVISIONS[slug].iso).toBe("2026-11-29");
     }
     for (const slug of ["terms", "policy"] as const) {
       expect(LEGAL_REVISIONS[slug].iso).toBe("2026-11-01");
     }
-    expect(LEGAL_REVISIONS.privacy.en.notebook).toContain("Sunday, 8 November 2026");
-    expect(LEGAL_REVISIONS.privacy.vi.notebook).toContain("Chủ Nhật, ngày 8 tháng 11 năm 2026");
+    expect(LEGAL_REVISIONS.privacy.en.notebook).toContain("Sunday, 29 November 2026");
+    expect(LEGAL_REVISIONS.privacy.vi.notebook).toContain("Chủ Nhật, ngày 29 tháng 11 năm 2026");
   });
 
   it("offers Self-install and On-Premises to the Vietnamese market", () => {

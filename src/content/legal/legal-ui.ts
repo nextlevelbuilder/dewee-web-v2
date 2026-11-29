@@ -14,9 +14,9 @@ const ORIGINAL_REVISION: LegalRevision = {
   vi: { date: "1 tháng 11 năm 2026", notebook: "Chủ Nhật, ngày 1 tháng 11 năm 2026" },
 };
 const ANALYTICS_REVISION: LegalRevision = {
-  iso: "2026-11-08",
-  en: { date: "8 November 2026", notebook: "Sunday, 8 November 2026" },
-  vi: { date: "8 tháng 11 năm 2026", notebook: "Chủ Nhật, ngày 8 tháng 11 năm 2026" },
+  iso: "2026-11-29",
+  en: { date: "29 November 2026", notebook: "Sunday, 29 November 2026" },
+  vi: { date: "29 tháng 11 năm 2026", notebook: "Chủ Nhật, ngày 29 tháng 11 năm 2026" },
 };
 export const LEGAL_REVISIONS: Record<LegalSlug, LegalRevision> = {
   terms: ORIGINAL_REVISION,
