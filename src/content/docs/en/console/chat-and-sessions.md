@@ -4,7 +4,7 @@ description: Talk to your agents, attach files, follow tool calls as they run, d
 section: console
 order: 2
 screens: [chat, sessions]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 **Chat** is the quickest way to work with an agent: you type, the agent answers, and you watch the tools it uses along the way. **Sessions** is the record of every conversation your agents have had, from the console and from connected channels, so you can check what was said and which traces belong to it.
@@ -89,6 +89,14 @@ The detail view is read-only:
 
 > [!NOTE]
 > On dewee AaaS, access to the workspace, chat included, also depends on its subscription. See [Support and billing](/docs/console/support-and-billing).
+
+## Activity, approvals and follow-up messages
+
+Open the activity summary beneath a reply to see reasoning, individual tool steps and session token usage. Approval cards, failures and results stay visible in the conversation. If you cannot decide a card, ask an owner or admin. Refresh a decided, expired or missing request. Retry a temporary runtime failure. If the decision's outcome is unknown, check its status before trying again. A CLI help request such as `dewee channels --help` opens read-only help without approval. Passing `--help=false` executes the command normally.
+
+If the same command previously started in this workspace and its result is unknown, the Tasks page asks for a second confirmation. Check the earlier attempt before choosing **Approve anyway**. Rejecting requires no extra step. An unconfirmed `exec.approval.approve` returns `FAILED_PRECONDITION` with reason `approval_prior_outcome_unknown` and prior approval IDs and execution times. An explicit `confirm_unknown_outcome: true` confirms the repeat. The CLI reports the same reason through `dewee packages approvals approve`.
+
+With the default busy-chat routing enabled, a related follow-up can restart the current request with the new message. An unrelated or unclear request normally runs separately. If the operator selects the visible policy for uncertain messages, that message stays visible instead. After a successful separate run, the message, attachments and final answer enter conversation history with their original times. This stores the exchange without sending a second reply. Failed, stopped or superseded requests are excluded. The same behavior applies to web chat, API, webhook and channel messages.
 
 ## Related
 

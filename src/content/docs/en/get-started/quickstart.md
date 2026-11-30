@@ -4,7 +4,7 @@ description: Go from sign-in to your first agent reply in the console, or start 
 section: get-started
 order: 5
 screens: [sign-in, providers, chat]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 There are two ways to start. Most teams use **the console path**: sign in, connect a model provider, and chat with the agent dewee creates for you. Operators who want to try the runtime on their own machine can take **the self-hosted path** further down. Both end with an agent answering a message.
@@ -25,11 +25,13 @@ Open `app.dewee.sh` and choose **Continue with GitHub**, **Continue with Google*
 
 ### 2. Wait for the runtime
 
+When creating a hosted workspace, choose **Automatic** or a specific available region. Full regions appear disabled. The region is fixed for the workspace's lifetime and appears in Settings. For API clients, `GET /api/workspace-regions` lists regions and their `available` flag. `POST /api/workspaces` accepts `region` (default `auto`). Choose a valid region after `400 workspace_region_unknown`; after `409 workspace_region_full`, choose another or retry later.
+
 A new workspace first gets its runtime. On AaaS this happens automatically. On Dedicated and On-Premises, the runtime connects once its licence key is bound (see [Licence activation](/docs/runtime/licence)). The status pill at the top of the console shows when the runtime is online.
 
 ### 3. Connect a model provider
 
-Go to **Providers & models**, pick your provider from the catalogue, paste the API key and save. The console verifies the key against the provider before you continue. Keys are stored encrypted, and the console never shows them again.
+On the workspace **Overview** page, follow the setup assistant. Describe your goal, select a provider and model, then complete the credential and verification steps. Choose **Set up manually instead** to use the guided forms. Once the model is verified, Dewee prepares the Super Agent.
 
 ::shot{id="providers"}
 
@@ -42,7 +44,7 @@ As soon as a provider is verified, dewee creates your first agent, `super-agent`
 
 ### 5. Send the first message
 
-Open **Chat**, pick `super-agent`, and ask it something, for example "What can you do in this workspace?". The first successful reply marks the workspace as ready.
+The workspace is ready once the model is verified and the Super Agent is set up. You land in a fresh conversation with a **Your Super Agent is ready** card. Choose a work suggestion to send one message, type your own request, or select **Connect an app** to open integrations. Channels, skills and MCP servers can wait. **View setup history** opens the earlier setup conversation read-only.
 
 ::shot{id="chat"}
 
