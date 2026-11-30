@@ -55,6 +55,8 @@ On `llm_call`, `cost_provenance` is `estimated`, `reference` or `unknown`. `pric
 
 To inspect a separate request on a busy chat, use `dewee traces list --tag chat_concurrency:isolated`. The agent span's `chat_concurrency` records the decision and isolation. Its `chat_concurrency.writeback` event reports `written`, `skipped` or `failed` with a reason, without the message text.
 
+For cost per successful task and the difference between an estimated outcome and an explicit rating, see [Measure the cost and outcome of agent runs](/docs/concepts/run-measurement).
+
 At five minutes past every hour (UTC), a background worker rolls the previous hour into usage snapshots per agent, channel, provider and model. A snapshot holds requests, errors, unique users, tokens, cost, tool calls and average duration. Snapshots are not pruned with traces, so usage history outlives the 7-day trace window.
 
 > [!CAUTION]
