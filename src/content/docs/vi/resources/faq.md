@@ -3,7 +3,7 @@ title: Câu hỏi thường gặp
 description: "Trả lời thẳng những gì CTO và người vận hành hay hỏi về dewee: tên GoClaw, dữ liệu nằm ở đâu, kiểm tra license, mặc định an toàn, model, sao lưu và kênh chat."
 section: resources
 order: 1
-updated: 2026-09-25
+updated: 2026-11-30
 ---
 
 Câu hỏi về giá, gói dịch vụ và thanh toán được trả lời ở [trang bảng giá](/pricing). Trang này tập trung vào phần kỹ thuật.
@@ -59,6 +59,18 @@ Chúng được mã hoá trong cơ sở dữ liệu bằng encryption key của 
 Mọi lượt chạy đều để lại trace gồm các lời gọi model và tool, lệnh shell rủi ro có thể yêu cầu phê duyệt, và bạn có thể dừng câu trả lời trong khung chat của console hoặc gửi `/stop` trong channel chat. Xem [Vòng lặp agent](/docs/concepts/agent-loop).
 
 ## Vận hành
+
+### Chẩn đoán lỗi runtime như thế nào?
+
+Nếu tự vận hành runtime, hãy chạy `dewee doctor` trên máy chủ gateway và kiểm tra đường dẫn cấu hình cùng trạng thái cơ sở dữ liệu. Nếu dùng Dewee Cloud, hãy ghi lại thời điểm, workspace và thông báo lỗi để gửi [Hỗ trợ](/vi/docs/console/support-and-billing).
+
+| Triệu chứng | Kiểm tra |
+|---|---|
+| Proxy ngược trả 502 | Kiểm tra dịch vụ hoặc container của gateway, sau đó gọi `/health` tại địa chỉ đã cấu hình. Nếu gọi trực tiếp thành công, kiểm tra địa chỉ và cổng upstream của proxy. |
+| PostgreSQL từ chối kết nối | Kiểm tra dịch vụ cơ sở dữ liệu đang chạy và gateway có thể kết nối, sau đó đối chiếu tên cơ sở dữ liệu và thông tin xác thực. Nếu đã kết nối nhưng gặp lỗi vector, kiểm tra phần mở rộng pgvector. Bản Lite dùng SQLite. |
+| Gateway từ chối lưu provider | Đọc lỗi xác thực dữ liệu hoặc quyền truy cập. Kiểm tra vai trò workspace, cấu hình và endpoint của provider. Nếu lỗi liên quan đến mã hóa, xác minh tiến trình gateway đã nạp đúng `GOCLAW_ENCRYPTION_KEY` ban đầu từ môi trường lưu secret. Đổi khóa có thể khiến dữ liệu đã mã hóa không đọc được. |
+
+Xem [chẩn đoán runtime](/vi/docs/runtime/install-and-run) để kiểm tra tình trạng dịch vụ và [lưu trữ secret](/vi/docs/security/secrets-roles-and-audit) để xem cấu hình mã hóa.
 
 ### Sao lưu và nâng cấp thế nào?
 

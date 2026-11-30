@@ -3,7 +3,7 @@ title: Security overview
 description: What dewee locks down by default, which agent capabilities stay open until you tighten them, and the five layers of checks between a message and your systems.
 section: security
 order: 1
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 This page is written for the person who has to sign off on dewee: what is protected out of the box, what you are expected to configure, and where each check lives. It describes what the runtime does today, including the defaults that are permissive. The product-level summary is on the [Security](/security) page.
@@ -72,6 +72,18 @@ Credential redaction keeps readable assignment keys and surrounding structure wh
 
 Each agent works in its own workspace, with a sub-directory per user. With the sandbox on, commands run in a Docker container with a read-only root filesystem, all capabilities dropped, no network, and limits of 512 MB memory, one CPU, 256 processes and 300 seconds. The gateway container itself runs as a non-root user.
 
+### Shell commands on the gateway host
+
+`tools.exec.tenant_host_policy` (environment override `GOCLAW_EXEC_TENANT_HOST_POLICY`) applies to a tenant agent and to a tenant-scoped caller running an agent of the main workspace. This includes customer sessions, tenant-scoped API keys, Agent MCP and the extension. An operator's full-authority session uses its own policy.
+
+With `deny`, use the Docker sandbox for these runs. With `warn` (the v3.65 default), eligible host commands run and are logged. With `allow`, eligible commands run without the policy warning. On Linux with Landlock ABI 3 or later (kernel 6.2+), the command and its children are confined. They can work in the run's permitted folders. Shared skills and runtime packages are read-only, and package installs use a separate runtime directory. The gateway configuration, other tenants' data and other workspaces stay protected. Where kernel confinement is unavailable, `warn` refuses a tenant-scoped main-workspace run. Use the Docker sandbox on those hosts. Choosing `allow` explicitly permits unconfined host execution where other safeguards allow it.
+
+For shared gateways, enable the Docker sandbox and set `deny`. This also refuses credentialed CLIs that would run on the host. A sandboxed command can read its own tenant data through a read-only mount. If Docker is unavailable, the sandboxed command fails. Claude CLI agents using the Dewee MCP bridge receive the same read-only mount in Docker. The bridge grants no tenant-data exception to host commands. ACP terminals and the Claude CLI provider's built-in Bash use separate provider controls.
+
+On a confined Linux host, tenant commands can work in their own tenant data and workspaces, including team folders and uploads. The shared runtime and permitted shared skills are read-only. For a tenant-scoped caller in the main workspace, the gateway also protects `skills/` and `.agents/skills/`. The caller cannot list, create or rename entries directly in the workspace root or `.agents/`. Existing permitted subfolders remain usable. The kernel restricts access to other processes' memory, environment and open files under `/proc`. Filesystem confinement does not isolate process signals or all metadata.
+
+If the gateway reports `security.exec_fs_confinement_unavailable`, tenant commands on the host lose access to their tenant data folder. Use Docker when they need to read it. Shell deny patterns and data-directory path checks apply to subagents and native workers as well. The default command timeout is 60 seconds. See [Tools and permissions](/docs/concepts/tools-and-permissions) for the command controls.
+
 ## Credentials your agents use
 
 When an agent needs a credentialed CLI such as `gh`, `aws`, `gcloud`, `kubectl` or `terraform`, dewee runs the binary for it without a shell and injects the credential at run time. The agent never sees the raw value. Before any command runs, environment variables that look like secrets (names ending in `_TOKEN`, `_SECRET`, `_KEY`, `_PASSWORD`, `_DSN` or `_CREDENTIAL`, and the gateway's own variables) are removed, and the output is scrubbed.
@@ -79,6 +91,18 @@ When an agent needs a credentialed CLI such as `gh`, `aws`, `gcloud`, `kubectl` 
 ## Multi-tenant isolation
 
 Every tenant-owned table carries a tenant ID, and every query filters on it. Events are filtered by tenant on the server, file links are signed, and each channel connection belongs to exactly one tenant. Suspending a tenant stops its runtime work, and revoked access is pushed to connected clients immediately. Details are in [Multi-tenancy](/docs/concepts/multi-tenancy).
+
+## Outbound connections and delegated tools
+
+Workspace-saved MCP servers are checked on save, import, test and connection. Direct connections reject private or reserved destinations by default. Redirects to another origin are refused. If an outbound proxy resolves the destination, its operator must enforce the same network restrictions. A runtime owner at master scope can grant one saved MCP server access to a specific private host and ports. The grant is audited, and revocation closes the server's open connections. See [MCP servers and access](/docs/console/tools-mcp-and-hooks).
+
+Custom model and speech provider URLs are checked when saved. Speech providers recheck the address before use and follow same-origin redirects only. For a trusted self-hosted provider network, review the scope of the installation-wide setting in [runtime environment variables](/docs/runtime/environment-variables) before enabling private provider URLs.
+
+Tenant agents may read permitted system skills and data in their own tenant. A master-tenant agent's broader access to shared skills grants no access to another tenant's data. Provider session prompt files stay outside agent file access. Subagents and native workers inherit tool denials and file boundaries. A worker's allowlist can narrow those permissions.
+
+## Platform administration credentials
+
+The Admin Control Plane (ACP) checks its own operations and permissions. Sign in with an authorized operator account or use a scoped ACP credential for automation. A super admin can issue an API key with selected scopes and an expiry of up to 90 days. The secret is shown once. Check the active identity with `dewee admin whoami`. Revoke a key to deny its next request, or rotate it with an overlap while clients switch. Gateway and workspace credentials are scoped to their own services. The ACP audits successful and refused operations without recording credentials.
 
 ## Before you go live
 

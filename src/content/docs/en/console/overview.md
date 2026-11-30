@@ -4,7 +4,7 @@ description: Sign in to the dewee console, switch between workspaces, learn the 
 section: console
 order: 1
 screens: [sign-in, overview]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 The console is where you run a dewee workspace day to day. Agents, channels, knowledge, monitoring and administration sit in one place, and every area checks your role before it shows or changes anything. This page covers signing in, the layout, what changes with your deployment mode, and where each area is explained.
@@ -49,6 +49,17 @@ dewee runs as Self-install, AaaS, Dedicated or On-Premises (see [Deployment opti
 - **License binding** is also Dedicated and On-Premises only and owner-only. It is not listed in the navigation; see [Licence activation](/docs/runtime/licence).
 - **Backup** is operator-managed on AaaS and self-serve on Dedicated and On-Premises.
 - **Channels** on Self-install need a licence key, which the owner activates in the console; see [Install dewee yourself](/docs/get-started/self-install).
+
+## The Runtime Gateway Dashboard
+
+If you operate your own Gateway, its embedded Runtime Gateway Dashboard (RGD) lets you inspect the runtime directly. The customer console manages your workspace, members, billing and support. Start in the console for those tasks. For a runtime investigation, open the dashboard through the access granted by your operator. A gateway configured with `root` serves the dashboard at its root URL. With `hidden`, an authorized operator session is required. With `off`, the runtime does not serve the dashboard. The self-install bundle fixes the mode to `hidden`. See [runtime settings](/docs/runtime/environment-variables).
+
+| In the runtime dashboard | What to inspect |
+|---|---|
+| Agents | Agent settings, presets and prompt configuration. |
+| Traces | Follow a run through model and tool calls. Check token usage and prompt cache hits when the provider reports them. |
+| Knowledge graph | Inspect an agent's entities and relations within your allowed scope. |
+| Channels | Set up a channel instance, store its credential and verify the connection to the intended agent. See [channel setup](/docs/integrations/channels). |
 
 ## Runtime status
 

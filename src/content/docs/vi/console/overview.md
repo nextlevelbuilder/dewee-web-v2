@@ -4,7 +4,7 @@ description: Cách đăng nhập console dewee, chuyển giữa các workspace, 
 section: console
 order: 1
 screens: [sign-in, overview]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Console là nơi bạn vận hành một workspace dewee hằng ngày. Agent, kênh chat, tri thức, giám sát và quản trị nằm chung một chỗ, và khu vực nào cũng kiểm tra vai trò của bạn trước khi hiển thị hay thay đổi dữ liệu. Trang này nói về cách đăng nhập, bố cục console, những gì thay đổi theo hình thức triển khai và nơi giải thích từng khu vực.
@@ -49,6 +49,17 @@ dewee có bốn hình thức triển khai: Tự cài đặt, AaaS, Dedicated và
 - **Gắn giấy phép** cũng chỉ có trên Dedicated và On-Premises, chỉ dành cho chủ workspace, và không nằm trên thanh menu; xem [Kích hoạt license](/docs/runtime/licence).
 - **Sao lưu** do đội vận hành quản lý trên AaaS, còn trên Dedicated và On-Premises thì bạn tự thực hiện.
 - **Kênh** trên Tự cài đặt cần license key, do chủ workspace kích hoạt trong console; xem [Tự cài đặt dewee](/docs/get-started/self-install).
+
+## Bảng điều khiển Runtime Gateway
+
+Nếu tự vận hành Gateway, bạn có thể kiểm tra runtime trực tiếp bằng bảng điều khiển tích hợp Runtime Gateway Dashboard (RGD). Console dành cho khách hàng quản lý workspace, thành viên, thanh toán và hỗ trợ. Khi cần điều tra runtime, hãy mở RGD bằng quyền do người vận hành cấp. Gateway đặt chế độ `root` phục vụ bảng điều khiển tại URL gốc. Chế độ `hidden` yêu cầu phiên vận hành đã được cấp quyền. Ở chế độ `off`, runtime không phục vụ bảng điều khiển. Gói tự cài đặt cố định chế độ `hidden`. Xem [cấu hình runtime](/vi/docs/runtime/environment-variables).
+
+| Khu vực trên RGD | Nội dung có thể kiểm tra |
+|---|---|
+| Agents | Cài đặt agent, cấu hình dựng sẵn và prompt. |
+| Traces | Theo dõi lượt chạy qua các lần gọi model và công cụ. Xem mức dùng token và lượt trúng bộ nhớ đệm prompt khi provider cung cấp số liệu. |
+| Knowledge graph | Xem thực thể và quan hệ của agent trong phạm vi được phép. |
+| Channels | Cấu hình channel instance, lưu thông tin xác thực và kiểm tra kết nối tới đúng agent. Xem [cấu hình channel](/vi/docs/integrations/channels). |
 
 ## Trạng thái runtime
 

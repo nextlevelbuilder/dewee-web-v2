@@ -62,9 +62,5 @@ its entry in the map to `redirect` and point it at the new page. Grouped by jour
 
 | Journey | Legacy pages |
 |---|---|
-| Operations and billing | `/ops/billing`, `/ops/security`, `/ops/troubleshooting` |
-| Build with Dewee | `/api/ws`, `/api/event-triggers`, `/products/cli-credentials`, generated CLI reference |
-| Runtime capabilities | `/capabilities/sandboxing`, `/capabilities/packages`, `/capabilities/resource-archives`, `/capabilities/decision-policies` |
-| Router and providers | `/capabilities/atlas-cloud` |
-| Console | `/products/rgd` |
+| Build with Dewee | generated CLI reference |
 | Advocates | `/products/advocates` (publish only once the programme is released) |

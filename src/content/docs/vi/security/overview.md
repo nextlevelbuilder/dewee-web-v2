@@ -3,7 +3,7 @@ title: Tổng quan bảo mật
 description: Những gì dewee khoá sẵn theo mặc định, những năng lực của agent còn mở cho tới khi bạn siết lại, và năm lớp kiểm tra giữa một tin nhắn với hệ thống của bạn.
 section: security
 order: 1
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Trang này viết cho người phải ký duyệt việc dùng dewee: cái gì được bảo vệ ngay từ đầu, cái gì bạn cần tự cấu hình, và mỗi lớp kiểm tra nằm ở đâu. Nội dung mô tả đúng những gì runtime đang làm, kể cả các mặc định còn thoáng. Bản tóm tắt ở mức sản phẩm có tại trang [Bảo mật](/security).
@@ -72,6 +72,18 @@ Việc ẩn credential giữ lại tên trường và cấu trúc xung quanh tro
 
 Mỗi agent làm việc trong workspace riêng, với thư mục con cho từng người dùng. Khi bật sandbox, lệnh chạy trong container Docker có root filesystem chỉ đọc, bỏ mọi capability, không có mạng, và giới hạn 512 MB bộ nhớ, một CPU, 256 tiến trình và 300 giây. Bản thân container gateway chạy dưới người dùng không phải root.
 
+### Chạy lệnh shell trên máy chủ gateway
+
+`tools.exec.tenant_host_policy` (có thể ghi đè bằng biến `GOCLAW_EXEC_TENANT_HOST_POLICY`) áp dụng cho agent của tenant và cả người gọi chỉ có quyền trong một tenant khi chạy agent của workspace chính. Quy tắc này bao gồm phiên khách hàng, API key giới hạn theo tenant, Agent MCP và extension. Phiên có toàn quyền của người vận hành dùng chính sách riêng.
+
+Với `deny`, các lượt chạy này cần dùng Docker sandbox. Với `warn` (mặc định ở v3.65), hệ thống cho chạy lệnh đủ điều kiện trên máy chủ và ghi cảnh báo. Với `allow`, lệnh đủ điều kiện được chạy mà không có cảnh báo chính sách. Trên Linux có Landlock ABI 3 trở lên (kernel 6.2+), cả lệnh và tiến trình con đều bị giới hạn. Chúng được làm việc trong thư mục đã cấp cho lượt chạy. Skill và gói runtime dùng chung chỉ được đọc, còn gói cài mới nằm ở thư mục runtime riêng. Cấu hình gateway, dữ liệu của tenant khác và workspace khác vẫn được bảo vệ. Nếu hệ điều hành thiếu cơ chế giới hạn này, chế độ `warn` từ chối lượt chạy trên workspace chính của người gọi giới hạn theo tenant. Hãy dùng Docker sandbox trên các máy đó. Chọn `allow` cho phép chạy trên máy chủ mà không có lớp giới hạn của kernel nếu các lớp bảo vệ khác cho phép.
+
+Trên gateway dùng chung, bật Docker sandbox và đặt `deny`. Chính sách này cũng từ chối CLI dùng thông tin xác thực nếu CLI cần chạy trên máy chủ. Lệnh trong sandbox đọc dữ liệu của tenant qua thư mục gắn ở chế độ chỉ đọc. Nếu Docker không khả dụng, lệnh sẽ thất bại. Agent Claude CLI dùng cầu nối MCP của Dewee cũng nhận thư mục chỉ đọc đó trong Docker. Cầu nối không cấp ngoại lệ truy cập dữ liệu tenant cho lệnh trên máy chủ. Terminal ACP và Bash tích hợp của nhà cung cấp Claude CLI có cơ chế kiểm soát riêng.
+
+Trên máy chủ Linux có giới hạn kernel, lệnh của tenant làm việc được trong vùng dữ liệu và workspace của chính tenant, gồm thư mục nhóm và tệp tải lên. Runtime dùng chung và các skill dùng chung được cấp quyền chỉ có thể đọc. Với người gọi giới hạn theo tenant trong workspace chính, gateway còn bảo vệ `skills/` và `.agents/skills/`. Người gọi không thể liệt kê, tạo hoặc đổi tên mục trực tiếp dưới gốc workspace hay `.agents/`, nhưng vẫn dùng được các thư mục con đã được phép. Kernel giới hạn truy cập bộ nhớ, biến môi trường và tệp đang mở của tiến trình khác qua `/proc`. Giới hạn hệ thống tệp không cách ly tín hiệu tiến trình hoặc toàn bộ siêu dữ liệu.
+
+Nếu gateway ghi `security.exec_fs_confinement_unavailable`, lệnh chạy trên máy chủ mất quyền truy cập thư mục dữ liệu của tenant. Dùng Docker nếu lệnh cần đọc thư mục này. Các mẫu lệnh shell bị cấm và kiểm tra đường dẫn dữ liệu cũng áp dụng cho subagent và worker gốc. Thời gian chờ mặc định của lệnh là 60 giây. Xem [Công cụ và quyền](/vi/docs/concepts/tools-and-permissions) để cấu hình.
+
 ## Credential mà agent sử dụng
 
 Khi agent cần một CLI có credential như `gh`, `aws`, `gcloud`, `kubectl` hay `terraform`, dewee chạy binary đó thay cho agent mà không qua shell và chèn credential lúc chạy. Agent không bao giờ thấy giá trị gốc. Trước mỗi lệnh, các biến môi trường trông giống secret (tên kết thúc bằng `_TOKEN`, `_SECRET`, `_KEY`, `_PASSWORD`, `_DSN` hoặc `_CREDENTIAL`, và các biến của chính gateway) bị gỡ bỏ, và đầu ra được làm sạch.
@@ -79,6 +91,18 @@ Khi agent cần một CLI có credential như `gh`, `aws`, `gcloud`, `kubectl` h
 ## Cách ly nhiều tenant
 
 Mọi bảng thuộc về tenant đều có tenant ID, và mọi truy vấn đều lọc theo nó. Sự kiện được lọc theo tenant ngay trên máy chủ, đường dẫn file được ký, và mỗi kết nối channel thuộc về đúng một tenant. Tạm ngưng một tenant sẽ dừng công việc runtime của tenant đó, và quyền bị thu hồi được đẩy ngay tới các client đang kết nối. Chi tiết trong [Multi-tenancy](/docs/concepts/multi-tenancy).
+
+## Kết nối đi ra và quyền của agent con
+
+Gateway kiểm tra máy chủ MCP do workspace lưu khi thêm, nhập, kiểm thử và kết nối. Mặc định, kết nối trực tiếp từ chối địa chỉ riêng hoặc dành riêng. Gateway từ chối chuyển hướng sang nguồn khác. Nếu proxy đi ra thực hiện phân giải địa chỉ, người vận hành proxy phải áp dụng các hạn chế mạng tương ứng. Owner của runtime có master scope có thể cho phép một máy chủ MCP đã lưu kết nối tới một máy riêng và các cổng cụ thể. Thao tác cấp quyền được ghi nhật ký. Thu hồi quyền sẽ đóng các kết nối đang mở tới máy chủ đó. Xem [máy chủ MCP và quyền truy cập](/vi/docs/console/tools-mcp-and-hooks).
+
+Địa chỉ tùy chỉnh của provider model và giọng nói được kiểm tra khi lưu. Provider giọng nói kiểm tra lại địa chỉ trước khi sử dụng và chỉ theo chuyển hướng cùng nguồn. Với mạng provider tự lưu trữ đáng tin cậy, hãy xem phạm vi ảnh hưởng của thiết lập toàn hệ thống trong [biến môi trường runtime](/vi/docs/runtime/environment-variables) trước khi cho phép địa chỉ riêng.
+
+Agent của tenant có thể đọc các kỹ năng hệ thống được phép và dữ liệu trong tenant của mình. Quyền đọc kỹ năng dùng chung rộng hơn của agent thuộc master tenant không mở quyền đọc dữ liệu tenant khác. Tệp prompt theo phiên của provider nằm ngoài phạm vi công cụ tệp của agent. Agent con và worker kế thừa giới hạn công cụ lẫn phạm vi tệp. Danh sách cho phép của worker chỉ có thể thu hẹp quyền này.
+
+## Thông tin xác thực để quản trị nền tảng
+
+Admin Control Plane (ACP) kiểm tra quyền theo từng thao tác. Đăng nhập bằng tài khoản vận hành được cấp quyền hoặc dùng thông tin xác thực ACP có giới hạn scope cho tác vụ tự động. Super admin có thể cấp API key với scope đã chọn và thời hạn tối đa 90 ngày. Secret chỉ hiện một lần. Kiểm tra danh tính hiện tại bằng `dewee admin whoami`. Thu hồi key để từ chối ngay yêu cầu tiếp theo hoặc xoay key với khoảng chuyển tiếp cho client. Thông tin xác thực Gateway và workspace có phạm vi riêng theo dịch vụ. ACP ghi nhận các thao tác thành công và bị từ chối, đồng thời giữ kín thông tin xác thực.
 
 ## Trước khi chạy thật
 

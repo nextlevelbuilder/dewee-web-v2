@@ -221,6 +221,22 @@ Mọi đường xử lý đều fail open. Nếu TypeSafe chậm, ngừng hoạt
 
 Các ngưỡng đi kèm là giá trị khởi đầu thận trọng, chưa được hiệu chỉnh. Hãy chạy `dewee reflex eval` với nhãn do người viết, không phải do model tạo ra, trước khi chuyển một seam từ `shadow` sang `gate`.
 
+## Quyết định có trả lời tin nhắn đến hay không
+
+Quản trị viên có thể viết một `DECISIONS.md` cho mỗi agent. Tạo một khối YAML có `version: 1`, câu hỏi `handle_message`, hướng dẫn, các lựa chọn và ngưỡng tin cậy. Phần văn bản ngoài khối dành cho người đọc. Có thể ghi đè hướng dẫn, lựa chọn hoặc ngưỡng theo kênh, nhóm hay người gửi. Quy tắc cụ thể hơn được ưu tiên. Jev nhận tin nhắn kích hoạt sau khi rút gọn và che dữ liệu nhạy cảm.
+
+Bắt đầu bằng `off` (mặc định) hoặc `shadow` để ghi `decision.evaluate` trong khi hội thoại vẫn tiếp tục bình thường. Với `active`, `continue` cho agent chạy tiếp, `request_clarification` yêu cầu agent hỏi rõ một chi tiết và `ignore` bỏ qua một tin trong nhóm. Tin nhắn riêng luôn được xử lý. Khi không thể đánh giá hoặc chưa đủ tin cậy, agent tiếp tục. Quyền sử dụng tool vẫn áp dụng.
+
+Trước khi bật active, chạy lại chính sách trên 20–100 tin nhắn do người gán nhãn. Ít nhất 90% cần có kết quả. Mỗi lựa chọn khác continue và mỗi quy tắc ghi đè cần ít nhất ba ví dụ. Độ chính xác cần đạt 95% cho ignore và 90% cho yêu cầu làm rõ, kể cả với quy tắc ghi đè tương ứng. Kết quả đạt có hiệu lực 30 ngày cho đúng tài liệu đó. Sửa tài liệu đang active cần chạy lại và đạt ngưỡng.
+
+```bash
+dewee decisions replay <agent> --fixtures cases.jsonl --file DECISIONS.md --require-pass
+dewee decisions set <agent> --file DECISIONS.md --mode active
+dewee decisions evaluations <agent> --json
+```
+
+Xem chính sách, bài thử và kết quả chạy lại trong tab **Decisions** của agent. Đổi chế độ qua dashboard runtime hoặc CLI của người có quyền. Bảng điều khiển khách hàng hỗ trợ đọc, kiểm thử và chạy lại.
+
 ## Liên quan
 
 - [Bộ nhớ và kho tri thức](/docs/concepts/memory-and-knowledge): các tác vụ bộ nhớ mà các seam kiểm duyệt đứng phía trước.
