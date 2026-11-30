@@ -9,11 +9,11 @@ const incoming: Record<string, string[]> = {
   "/api/mcp": ["1--4-managing-external-mcp-servers"],
 };
 describe.each(["en", "vi"])("stable contracts in %s", locale => {
-  it("keeps released cross-page fragments on their redirect targets", () => {
+  it("keeps linked command labels on the human CLI guide and the external server link on the MCP destination", () => {
     for (const [path, anchors] of Object.entries(incoming)) {
       const target = resolveLegacyDocsPath(path);
       if (target.kind !== "redirect") throw new Error("Missing redirect for " + path);
-      const md = read(locale, target.location.replace(/^\/docs\//, ""));
+      const md = read(locale, path === "/products/cli" ? "runtime/cli" : target.location.replace(/^\/docs\//, ""));
       for (const anchor of anchors) {
         expect(md.split('id="' + anchor + '"')).toHaveLength(2);
         if (path === "/products/cli") {

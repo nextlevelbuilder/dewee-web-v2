@@ -40,7 +40,7 @@ export const LEGACY_DOC_PAGES: readonly LegacyDocRoute[] = [
   page("/start/environments", "/docs/get-started/deployment-options"),
   page("/products/ccp", "/docs/console/overview"),
   page("/products/rgd", "/docs/console/overview"),
-  page("/products/cli", "/docs/runtime/cli", "generated"),
+  page("/products/cli", "/archive/cli/v3-65-0", "generated"),
   page("/products/cli-credentials", "/docs/security/secrets-roles-and-audit"),
   page("/products/router", "/docs/integrations/dewee-router"),
   page("/products/advocates", "/docs/resources/personal-referral-connections"),
