@@ -27,7 +27,7 @@ Tool tích hợp được chia thành các nhóm, và bạn có thể gọi tên
 | `product` | `product_info`, `product_search`, `product_tree`, `product_read`, khả dụng khi đã cài gói kiến thức đúng bản build đang chạy |
 | `dewee` | Mọi tool gốc, kể cả tool media, skill và giao việc |
 
-Các công cụ tệp thông thường không thể mở, gửi hoặc sửa tệp đã lưu trong vault. Để mở phiên bản hiện tại của tài liệu đa phương tiện đã lưu, công cụ cũng cần quyền dùng `vault_read`. Xem [tài liệu đã lưu và trích dẫn](/vi/docs/concepts/memory-and-knowledge).
+Các công cụ tệp thông thường không thể mở, gửi hoặc sửa tệp đã lưu trong vault. Để mở phiên bản hiện tại của tài liệu đa phương tiện đã lưu, công cụ cũng cần quyền dùng `vault_read`. Thao tác `attach` của tác vụ nhóm từ chối tệp trong `.vault/`. Khi tự động sao chép tệp vào workspace của nhóm, hệ thống bỏ qua các tệp này. Xem [tài liệu đã lưu và trích dẫn](/vi/docs/concepts/memory-and-knowledge).
 
 Mọi profile ngoại trừ `minimal` đều có các công cụ sản phẩm khi chúng khả dụng. Xem [tra cứu kiến thức sản phẩm theo bản build](/vi/docs/resources/product-knowledge).
 
