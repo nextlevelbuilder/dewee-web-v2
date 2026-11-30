@@ -45,7 +45,7 @@ Mỗi channel có một policy cho tin nhắn trực tiếp và một policy cho
 
 Form channel trong console đặt mọi channel ở `pairing`, trừ Zalo Personal bắt đầu với `allowlist`.
 
-Mã ghép cặp có 8 ký tự, hiệu lực 60 phút, và mỗi tài khoản có tối đa ba mã đang chờ. Admin phê duyệt mã trong **Hộp ghép nối** hoặc bằng `dewee pairing approve`. Một lần ghép cặp đã được phê duyệt mặc định có hiệu lực 30 ngày; workspace có thể chọn thời hạn khác hoặc không hết hạn, và từng channel có thể đặt riêng.
+Mã ghép cặp có 8 ký tự, hiệu lực 60 phút, và mỗi tài khoản có tối đa ba mã đang chờ. Admin phê duyệt mã trong **Hộp ghép nối** hoặc bằng `dewee pairing approve`. Một lần ghép cặp đã được phê duyệt mặc định có hiệu lực 30 ngày; workspace có thể chọn thời hạn khác hoặc không hết hạn, và từng channel có thể đặt riêng. Xem [quy ước sự kiện WebSocket của Gateway](/vi/docs/api/overview#websocket-rpc) để biết ai có thể nhận thông báo ghép đôi.
 
 Trong nhóm, agent chỉ trả lời khi được mention, trừ khi bạn tắt chế độ này. Những tin nhắn không mention agent vẫn được giữ làm ngữ cảnh cho lần được mention tiếp theo. Trên Telegram, Feishu và Discord, chỉ các writer được chỉ định mới có thể yêu cầu agent thay đổi file, và trên Telegram chỉ họ mới reset được cuộc trò chuyện.
 
@@ -56,6 +56,31 @@ Trong nhóm, agent chỉ trả lời khi được mention, trừ khi bạn tắt
 - **Tin nhắn thoại** trên Telegram, Discord và Feishu được chuyển thành văn bản trước khi agent đọc, bằng các provider speech-to-text bạn cấu hình. Trên WhatsApp, việc này tắt cho tới khi admin bật lên. Telegram có thể chuyển tin nhắn thoại cho một agent riêng.
 - **Xem trước link**: trên Telegram, tắt mục **Xem trước liên kết** của channel để ứng dụng không hiện thẻ xem trước cho các link trong câu trả lời của agent. Tin nhắn chứa link dùng một lần, như link kết nối tài khoản hoặc link nhập thông tin đăng nhập, luôn được gửi với chế độ xem trước tắt trên Telegram, Slack, Discord và Bitrix24, để trình lấy bản xem trước của ứng dụng không mở link trước người nhận.
 - **Trả lời bằng giọng nói**: agent có thể trả lời bằng giọng tổng hợp khi đã cấu hình provider giọng nói. Xem [Provider LLM và giọng nói](/docs/integrations/llm-providers).
+
+## Gửi thông báo đến các nhóm chat
+
+Owner hoặc admin của workspace có thể bật tính năng gửi thông báo và đăng ký người gửi cho một channel instance của agent. Với Telegram, dùng ID người dùng dạng số của người gửi.
+
+```bash
+dewee broadcast enable
+dewee broadcast senders add --channel <instance> <telegram-user-id>
+```
+
+Từ tài khoản đã đăng ký, nhắn riêng cho agent và yêu cầu gửi nội dung đến các nhóm. Kiểm tra thông báo và danh sách nhóm trong bản xem trước. Để gửi, trả lời trong cùng cuộc trò chuyện bằng mã sáu chữ số trong vòng 15 phút. Tính năng này mặc định tắt. Một nhóm sẽ xuất hiện sau khi agent nhận được tin nhắn tại đó qua channel đang bật.
+
+Trên CLI, lấy danh sách đích, xem trước thông báo gửi tới một nhóm rồi chạy lại lệnh gửi sau khi bỏ `--dry-run` và xác nhận. Khi chạy tự động, `--yes` xác nhận việc gửi. Bỏ `--target` để chọn tất cả nhóm đủ điều kiện. Muốn gửi vào một chủ đề của diễn đàn, hãy chỉ định đích danh chủ đề đó.
+
+```bash
+dewee broadcast targets --agent <agent>
+dewee broadcast send --agent <agent> --message "Hệ thống bảo trì lúc 12 giờ." --target <target-id> --dry-run
+dewee broadcast get <broadcast-id>
+```
+
+Mỗi thông báo tối đa 4.000 ký tự và 50 đích. Agent gửi lần lượt khoảng một đích mỗi giây. Dùng `broadcast get` để kiểm tra kết quả từng nhóm trước khi gửi lại nếu chỉ một số nhóm nhận được.
+
+Một agent có thể bắt đầu tối đa 10 lượt gửi trong bất kỳ khoảng một giờ nào trên toàn bộ replica, mỗi lần chỉ gửi một thông báo. Nếu bị từ chối do hạn mức, mã xác nhận đang chờ vẫn dùng được đến khi hết hạn. Gateway đang chạy kiểm tra mỗi năm phút để tìm lượt gửi vẫn mang trạng thái đang gửi sau khoảng 31 phút. Nếu quá trình gửi bị gián đoạn, kiểm tra nhóm liên quan trước khi gửi lại. Nhóm có kết quả `interrupted` có thể đã nhận được tin.
+
+Qua [Workspace MCP](/vi/docs/api/workspace-mcp), owner hoặc admin dùng `channel_broadcasts_targets` để lấy ID đích, `channel_broadcasts_send` để yêu cầu gửi tới 1–50 đích cụ thể, rồi dùng `channel_broadcasts_read` để xem tiến độ. Đăng nhập và kiểm tra nội dung cùng tên từng đích trong hộp thư phê duyệt. Gửi kèm `idempotency_key`. Khi được duyệt, gọi lại cùng yêu cầu với key cũ và `approval_id` được trả về. Gateway xử lý mã xác nhận. Nếu hệ thống báo đã bắt đầu gửi, dùng công cụ đọc để xem kết quả sau cùng.
 
 ## Lệnh trong chat
 
