@@ -67,7 +67,7 @@ export const LEGACY_DOC_PAGES: readonly LegacyDocRoute[] = [
   page("/capabilities/teams", "/docs/concepts/agent-teams"),
   page("/capabilities/tracing", "/docs/concepts/tracing"),
   page("/capabilities/tts-media", "/docs/integrations/channels"),
-  page("/capabilities/vault", "/docs/concepts/memory-and-knowledge", "migrate"),
+  page("/capabilities/vault", "/docs/concepts/memory-and-knowledge"),
   page("/guides/diagrams", "/docs/get-started/how-it-works"),
   page("/guides/gallery", "/use-cases"),
   page("/guides/tutorials", "/docs/get-started/quickstart", "migrate"),

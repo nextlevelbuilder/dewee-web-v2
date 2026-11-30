@@ -4,10 +4,10 @@ description: Xem lại và chọn lọc những gì agent ghi nhớ, xây kho tr
 section: console
 order: 10
 screens: [memory, knowledge-base, storage]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
-Agent trả lời tốt hơn khi nhớ được những gì đã học và tra cứu được thông tin. Nhóm **Dữ liệu** trên menu có các khu vực phục vụ việc này: **Bộ nhớ**, những gì agent giữ lại qua các phiên, **Kho tri thức** và **Đồ thị tri thức**, gồm tài liệu và thực thể mà agent tìm kiếm được, và **Lưu trữ**, nơi chứa file dùng chung cho cả workspace. Mọi dữ liệu ở đây chỉ nằm trong workspace của bạn.
+Agent trả lời tốt hơn khi nhớ được những gì đã học và tra cứu được thông tin. Nhóm **Dữ liệu** trên menu có các khu vực phục vụ việc này: **Bộ nhớ**, những gì agent giữ lại qua các phiên, **Kho tri thức** và **Đồ thị tri thức**, gồm tài liệu và thực thể mà agent tìm kiếm được, và **Lưu trữ**, nơi chứa file dùng chung cho cả workspace. Quyền trên workspace quyết định dữ liệu bạn có thể xem hoặc thay đổi.
 
 ## Ai được dùng
 
@@ -88,6 +88,10 @@ Bạn chỉnh sửa được đồ thị:
 
 Chọn một thực thể để xem mô tả, độ tin cậy và quan hệ của nó. Đặt **Độ sâu duyệt** rồi chọn **Chạy duyệt đồ thị** để xem những gì liên kết với nó. **Xoá thực thể** cũng xoá các quan hệ của thực thể đó.
 
+Chọn một agent, rồi chọn thêm một người dùng nếu cần. Chủ sở hữu workspace, quản trị viên và thành viên có quyền `vault.manage` được chọn phạm vi này. URL chứa `?agent=` và `user=`. Các thao tác thêm, trích xuất, gộp hoặc xóa thực thể đều áp dụng trong phạm vi đã chọn. Kiểm tra phạm vi trước khi thay đổi thực thể.
+
+Đồ thị liên kết tài liệu đếm các tài liệu đứng riêng mà không vẽ chúng. Ban đầu, đồ thị vẽ tối đa 150 tài liệu có nhiều liên kết nhất. Chọn **Hiển thị thêm** để xem nhóm tiếp theo hoặc di chuột qua nút để đọc nhãn.
+
 ## Lưu trữ
 
 **Lưu trữ** là trình duyệt file của workspace. Cây thư mục nằm bên trái cùng **Dung lượng đã dùng**, và đường dẫn breadcrumb dẫn ngược về thư mục gốc **Lưu trữ**.
@@ -98,6 +102,8 @@ Chọn một thực thể để xem mô tả, độ tin cậy và quan hệ củ
 2. Chọn **Tải lên** để thêm file vào thư mục hiện tại. Mọi loại file đều được, tải lên lần lượt từng file.
 3. Chọn một file để xem trước. Một số loại hoặc kích thước file không xem trước được; hãy tải xuống để xem.
 4. Trong menu của một dòng, dùng **Tải xuống**, **Đổi tên**, **Di chuyển** để chọn **Thư mục đích**, hoặc **Xoá**. Xoá một thư mục sẽ xoá luôn mọi thứ bên trong.
+
+Các công cụ tệp thông thường của agent không thể duyệt tệp đã lưu trong vault. Tính năng đính kèm và tự động chia sẻ cho tác vụ nhóm cũng loại trừ chúng. Ở v3.65.0, tệp đã lưu nằm ngoài workspace của tenant, không xuất hiện trong danh sách hoặc tổng dung lượng Storage của workspace. Đường dẫn vault qua `GET /v1/files/{path}` trả về 404 ngay cả khi URL tải xuống đã ký, và `POST /v1/files/sign` từ chối ký. Hãy mở tài liệu qua trang Vault hoặc công cụ vault có đủ quyền. Điều kiện xem tài liệu riêng tư được mô tả trong [Bộ nhớ và kho tri thức](/vi/docs/concepts/memory-and-knowledge).
 
 > [!WARNING]
 > Xoá một tài liệu bộ nhớ, một tài liệu tri thức, một thực thể trong đồ thị hay một file đã lưu thì không hoàn tác được từ console. Với bộ nhớ có thể cần lại sau này, hãy lưu trữ thay vì xoá.

@@ -224,9 +224,9 @@ Xem [Provider, fallback và suy luận](/docs/concepts/providers-and-routing) đ
 
 | Biến | Tác dụng | Ghi chú |
 |---|---|---|
-| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Cho phép agent dùng associative recall ở chế độ chủ động. Chế độ shadow được đặt theo từng agent và không cần biến này. | Đúng `1`. |
-| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Tắt associative recall chủ động cho mọi agent. | Giá trị bất kỳ trừ `0` hoặc `false` đều kích hoạt. |
-| `DEWEE_EPISODIC_SCREEN` | Kiểm tra từng episode bộ nhớ mới xem có lệnh bị chèn vào không, và loại những episode bị gắn cờ khỏi recall. Tốn một lệnh gọi model chạy nền cho mỗi episode. | Đúng `1`. |
+| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Đặt mặc định toàn hệ thống cho các agent đã chọn truy xuất chủ động. Cờ tính năng do quản trị viên đặt được ưu tiên hơn mặc định này. Công tắc dừng có hiệu lực cao nhất. | Đúng `1`. |
+| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Tắt associative recall chủ động cho mọi agent. | Mọi giá trị khác rỗng trừ `0` hoặc `false` đều kích hoạt. |
+| `DEWEE_EPISODIC_SCREEN` | Kiểm tra bản tóm tắt episode mới khi hợp nhất, bằng một lần gọi mô hình chạy nền cho mỗi bản đủ điều kiện. Episode bị gắn cờ bị loại khỏi truy xuất. Lỗi gọi mô hình không chặn hợp nhất. Episode cũ không được xét lại. | Đúng `1`. |
 
 ### Proactive agent
 
@@ -271,14 +271,14 @@ Endpoint quản lý workspace tại `/mcp/workspace`. Các công tắc này ch�
 | `GOCLAW_MCP_WORKSPACE_ENABLED` | Bật endpoint. | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` | Origin công khai của endpoint. Không bao giờ lấy từ yêu cầu. | |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ALIAS_ORIGINS` | Các origin khác cũng trỏ tới endpoint, cách nhau bằng dấu phẩy. | |
-| `GOCLAW_MCP_WORKSPACE_TENANTS` | ID các workspace được dùng, cách nhau bằng dấu phẩy. Chưa đặt nghĩa là mọi workspace đủ điều kiện; danh sách rỗng nghĩa là không workspace nào. Workspace master không bao giờ được phép. | |
+| `GOCLAW_MCP_WORKSPACE_TENANTS` | Các ID workspace, cách nhau bằng dấu phẩy. Bỏ trống cấu hình này để áp dụng cho mọi workspace đủ điều kiện. Khai báo danh sách rỗng để chặn tất cả. Workspace nền tảng dùng các công tắc riêng. | |
 | `GOCLAW_MCP_WORKSPACE_READ` | Quyền chỉ đọc. | |
 | `GOCLAW_MCP_WORKSPACE_CONFIG_WRITE` | Thay đổi cấu hình ít rủi ro. | `_TENANTS` hoặc `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_PRIVILEGED_WRITE` | Chạy, xuất bản và thay đổi quyền truy cập. | `_TENANTS` hoặc `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_DEFAULT_WRITE` | Quyền ghi cho các workspace đủ điều kiện khi chưa đặt `_TENANTS`. | |
 | `GOCLAW_MCP_WORKSPACE_OAUTH` | Đăng nhập OAuth cho endpoint. | `GOCLAW_MCP_PUBLIC_OAUTH_ISSUER`, `_JWKS_URI`, PostgreSQL |
-| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off`, `shadow` hoặc `on`. | |
-| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Thao tác chỉ dành cho người vận hành trên workspace master, cần một người vận hành khác duyệt. | |
+| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off` (mặc định) giữ bước duyệt, `shadow` ghi nhận các lệnh có thể chạy trực tiếp, `on` cho người đủ quyền chạy trực tiếp các thao tác đủ điều kiện. Thao tác bắt buộc duyệt vẫn cần xác nhận ở mọi chế độ. | |
+| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Bật nhóm thao tác dành cho người vận hành nền tảng. Chủ sở hữu nền tảng còn phải chọn quyền vận hành khi cấp quyền OAuth. | |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_WRITE` | Thay đổi phạm vi toàn hệ thống qua workspace master. | `_PLATFORM_OPERATOR` |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_OWNER_CONFIRMATION` | Cho chủ nền tảng tự xác nhận yêu cầu vận hành hoặc yêu cầu trên workspace master của chính mình, không phải chờ người thứ hai. | |
 

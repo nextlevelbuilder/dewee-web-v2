@@ -4,7 +4,7 @@ description: Kết nối nền tảng nhắn tin với agent, quyết định ai
 section: console
 order: 9
 screens: [channels, connectivity, contacts, pending-messages]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Kênh đưa agent tới đúng nơi khách hàng và đồng nghiệp của bạn đang trò chuyện: Telegram, Zalo, Slack và các ứng dụng nhắn tin khác. Trang này nói về bốn khu vực trong nhóm **Kết nối** của menu: **Kênh**, nơi bạn kết nối nền tảng, **Hộp ghép nối**, nơi bạn phê duyệt người gửi mới, **Danh bạ**, nơi bạn xem ai đã nhắn tới, và **Tin nhắn đang chờ**, nơi các tin nhắn đang xếp hàng.
@@ -63,6 +63,8 @@ Chọn **Lưu thay đổi** để lưu kênh. Tắt **Bật** sẽ giữ nguyên
 > Zalo Personal dùng giao thức không chính thức, nên tài khoản Zalo đăng nhập vào đó có thể bị khoá hoặc cấm. Hãy ưu tiên Zalo OA hoặc Zalo Bot khi có thể.
 
 Người vận hành cũng có thể liệt kê, kiểm tra, thêm hoặc xóa writer nhóm qua [CLI channel writers](/docs/runtime/cli). Các thao tác này còn có qua [API channel writer](/docs/api/overview).
+
+Qua [Workspace MCP](/docs/api/workspace-mcp), dùng `channels_writers_read` với `groups`, `list` hoặc `test` và `channels_writers_write` với `add` hoặc `remove`. Theo chính sách mặc định, cả hai công cụ đều cần phê duyệt. Hãy dùng phạm vi nhóm trả về khi chọn nhóm.
 
 Với `dewee channels writers`, dùng `groups <instance-id>` để xem nhóm và số writer, `list <instance-id> --group <scope>` để xem writer, hoặc `test <instance-id> --group <scope> --user <id>` để kiểm tra một người. Thêm bằng `add <instance-id> --group <scope> --user <id>` (có thể thêm `--display-name`, `--username` hoặc `--dry-run`); xóa với cùng cờ nhóm và người dùng cùng `--yes` hoặc `--dry-run`. Lệnh xóa không hỏi lại. Phạm vi là `group:<channel>:<chatId>`, hoặc `guild:<guildId>:*` cho Discord. Mọi lệnh hỗ trợ `-o json`; danh sách writer trống trả `[]`, còn kết quả kiểm tra có `allowed` và `reason`.
 

@@ -4,7 +4,7 @@ description: Invite people to your workspace, decide what each person can do wit
 section: console
 order: 12
 screens: [members, roles, api-keys]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 A workspace is shared by people and reached by programs. **Members** controls who belongs to the workspace, **Roles** controls what each person may do, and **API keys & docs** lets the CLI, your own code and external AI clients call the workspace without a person signing in.
@@ -41,6 +41,8 @@ To change what a member can do, select **Change custom roles** in their row menu
 **Remove from workspace** takes a member out of the workspace. Confirm with **Remove member**: their app access is removed first, then their runtime access is revoked. Until the runtime side finishes, the row shows a **Removal** badge.
 
 New members can open authorized runtime pages without sending a chat message first. Runtime session refresh applies current membership and permissions. If the runtime is temporarily unavailable during removal, the pending state is not confirmation of runtime revocation: synchronization retries automatically, and an authorized owner can retry from this page. Reinviting the person starts a new membership state. Platform-managed membership remains under the platform operator.
+
+When the Super Agent proposes an invitation, the owner accepts the proposal in chat. A different owner or admin then approves the invitation in the workspace console. Return to chat and confirm that the Super Agent should continue. A sole owner can invite the person directly from **Members**. For self-hosted upgrades, update the Gateway before the customer app and retain membership synchronization history during rollback.
 
 The workspace always keeps at least one owner. Only an owner can change an owner's or admin's roles, remove an owner or admin, or change their own custom roles.
 
@@ -116,6 +118,8 @@ Creating and rotating keys is limited to 20 an hour, and revoking to 30 an hour.
 > Anyone holding a key can act on the workspace within its access. Prefer the narrowest access and a set expiry, and rotate any key you think has leaked.
 
 ### Connect an MCP client
+
+For a client that should manage the workspace as you, select the **Workspace MCP** card on this tab, sign in and choose its permissions. Existing read grants stay read-only until you authorize more access. See [Workspace MCP](/docs/api/workspace-mcp) for eligible workspaces, automatic renewal and approvals.
 
 The **Connect an MCP client** tab lets an AI tool such as Claude Code, Cursor, VS Code or Gemini CLI use this workspace's agent tools. It walks through five steps:
 

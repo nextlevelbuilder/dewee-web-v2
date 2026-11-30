@@ -3,7 +3,7 @@ title: Extension cho Chrome
 description: "Trò chuyện với agent dewee trong side panel của Chrome và trả lời yêu cầu credential mà không dán secret vào chat, trên Dewee Cloud hoặc gateway tự host."
 section: integrations
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 [Dewee Chrome extension](https://github.com/nextlevelbuilder/dewee-chrome-ext) (MIT) mở một side panel bên phải Chrome để bạn trò chuyện với các agent dewee. Super Agent luôn được ghim lên đầu. Khi agent cần một API key hay một kết nối OAuth, panel hiện thẻ credential, nên bạn không bao giờ phải dán secret vào chat.
@@ -128,6 +128,24 @@ Cả hai tính năng đều tắt cho tới khi bạn bật, và chỉ lúc đó
 
 Trong danh sách tool tích hợp của dashboard gateway, quản trị viên có thể mở **Settings** của Browser và cấu hình trình duyệt kết nối bằng biểu mẫu hiện có, kể cả khi mặc định trống hoặc chỉ có ghi đè của workspace. Quyền cần để lưu thiết lập không thay đổi.
 
+Trên Cloud, muốn chia sẻ tab cần bật dịch vụ chuyển tiếp trình duyệt cho workspace đã chọn. Nếu bản triển khai của bạn chỉ hỗ trợ chat trong extension, hãy hỏi quản trị viên xem workspace đã có dịch vụ này chưa.
+
+## Quản lý trình duyệt và quyền đã cấp
+
+Extension đăng ký trình duyệt và tạo quyền truy cập khi bạn chia sẻ tab hoặc trang web. Để kiểm tra lại quyền đã cấp, hãy mở extension hoặc dùng [Workspace MCP](/docs/api/workspace-mcp). Phạm vi `customer.browser.manage` chỉ áp dụng cho thiết bị và quyền do chính bạn cấp, kể cả khi bạn là chủ sở hữu hoặc quản trị viên. Kết nối cũng cần được bạn cho phép thực hiện loại thao tác tương ứng.
+
+| Nhu cầu | Công cụ Workspace MCP | Lệnh CLI tương ứng |
+|---|---|---|
+| Xem tên, trạng thái trực tuyến và trạng thái điều khiển các trình duyệt của bạn | `browser_devices_list` | `dewee browser devices list --json` |
+| Xem quyền còn hiệu lực trên một trình duyệt, gồm agent, trang web, khả năng được cấp, thời hạn và tab được chia sẻ (nếu có) | `browser_grants_list` | `dewee browser grants list --device <device-id> --json` |
+| Đổi tên trình duyệt | `browser_devices_rename` (dùng `validate_only` để xem tên sau khi bỏ khoảng trắng thừa) | `dewee browser devices rename <device-id> <name>` |
+| Thu hồi một quyền và hủy các lệnh đang dùng quyền đó | `browser_grants_revoke` | `dewee browser grants revoke <grant-id>` |
+| Ngắt kết nối trình duyệt, thu hồi các quyền và hủy những lệnh đang chạy | `browser_devices_revoke` | `dewee browser devices revoke <device-id>` |
+
+Với cả hai thao tác thu hồi qua MCP, bạn tự xác nhận trong console đã đăng nhập. Gọi lại đúng thao tác với `approval_id` nhận được. Không cần quản trị viên thứ hai. Muốn cấp quyền trở lại, hãy tạo quyền mới trong extension.
+
+Nếu chat trên Cloud vẫn hoạt động nhưng **Trình duyệt kết nối** không kết nối được, hãy nhờ người vận hành kiểm tra `GOCLAW_PUBLIC_URL`. Giá trị này phải là địa chỉ HTTPS công khai của gateway mà Chrome truy cập được, để dịch vụ chuyển tiếp trả về URL WebSocket có thể sử dụng. Sau khi chọn **Dừng**, các lệnh tiếp tục dùng quyền cũ sẽ nhận `grant_revoked`.
+
 ## Xử lý sự cố
 
 | Bạn thấy | Cách xử lý |
@@ -151,6 +169,6 @@ Trong danh sách tool tích hợp của dashboard gateway, quản trị viên c�
 - Gateway master token không bao giờ được chấp nhận; chế độ tự host dùng key cá nhân giới hạn trong một tenant.
 - Thẻ thuộc một danh sách loại cố định và được kiểm tra trước khi hiển thị. Chữ do agent viết chỉ hiện dưới dạng văn bản thường, còn Markdown được làm sạch, nên agent không thể tự vẽ form giả.
 - Không có mã tải từ xa và có content security policy chặt. Quyền truy cập host chỉ được xin khi cần: địa chỉ gateway của bạn, và website chỉ khi bạn bật **Hỏi Dewee** hoặc cho phép trang trong **Trình duyệt kết nối**.
-- Extension không bao giờ đọc các trang bạn truy cập, trừ đoạn văn bản bạn chọn và gửi bằng **Hỏi Dewee**, và những tab do agent mở trên trang bạn đã cho phép trong **Trình duyệt kết nối**.
+- Extension không bao giờ đọc các trang bạn truy cập, trừ đoạn văn bản bạn chọn và gửi bằng **Hỏi Dewee**, tab bạn chia sẻ và những tab do agent mở trên trang bạn đã cho phép trong **Trình duyệt kết nối**.
 
 Lý do đằng sau các quy tắc này nằm trong [threat model xác thực](https://github.com/nextlevelbuilder/dewee-chrome-ext/blob/main/docs/auth-threat-model.md) và [threat model yêu cầu credential](https://github.com/nextlevelbuilder/dewee-chrome-ext/blob/main/docs/credential-threat-model.md) của repository.

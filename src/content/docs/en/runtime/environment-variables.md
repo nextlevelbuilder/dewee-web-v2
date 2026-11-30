@@ -224,9 +224,9 @@ See [Providers and routing](/docs/concepts/providers-and-routing) for what these
 
 | Variable | What it does | Notes |
 |---|---|---|
-| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Allows agents to use associative recall in active mode. Shadow mode is set per agent and does not need this. | Exactly `1`. |
-| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Turns active associative recall off for every agent. | Any value except `0` or `false` turns it on. |
-| `DEWEE_EPISODIC_SCREEN` | Checks each new memory episode for injected instructions and keeps flagged ones out of recall. Costs one background model call per episode. | Exactly `1`. |
+| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Sets the installation default for agents configured for active recall. An operator feature flag overrides it. The kill switch always takes precedence. | Exactly `1`. |
+| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Turns active associative recall off for every agent. | Any nonempty value except `0` or `false` turns it on. |
+| `DEWEE_EPISODIC_SCREEN` | Screens new episode summaries during consolidation with one background model call per eligible summary. Flagged episodes stay out of recall. Model failures allow normal consolidation to continue and existing episodes are never rescreened. | Exactly `1`. |
 
 ### Proactive agents
 
@@ -271,14 +271,14 @@ The workspace management endpoint at `/mcp/workspace`. These switches are strict
 | `GOCLAW_MCP_WORKSPACE_ENABLED` | Turns the endpoint on. | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` | Public origin of the endpoint. Never taken from the request. | |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ALIAS_ORIGINS` | Other origins that also reach it, comma-separated. | |
-| `GOCLAW_MCP_WORKSPACE_TENANTS` | Comma-separated workspace IDs that may use it. Unset means every eligible workspace; an empty list means none. The master workspace is never allowed. | |
+| `GOCLAW_MCP_WORKSPACE_TENANTS` | Comma-separated workspace IDs. Unset includes eligible workspaces. An explicitly empty list serves none. The separate platform switches govern the platform workspace. | |
 | `GOCLAW_MCP_WORKSPACE_READ` | Read-only access. | |
 | `GOCLAW_MCP_WORKSPACE_CONFIG_WRITE` | Low-risk configuration changes. | `_TENANTS` or `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_PRIVILEGED_WRITE` | Running, publishing and access changes. | `_TENANTS` or `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_DEFAULT_WRITE` | Write access for eligible workspaces when `_TENANTS` is unset. | |
 | `GOCLAW_MCP_WORKSPACE_OAUTH` | OAuth sign-in for the endpoint. | `GOCLAW_MCP_PUBLIC_OAUTH_ISSUER`, `_JWKS_URI`, PostgreSQL |
-| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off`, `shadow` or `on`. | |
-| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Operator-only actions on the master workspace, approved by a second operator. | |
+| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off` (default) keeps approvals, `shadow` records eligible direct calls, and `on` runs eligible operations for authorized callers. Mandatory approvals apply in every mode. | |
+| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Enables the platform-operator class. The platform owner also needs explicit operator consent. | |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_WRITE` | Install-wide changes through the master workspace. | `_PLATFORM_OPERATOR` |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_OWNER_CONFIRMATION` | Lets a platform owner confirm their own operator or master-workspace request, instead of waiting for a second person. | |
 

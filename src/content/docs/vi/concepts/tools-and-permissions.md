@@ -3,7 +3,7 @@ title: Tool và quyền hạn
 description: Cách dewee quyết định agent được gọi tool nào, cách lệnh shell được lọc và phê duyệt, và những mặc định còn thoáng bạn nên siết lại trước khi đưa vào vận hành.
 section: concepts
 order: 4
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Tool là cách agent hành động. Trước mỗi lần gọi model, dewee lọc danh sách tool qua một chuỗi chính sách, và mỗi lệnh shell còn phải qua thêm các bước kiểm tra khi chạy. Giá trị mặc định khá thoáng; phần cuối trang liệt kê những gì nên siết lại.
@@ -24,7 +24,12 @@ Tool tích hợp được chia thành các nhóm, và bạn có thể gọi tên
 | `messaging` | `message`, `human_handoff`, `create_forum_topic`, `list_group_members` |
 | `team` | `team_tasks` |
 | `vault` | `vault_search`, `vault_read` |
+| `product` | `product_info`, `product_search`, `product_tree`, `product_read`, khả dụng khi đã cài gói kiến thức đúng bản build đang chạy |
 | `dewee` | Mọi tool gốc, kể cả tool media, skill và giao việc |
+
+Các công cụ tệp thông thường không thể mở, gửi hoặc sửa tệp đã lưu trong vault. Để mở phiên bản hiện tại của tài liệu đa phương tiện đã lưu, công cụ cũng cần quyền dùng `vault_read`. Xem [tài liệu đã lưu và trích dẫn](/vi/docs/concepts/memory-and-knowledge).
+
+Mọi profile ngoại trừ `minimal` đều có các công cụ sản phẩm khi chúng khả dụng. Xem [tra cứu kiến thức sản phẩm theo bản build](/vi/docs/resources/product-knowledge).
 
 Profile là một bộ cho phép dựng sẵn:
 

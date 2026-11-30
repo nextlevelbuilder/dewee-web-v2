@@ -3,7 +3,7 @@ title: Webhook và MCP
 description: Cho hệ thống khác kích hoạt agent và gửi tin nhắn qua channel bằng webhook có chữ ký, và kết nối Claude Code, Cursor, VS Code hay Gemini CLI tới dewee qua MCP.
 section: api
 order: 3
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Có hai endpoint dành riêng cho phần mềm khác gọi vào dewee. **Webhook** cho một hệ thống bạn đang chạy, như CRM, biểu mẫu hay công cụ giám sát, khởi động agent hoặc đăng tin nhắn lên ứng dụng chat. **MCP server công khai** cho trợ lý lập trình AI tìm trong bộ nhớ và skill của workspace và làm việc với workflow của nó. Cả hai đều cố ý hẹp: mỗi endpoint chỉ nhận đúng loại credential của mình và chỉ mở một tập thao tác cố định.
@@ -135,6 +135,8 @@ Kết quả cũng cho biết cách mỗi client bắt đầu đăng nhập. Khô
 - Cursor chưa đăng nhập được theo cách này, vì địa chỉ chuyển hướng `cursor://` của nó chưa được chấp nhận. Với Cursor, hãy giữ cấu hình mặc định dùng API key.
 
 ### Xem và thu hồi ứng dụng đã kết nối
+
+Các lệnh này quản lý quyền OAuth của cả Agent MCP (`/mcp/server`) và Workspace MCP (`/mcp/workspace`). Trong danh sách JSON, kiểm tra tài nguyên và phạm vi của quyền trước khi thu hồi theo ID. Thu hồi một quyền sẽ chấm dứt quyền truy cập tương ứng vào tài nguyên đó.
 
 | Lệnh | Tác dụng |
 |---|---|

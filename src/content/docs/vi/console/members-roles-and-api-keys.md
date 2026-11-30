@@ -4,7 +4,7 @@ description: Mời người khác vào workspace, quyết định mỗi người
 section: console
 order: 12
 screens: [members, roles, api-keys]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Một workspace được nhiều người dùng chung và được các chương trình gọi tới. **Thành viên** quyết định ai thuộc workspace, **Vai trò** quyết định mỗi người được làm gì, còn **API key & tài liệu** cho phép CLI, mã của bạn và các AI client bên ngoài gọi vào workspace mà không cần ai đăng nhập.
@@ -41,6 +41,8 @@ Mỗi lời mời có hiệu lực trong 7 ngày. Tab **Lời mời** liệt kê
 **Xoá khỏi không gian làm việc** đưa một thành viên ra khỏi workspace. Xác nhận bằng **Gỡ thành viên**: quyền truy cập app bị gỡ trước, sau đó quyền truy cập runtime bị thu hồi. Cho tới khi phía runtime xử lý xong, dòng đó hiện nhãn **Đang gỡ quyền**.
 
 Thành viên mới có thể mở các trang runtime được phép mà không cần gửi tin nhắn chat trước. Việc làm mới phiên runtime áp dụng tư cách thành viên và quyền hiện tại. Nếu runtime tạm thời không khả dụng khi gỡ, trạng thái đang chờ chưa xác nhận quyền runtime đã bị thu hồi: hệ thống tự thử đồng bộ lại, và owner có thẩm quyền có thể thử lại từ trang này. Mời lại người đó bắt đầu một trạng thái thành viên mới. Tư cách thành viên do nền tảng quản lý vẫn thuộc người vận hành nền tảng.
+
+Khi Super Agent đề xuất mời thành viên, owner chấp thuận đề xuất trong chat. Một owner hoặc admin khác duyệt lời mời trong bảng điều khiển workspace. Sau đó, owner quay lại chat để xác nhận cho Super Agent tiếp tục. Nếu workspace chỉ có một owner, người đó có thể mời trực tiếp từ **Thành viên**. Khi tự host, hãy nâng cấp Gateway trước ứng dụng khách hàng và giữ lịch sử đồng bộ thành viên khi quay về phiên bản trước.
 
 Workspace luôn phải còn ít nhất một owner. Chỉ owner mới đổi được vai trò của owner hoặc admin, gỡ owner hoặc admin, hay đổi vai trò tuỳ chỉnh của chính mình.
 
@@ -116,6 +118,8 @@ Việc tạo và xoay vòng key bị giới hạn 20 lần mỗi giờ, còn thu
 > Bất kỳ ai giữ key đều thao tác được trên workspace trong phạm vi quyền của key. Hãy chọn mức truy cập hẹp nhất, đặt hạn dùng, và xoay vòng ngay key nào bạn nghi đã bị lộ.
 
 ### Kết nối MCP client
+
+Nếu muốn client quản lý workspace bằng danh tính của bạn, hãy chọn thẻ **Workspace MCP** trong tab này, đăng nhập rồi chọn quyền. Quyền chỉ đọc vẫn giữ nguyên cho đến khi bạn cấp thêm quyền. Xem [Workspace MCP](/docs/api/workspace-mcp) để biết workspace nào đủ điều kiện, cách tự động gia hạn và cách phê duyệt.
 
 Tab **Kết nối MCP client** cho phép một công cụ AI như Claude Code, Cursor, VS Code hoặc Gemini CLI dùng công cụ của agent trong workspace này. Tab hướng dẫn qua năm bước:
 
