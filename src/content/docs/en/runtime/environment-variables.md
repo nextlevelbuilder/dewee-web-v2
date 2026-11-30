@@ -3,7 +3,7 @@ title: Environment variables
 description: Every environment variable the dewee installer, gateway and control panel read, with defaults, what each one does, what it needs and which ones are secrets.
 section: runtime
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 This page lists the environment variables dewee reads, grouped by the part that reads them. For the steps to install and run, start with [Install and run the gateway](/docs/runtime/install-and-run) or [Self-install](/docs/get-started/self-install).
@@ -393,6 +393,8 @@ The `dewee fleet-worker` command reads these on each worker machine:
 
 ### DevBox
 
+For host requirements and the persistent home, see [DevBox environments](/docs/runtime/devbox).
+
 | Variable | Default | What it does |
 |---|---|---|
 | `DEWEE_DEVBOX` | off | Exactly `true` turns DevBox on; until then every DevBox route answers 404. |
@@ -409,7 +411,9 @@ The `dewee fleet-worker` command reads these on each worker machine:
 |---|---|---|
 | `DEWEE_GATEWAY_CCP_URL`, `DEWEE_GATEWAY_CCP_KEY_ID`, `DEWEE_GATEWAY_CCP_SECRET` | unset | Signed channel from the runtime to the control plane. All three are needed or the channel stays off. The URL must be HTTPS except on loopback; the secret has at least 32 characters and is **secret**. |
 | `DEWEE_OPS_KEY_ID`, `DEWEE_OPS_SECRET` | unset | Read-only key for the operations status endpoint. Both are needed. The secret is **secret**. |
-| `DEWEE_ROUTER_URL`, `ROUTER_OPERATOR_TOKEN` | unset | Router service address (HTTPS) and its operator token (**secret**). |
+| `DEWEE_ROUTER_URL`, `ROUTER_OPERATOR_TOKEN` | unset | Router service address (HTTPS) and operator token (**secret**) for creating accounts. The token is optional when account-token linking is enabled. |
+| `DEWEE_ROUTER_TOKEN_LINK_ENABLED` | off | Lets workspace owners and admins link an existing account. |
+| `DEWEE_ROUTER_TOPUP_URL` | unset | HTTPS payment page shown by `dewee router topup`. See [Dewee Router](/docs/integrations/dewee-router). |
 | `DEWEE_RGD_MOUNT` | `root` | Where the runtime dashboard is served: `root`, `hidden` or `off`. Self-install sets `hidden`, because the control panel is the front door. |
 
 ## Control panel

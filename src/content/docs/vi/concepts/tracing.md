@@ -3,7 +3,7 @@ title: Tracing và quan sát hệ thống
 description: Những gì dewee ghi lại cho mỗi lượt chạy agent, trace giữ bao lâu, chi phí và mức sử dụng được tính ra sao, và cách đọc trace qua console, CLI, API hay OTel.
 section: concepts
 order: 10
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Mỗi lượt chạy agent trong dewee đều để lại một trace: bản ghi về yêu cầu agent nhận được, các model và tool nó đã gọi, thời gian của từng bước, chi phí và kết quả cuối cùng. Trace là nơi đầu tiên cần xem khi một câu trả lời sai, chậm hoặc tốn kém. Trace được ghi ở chế độ nền, nên việc ghi lại không làm chậm lượt chạy.
@@ -48,6 +48,8 @@ Tổng token và chi phí của trace chỉ được cộng từ các span `llm_
 Bản xem trước bị cắt ở giới hạn, nên một prompt hay kết quả tool dài có thể không đầy đủ. Hình ảnh trong đầu vào của model được thay bằng một dòng ghi chú cho biết loại và kích thước ảnh. Nếu một đợt hoạt động dồn dập làm đầy bộ đệm span, các span thừa bị bỏ và một cảnh báo được ghi vào log.
 
 ## Chi phí và snapshot mức sử dụng
+
+Để xem chi phí trên một tác vụ thành công và phân biệt kết quả ước tính với đánh giá của người dùng, xem [Đo chi phí và kết quả của lượt chạy agent](/vi/docs/concepts/run-measurement).
 
 dewee tính giá mỗi lần gọi model theo mức giá bạn đặt trong `telemetry.model_pricing`, với khoá là `provider/model` hoặc chỉ tên model. Token đầu vào, đầu ra, token đọc cache và ghi cache đều có mức giá riêng, và token suy luận cũng có thể có mức giá riêng. Model không có mục giá sẽ hiện chi phí bằng 0.
 

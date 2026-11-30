@@ -64,8 +64,8 @@ its entry in the map to `redirect` and point it at the new page. Grouped by jour
 |---|---|
 | Operations and billing | `/ops/billing`, `/ops/security`, `/ops/troubleshooting`, `/ops/usage-data-sharing` |
 | Build with Dewee | `/api/ws`, `/api/event-triggers`, `/products/cli-credentials`, generated CLI reference |
-| Runtime capabilities | `/capabilities/devbox`, `/capabilities/sandboxing`, `/capabilities/packages`, `/capabilities/vault`, `/capabilities/resource-archives`, `/capabilities/decision-policies` |
-| Router and providers | `/products/router`, `/capabilities/atlas-cloud` |
+| Runtime capabilities | `/capabilities/sandboxing`, `/capabilities/packages`, `/capabilities/vault`, `/capabilities/resource-archives`, `/capabilities/decision-policies` |
+| Router and providers | `/capabilities/atlas-cloud` |
 | Console | `/products/rgd` |
 | Advocates | `/products/advocates` (publish only once the programme is released) |
 | Cookbook | `/guides/tutorials` |

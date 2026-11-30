@@ -3,7 +3,7 @@ title: Tracing and observability
 description: What dewee records for every agent run, how long traces are kept, how cost and usage are totalled, and how to read traces from the console, CLI, API or OTel.
 section: concepts
 order: 10
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Every agent run in dewee leaves a trace: a record of what the agent was asked, which models and tools it called, how long each step took, what it cost and how it ended. Traces are the first place to look when an answer is wrong, slow or expensive. They are written in the background, so recording them does not slow a run down.
@@ -48,6 +48,8 @@ Token and cost totals on a trace are summed from `llm_call` spans only, so nothi
 Previews are cut at the limit, so a long prompt or tool result may be incomplete. Images in model input are replaced with a placeholder that gives their type and size. If a burst of activity fills the span buffer, the extra spans are dropped and a warning is logged.
 
 ## Cost and usage snapshots
+
+For cost per successful task and the difference between an estimated outcome and an explicit rating, see [Measure the cost and outcome of agent runs](/docs/concepts/run-measurement).
 
 dewee prices each model call from the rates you set under `telemetry.model_pricing`, keyed by `provider/model` or by the model name alone. Input, output, cache read and cache write tokens each have a rate, and reasoning tokens can have their own. A model with no pricing entry shows a cost of 0.
 

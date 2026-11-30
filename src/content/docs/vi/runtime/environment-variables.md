@@ -3,7 +3,7 @@ title: Biến môi trường
 description: Toàn bộ biến môi trường mà trình cài đặt, gateway và bảng điều khiển dewee đọc, kèm giá trị mặc định, tác dụng, điều kiện đi kèm và biến nào cần giữ bí mật.
 section: runtime
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Trang này liệt kê các biến môi trường dewee đọc, chia theo thành phần đọc chúng. Nếu bạn cần các bước cài đặt, hãy bắt đầu từ [Cài đặt và chạy gateway](/docs/runtime/install-and-run) hoặc [Tự cài đặt](/docs/get-started/self-install).
@@ -393,6 +393,8 @@ Lệnh `dewee fleet-worker` đọc các biến sau trên từng máy worker:
 
 ### DevBox
 
+Xem yêu cầu của máy chủ và cách lưu dữ liệu trong [Môi trường phát triển DevBox](/vi/docs/runtime/devbox).
+
 | Biến | Mặc định | Tác dụng |
 |---|---|---|
 | `DEWEE_DEVBOX` | tắt | Đúng `true` thì bật DevBox; trước đó mọi route của DevBox đều trả 404. |
@@ -409,7 +411,9 @@ Lệnh `dewee fleet-worker` đọc các biến sau trên từng máy worker:
 |---|---|---|
 | `DEWEE_GATEWAY_CCP_URL`, `DEWEE_GATEWAY_CCP_KEY_ID`, `DEWEE_GATEWAY_CCP_SECRET` | chưa đặt | Kênh có ký từ runtime tới control plane. Cần đủ cả ba, nếu không kênh sẽ tắt. URL phải là HTTPS trừ loopback; secret dài ít nhất 32 ký tự và là **bí mật**. |
 | `DEWEE_OPS_KEY_ID`, `DEWEE_OPS_SECRET` | chưa đặt | Khoá chỉ đọc cho endpoint trạng thái vận hành. Cần cả hai. Secret là **bí mật**. |
-| `DEWEE_ROUTER_URL`, `ROUTER_OPERATOR_TOKEN` | chưa đặt | Địa chỉ dịch vụ router (HTTPS) và token vận hành của nó (**bí mật**). |
+| `DEWEE_ROUTER_URL`, `ROUTER_OPERATOR_TOKEN` | chưa đặt | Địa chỉ Router (HTTPS) và token vận hành (**bí mật**) để mở tài khoản. Token là tùy chọn khi bật liên kết bằng token tài khoản. |
+| `DEWEE_ROUTER_TOKEN_LINK_ENABLED` | tắt | Cho phép chủ sở hữu và quản trị viên workspace liên kết tài khoản có sẵn. |
+| `DEWEE_ROUTER_TOPUP_URL` | chưa đặt | Trang thanh toán HTTPS mà `dewee router topup` hiển thị. Xem [Dewee Router](/vi/docs/integrations/dewee-router). |
 | `DEWEE_RGD_MOUNT` | `root` | Nơi phục vụ dashboard của runtime: `root`, `hidden` hoặc `off`. Bản tự cài đặt đặt `hidden`, vì bảng điều khiển là cửa vào chính. |
 
 ## Bảng điều khiển
