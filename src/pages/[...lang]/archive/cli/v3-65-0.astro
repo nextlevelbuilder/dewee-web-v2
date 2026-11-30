@@ -31,6 +31,19 @@ const note = vi
     <link rel="alternate" hreflang="en" href={new URL(path, Astro.site).href} />
     <link rel="alternate" hreflang="vi" href={new URL("/vi" + path, Astro.site).href} />
     <link rel="alternate" type="text/markdown" href={prefix + path + ".md"} />
+    <style is:inline>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
+      body { margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 3rem) 4rem; max-width: 58rem; }
+      header { display: flex; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid GrayText; padding: .6rem 0 1rem; }
+      a { color: LinkText; } main { overflow-wrap: anywhere; }
+      section { margin: 1.6rem 0; } h1, h2, h3 { line-height: 1.25; } h3 { border-top: 1px solid GrayText; padding-top: 1.2rem; }
+      h4, h5, h6 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+      :target { outline: 2px solid LinkText; outline-offset: .2rem; scroll-margin-top: 1rem; }
+      .groups { columns: 13rem; } li { break-inside: avoid; }
+      pre, table { border: 1px solid GrayText; border-radius: .25rem; }
+      pre { overflow-x: auto; padding: .75rem; } table { border-collapse: collapse; max-width: 100%; }
+      td, th { text-align: left; padding: .2rem .8rem; vertical-align: top; }
+    </style>
   </head>
   <body>
     <header><a href={prefix + "/docs/runtime/cli"}>{vi ? "Tham chiếu CLI hiện tại" : "Current CLI guide"}</a><a href={prefix + path + ".md"}>Markdown</a><a href={(vi ? "" : "/vi") + path} hreflang={vi ? "en" : "vi"}>{vi ? "English" : "Tiếng Việt"}</a></header>
@@ -52,16 +65,3 @@ const note = vi
     </main>
   </body>
 </html>
-<style is:inline>
-  :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
-  body { margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 3rem) 4rem; max-width: 58rem; }
-  header { display: flex; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid GrayText; padding: .6rem 0 1rem; }
-  a { color: LinkText; } main { overflow-wrap: anywhere; }
-  section { margin: 1.6rem 0; } h1, h2, h3 { line-height: 1.25; } h3 { border-top: 1px solid GrayText; padding-top: 1.2rem; }
-  h4, h5, h6 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
-  :target { outline: 2px solid LinkText; outline-offset: .2rem; scroll-margin-top: 1rem; }
-  .groups { columns: 13rem; } li { break-inside: avoid; }
-  pre, table { border: 1px solid GrayText; border-radius: .25rem; }
-  pre { overflow-x: auto; padding: .75rem; } table { border-collapse: collapse; max-width: 100%; }
-  td, th { text-align: left; padding: .2rem .8rem; vertical-align: top; }
-</style>
