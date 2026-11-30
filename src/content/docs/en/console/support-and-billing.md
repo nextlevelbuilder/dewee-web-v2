@@ -79,6 +79,25 @@ A magic-link sign-in verifies your address. A linked Google or GitHub sign-in al
 
 You can also open a claim link or enter a code on the claim page, or use the workspace Billing card. Opening a link does not redeem it: select **Apply** to confirm. During sign-in or workspace setup the code is held for 30 minutes, including when a magic link opens in another tab or your session expires during setup. Sign in again to resume. Sign-out clears it; a plain claim page does not reuse a previous account's held code. After the handoff expires, reopen the link or paste the code again. Self-install recipients claim on the hosted page, then follow the normal activation steps.
 
+### When a complimentary grant takes effect
+
+A hosted grant gives the workspace Annual access through the displayed end date. A self-install grant gives the recipient a licence with the same end date for activation and offline use. A grant creates no paid subscription or order. Dedicated and On-Premises infrastructure require separately provisioned service.
+
+A security hold takes precedence. Otherwise an active or trialing paid subscription takes priority over a grant, followed by a current grant, then the underlying subscription or Free plan. Ending a grant alone does not schedule deletion of workspace data. Hosted access is reevaluated on a plan read, and idle workspaces are reconciled within 15 minutes. Revocation ends hosted grant access immediately. A self-install runtime observes revocation at its next heartbeat or when offline grace expires, no later than the grant end. See [operator grant commands](/docs/runtime/cli).
+
+### Use a discount code
+
+For a self-install purchase, open the hosted code checkout at `/buy/license/code`. For a hosted Annual workspace, a caller with billing management permission can supply the code in the checkout request below. Review the estimate, then check the final amount and taxes at Polar. A code replaces an automatic discount and applies to the first purchase. Renewals use the regular price. Codes use 3–64 letters or digits after spaces and dashes are removed and are case-insensitive.
+
+From the hosted customer app, these same-origin requests check eligibility before checkout:
+
+| Product | Preview request |
+|---|---|
+| Self-install | `POST /api/billing/self-install/promo-code` with `{"code":"<code>"}`. |
+| Hosted Annual | `POST /api/workspaces/{workspaceId}/billing/promo-code` with `{"promoCode":"<code>"}`. Then call `POST /api/workspaces/{workspaceId}/billing/checkout` with `{"planCode":"annual","promoCode":"<code>"}`. |
+
+A rejected code returns HTTP 422 and a reason such as invalid, expired, exhausted, ineligible product or customer, or already redeemed. If a checkout with a different code or no code is already open, finish it or wait for expiry before retrying (HTTP 409). Preview and checkout share a limit of 10 code attempts per hour, per IP for self-install and per workspace for Annual. If you reach it, wait before trying another code (HTTP 429).
+
 ### Subscribe
 
 1. Select **Subscribe** on the **Annual plan**.

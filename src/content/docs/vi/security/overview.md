@@ -3,7 +3,7 @@ title: Tổng quan bảo mật
 description: Những gì dewee khoá sẵn theo mặc định, những năng lực của agent còn mở cho tới khi bạn siết lại, và năm lớp kiểm tra giữa một tin nhắn với hệ thống của bạn.
 section: security
 order: 1
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Trang này viết cho người phải ký duyệt việc dùng dewee: cái gì được bảo vệ ngay từ đầu, cái gì bạn cần tự cấu hình, và mỗi lớp kiểm tra nằm ở đâu. Nội dung mô tả đúng những gì runtime đang làm, kể cả các mặc định còn thoáng. Bản tóm tắt ở mức sản phẩm có tại trang [Bảo mật](/security).
@@ -91,6 +91,18 @@ Khi agent cần một CLI có credential như `gh`, `aws`, `gcloud`, `kubectl` h
 ## Cách ly nhiều tenant
 
 Mọi bảng thuộc về tenant đều có tenant ID, và mọi truy vấn đều lọc theo nó. Sự kiện được lọc theo tenant ngay trên máy chủ, đường dẫn file được ký, và mỗi kết nối channel thuộc về đúng một tenant. Tạm ngưng một tenant sẽ dừng công việc runtime của tenant đó, và quyền bị thu hồi được đẩy ngay tới các client đang kết nối. Chi tiết trong [Multi-tenancy](/docs/concepts/multi-tenancy).
+
+## Kết nối đi ra và quyền của agent con
+
+Gateway kiểm tra máy chủ MCP do workspace lưu khi thêm, nhập, kiểm thử và kết nối. Mặc định, kết nối trực tiếp từ chối địa chỉ riêng hoặc dành riêng. Gateway từ chối chuyển hướng sang nguồn khác. Nếu proxy đi ra thực hiện phân giải địa chỉ, người vận hành proxy phải áp dụng các hạn chế mạng tương ứng. Owner của runtime có master scope có thể cho phép một máy chủ MCP đã lưu kết nối tới một máy riêng và các cổng cụ thể. Thao tác cấp quyền được ghi nhật ký. Thu hồi quyền sẽ đóng các kết nối đang mở tới máy chủ đó. Xem [máy chủ MCP và quyền truy cập](/vi/docs/console/tools-mcp-and-hooks).
+
+Địa chỉ tùy chỉnh của provider model và giọng nói được kiểm tra khi lưu. Provider giọng nói kiểm tra lại địa chỉ trước khi sử dụng và chỉ theo chuyển hướng cùng nguồn. Với mạng provider tự lưu trữ đáng tin cậy, hãy xem phạm vi ảnh hưởng của thiết lập toàn hệ thống trong [biến môi trường runtime](/vi/docs/runtime/environment-variables) trước khi cho phép địa chỉ riêng.
+
+Agent của tenant có thể đọc các kỹ năng hệ thống được phép và dữ liệu trong tenant của mình. Quyền đọc kỹ năng dùng chung rộng hơn của agent thuộc master tenant không mở quyền đọc dữ liệu tenant khác. Tệp prompt theo phiên của provider nằm ngoài phạm vi công cụ tệp của agent. Agent con và worker kế thừa giới hạn công cụ lẫn phạm vi tệp. Danh sách cho phép của worker chỉ có thể thu hẹp quyền này.
+
+## Thông tin xác thực để quản trị nền tảng
+
+Admin Control Plane (ACP) kiểm tra quyền theo từng thao tác. Đăng nhập bằng tài khoản vận hành được cấp quyền hoặc dùng thông tin xác thực ACP có giới hạn scope cho tác vụ tự động. Super admin có thể cấp API key với scope đã chọn và thời hạn tối đa 90 ngày. Secret chỉ hiện một lần. Kiểm tra danh tính hiện tại bằng `dewee admin whoami`. Thu hồi key để từ chối ngay yêu cầu tiếp theo hoặc xoay key với khoảng chuyển tiếp cho client. Thông tin xác thực Gateway và workspace có phạm vi riêng theo dịch vụ. ACP ghi nhận các thao tác thành công và bị từ chối, đồng thời giữ kín thông tin xác thực.
 
 ## Trước khi chạy thật
 
