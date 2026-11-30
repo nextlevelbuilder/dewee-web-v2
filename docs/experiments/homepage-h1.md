@@ -147,3 +147,7 @@ Until the test has run to its stopping rule, nothing in code, copy, docs, decks 
 say that either headline performs better. Report the observed rates, the difference with a
 confidence interval and the sample size; if the stopping rule ended without a significant
 result, say so plainly.
+
+## Amendment on 2026-11-30 — production consent baseline
+
+Production started gating both analytics providers on explicit consent on 2026-11-30 at 07:21 UTC (website #257). Clean English and Vietnamese browser sessions confirmed that essential-only visits send no GTM or PostHog ingestion requests. Use only complete UTC weeks after this change when estimating the baseline. The first four complete Monday–Sunday weeks are December 7 through January 3. January 4, 2027 at 00:00 UTC is the earliest eligible Monday. Recalculate the required sample from that consenting population and check the eight-week traffic limit before enabling a variant. No experiment result is available.
