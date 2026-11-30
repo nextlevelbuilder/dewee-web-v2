@@ -3,7 +3,7 @@ title: Tracing and observability
 description: What dewee records for every agent run, how long traces are kept, how cost and usage are totalled, and how to read traces from the console, CLI, API or OTel.
 section: concepts
 order: 10
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Every agent run in dewee leaves a trace: a record of what the agent was asked, which models and tools it called, how long each step took, what it cost and how it ended. Traces are the first place to look when an answer is wrong, slow or expensive. They are written in the background, so recording them does not slow a run down.
@@ -49,7 +49,11 @@ Previews are cut at the limit, so a long prompt or tool result may be incomplete
 
 ## Cost and usage snapshots
 
-dewee prices each model call from the rates you set under `telemetry.model_pricing`, keyed by `provider/model` or by the model name alone. Input, output, cache read and cache write tokens each have a rate, and reasoning tokens can have their own. A model with no pricing entry shows a cost of 0.
+Trace cost and usage caps look up the same price, starting with a tenant override, then `telemetry.model_pricing`, then the synced OpenRouter catalog. If any billable dimension is unpriced, `total_cost` is empty. Explicit zero input and output prices can describe a free model. Zero cache or reasoning rates in configuration mean no rate was supplied for those dimensions; the catalog can fill them in. A negative price is unknown. OpenAI-family totals can be lower because cached input is counted once.
+
+On `llm_call`, `cost_provenance` is `estimated`, `reference` or `unknown`. `pricing_source` identifies `override`, `config`, `config+catalog` or `catalog`. Inspect `priced_coverage` (0–1), `cost_missing_dimensions`, `cost_micros` and `priced_model_id` when reconciling a total. Config completed by the catalog has `reference` provenance.
+
+To inspect a separate request on a busy chat, use `dewee traces list --tag chat_concurrency:isolated`. The agent span's `chat_concurrency` records the decision and isolation. Its `chat_concurrency.writeback` event reports `written`, `skipped` or `failed` with a reason, without the message text.
 
 At five minutes past every hour (UTC), a background worker rolls the previous hour into usage snapshots per agent, channel, provider and model. A snapshot holds requests, errors, unique users, tokens, cost, tool calls and average duration. Snapshots are not pruned with traces, so usage history outlives the 7-day trace window.
 

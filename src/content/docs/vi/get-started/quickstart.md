@@ -4,7 +4,7 @@ description: Từ lúc đăng nhập tới câu trả lời đầu tiên của a
 section: get-started
 order: 5
 screens: [sign-in, providers, chat]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Có hai cách để bắt đầu. Phần lớn đội ngũ đi theo **con đường console**: đăng nhập, kết nối một model provider và trò chuyện với agent mà dewee tạo sẵn cho bạn. Người vận hành muốn thử runtime ngay trên máy mình có thể đi theo **con đường tự vận hành** ở phía dưới. Cả hai đều kết thúc bằng việc một agent trả lời tin nhắn của bạn.
@@ -25,6 +25,8 @@ Mở `app.dewee.sh` và chọn **Tiếp tục với GitHub**, **Tiếp tục v�
 
 ### 2. Chờ runtime sẵn sàng
 
+Khi tạo workspace trên dịch vụ hosted, chọn **Tự động** hoặc một vùng còn chỗ. Vùng đã đầy vẫn xuất hiện nhưng không thể chọn. Vùng được cố định suốt vòng đời workspace và hiển thị trong Thiết lập. Qua API, `GET /api/workspace-regions` trả danh sách vùng và cờ `available`. `POST /api/workspaces` chấp nhận `region` (mặc định `auto`). Nếu gặp `400 workspace_region_unknown`, chọn vùng hợp lệ. Với `409 workspace_region_full`, chọn vùng khác hoặc thử lại sau.
+
 Workspace mới cần có runtime trước. Với On-Premises, runtime kết nối sau khi license key của nó được gắn vào workspace (xem [Kích hoạt license](/docs/runtime/licence)). Nếu bạn tự cài đặt, runtime chạy ngay trên máy của bạn; xem [Tự cài đặt dewee](/docs/get-started/self-install). Ô trạng thái ở đầu console cho biết khi nào runtime đã online.
 
 ### 3. Kết nối model provider
@@ -42,7 +44,7 @@ Ngay khi một provider được xác minh, dewee tạo agent đầu tiên của
 
 ### 5. Gửi tin nhắn đầu tiên
 
-Mở **Trò chuyện**, chọn `super-agent` và hỏi thử, ví dụ "Bạn làm được gì trong workspace này?". Câu trả lời thành công đầu tiên đánh dấu workspace đã sẵn sàng.
+Workspace đã sẵn sàng khi model được xác minh và Super Agent được thiết lập xong. Cuộc trò chuyện mới mở ra cùng thẻ **Super Agent đã sẵn sàng**. Chọn một gợi ý để gửi một tin nhắn, tự nhập yêu cầu hoặc chọn **Kết nối ứng dụng** để mở trang tích hợp. Bạn có thể thêm kênh, skill và MCP server sau. **Xem lịch sử thiết lập** mở lại cuộc trò chuyện thiết lập ở chế độ chỉ đọc.
 
 ::shot{id="chat"}
 
