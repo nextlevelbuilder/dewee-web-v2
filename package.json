@@ -28,6 +28,7 @@
     "dewee-webchat": "0.4.2",
     "marked": "^18.0.14",
     "mermaid": "12.2.0",
+    "micromark": "4.0.2",
     "node-html-parser": "^9.0.4",
     "zod": "^4.6.5"
   },
