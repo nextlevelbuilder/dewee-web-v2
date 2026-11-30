@@ -14,7 +14,7 @@ Dùng agent chat website đã bật [chuyển giao cho nhân viên](/vi/docs/int
 
 ## Bán hàng — trả lời từ tài liệu sản phẩm
 
-Trong [Bộ nhớ và tri thức](/vi/docs/console/memory-and-knowledge), cấp cho agent bán hàng quyền đọc tài liệu sản phẩm đã duyệt, có một giới hạn cụ thể và ngày hiệu lực. Hỏi “Gói này có tính năng đó không, và điều khoản nằm ở đâu?”. Đối chiếu câu trả lời với tài liệu. Tiếp theo, hỏi về một tính năng tài liệu chưa đề cập. Người bán cần phân biệt được điều khoản đã công bố với câu hỏi phải chuyển cho người phụ trách sản phẩm. Giữ câu trả lời ở dạng nháp đến khi được duyệt. Gỡ tài liệu thử hoặc thu hồi quyền đọc khi tài liệu hết hiệu lực.
+Trong [Bộ nhớ và tri thức](/vi/docs/console/memory-and-knowledge), đưa tài liệu sản phẩm đã duyệt vào phạm vi Shared hoặc Team mà agent bán hàng có thể đọc, có một giới hạn cụ thể và ngày hiệu lực. Hỏi “Gói này có tính năng đó không, và điều khoản nằm ở đâu?”. Đối chiếu câu trả lời với tài liệu. Tiếp theo, hỏi về một tính năng tài liệu chưa đề cập. Người bán cần phân biệt được điều khoản đã công bố với câu hỏi phải chuyển cho người phụ trách sản phẩm. Giữ câu trả lời ở dạng nháp đến khi được duyệt. Gỡ tài liệu thử khỏi phạm vi đó khi tài liệu hết hiệu lực.
 
 ## Tiếp thị — duyệt nội dung chiến dịch trước khi đăng
 
@@ -30,4 +30,4 @@ Cung cấp bản thay đổi đề xuất và tiêu chí nghiệm thu của kho 
 
 ## Vận hành — gửi bản cập nhật đầu ngày vào nhóm thử
 
-Tạo bot bằng BotFather của Telegram và lưu token trong [cấu hình kênh](/vi/docs/integrations/channels). Kết nối đúng agent với một nhóm thử riêng. Nhắc tên bot và kiểm tra tin nhắn đến đúng agent trước khi đặt lịch. Trong [Lịch chạy](/vi/docs/console/schedules-and-workflows), chọn agent đó, lịch 09:00 các ngày làm việc, múi giờ của nhóm và nhóm thử làm nơi nhận. Cung cấp cập nhật trước đó của nhóm rồi yêu cầu liệt kê việc còn mở và người phụ trách. Chạy thử một lần, đối chiếu tin nhắn nhận được với lịch sử lượt chạy. Tạm dừng lịch nếu sai giờ, sai nhóm hoặc sai nội dung. Gỡ kênh thử khi hoàn tất.
+Tạo bot bằng BotFather của Telegram và lưu token trong [cấu hình kênh](/vi/docs/integrations/channels). Kết nối đúng agent với một nhóm thử riêng. Nhắc tên bot và kiểm tra tin nhắn đến đúng agent trước khi đặt lịch. Trong [Lịch chạy](/vi/docs/console/schedules-and-workflows), chọn agent đó, lịch 09:00 các ngày làm việc, múi giờ của nhóm rồi bật **Gửi kết quả đến kênh**. Chọn Telegram và nhập ID nhóm thử vào ô **Người nhận**. Cung cấp cập nhật trước đó của nhóm rồi yêu cầu liệt kê việc còn mở và người phụ trách. Chọn **Chạy ngay**, đối chiếu tin nhắn nhận được với lịch sử lượt chạy. Tạm dừng lịch nếu sai giờ, sai nhóm hoặc sai nội dung. Gỡ kênh thử khi hoàn tất.

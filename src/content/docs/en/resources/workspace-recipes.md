@@ -14,7 +14,7 @@ Use a website chat agent with the [handoff settings](/docs/integrations/website-
 
 ## Sales — answer from a product brief
 
-In [Memory and knowledge](/docs/console/memory-and-knowledge), give a sales agent read access to an approved product brief containing a real limitation and its effective date. Ask, “Does this plan include the feature, and where is that documented?” Compare the answer with the brief. Next ask about a feature the brief does not mention. A salesperson should be able to distinguish documented terms from questions that need a product owner. Keep the response as a draft until reviewed. Remove the test document or its grant when the brief is withdrawn.
+In [Memory and knowledge](/docs/console/memory-and-knowledge), place an approved product brief in the Shared or Team collection visible to the sales agent containing a real limitation and its effective date. Ask, “Does this plan include the feature, and where is that documented?” Compare the answer with the brief. Next ask about a feature the brief does not mention. A salesperson should be able to distinguish documented terms from questions that need a product owner. Keep the response as a draft until reviewed. Remove the test document from that collection when the brief is withdrawn.
 
 ## Marketing — review one campaign before publishing
 
@@ -30,4 +30,4 @@ Give a review agent the proposed patch and the repository's acceptance criteria.
 
 ## Operations — deliver a weekday standup to a test group
 
-Create a bot with Telegram's BotFather and keep its token in the [channel settings](/docs/integrations/channels). Connect it to the intended agent and use a private test group. Confirm a mention reaches that agent before setting up delivery. In [Schedules](/docs/console/schedules-and-workflows), choose that agent, a weekday 09:00 schedule, the team's time zone and the test group as the destination. Supply the team's previous updates and ask for unresolved items with their owners. Run one test and compare the delivered message with its run history. Pause the schedule if the timing, group or content is wrong. Remove the test channel when finished.
+Create a bot with Telegram's BotFather and keep its token in the [channel settings](/docs/integrations/channels). Connect it to the intended agent and use a private test group. Confirm a mention reaches that agent before setting up delivery. In [Schedules](/docs/console/schedules-and-workflows), choose that agent, a weekday 09:00 schedule, the team's time zone and enable **Deliver output to a channel**. Select Telegram and enter the test group's ID in **Recipient**. Supply the team's previous updates and ask for unresolved items with their owners. Select **Run now** and compare the delivered message with its run history. Pause the schedule if the timing, group or content is wrong. Remove the test channel when finished.
