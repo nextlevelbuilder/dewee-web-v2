@@ -61,6 +61,8 @@ Trong nhóm, agent chỉ trả lời khi được mention, trừ khi bạn tắt
 
 Trên Telegram, mọi người điều khiển cuộc trò chuyện bằng các lệnh như `/help`, `/status`, `/stop`, `/stopall`, `/reset` và `/tasks`. Writer được quản lý bằng `/addwriter`, `/removewriter` và `/writers` trong nhóm Telegram, Feishu và Discord.
 
+Trong nhóm Telegram và Feishu, hệ thống kiểm tra quyền hiện tại khi thêm hoặc gỡ writer. Nhóm phải giữ lại ít nhất một writer. Trên Telegram, hãy gửi `/addwriter` bằng danh tính của mình. Tin ẩn danh hoặc gửi dưới tên kênh không thể cấp quyền. Quy tắc từ chối cho một người hoặc cho `*` vẫn có hiệu lực sau khi nâng cấp nhóm. Nếu bị từ chối, nhờ quản trị viên có quyền kiểm tra mục **Managers**. Dùng `/writers` để kiểm tra kết quả. Khi làm mới tên, người đã bị gỡ vẫn ở ngoài danh sách. Nếu hệ thống không đọc được quyền, hãy thử lại khi dịch vụ phục hồi. Trong nhóm Telegram, `/reset` chỉ xóa cuộc trò chuyện sau khi kiểm tra quyền writer thành công. Chat riêng vẫn đặt lại như trước.
+
 ## Thiếu câu trả lời và thông báo hệ thống
 
 Nếu một người nhắn trực tiếp và agent kết thúc mà không có văn bản hoặc media, Dewee gửi thông báo đề nghị thử lại. Khi công cụ gặp lỗi, thông báo có thể nêu bước bị lỗi. Agent vẫn im lặng nếu chủ động trả `NO_REPLY`, hoặc nếu kết quả rỗng đến từ chat nhóm, tác vụ theo lịch, heartbeat hay tác vụ ủy thác. Trong chi tiết trace, xem `empty_final` trên span gốc của agent. Giá trị `empty_final_notice: true` cho biết Dewee đã tạo thông báo cho câu trả lời rỗng. Kiểm tra trace gửi tin của kênh để xác nhận thông báo đã được gửi.
