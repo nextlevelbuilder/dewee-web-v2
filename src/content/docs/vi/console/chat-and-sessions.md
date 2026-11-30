@@ -96,7 +96,7 @@ Mở dòng tóm tắt hoạt động dưới câu trả lời để xem phần s
 
 Nếu cùng lệnh từng bắt đầu trong workspace nhưng chưa có kết quả, trang Tác vụ yêu cầu xác nhận lần nữa. Kiểm tra lượt trước khi chọn **Vẫn phê duyệt**. Từ chối không cần xác nhận thêm. Khi chưa xác nhận, `exec.approval.approve` trả `FAILED_PRECONDITION` với lý do `approval_prior_outcome_unknown`, ID và thời gian thực thi của lần duyệt trước. Đặt rõ `confirm_unknown_outcome: true` để xác nhận chạy lại. CLI hiển thị cùng lý do khi dùng `dewee packages approvals approve`.
 
-Nếu bạn nhắn khi agent đang bận, tin bổ sung liên quan có thể khởi động lại yêu cầu hiện tại với thông tin mới. Yêu cầu khác hoặc chưa rõ liên quan sẽ chạy riêng. Sau khi lượt chạy riêng thành công, tin nhắn, tệp đính kèm và câu trả lời được đưa vào lịch sử theo thời điểm ban đầu. Việc lưu không gửi lại câu trả lời. Yêu cầu lỗi, bị dừng hoặc bị thay thế không được ghi vào lịch sử theo cách này. Cách xử lý áp dụng cho web chat, API, webhook và các kênh nhắn tin.
+Theo mặc định, khi cơ chế xử lý tin nhắn lúc agent đang bận được bật, tin bổ sung liên quan có thể khởi động lại yêu cầu hiện tại với thông tin mới. Yêu cầu khác hoặc chưa rõ liên quan thường chạy riêng. Nếu người vận hành chọn chính sách hiển thị cho trường hợp chưa rõ, tin nhắn đó vẫn được hiển thị. Sau khi lượt chạy riêng thành công, tin nhắn, tệp đính kèm và câu trả lời được đưa vào lịch sử theo thời điểm ban đầu. Việc lưu không gửi lại câu trả lời. Yêu cầu lỗi, bị dừng hoặc bị thay thế không được ghi vào lịch sử theo cách này. Cách xử lý áp dụng cho web chat, API, webhook và các kênh nhắn tin.
 
 ## Liên quan
 

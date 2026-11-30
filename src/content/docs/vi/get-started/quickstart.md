@@ -31,7 +31,7 @@ Workspace mới cần có runtime trước. Với On-Premises, runtime kết n�
 
 ### 3. Kết nối model provider
 
-Vào **Nhà cung cấp & mô hình**, chọn provider trong danh mục, dán API key rồi lưu. Console kiểm tra key với provider trước khi cho bạn đi tiếp. Key được lưu ở dạng mã hoá và console không bao giờ hiển thị lại.
+Trên trang **Tổng quan** của workspace, hãy làm theo trợ lý thiết lập. Mô tả mục tiêu, chọn provider và model, rồi hoàn tất bước cung cấp và xác minh thông tin xác thực. Chọn **Thiết lập thủ công** nếu muốn dùng biểu mẫu. Sau khi model được xác minh, Dewee chuẩn bị Super Agent.
 
 ::shot{id="providers"}
 

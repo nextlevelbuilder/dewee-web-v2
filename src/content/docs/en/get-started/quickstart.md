@@ -31,7 +31,7 @@ A new workspace first gets its runtime. On AaaS this happens automatically. On D
 
 ### 3. Connect a model provider
 
-Go to **Providers & models**, pick your provider from the catalogue, paste the API key and save. The console verifies the key against the provider before you continue. Keys are stored encrypted, and the console never shows them again.
+On the workspace **Overview** page, follow the setup assistant. Describe your goal, select a provider and model, then complete the credential and verification steps. Choose **Set up manually instead** to use the guided forms. Once the model is verified, Dewee prepares the Super Agent.
 
 ::shot{id="providers"}
 
