@@ -63,6 +63,8 @@ On Telegram, people can control the conversation with commands such as `/help`, 
 
 In Telegram and Feishu groups, adding or removing a writer checks current permissions. The last writer cannot be removed. On Telegram, send `/addwriter` as yourself. Anonymous or channel-authored messages cannot grant access. An explicit deny on a person or on `*` still applies after a group upgrade. Ask an authorized admin to review **Managers** if a deny blocks the change. Use `/writers` to check the result. Refreshing names leaves removed writers off the list. If a store check fails, retry when the service recovers. In a Telegram group, `/reset` also waits for a successful writer check before clearing the conversation. Direct chats keep their usual reset behavior.
 
+If someone writes while the agent is busy, a related follow-up can restart the active request. An unrelated or unclear message normally runs separately. On success, its attachments, original message and final answer enter the conversation once with their original times. Failed, stopped and superseded runs are excluded. See [busy-chat options](/docs/console/chat-and-sessions) and [the trace filter and writeback result](/docs/concepts/tracing).
+
 ## Missing replies and system notices
 
 When a person sends a direct message and the agent finishes without text or media, Dewee asks them to try again. A failed tool can instead produce a notice naming the failed step. An intentional `NO_REPLY`, an empty group reply, or an empty scheduled, heartbeat or delegated result stays silent. In trace details, look for `empty_final` on the root agent span. `empty_final_notice: true` means Dewee generated a notice for the empty reply. Check the channel delivery trace to confirm it was sent.

@@ -27,6 +27,8 @@ Open `app.dewee.sh` and choose **Continue with GitHub**, **Continue with Google*
 
 When creating a hosted workspace, choose **Automatic** or a specific available region. Full regions appear disabled. The region is fixed for the workspace's lifetime and appears in Settings. For API clients, `GET /api/workspace-regions` lists regions and their `available` flag. `POST /api/workspaces` accepts `region` (default `auto`). Choose a valid region after `400 workspace_region_unknown`; after `409 workspace_region_full`, choose another or retry later.
 
+A region can also be **Closed** to new workspaces. Existing workspaces there keep running. **Automatic** picks an open region with capacity. The regions API returns `unavailableReason` as `closed`, `full` or null. If a direct selection returns `409 workspace_region_closed`, choose Automatic or another open region.
+
 A new workspace first gets its runtime. On AaaS this happens automatically. On Dedicated and On-Premises, the runtime connects once its licence key is bound (see [Licence activation](/docs/runtime/licence)). The status pill at the top of the console shows when the runtime is online.
 
 ### 3. Connect a model provider
