@@ -47,7 +47,7 @@ pnpm docs:legacy ../dewee --inventory
 
 The CLI and Workspace MCP generators publish selected command syntax, read-tool input fields and permission scopes from the tagged commit. Drop `--check` to regenerate both languages, then review the diff. Gateway policy and feature availability apply at invocation time.
 
-The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It verifies that each cross-page Markdown fragment, each linked CLI command family and the DevBox availability fragment resolves to exactly one element in the rendered English and Vietnamese targets. The JSON inventory also records locally linked fragments and which languages preserve them. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
+The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It verifies that each cross-page Markdown fragment, each linked CLI command family and the DevBox availability fragment resolves to exactly one element in the rendered English and Vietnamese targets. The JSON inventory includes the tagged Markdown headings, customer changelog release IDs and locally linked fragments. For each it records which rendered languages preserve the ID. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
 
 ## Cutover (operator steps, needs owner approval)
 
