@@ -6,7 +6,9 @@ order: 4
 updated: 2026-11-30
 ---
 
-Workspace MCP cho phép ứng dụng AI quản lý một workspace **bằng danh tính Dewee của bạn**. Để xem lịch chạy hoặc sửa bản nháp workflow, hãy chọn thẻ **Workspace MCP**. Để gọi công cụ do một agent cung cấp, dùng [kết nối Agent MCP](/docs/api/webhooks-and-mcp). Để cấp cho agent Dewee công cụ từ máy chủ bên ngoài, xem [Công cụ, MCP và hook](/docs/console/tools-mcp-and-hooks). Khi cài đặt client, bạn không cần dùng cầu nối nội bộ hay dịch vụ quản trị nền tảng.
+Workspace MCP cho phép ứng dụng AI quản lý một workspace **bằng danh tính Dewee của bạn**. Để xem lịch chạy hoặc sửa bản nháp workflow, hãy chọn thẻ **Workspace MCP**. Để gọi công cụ do một agent cung cấp, dùng [kết nối Agent MCP](/docs/api/webhooks-and-mcp). <span id="1--4-managing-external-mcp-servers"></span>Để cấp cho agent Dewee công cụ từ máy chủ bên ngoài, xem [Công cụ, MCP và hook](/vi/docs/console/tools-mcp-and-hooks). Khi cài đặt client, bạn không cần dùng cầu nối nội bộ hay dịch vụ quản trị nền tảng.
+
+Tra cứu tên công cụ, quyền và tham số trong [danh mục công cụ đọc của Workspace MCP](/vi/docs/api/workspace-mcp-reads).
 
 ## Trước khi bắt đầu
 

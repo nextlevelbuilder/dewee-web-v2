@@ -19,6 +19,19 @@ These references cover selected commands from the stable release. Each page iden
 
 Run `dewee meta commands -o json` for the complete command manifest in your installed binary. Before using a different gateway, run `dewee version --check-server -o json` to check the CLI contract version it accepts. Your credential, edition and enabled features determine which operations will succeed.
 
+### Find a command family
+
+| Command family | Where to start |
+|---|---|
+| <span id="dewee-admin-access-grants"></span>`dewee admin access-grants` | See the operator grant procedure below. |
+| <span id="dewee-decisions"></span>`dewee decisions` | See [decision policies](/docs/concepts/decision-layer). |
+| <span id="dewee-mcp-connect-config"></span>`dewee mcp connect-config` | See how to [connect an MCP client](/docs/api/webhooks-and-mcp). |
+| <span id="dewee-referral"></span>`dewee referral` | Use `dewee referral --help` to inspect the referral commands in your installed CLI. |
+| <span id="dewee-rooms"></span>`dewee rooms` | See [team rooms](/docs/concepts/agent-teams). |
+| <span id="dewee-router"></span>`dewee router` | See [Dewee Router status and access](/docs/integrations/dewee-router). |
+| <span id="dewee-triggers"></span>`dewee triggers` | See [events and webhooks](/docs/api/webhooks-and-mcp). |
+| <span id="dewee-work-requests"></span>`dewee work-requests` | Use `dewee work-requests --help` to inspect work request operations. |
+
 ## Global flags
 
 These flags work with every command, before or after the subcommand.

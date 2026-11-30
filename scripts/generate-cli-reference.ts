@@ -1,8 +1,7 @@
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseClaimed } from "./lib/stable-release.ts";
+import { taggedRuntime } from "./lib/tagged-runtime.ts";
 import { cliTopics } from "./lib/public-cli-topics.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -73,11 +72,8 @@ const [checkout, mode, ...extra] = process.argv.slice(2);
 if (!checkout || checkout.startsWith("-") || (mode && mode !== "--check") || extra.length) {
   throw new Error("Usage: pnpm docs:cli <runtime-checkout> [--check]");
 }
-const git = (...args: string[]) => execFileSync("git", ["-C", checkout, ...args], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
-const { version, date } = parseClaimed(readFileSync(resolve(root, "src/content/facts.ts"), "utf8"));
-const tag = `v${version}`;
-const commit = git("rev-parse", "--verify", `refs/tags/${tag}^{commit}`).trim();
-const manifest = JSON.parse(git("show", `${commit}:cmd/testdata/command-manifest.golden.json`));
+const { read, date, tag, commit } = taggedRuntime(checkout);
+const manifest = JSON.parse(read("cmd/testdata/command-manifest.golden.json"));
 if (manifest.schema !== "dewee.command-manifest.v1" || !Array.isArray(manifest.commands)) throw new Error("Unknown CLI manifest schema");
 const commands = new Map<string, Command>(manifest.commands.map((c: Command) => [c.path, c]));
 for (const [index, topic] of cliTopics.entries()) {

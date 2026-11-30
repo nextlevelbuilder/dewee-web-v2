@@ -55,3 +55,19 @@ Tùy chọn: `--agent-id <string>` · `--channel <string>` · `--from <string>` 
 Tùy chọn: `--agent-id <string>` · `--channel <string>` · `--from <string>` · `--group-by <string>` · `--model <string>` · `-o, --output <string>` · `--provider <string>` · `--screenshot-file <string>` · `--screenshot-theme <string>` · `--screenshot-width <string>` · `--since <string>` · `--to <string>` · `--until <string>`
 
 Định dạng trong danh mục: `text`, `json`, `yaml`, `raw`.
+
+## dewee usage runs
+
+`dewee usage runs [flags]`
+
+Tùy chọn: `--agent-id <string>` · `--channel <string>` · `--from <string>` · `--group-by <string>` · `--include-runs` · `--limit <int>` · `--model <string>` · `--outcome <string>` · `-o, --output <string>` · `--provider <string>` · `--route-id <string>` · `--screenshot-file <string>` · `--screenshot-theme <string>` · `--screenshot-width <string>` · `--since <string>` · `--to <string>` · `--until <string>`
+
+Định dạng trong danh mục: `text`, `json`, `yaml`, `raw`.
+
+## dewee reflex health
+
+`dewee reflex health [flags]`
+
+Tùy chọn: `--json`
+
+Dùng `--json` để đọc kết quả JSON.

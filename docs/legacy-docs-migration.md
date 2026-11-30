@@ -33,6 +33,22 @@ Behaviour on the legacy host (`src/lib/server/legacy-docs-redirect.ts`):
 The interactive API console and its confirmation-nonce proxy are a separate worker
 (`dewee-api-docs`, route `dewee.sh/api-docs*`). It is not part of the docs website and is unaffected.
 
+## Check the release references and deep links
+
+Run the following from the website checkout with a runtime checkout containing the stable tag declared in `src/content/facts.ts`.
+
+```sh
+pnpm docs:cli ../dewee --check
+pnpm docs:mcp ../dewee --check
+pnpm build
+pnpm docs:legacy ../dewee
+pnpm docs:legacy ../dewee --inventory
+```
+
+The CLI and Workspace MCP generators publish selected command syntax, read-tool input fields and permission scopes from the tagged commit. Drop `--check` to regenerate both languages, then review the diff. Gateway policy and feature availability apply at invocation time.
+
+The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It verifies that each cross-page Markdown link with a fragment resolves to exactly one element in the rendered English and Vietnamese targets. The JSON inventory also records locally linked fragments and which languages preserve them. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
+
 ## Cutover (operator steps, needs owner approval)
 
 The redirect code ships dark: it answers only when a request arrives with host `docs.dewee.sh`,

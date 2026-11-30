@@ -19,6 +19,19 @@ Các trang sau giới thiệu một số lệnh trong bản ổn định. Mỗi 
 
 Chạy `dewee meta commands -o json` để xem toàn bộ danh mục lệnh của bản CLI đang cài. Trước khi dùng một gateway khác, chạy `dewee version --check-server -o json` để kiểm tra phiên bản giao thức CLI mà gateway chấp nhận. Các thao tác bạn thực hiện được phụ thuộc vào quyền truy cập, phiên bản sản phẩm và những tính năng đã bật.
 
+### Tra cứu theo nhóm lệnh
+
+| Nhóm lệnh | Hướng dẫn |
+|---|---|
+| <span id="dewee-admin-access-grants"></span>`dewee admin access-grants` | Xem quy trình cấp quyền ở cuối trang. |
+| <span id="dewee-decisions"></span>`dewee decisions` | Xem [chính sách quyết định](/vi/docs/concepts/decision-layer). |
+| <span id="dewee-mcp-connect-config"></span>`dewee mcp connect-config` | Xem cách [kết nối ứng dụng MCP](/vi/docs/api/webhooks-and-mcp). |
+| <span id="dewee-referral"></span>`dewee referral` | Dùng `dewee referral --help` để xem các lệnh giới thiệu có trong bản CLI đang cài. |
+| <span id="dewee-rooms"></span>`dewee rooms` | Xem [phòng làm việc của nhóm](/vi/docs/concepts/agent-teams). |
+| <span id="dewee-router"></span>`dewee router` | Xem [trạng thái và quyền truy cập Dewee Router](/vi/docs/integrations/dewee-router). |
+| <span id="dewee-triggers"></span>`dewee triggers` | Xem [sự kiện và webhook](/vi/docs/api/webhooks-and-mcp). |
+| <span id="dewee-work-requests"></span>`dewee work-requests` | Dùng `dewee work-requests --help` để xem các thao tác xử lý yêu cầu công việc. |
+
 ## Global flag
 
 Các flag này dùng được với mọi lệnh, đặt trước hay sau subcommand đều được.
