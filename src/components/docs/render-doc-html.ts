@@ -10,7 +10,8 @@
 import { ICONS, type IconName } from "~/components/ui/icon-paths";
 import { CCP_SCREENS, type CcpScreenId } from "~/content/ccp-screens";
 import { escapeHtml } from "~/lib/inline-markup";
-import { localePath, type Locale } from "~/i18n/config";
+import type { Locale } from "~/i18n/config";
+import { localiseDocHref } from "~/lib/doc-link";
 
 export type CalloutKind = "note" | "tip" | "important" | "warning" | "caution";
 export type DocPart = { kind: "html"; html: string } | { kind: "shot"; id: CcpScreenId };
@@ -87,11 +88,7 @@ function headingAnchors(html: string, labels: DocRenderLabels): string {
 
 function localiseLinks(html: string, locale: Locale): string {
   if (locale === "en") return html;
-  return html.replace(/href="(\/(?!\/)[^"]*)"/g, (m, href: string) => {
-    const path = href.split(/[?#]/)[0];
-    if (path === `/${locale}` || path.startsWith(`/${locale}/`) || /\.[a-z0-9]+$/i.test(path)) return m;
-    return `href="${localePath(locale, href)}"`;
-  });
+  return html.replace(/href="(\/(?!\/)[^"]*)"/g, (_match, href: string) => `href="${localiseDocHref(href, locale)}"`);
 }
 
 /**
