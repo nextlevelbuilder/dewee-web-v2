@@ -93,6 +93,10 @@ On chat apps, direct messages default to pairing. When someone new writes to an 
 > [!NOTE]
 > Calls to the public MCP endpoint are written to the gateway log. They do not appear in the trace views yet.
 
+### Configure CLI credentials for an agent
+
+Set up scoped Git authentication or the Google Workspace CLI through **CLI Credentials**. Enter secrets through the secure setup card. The agent receives a credential reference and a person approves granting or copying it. Configure `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` on the agent's Git credential. Credentialed Git ignores global/system Git configuration and refuses repositories configured to run external programs. The agent cannot edit `.git` directly.
+
 ## Rotating and revoking
 
 | Credential | How to replace it |

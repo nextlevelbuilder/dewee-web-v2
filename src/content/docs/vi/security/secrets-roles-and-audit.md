@@ -93,6 +93,10 @@ Trên ứng dụng chat, tin nhắn riêng mặc định dùng cơ chế ghép c
 > [!NOTE]
 > Lời gọi tới endpoint MCP công khai được ghi vào log của gateway. Chúng chưa xuất hiện trong phần xem trace.
 
+### Cấu hình thông tin xác thực CLI cho agent
+
+Thiết lập xác thực Git theo phạm vi hoặc CLI Google Workspace trong **CLI Credentials**. Nhập secret qua thẻ thiết lập bảo mật. Agent nhận mã tham chiếu và người dùng phê duyệt việc cấp hoặc sao chép quyền. Đặt `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` và `GIT_COMMITTER_EMAIL` trên thông tin xác thực Git của agent. Git chạy với thông tin xác thực này bỏ qua cấu hình Git toàn cục hoặc hệ thống và từ chối kho được cấu hình chạy chương trình bên ngoài. Agent không thể sửa trực tiếp thư mục `.git`.
+
 ## Xoay vòng và thu hồi
 
 | Credential | Cách thay thế |
