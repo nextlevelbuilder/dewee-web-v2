@@ -27,6 +27,8 @@ Mở `app.dewee.sh` và chọn **Tiếp tục với GitHub**, **Tiếp tục v�
 
 Khi tạo workspace trên dịch vụ hosted, chọn **Tự động** hoặc một vùng còn chỗ. Vùng đã đầy vẫn xuất hiện nhưng không thể chọn. Vùng được cố định suốt vòng đời workspace và hiển thị trong Thiết lập. Qua API, `GET /api/workspace-regions` trả danh sách vùng và cờ `available`. `POST /api/workspaces` chấp nhận `region` (mặc định `auto`). Nếu gặp `400 workspace_region_unknown`, chọn vùng hợp lệ. Với `409 workspace_region_full`, chọn vùng khác hoặc thử lại sau.
 
+Một vùng cũng có thể **Đóng** đối với workspace mới. Các workspace hiện có tại đó vẫn hoạt động. **Tự động** chọn một vùng đang mở và còn chỗ. API danh sách vùng trả `unavailableReason` là `closed`, `full` hoặc null. Nếu chọn trực tiếp và nhận `409 workspace_region_closed`, hãy chọn Tự động hoặc vùng đang mở khác.
+
 Workspace mới cần có runtime trước. Với On-Premises, runtime kết nối sau khi license key của nó được gắn vào workspace (xem [Kích hoạt license](/docs/runtime/licence)). Nếu bạn tự cài đặt, runtime chạy ngay trên máy của bạn; xem [Tự cài đặt dewee](/docs/get-started/self-install). Ô trạng thái ở đầu console cho biết khi nào runtime đã online.
 
 ### 3. Kết nối model provider

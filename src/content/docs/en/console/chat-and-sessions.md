@@ -96,6 +96,8 @@ Open the activity summary beneath a reply to see reasoning, individual tool step
 
 If the same command previously started in this workspace and its result is unknown, the Tasks page asks for a second confirmation. Check the earlier attempt before choosing **Approve anyway**. Rejecting requires no extra step. An unconfirmed `exec.approval.approve` returns `FAILED_PRECONDITION` with reason `approval_prior_outcome_unknown` and prior approval IDs and execution times. An explicit `confirm_unknown_outcome: true` confirms the repeat. The CLI reports the same reason through `dewee packages approvals approve`.
 
+If the network drops after you approve, Tasks warns that the command may already have run and reloads the queue. Open the reviewer link to the **Commands** tab and inspect the listed prior approval IDs before confirming another attempt.
+
 With the default busy-chat routing enabled, a related follow-up can restart the current request with the new message. An unrelated or unclear request normally runs separately. If the operator selects the visible policy for uncertain messages, that message stays visible instead. After a successful separate run, the message, attachments and final answer enter conversation history with their original times. This stores the exchange without sending a second reply. Failed, stopped or superseded requests are excluded. The same behavior applies to web chat, API, webhook and channel messages.
 
 ## Related
