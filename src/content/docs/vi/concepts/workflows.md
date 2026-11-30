@@ -77,6 +77,14 @@ Một node thất bại có mặc định 3 lần thử (`settings.max_attempts_
 - Webhook công khai từ bên ngoài không thể khởi chạy workflow.
 - Bản Lite tạo và chỉnh sửa được workflow nhưng không chạy chúng.
 
+## Gắn workflow với một agent
+
+Quản trị viên workspace có thể chọn agent lúc tạo workflow bằng `dewee workflows create <slug> <name> --agent <id-or-key>`. Đổi agent bằng `dewee workflows set-agent <workflow> <agent>` hoặc gỡ liên kết bằng `dewee workflows set-agent <workflow> --clear`. Workflow do agent tạo qua tool workflow tự động gắn với agent đó.
+
+Hai endpoint HTTP `POST /v1/workflows` và `PUT /v1/workflows/{id}` nhận trường `agent_id`. Có thể gửi riêng trường này để đổi agent mà không sửa bản nháp. Bỏ qua trường để giữ liên kết, gửi null hoặc chuỗi rỗng để gỡ. Qua WebSocket, dùng `workflows.create` và `workflows.update`. Qua Workspace MCP, dùng `workflows_create` và `workflows_update`. Người gọi bị giới hạn theo phiên còn cần quyền quản lý agent. Agent thuộc workspace khác và agent không tồn tại đều cho cùng một lỗi.
+
+Chi tiết run ghi agent đã kích hoạt hoặc agent được gắn tại thời điểm đưa vào hàng đợi nếu tác nhân kích hoạt không phải agent. Đổi liên kết sau đó không làm đổi agent của run đang chờ. Trace xuất hiện dưới agent của run. Nút `task_create` cần agent còn tồn tại và người dùng kích hoạt, nếu thiếu thì trả `task_scope_missing`. Nút `mcp_tool` chỉ được dùng tool đã cấp cho agent của run.
+
 ## Agent, tracing và CLI
 
 Agent làm việc với workflow qua tool `workflow`. Các thao tác của tool gồm `list`, `get`, `draft`, `update_draft`, `validate`, `dry_run`, `request_publish`, `run`, `runs` và `run_status`. Tool không có thao tác xuất bản: agent có thể soạn workflow từ một yêu cầu bằng ngôn ngữ tự nhiên, nhưng người thật mới là người phê duyệt.

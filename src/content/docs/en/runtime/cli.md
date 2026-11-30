@@ -129,6 +129,8 @@ Every command accepts `-o json`. Group scope is `group:<channel>:<chatId>`, or `
 | `dewee heartbeat` | `get`, `set`, `toggle`, `test`, `logs`, `targets` |
 | `dewee reflex` | `status`, `config` (`set`, `set-key`, `reset`), `settings`, `overrides` (`set`, `reset`), `decisions`, `test`, `eval`; see [Decision layer](/docs/concepts/decision-layer) |
 
+Use `workflows create <slug> <name> --agent <id-or-key>` or `workflows set-agent <workflow> <agent>` to bind a workflow. `workflows set-agent <workflow> --clear` unbinds it. See [workflow agent permissions and run behavior](/docs/concepts/workflows).
+
 Workflows can be kept as files and applied from CI:
 
 ```bash
