@@ -4,6 +4,7 @@
  */
 import type { AstroGlobal } from "astro";
 import { adminSession } from "~/lib/server/auth/request-auth";
+import { privateRedirect } from "~/lib/server/auth/private-redirect";
 import { csrfTokenFor, csrfValid, type AdminSession } from "~/lib/server/auth/session-store";
 
 export type AdminContext = { session: AdminSession; csrf: string };
@@ -23,10 +24,7 @@ export function formReferrerPolicy(Astro: AstroGlobal): void {
   Astro.response.headers.set("referrer-policy", "origin");
 }
 
-/** A 303 that is never cached and never forwards the current URL (codes, state) as a Referer. */
-export function privateRedirect(location: string): Response {
-  return new Response(null, { status: 303, headers: { location, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
-}
+export { privateRedirect };
 
 /** Client IP as seen by Cloudflare; a constant when unavailable so rate limits still apply. */
 export function clientIp(Astro: Pick<AstroGlobal, "request" | "clientAddress">): string {
