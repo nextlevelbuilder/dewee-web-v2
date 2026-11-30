@@ -22,7 +22,7 @@ Trong console của workspace, mở **Connect → Event triggers**. Dùng **Sour
 dewee triggers rules create --source <source-id> --name "Tom tat issue" --event-type resource.label.added --subject-type issue --match "data.label == 'needs-summary'" --agent <agent-key> --task "Tóm tắt issue cho nhóm phân loại" --on-complete source.comment
 ```
 
-Chỉ gắn đúng nhãn chưa đủ để chạy agent. Dewee kiểm tra chữ ký webhook, danh sách kho mã của nguồn và quyền của người gửi. Hãy coi tiêu đề, mô tả issue và dữ liệu sự kiện MCP là đầu vào không đáng tin cậy. Khi xoay secret ký của nguồn GitHub, cập nhật giá trị mới trong webhook GitHub.
+<strong id="security">Chỉ gắn đúng nhãn chưa đủ để chạy agent.</strong> Dewee kiểm tra chữ ký webhook, danh sách kho mã của nguồn và quyền của người gửi. Hãy coi tiêu đề, mô tả issue và dữ liệu sự kiện MCP là đầu vào không đáng tin cậy. Khi xoay secret ký của nguồn GitHub, cập nhật giá trị mới trong webhook GitHub.
 
 ## Chính sách mặc định
 

@@ -20,6 +20,31 @@ These references cover selected commands from the stable release. Each page iden
 
 Run `dewee meta commands -o json` for the complete command manifest in your installed binary. Before using a different gateway, run `dewee version --check-server -o json` to check the CLI contract version it accepts. Your credential, edition and enabled features determine which operations will succeed.
 
+### Find a command family
+
+| Command family | Where to start |
+|---|---|
+| <code id="dewee-admin-access-grants">dewee admin access-grants</code> | See the operator grant procedure below. |
+| <code id="dewee-decisions">dewee decisions</code> | See [decision policies](/docs/concepts/decision-layer). |
+| <code id="dewee-mcp-connect-config">dewee mcp connect-config</code> | See how to [connect an MCP client](/docs/api/webhooks-and-mcp). |
+| <code id="dewee-referral">dewee referral</code> | Use `dewee referral --help` to inspect the referral commands in your installed CLI. |
+| <code id="dewee-rooms">dewee rooms</code> | See [team rooms](/docs/concepts/agent-teams). |
+| <code id="dewee-router">dewee router</code> | See [Dewee Router status and access](/docs/integrations/dewee-router). |
+| <code id="dewee-triggers">dewee triggers</code> | See [events and webhooks](/docs/api/webhooks-and-mcp). |
+| <code id="dewee-work-requests">dewee work-requests</code> | Use `dewee work-requests --help` to inspect work request operations. |
+
+### More command families
+
+Append `--help` to a group name to see the commands and options in your installed CLI, for example `dewee fleet --help`.
+
+| Topic | Command groups |
+|---|---|
+| CLI and runtime | <code id="dewee-cli-credentials">dewee cli-credentials</code>, <code id="dewee-meta">dewee meta</code>, <code id="dewee-product">dewee product</code>, <code id="dewee-version">dewee version</code>, <code id="dewee-selfhost">dewee selfhost</code>, <code id="dewee-rgd">dewee rgd</code> |
+| Workspace and agent tools | <code id="dewee-workspace">dewee workspace</code>, <code id="dewee-teams">dewee teams</code>, <code id="dewee-devbox">dewee devbox</code>, <code id="dewee-browser">dewee browser</code>, <code id="dewee-tools">dewee tools</code>, <code id="dewee-identity">dewee identity</code>, <code id="dewee-interactions">dewee interactions</code> |
+| Channels and integrations | <code id="dewee-bitrix-portal">dewee bitrix-portal</code>, <code id="dewee-broadcast">dewee broadcast</code>, <code id="dewee-webchat-integrations">dewee webchat-integrations</code> |
+| Fleet and operators | <code id="dewee-admin">dewee admin</code>, <code id="dewee-fleet">dewee fleet</code>, <code id="dewee-fleet-worker">dewee fleet-worker</code>, <code id="dewee-ops">dewee ops</code>, <code id="dewee-staff">dewee staff</code>, <code id="dewee-tenant">dewee tenant</code>, <code id="dewee-feature-flags">dewee feature-flags</code> |
+| Pricing and routing | <code id="dewee-license">dewee license</code>, <code id="dewee-metrics-sharing">dewee metrics-sharing</code>, <code id="dewee-optimize">dewee optimize</code>, <code id="dewee-pricing">dewee pricing</code>, <code id="dewee-routing">dewee routing</code> |
+
 ## Global flags
 
 These flags work with every command, before or after the subcommand.
@@ -72,22 +97,22 @@ dewee mcp list --json
 
 | Command | What it does |
 |---|---|
-| `dewee onboard` | First-time setup on the host: database, secrets, migrations, `.env.local` |
-| `dewee setup` | Interactive wizard for a provider, model, agent and channel. Needs a running gateway |
-| `dewee workspace-setup` | `next` takes the next turn of the console's guided workspace setup; `--replace-key`, optionally with `--step <id>`, asks for a new key for a stored provider. See [The Overview page](/docs/console/overview#the-overview-page) |
-| `dewee doctor` | Prints the version, config path and database status |
-| `dewee config` | `show` (secrets redacted), `path`, `validate` |
-| `dewee auth` | `status` and `logout` for a ChatGPT account connected through the gateway |
+| <code id="dewee-onboard">dewee onboard</code> | First-time setup on the host: database, secrets, migrations, `.env.local` |
+| <code id="dewee-setup">dewee setup</code> | Interactive wizard for a provider, model, agent and channel. Needs a running gateway |
+| <code id="dewee-workspace-setup">dewee workspace-setup</code> | `next` takes the next turn of the console's guided workspace setup; `--replace-key`, optionally with `--step <id>`, asks for a new key for a stored provider. See [The Overview page](/docs/console/overview#the-overview-page) |
+| <code id="dewee-doctor">dewee doctor</code> | Prints the version, config path and database status |
+| <code id="dewee-config">dewee config</code> | `show` (secrets redacted), `path`, `validate` |
+| <code id="dewee-auth">dewee auth</code> | `status` and `logout` for a ChatGPT account connected through the gateway |
 
 ## Agents and conversations
 
 | Command | Subcommands |
 |---|---|
-| `dewee agent` | `list`, `get`, `status`, `add`, `update`, `delete`, `chat`; `files` to read and set an agent's context files; `evolution` for suggested improvements; `access` for the agent's shares |
-| `dewee sessions` | `list`, `get`, `history`, `status`, `send`, `rename`, `reset`, `delete` |
-| `dewee contacts` | `list`, `get`, `merge`, `unmerge` |
-| `dewee pairing` | `list`, `approve`, `revoke` for chat-app senders waiting for access |
-| `dewee tasks` | `comments list` and `comments add` on team tasks |
+| <code id="dewee-agent">dewee agent</code> | `list`, `get`, `status`, `add`, `update`, `delete`, `chat`; `files` to read and set an agent's context files; `evolution` for suggested improvements; `access` for the agent's shares |
+| <code id="dewee-sessions">dewee sessions</code> | `list`, `get`, `history`, `status`, `send`, `rename`, `reset`, `delete` |
+| <code id="dewee-contacts">dewee contacts</code> | `list`, `get`, `merge`, `unmerge` |
+| <code id="dewee-pairing">dewee pairing</code> | `list`, `approve`, `revoke` for chat-app senders waiting for access |
+| <code id="dewee-tasks">dewee tasks</code> | `comments list` and `comments add` on team tasks |
 
 Contact `merge` and `unmerge` accept at most 500 IDs per request, including duplicates. Larger selections return a validation error without partially changing contacts; split them into separate requests and check each result.
 
@@ -105,13 +130,13 @@ dewee agent chat --name support-bot --message "Summarise today's open tickets"
 
 | Command | Subcommands |
 |---|---|
-| `dewee providers` | `list`, `add`, `update`, `delete`, `verify`; `access` for grants and the open/restricted mode |
-| `dewee skills` | `list`, `show`, `upload`, `export`, `promote`, `metrics`, `activity`; plus `access`, `grant`, `revoke`, `deps`, `evolve` and `suggestions` |
-| `dewee mcp` | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` for a client that signs in with Dewee instead of a key); `access`, `grant`, `revoke`; `oauth` for servers that sign in with OAuth; `authorizations` (`list`, `revoke`) for OAuth grants to Agent MCP and Workspace MCP, see [Webhooks and MCP](/docs/api/webhooks-and-mcp#review-and-revoke-connected-apps) |
-| `dewee packages` | `list`, `get`, `runtimes`, `install`, `remove`, `verify`, `logs`; `approvals` to approve or deny install requests; `access` for grants and the open/restricted mode |
-| `dewee hooks` | `access` only: which agents a hook runs for and who may change it |
-| `dewee channels` | `list`, `add`, `delete` |
-| `dewee tts`, `dewee stt` | Voice providers and their `config` |
+| <code id="dewee-providers">dewee providers</code> | `list`, `add`, `update`, `delete`, `verify`; `access` for grants and the open/restricted mode |
+| <code id="dewee-skills">dewee skills</code> | `list`, `show`, `upload`, `export`, `promote`, `metrics`, `activity`; plus `access`, `grant`, `revoke`, `deps`, `evolve` and `suggestions` |
+| <code id="dewee-mcp">dewee mcp</code> | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` for a client that signs in with Dewee instead of a key); `access`, `grant`, `revoke`; `oauth` for servers that sign in with OAuth; `authorizations` (`list`, `revoke`) for OAuth grants to Agent MCP and Workspace MCP, see [Webhooks and MCP](/docs/api/webhooks-and-mcp#review-and-revoke-connected-apps) |
+| <code id="dewee-packages">dewee packages</code> | `list`, `get`, `runtimes`, `install`, `remove`, `verify`, `logs`; `approvals` to approve or deny install requests; `access` for grants and the open/restricted mode |
+| <code id="dewee-hooks">dewee hooks</code> | `access` only: which agents a hook runs for and who may change it |
+| <code id="dewee-channels">dewee channels</code> | `list`, `add`, `delete` |
+| <code id="dewee-tts">dewee tts</code>, <code id="dewee-stt">dewee stt</code> | Voice providers and their `config` |
 
 Every `access` group has `list`, `grant`, `set-level`, `revoke` and `activity`, and on providers and packages also `mode get` and `mode set`. Levels, modes and what they enforce are explained in [Access grants](/docs/security/access-grants).
 
@@ -125,10 +150,10 @@ Every command accepts `-o json`. Group scope is `group:<channel>:<chatId>`, or `
 
 | Command | Subcommands |
 |---|---|
-| `dewee cron` | `list`, `get`, `create`, `update`, `toggle`, `run`, `runs`, `status`, `delete` |
-| `dewee workflows` | `list`, `show`, `create`, `validate`, `apply`, `export`, `publish`, `rollback`, `enable`, `disable`, `trigger`, `delete`, `node-types`; `runs` to list, show, tail, cancel or retry runs |
-| `dewee heartbeat` | `get`, `set`, `toggle`, `test`, `logs`, `targets` |
-| `dewee reflex` | `status`, `config` (`set`, `set-key`, `reset`), `settings`, `overrides` (`set`, `reset`), `decisions`, `test`, `eval`; see [Decision layer](/docs/concepts/decision-layer) |
+| <code id="dewee-cron">dewee cron</code> | `list`, `get`, `create`, `update`, `toggle`, `run`, `runs`, `status`, `delete` |
+| <code id="dewee-workflows">dewee workflows</code> | `list`, `show`, `create`, `validate`, `apply`, `export`, `publish`, `rollback`, `enable`, `disable`, `trigger`, `delete`, `node-types`; `runs` to list, show, tail, cancel or retry runs |
+| <code id="dewee-heartbeat">dewee heartbeat</code> | `get`, `set`, `toggle`, `test`, `logs`, `targets` |
+| <code id="dewee-reflex">dewee reflex</code> | `status`, `config` (`set`, `set-key`, `reset`), `settings`, `overrides` (`set`, `reset`), `decisions`, `test`, `eval`; see [Decision layer](/docs/concepts/decision-layer) |
 
 Use `workflows create <slug> <name> --agent <id-or-key>` or `workflows set-agent <workflow> <agent>` to bind a workflow. `workflows set-agent <workflow> --clear` unbinds it. See [workflow agent permissions and run behavior](/docs/concepts/workflows).
 
@@ -147,22 +172,22 @@ For a paged schedule list, use `dewee cron list --limit 20 --json`; pass the ret
 
 | Command | Subcommands |
 |---|---|
-| `dewee memory` | `list`, `get`, `search`, `chunks`, `put`, `delete`, `index`, `index-all`. Needs `--agent` |
-| `dewee vault` | `list`, `get`, `search`, `tree`, `links`, `graph`, `upload`, `rescan`, `link`, `enrichment` |
-| `dewee kg` | Knowledge graph: `entities`, `entity`, `traverse`, `stats`, `extract`, `dedup`, `merge` |
-| `dewee files` | `list`, `get`, `upload`, `delete`, `move`, `size` |
+| <code id="dewee-memory">dewee memory</code> | `list`, `get`, `search`, `chunks`, `put`, `delete`, `index`, `index-all`. Needs `--agent` |
+| <code id="dewee-vault">dewee vault</code> | `list`, `get`, `search`, `tree`, `links`, `graph`, `upload`, `rescan`, `link`, `enrichment` |
+| <code id="dewee-kg">dewee kg</code> | Knowledge graph: `entities`, `entity`, `traverse`, `stats`, `extract`, `dedup`, `merge` |
+| <code id="dewee-files">dewee files</code> | `list`, `get`, `upload`, `delete`, `move`, `size` |
 
 ## Observability and administration
 
 | Command | Subcommands |
 |---|---|
-| `dewee traces` | `list`, `get`, `follow`, `timeline`, `export` |
-| `dewee usage` | `summary`, `list`, `timeseries`, `events`, `runs`, `route-choices`, `snapshots` |
-| `dewee activity` | `list` |
-| `dewee api-keys` | `list`, `create`, `revoke` |
-| `dewee settings`, `dewee system-config` | `list`, `get`, `set` (and `reset` for settings) |
-| `dewee import-export` | `preview`, `import` |
-| `dewee workstations` | `list`, `create`, `delete` |
+| <code id="dewee-traces">dewee traces</code> | `list`, `get`, `follow`, `timeline`, `export` |
+| <code id="dewee-usage">dewee usage</code> | `summary`, `list`, `timeseries`, `events`, `runs`, `route-choices`, `snapshots` |
+| <code id="dewee-activity">dewee activity</code> | `list` |
+| <code id="dewee-api-keys">dewee api-keys</code> | `list`, `create`, `revoke` |
+| <code id="dewee-settings">dewee settings</code>, <code id="dewee-system-config">dewee system-config</code> | `list`, `get`, `set` (and `reset` for settings) |
+| <code id="dewee-import-export">dewee import-export</code> | `preview`, `import` |
+| <code id="dewee-workstations">dewee workstations</code> | `list`, `create`, `delete` |
 
 For trace reads and exports, a temporary storage error is not evidence that the trace was deleted; retry after recovery. If a download is interrupted, retry it. `dewee traces export <id>` writes no file when the tree exceeds ten child levels or contains a cycle; export a deeper sub-trace by its own ID. See [Tracing](/docs/concepts/tracing) for error codes and pruned child traces.
 
@@ -200,12 +225,12 @@ Most of these commands run on the gateway host and work on the database and data
 
 | Command | What it does |
 |---|---|
-| `dewee upgrade` | Upgrades the schema and data. `--status` and `--dry-run` to check first |
-| `dewee migrate` | `up`, `down`, `version`, `force`, `goto` for recovery |
-| `dewee backup` | Full backup of the database and files |
-| `dewee restore` | Restores a backup. `--dry-run` to preview, `--force` to apply, `smoke` to test in a scratch database |
-| `dewee tenant-backup`, `dewee tenant-restore` | The same for a single tenant; check [private-data restore restrictions](/docs/concepts/multi-tenancy) first |
-| `dewee tenant-transfer` | Previews, copies or moves resources between tenants. In beta; PostgreSQL only |
+| <code id="dewee-upgrade">dewee upgrade</code> | Upgrades the schema and data. `--status` and `--dry-run` to check first |
+| <code id="dewee-migrate">dewee migrate</code> | `up`, `down`, `version`, `force`, `goto` for recovery |
+| <code id="dewee-backup">dewee backup</code> | Full backup of the database and files |
+| <code id="dewee-restore">dewee restore</code> | Restores a backup. `--dry-run` to preview, `--force` to apply, `smoke` to test in a scratch database |
+| <code id="dewee-tenant-backup">dewee tenant-backup</code>, <code id="dewee-tenant-restore">dewee tenant-restore</code> | The same for a single tenant; check [private-data restore restrictions](/docs/concepts/multi-tenancy) first |
+| <code id="dewee-tenant-transfer">dewee tenant-transfer</code> | Previews, copies or moves resources between tenants. In beta; PostgreSQL only |
 
 How to use them safely is covered in [Install and run the gateway](/docs/runtime/install-and-run#backups-and-restores).
 

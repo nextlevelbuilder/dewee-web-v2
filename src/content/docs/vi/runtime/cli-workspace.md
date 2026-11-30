@@ -91,3 +91,59 @@ Dùng `--json` để đọc kết quả JSON.
 ## dewee skills show
 
 `dewee skills show [name] [flags]`
+
+## dewee rooms list
+
+`dewee rooms list [flags]`
+
+Tùy chọn: `--json` · `--limit <int>` · `--offset <int>` · `-o, --output <string>` · `--status <string>`
+
+Định dạng trong danh mục: `table`, `json`.
+
+## dewee devbox list
+
+`dewee devbox list [flags]`
+
+Tùy chọn: `--json`
+
+Dùng `--json` để đọc kết quả JSON.
+
+## dewee mcp list
+
+`dewee mcp list [flags]`
+
+Tùy chọn: `--json`
+
+Dùng `--json` để đọc kết quả JSON.
+
+## dewee product info
+
+`dewee product info [flags]`
+
+Tùy chọn: `-o, --output <string>`
+
+Định dạng trong danh mục: `table`, `json`.
+
+## dewee providers models list
+
+`dewee providers models list --type <provider-type> [flags]`
+
+Tùy chọn: `--json` · `-o, --output <string>` · `--type <string>`
+
+Định dạng trong danh mục: `table`, `json`.
+
+## dewee providers retirements
+
+`dewee providers retirements [flags]`
+
+Tùy chọn: `--json` · `-o, --output <string>`
+
+Định dạng trong danh mục: `table`, `json`.
+
+## dewee router status
+
+`dewee router status [flags]`
+
+Tùy chọn: `--direct` · `--json` · `-o, --output <string>` · `--project-id <string>`
+
+Định dạng trong danh mục: `table`, `json`.
