@@ -97,7 +97,7 @@ Từ script của bạn, có thể gọi `open()`, `close()`, `toggle()`, `send(
 
 ## Thiết lập chat qua CCP và kiểm tra cài đặt
 
-Với chat dùng dịch vụ hosted trên runtime v3.65.0, mở **Kết nối → Website chat → Thêm website chat**. Chọn các agent, agent tiếp khách ban đầu, origin website được phép và chế độ đăng nhập cho khách. Giữ secret tích hợp ở backend của website. Các chức năng widget bên dưới dùng widget và backend bản **0.5.0-beta.7**. Kiểm tra phiên bản đang cài trước khi bật.
+Với chat dùng dịch vụ hosted trên runtime v3.65.0, mở **Kết nối → Website chat → Thêm website chat**. Chọn các agent, agent tiếp khách ban đầu, origin website được phép và chế độ đăng nhập cho khách. Chọn `transport: "ccp"` cho adapter phía server. Sao chép `DEWEE_CCP_CHAT_URL`, `DEWEE_WEBCHAT_INTEGRATION_ID` và `DEWEE_WEBCHAT_INTEGRATION_SECRET` từ màn hình thiết lập vào môi trường của server website. Đặt một giá trị ngẫu nhiên riêng cho `DEWEE_WEBCHAT_SECRET` để bảo vệ phiên khách. Giữ thông tin xác thực ở phía server. Các chức năng widget bên dưới dùng widget và backend bản **0.5.0-beta.7**. Kiểm tra phiên bản đang cài trước khi bật.
 
 Trên trang Website chat, chọn một origin được phép trong **Check on my website** rồi mở liên kết dùng một lần trong vòng mười phút. Giữ tab CCP mở. Hệ thống báo riêng ba bước: thấy widget, mở phiên thành công và nhận câu trả lời thử. Với `integration_unauthorized`, người phát triển website kiểm tra thông tin xác thực của backend. Với `origin_not_allowed`, chủ sở hữu hoặc quản trị viên sửa origin được phép. Nếu kết quả là `held`, cần giao lại cuộc trò chuyện cho agent. Mở được phiên chưa xác nhận được bước nhận câu trả lời.
 

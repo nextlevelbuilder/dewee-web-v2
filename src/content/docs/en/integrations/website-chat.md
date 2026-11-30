@@ -97,7 +97,7 @@ From your own scripts you can call `open()`, `close()`, `toggle()`, `send(text)`
 
 ## Hosted setup and install check
 
-For hosted chat on runtime v3.65.0, open **Connect → Website chat → Add website chat**. Select the agents, starting agent, permitted website origins and visitor sign-in mode. Keep the integration secret on the site's backend. Widget features below use the released **0.5.0-beta.7** widget and backend; confirm your installed version before enabling them.
+For hosted chat on runtime v3.65.0, open **Connect → Website chat → Add website chat**. Select the agents, starting agent, permitted website origins and visitor sign-in mode. Choose the CCP transport (`transport: "ccp"`) in the server adapter. Copy `DEWEE_CCP_CHAT_URL`, `DEWEE_WEBCHAT_INTEGRATION_ID` and `DEWEE_WEBCHAT_INTEGRATION_SECRET` from the setup screen to the site's server environment. Set a separate random `DEWEE_WEBCHAT_SECRET` on that server for visitor sessions. Keep credentials out of browser code. Widget features below use the released **0.5.0-beta.7** widget and backend; confirm your installed version before enabling them.
 
 On the Website chat page, choose an allowed origin under **Check on my website** and open the one-time link within ten minutes. Keep the control plane tab open. It reports separately when it sees the widget, a successful session and an actual test reply. For `integration_unauthorized`, the website developer should check the backend credential. For `origin_not_allowed`, the owner or admin should correct the allowed origin. A `held` test needs the conversation handed back to the agent. A successful session alone cannot confirm a reply.
 
