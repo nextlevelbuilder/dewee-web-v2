@@ -159,7 +159,7 @@ Số lượt chạy mỗi loại được chạy cùng lúc. Chỉ nhận số n
 | `GOCLAW_UPGRADE_TRIGGER_TOKEN` | chưa đặt | Token bảo vệ điểm kích hoạt nâng cấp qua HTTP. **Bí mật.** `GOCLAW_UPGRADE_SCRIPT` và `GOCLAW_UPGRADE_STATUS_PATH` trỏ tới script và file trạng thái của nó. |
 | `GOCLAW_PRICING_SYNC_INTERVAL` | `6h` | Chu kỳ cập nhật bảng giá model. Tối thiểu `15m`; `0` hoặc `off` để tắt. |
 | `GOCLAW_BROWSER_REMOTE_URL` | chưa đặt | Địa chỉ một trình duyệt từ xa. Đặt biến này sẽ bật luôn công cụ trình duyệt. |
-| `GOCLAW_EXEC_TENANT_HOST_POLICY` | theo file cấu hình | Agent của workspace có được chạy lệnh trên máy chủ hay không. Giá trị sai sẽ chặn khởi động. |
+| `GOCLAW_EXEC_TENANT_HOST_POLICY` | theo cấu hình, mặc định `warn` | Đặt [chính sách lệnh trên máy chủ](/vi/docs/security/overview) cho agent của tenant và người gọi trong phạm vi tenant. Nhận `deny`, `warn` hoặc `allow`. Giá trị sai sẽ chặn khởi động. |
 | `GOCLAW_CREDENTIAL_LINK_BASE_URL` | chưa đặt | Origin của form an toàn nơi người dùng nhập thông tin đăng nhập. HTTPS (hoặc HTTP loopback), không có đường dẫn. Thiếu nó thì không có đường dẫn nhập thông tin đăng nhập. |
 | `GOCLAW_CREDENTIAL_LINK_FRAGMENT` | bật | Giữ token của đường dẫn trong phần fragment của URL. `0`, `false`, `no` hoặc `off` chuyển nó sang query string. |
 | `DEWEE_UPDATE_CHANNEL_URL` | `https://cdn.dewee.sh` | Nơi gateway kiểm tra bản phát hành mới. |
@@ -258,7 +258,7 @@ Endpoint MCP của agent tại `/mcp/server`. Đọc [Webhook và MCP](/docs/api
 | `GOCLAW_MCP_PUBLIC_GLOBAL_FAILURES_PER_MINUTE` | `600` | Tổng số lần đăng nhập thất bại mỗi phút. |
 | `GOCLAW_MCP_PUBLIC_TENANT_REQUESTS_PER_MINUTE` | `600` | Số yêu cầu mỗi phút cho mỗi workspace. |
 | `GOCLAW_MCP_PUBLIC_TENANT_MAX_CONCURRENT_TOOL_CALLS` | `16` | Số lệnh gọi tool cùng lúc cho mỗi workspace. |
-| `GOCLAW_MCP_EVENTS_CLIENT_ENABLED` | tắt | Workspace đăng ký nhận sự kiện từ các MCP server nó dùng. |
+| `GOCLAW_MCP_EVENTS_CLIENT_ENABLED` | tắt | Nhận [sự kiện từ máy chủ MCP của workspace](/vi/docs/api/event-triggers) và khởi chạy agent khi khớp quy tắc. |
 | `GOCLAW_MCP_EVENTS_SERVER_ENABLED` | tắt | MCP client đăng ký nhận sự kiện của workspace. Cần endpoint workspace bên dưới. |
 | `DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED` | tắt | Thành viên có quyền `integrations.manage` được duyệt yêu cầu cài MCP server từ xa. Đúng `true`. |
 

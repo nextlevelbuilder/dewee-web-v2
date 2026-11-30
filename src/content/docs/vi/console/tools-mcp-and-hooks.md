@@ -121,6 +121,8 @@ Với agent có quyền truy cập package bị giới hạn, lệnh quá lớn 
 
 Trang **Giọng nói (TTS & STT)** quyết định cách agent nói và nghe trên các kênh thoại, gồm hai tab. Ở tab **Văn bản thành giọng nói**, bạn chọn nhà cung cấp đang dùng (OpenAI, ElevenLabs, Edge, MiniMax hoặc Gemini), **Tự động đọc** (**Tắt**, **Khi người dùng gửi tin nhắn thoại** hoặc **Luôn luôn**), **Số ký tự tối đa** và **Thời gian chờ**, rồi đặt khoá, giọng và mô hình cho từng nhà cung cấp. Thẻ **Thử giọng** kiểm tra kết nối và tạo bản nghe thử với cài đặt đã lưu. Tab **Giọng nói thành văn bản** chỉ dành cho quản trị viên workspace: chọn nhà cung cấp chính và nhà cung cấp dự phòng (Soniox hoặc ElevenLabs), rồi đặt khoá, mô hình và gợi ý ngôn ngữ cho từng nhà cung cấp. Một thanh **Lưu** lưu thay đổi của cả hai tab. API key được lưu mã hoá, không thể xem lại mà chỉ có thể thay thế.
 
+Với package dùng chung trên máy chạy runtime, người vận hành nền tảng có thể xem `dewee packages list`, cài nguồn đã duyệt qua `dewee packages install <source:name>`, kiểm tra bằng `dewee packages verify <source:name>` và xem `dewee packages logs <install-run-id>`. Các tiền tố nguồn gồm `github:`, `apk:`, `pip:` và `npm:`, tùy runtime và phiên bản. `dewee packages remove <source:name>` tác động tới bản cài chung. Trong workspace khách hàng, chọn **Yêu cầu package** và ghi loại, phiên bản, lý do. Việc cài dependency chung của skill cũng cần quyền trên tenant nền tảng.
+
 ## Liên quan
 
 - [Tool và quyền hạn](/docs/concepts/tools-and-permissions)

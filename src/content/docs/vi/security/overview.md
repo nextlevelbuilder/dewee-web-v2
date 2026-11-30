@@ -72,6 +72,18 @@ Việc ẩn credential giữ lại tên trường và cấu trúc xung quanh tro
 
 Mỗi agent làm việc trong workspace riêng, với thư mục con cho từng người dùng. Khi bật sandbox, lệnh chạy trong container Docker có root filesystem chỉ đọc, bỏ mọi capability, không có mạng, và giới hạn 512 MB bộ nhớ, một CPU, 256 tiến trình và 300 giây. Bản thân container gateway chạy dưới người dùng không phải root.
 
+### Chạy lệnh shell trên máy chủ gateway
+
+`tools.exec.tenant_host_policy` (có thể ghi đè bằng biến `GOCLAW_EXEC_TENANT_HOST_POLICY`) áp dụng cho agent của tenant và cả người gọi chỉ có quyền trong một tenant khi chạy agent của workspace chính. Quy tắc này bao gồm phiên khách hàng, API key giới hạn theo tenant, Agent MCP và extension. Phiên có toàn quyền của người vận hành dùng chính sách riêng.
+
+Với `deny`, các lượt chạy này cần dùng Docker sandbox. Với `warn` (mặc định ở v3.65), hệ thống cho chạy lệnh đủ điều kiện trên máy chủ và ghi cảnh báo. Với `allow`, lệnh đủ điều kiện được chạy mà không có cảnh báo chính sách. Trên Linux có Landlock ABI 3 trở lên (kernel 6.2+), cả lệnh và tiến trình con đều bị giới hạn. Chúng được làm việc trong thư mục đã cấp cho lượt chạy. Skill và gói runtime dùng chung chỉ được đọc, còn gói cài mới nằm ở thư mục runtime riêng. Cấu hình gateway, dữ liệu của tenant khác và workspace khác vẫn được bảo vệ. Nếu hệ điều hành thiếu cơ chế giới hạn này, chế độ `warn` từ chối lượt chạy trên workspace chính của người gọi giới hạn theo tenant. Hãy dùng Docker sandbox trên các máy đó. Chọn `allow` cho phép chạy trên máy chủ mà không có lớp giới hạn của kernel nếu các lớp bảo vệ khác cho phép.
+
+Trên gateway dùng chung, bật Docker sandbox và đặt `deny`. Chính sách này cũng từ chối CLI dùng thông tin xác thực nếu CLI cần chạy trên máy chủ. Lệnh trong sandbox đọc dữ liệu của tenant qua thư mục gắn ở chế độ chỉ đọc. Nếu Docker không khả dụng, lệnh sẽ thất bại. Agent Claude CLI dùng cầu nối MCP của Dewee cũng nhận thư mục chỉ đọc đó trong Docker. Cầu nối không cấp ngoại lệ truy cập dữ liệu tenant cho lệnh trên máy chủ. Terminal ACP và Bash tích hợp của nhà cung cấp Claude CLI có cơ chế kiểm soát riêng.
+
+Trên máy chủ Linux có giới hạn kernel, lệnh của tenant làm việc được trong vùng dữ liệu và workspace của chính tenant, gồm thư mục nhóm và tệp tải lên. Runtime dùng chung và các skill dùng chung được cấp quyền chỉ có thể đọc. Với người gọi giới hạn theo tenant trong workspace chính, gateway còn bảo vệ `skills/` và `.agents/skills/`. Người gọi không thể liệt kê, tạo hoặc đổi tên mục trực tiếp dưới gốc workspace hay `.agents/`, nhưng vẫn dùng được các thư mục con đã được phép. Kernel giới hạn truy cập bộ nhớ, biến môi trường và tệp đang mở của tiến trình khác qua `/proc`. Giới hạn hệ thống tệp không cách ly tín hiệu tiến trình hoặc toàn bộ siêu dữ liệu.
+
+Nếu gateway ghi `security.exec_fs_confinement_unavailable`, lệnh chạy trên máy chủ mất quyền truy cập thư mục dữ liệu của tenant. Dùng Docker nếu lệnh cần đọc thư mục này. Các mẫu lệnh shell bị cấm và kiểm tra đường dẫn dữ liệu cũng áp dụng cho subagent và worker gốc. Thời gian chờ mặc định của lệnh là 60 giây. Xem [Công cụ và quyền](/vi/docs/concepts/tools-and-permissions) để cấu hình.
+
 ## Credential mà agent sử dụng
 
 Khi agent cần một CLI có credential như `gh`, `aws`, `gcloud`, `kubectl` hay `terraform`, dewee chạy binary đó thay cho agent mà không qua shell và chèn credential lúc chạy. Agent không bao giờ thấy giá trị gốc. Trước mỗi lệnh, các biến môi trường trông giống secret (tên kết thúc bằng `_TOKEN`, `_SECRET`, `_KEY`, `_PASSWORD`, `_DSN` hoặc `_CREDENTIAL`, và các biến của chính gateway) bị gỡ bỏ, và đầu ra được làm sạch.

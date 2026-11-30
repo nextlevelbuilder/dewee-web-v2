@@ -121,6 +121,8 @@ For an agent with restricted package access, an oversized or overly complex comm
 
 **Voice (TTS & STT)** sets how agents speak and listen on voice channels, in two tabs. On **Text-to-speech**, choose the active provider (OpenAI, ElevenLabs, Edge, MiniMax or Gemini), **Auto-speak** (**Off**, **When the user sent voice** or **Always**), **Max characters** and **Timeout**, and set each provider's key, voice and model. **Test voice** checks the connection and generates a preview with the saved settings. On **Speech-to-text**, which only workspace admins can see, choose the primary and fallback provider (Soniox or ElevenLabs) and set each provider's key, model and language hints. One **Save** bar saves both tabs. API keys are stored encrypted and can only be replaced, not viewed again.
 
+For host-wide packages, the platform operator can inspect `dewee packages list`, install a reviewed source with `dewee packages install <source:name>`, verify it with `dewee packages verify <source:name>`, and inspect `dewee packages logs <install-run-id>`. Supported source prefixes include `github:`, `apk:`, `pip:` and `npm:`, subject to the runtime and edition. `dewee packages remove <source:name>` affects the shared installation. In customer workspaces, submit a **Request a package** with the type, version and reason. The same master-tenant boundary applies to shared skill dependencies.
+
 ## Related
 
 - [Tools and permissions](/docs/concepts/tools-and-permissions)

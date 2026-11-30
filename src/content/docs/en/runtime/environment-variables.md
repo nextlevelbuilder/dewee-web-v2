@@ -159,7 +159,7 @@ How many runs of each kind can work at once. Positive whole numbers only; anythi
 | `GOCLAW_UPGRADE_TRIGGER_TOKEN` | unset | Token that guards the HTTP upgrade trigger. **Secret.** `GOCLAW_UPGRADE_SCRIPT` and `GOCLAW_UPGRADE_STATUS_PATH` point at the script and its status file. |
 | `GOCLAW_PRICING_SYNC_INTERVAL` | `6h` | How often model prices are refreshed. At least `15m`; `0` or `off` turns it off. |
 | `GOCLAW_BROWSER_REMOTE_URL` | unset | Address of a remote browser. Setting it turns on the browser tool. |
-| `GOCLAW_EXEC_TENANT_HOST_POLICY` | from the config file | Whether workspace agents may run commands on the host. An invalid value stops startup. |
+| `GOCLAW_EXEC_TENANT_HOST_POLICY` | from config, otherwise `warn` | Set the [host command policy](/docs/security/overview) for tenant agents and tenant-scoped callers. Accepts `deny`, `warn` or `allow`. An invalid value stops startup. |
 | `GOCLAW_CREDENTIAL_LINK_BASE_URL` | unset | Origin of the secure form where people enter credentials. HTTPS (or loopback HTTP), no path. Without it, credential links are not offered. |
 | `GOCLAW_CREDENTIAL_LINK_FRAGMENT` | on | Keeps the link token in the URL fragment. `0`, `false`, `no` or `off` moves it to the query string. |
 | `DEWEE_UPDATE_CHANNEL_URL` | `https://cdn.dewee.sh` | Where the gateway checks for new releases. |
@@ -258,7 +258,7 @@ The agent MCP endpoint at `/mcp/server`. Read [Webhooks and MCP](/docs/api/webho
 | `GOCLAW_MCP_PUBLIC_GLOBAL_FAILURES_PER_MINUTE` | `600` | Failed sign-ins per minute in total. |
 | `GOCLAW_MCP_PUBLIC_TENANT_REQUESTS_PER_MINUTE` | `600` | Requests per workspace per minute. |
 | `GOCLAW_MCP_PUBLIC_TENANT_MAX_CONCURRENT_TOOL_CALLS` | `16` | Tool calls at once per workspace. |
-| `GOCLAW_MCP_EVENTS_CLIENT_ENABLED` | off | A workspace can subscribe to events from the MCP servers it uses. |
+| `GOCLAW_MCP_EVENTS_CLIENT_ENABLED` | off | Receive [events from a workspace MCP server](/docs/api/event-triggers) and use a matching rule to start an agent. |
 | `GOCLAW_MCP_EVENTS_SERVER_ENABLED` | off | MCP clients can subscribe to a workspace's events. Needs the workspace endpoint below. |
 | `DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED` | off | Members with the `integrations.manage` permission can decide requests to install remote MCP servers. Exactly `true`. |
 
