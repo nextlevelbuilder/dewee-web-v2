@@ -77,6 +77,14 @@ A failed node gets 3 attempts by default (`settings.max_attempts_default`, or `m
 - Public inbound webhooks cannot start a run.
 - The Lite edition can create and edit workflows but does not run them.
 
+## Bind a workflow to an agent
+
+As a workspace admin, set the agent when creating a workflow with `dewee workflows create <slug> <name> --agent <id-or-key>`. Change it with `dewee workflows set-agent <workflow> <agent>` or remove the binding with `dewee workflows set-agent <workflow> --clear`. Workflows created through an agent's workflow tool automatically use that agent.
+
+The HTTP create and update endpoints (`POST /v1/workflows`, `PUT /v1/workflows/{id}`) accept `agent_id`. Send just the binding to update it without editing the draft. Omit the field to preserve it, or send null or an empty string to clear it. WebSocket exposes `workflows.create` and `workflows.update`, and Workspace MCP exposes `workflows_create` and `workflows_update`. Session-limited callers also need management access to the agent. A foreign-workspace agent and a missing agent produce the same refusal.
+
+Run details record the triggering agent, or the bound agent at enqueue time when no agent triggered the run. Later changes leave queued runs with their recorded agent. Run traces appear under that agent. A `task_create` node needs a live agent and triggering user, or it fails with `task_scope_missing`. An `mcp_tool` node can use only the tools the run's agent is granted.
+
 ## Agents, tracing and the CLI
 
 Agents work with workflows through the `workflow` tool. Its actions are `list`, `get`, `draft`, `update_draft`, `validate`, `dry_run`, `request_publish`, `run`, `runs` and `run_status`. There is no publish action: an agent can draft a workflow from a plain-language request, but a person approves it.
