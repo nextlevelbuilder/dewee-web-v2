@@ -62,6 +62,19 @@ blocks. Everything else is code. `/developers` is the public guide.
 - Local run: `pnpm build && pnpm exec wrangler d1 migrations apply DB --local && pnpm exec wrangler dev --port 4389 --var ENVIRONMENT:development`.
   Outside production the sign-in code is logged to the console when `RESEND_API_KEY` is unset.
 
+## Public documentation ownership
+
+- **`dewee.sh/docs` (EN) and `dewee.sh/vi/docs` (VI) are the only canonical public docs.** All new
+  public documentation goes into `src/content/docs/{en,vi}/` here, never into the dewee repo's
+  retired `apps/dewee-docs` (docs.dewee.sh). The dewee repo stays the technical source (runtime, OpenAPI,
+  CLI metadata, MCP registries, releases); generated references come from a verified release.
+- `docs.dewee.sh` is redirect infrastructure only: `src/lib/legacy-docs-map.ts` maps every legacy
+  route; see `docs/legacy-docs-migration.md` for dispositions, cutover and rollback. When a legacy
+  topic is migrated, update its map entry in the same PR.
+- Publish only released behaviour, and mark beta, experimental or flag-required features as such.
+  Never copy private runbooks, internal operations, secrets or customer identifiers into public docs.
+- `pnpm docs:health` reports EN/VI parity, stale pages and legacy content still to migrate.
+
 ## Commands
 
 ```bash
@@ -72,6 +85,7 @@ pnpm preview        # wrangler dev on :4389 with local D1/KV/R2/DO
 pnpm check          # astro check (types)
 pnpm test           # vitest (tests/**, src/**/*.test.ts)
 pnpm build:staging  # build with the flattened staging config (CLOUDFLARE_ENV=staging)
+pnpm docs:health    # docs parity, staleness and legacy-migration report
 pnpm exec wrangler d1 migrations apply DB --local   # before `pnpm preview` if you use D1
 ```
 
