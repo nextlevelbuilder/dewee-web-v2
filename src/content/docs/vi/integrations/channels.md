@@ -63,7 +63,7 @@ Trên Telegram, mọi người điều khiển cuộc trò chuyện bằng các 
 
 ## Thiếu câu trả lời và thông báo hệ thống
 
-Nếu một người nhắn trực tiếp và agent kết thúc mà không có văn bản hoặc media, Dewee gửi thông báo đề nghị thử lại. Khi công cụ gặp lỗi, thông báo có thể nêu bước bị lỗi. Agent vẫn im lặng nếu chủ động trả `NO_REPLY`, hoặc nếu kết quả rỗng đến từ chat nhóm, tác vụ theo lịch, heartbeat hay tác vụ ủy thác. Trong chi tiết trace, xem `empty_final` trên span gốc của agent. Giá trị `empty_final_notice: true` cho biết cuộc hội thoại thực sự đã nhận thông báo.
+Nếu một người nhắn trực tiếp và agent kết thúc mà không có văn bản hoặc media, Dewee gửi thông báo đề nghị thử lại. Khi công cụ gặp lỗi, thông báo có thể nêu bước bị lỗi. Agent vẫn im lặng nếu chủ động trả `NO_REPLY`, hoặc nếu kết quả rỗng đến từ chat nhóm, tác vụ theo lịch, heartbeat hay tác vụ ủy thác. Trong chi tiết trace, xem `empty_final` trên span gốc của agent. Giá trị `empty_final_notice: true` cho biết Dewee đã tạo thông báo cho câu trả lời rỗng. Kiểm tra trace gửi tin của kênh để xác nhận thông báo đã được gửi.
 
 Trên Telegram, thông báo agent bận, xác nhận dừng hoặc agent không khả dụng dùng ngôn ngữ ứng dụng của người gửi. Trên Bitrix24, Dewee dùng ngôn ngữ tin nhắn đã cấu hình. Hệ thống hỗ trợ tiếng Anh, tiếng Việt và tiếng Trung. Nếu kênh không gửi mã ngôn ngữ hoặc ngôn ngữ không được hỗ trợ, thông báo dùng tiếng Anh.
 

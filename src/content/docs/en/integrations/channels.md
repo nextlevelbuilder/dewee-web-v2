@@ -63,7 +63,7 @@ On Telegram, people can control the conversation with commands such as `/help`, 
 
 ## Missing replies and system notices
 
-When a person sends a direct message and the agent finishes without text or media, Dewee asks them to try again. A failed tool can instead produce a notice naming the failed step. An intentional `NO_REPLY`, an empty group reply, or an empty scheduled, heartbeat or delegated result stays silent. In trace details, look for `empty_final` on the root agent span. `empty_final_notice: true` means a notice actually reached the conversation.
+When a person sends a direct message and the agent finishes without text or media, Dewee asks them to try again. A failed tool can instead produce a notice naming the failed step. An intentional `NO_REPLY`, an empty group reply, or an empty scheduled, heartbeat or delegated result stays silent. In trace details, look for `empty_final` on the root agent span. `empty_final_notice: true` means Dewee generated a notice for the empty reply. Check the channel delivery trace to confirm it was sent.
 
 Telegram uses the sender's app language for notices, including a busy agent, a stop confirmation or an unavailable agent. Bitrix24 uses the configured message language. Supported notice languages are English, Vietnamese and Chinese. An unsupported or unreported locale falls back to English.
 
