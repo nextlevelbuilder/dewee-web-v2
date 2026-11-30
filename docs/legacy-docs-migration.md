@@ -63,7 +63,6 @@ its entry in the map to `redirect` and point it at the new page. Grouped by jour
 | Journey | Legacy pages |
 |---|---|
 | Operations and billing | `/ops/billing`, `/ops/security`, `/ops/troubleshooting` |
-| Build with Dewee | `/api/event-triggers`, generated CLI reference |
-| Runtime capabilities | `/capabilities/sandboxing` |
+| Build with Dewee | generated CLI reference |
 | Console | `/products/rgd` |
 | Advocates | `/products/advocates` (publish only once the programme is released) |

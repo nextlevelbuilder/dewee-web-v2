@@ -8,6 +8,8 @@ updated: 2026-11-30
 
 Có hai endpoint dành riêng cho phần mềm khác gọi vào dewee. **Webhook** cho một hệ thống bạn đang chạy, như CRM, biểu mẫu hay công cụ giám sát, khởi động agent hoặc đăng tin nhắn lên ứng dụng chat. **MCP server công khai** cho trợ lý lập trình AI tìm trong bộ nhớ và skill của workspace và làm việc với workflow của nó. Cả hai đều cố ý hẹp: mỗi endpoint chỉ nhận đúng loại credential của mình và chỉ mở một tập thao tác cố định.
 
+Để chạy agent khi nhãn GitHub hoặc sự kiện từ máy chủ MCP khớp với một quy tắc, xem [Kích hoạt agent bằng sự kiện](/vi/docs/api/event-triggers).
+
 ## Webhook
 
 Có hai loại webhook:
