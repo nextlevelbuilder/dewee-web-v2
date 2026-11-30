@@ -59,6 +59,8 @@ Agents can listen and speak when a voice provider is set up:
 
 Voice notes are transcribed on Telegram, Discord and Feishu; WhatsApp stays off until an admin turns it on. See [Chat channels](/docs/integrations/channels).
 
+**Gemini voice on v3.65.0.** The default is `gemini-3.8-flash-tts`; the picker also offers `gemini-3.8-flash-lite-tts`. A workspace with no saved model uses the new default automatically. If you explicitly chose `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts` or `gemini-2.5-pro-preview-tts`, the TTS settings retain your choice and offer a switch. The runtime records 18 December 2026 as the shutdown date and names the replacement if a retired preview is used. On self-hosted installations, upgrade and switch before that date. For 3.8, put delivery directions in `style` and pass only the words to speak as text. Temperature, seed and penalty settings have no effect.
+
 ## Cloudflare Workers AI
 
 To connect an account in v3.65.0, supply its 32-character Cloudflare account ID and a Workers AI API token. The gateway derives the endpoint from the account ID. With the token available in the named environment variable, run:

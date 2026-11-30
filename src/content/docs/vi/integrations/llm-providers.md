@@ -59,6 +59,8 @@ Agent có thể nghe và nói khi đã cấu hình provider giọng nói:
 
 Tin nhắn thoại được chuyển thành văn bản trên Telegram, Discord và Feishu; trên WhatsApp, việc này tắt cho tới khi admin bật lên. Xem [Kênh chat](/docs/integrations/channels).
 
+**Giọng Gemini trên v3.65.0.** Model mặc định là `gemini-3.8-flash-tts`; bộ chọn cũng có `gemini-3.8-flash-lite-tts`. Workspace chưa lưu model tự dùng mặc định mới. Nếu bạn đã chọn `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts` hoặc `gemini-2.5-pro-preview-tts`, trang thiết lập TTS giữ lựa chọn hiện tại và có nút đổi model. Runtime ghi nhận ngày dừng hỗ trợ là 18/12/2026 và nêu model thay thế khi dùng bản preview đã ngừng. Nếu tự vận hành Dewee, hãy nâng cấp và chuyển model trước ngày đó. Với dòng 3.8, đặt hướng dẫn ngữ điệu trong `style` và chỉ đưa lời cần đọc vào văn bản. Các thiết lập temperature, seed và penalty không có tác dụng.
+
 ## Cloudflare Workers AI
 
 Để kết nối trên v3.65.0, cần ID tài khoản Cloudflare dài 32 ký tự và API token cho Workers AI. Gateway tự xác định endpoint từ ID. Sau khi cung cấp token qua biến môi trường được chỉ định bên dưới, chạy:
