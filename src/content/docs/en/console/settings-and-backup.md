@@ -102,7 +102,7 @@ On these deployments the workspace owns its runtime, so the owner gets four more
 
 ## Move provider configuration between workspaces
 
-Open **Import / export → Providers** or use the three commands below. A resource archive is a versioned `.tar.gz` with a manifest and a SHA-256 checksum for each data file. Export omits API keys, sign-in details and credential-bearing settings. The manifest lists missing credentials and excluded host-bound providers. Customer workspaces can import only supported provider types.
+In **Import / export**, open the **Export** or **Import** tab and select **Providers** as the resource type. The customer API requires `customer.import_export.manage`. Provider-management permission alone is insufficient. A runtime operator needs tenant admin access in the target workspace. The CLI uses the same workspace boundary. A resource archive is a versioned `.tar.gz` with a manifest and a SHA-256 checksum for each data file. Export omits API keys, sign-in details and credential-bearing settings. The manifest lists missing credentials and excluded host-bound providers. Customer workspaces can import only supported provider types.
 
 ```bash
 dewee import-export export --kind providers --output providers.tar.gz

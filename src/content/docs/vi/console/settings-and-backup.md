@@ -102,7 +102,7 @@ Trên các hình thức triển khai này, workspace sở hữu runtime của ri
 
 ## Chuyển cấu hình provider giữa các workspace
 
-Mở **Nhập / xuất → Providers** hoặc dùng ba lệnh bên dưới. Archive tài nguyên là tệp `.tar.gz` có phiên bản, manifest và mã SHA-256 cho mỗi tệp dữ liệu. Bản xuất bỏ API key, thông tin đăng nhập và thiết lập chứa credential. Manifest liệt kê credential cần nhập lại và provider phụ thuộc máy đã bị loại. Workspace khách hàng chỉ có thể nhập các loại provider được hỗ trợ.
+Trong **Nhập / xuất**, mở tab **Xuất** hoặc **Nhập** rồi chọn loại tài nguyên **Providers**. API khách hàng yêu cầu `customer.import_export.manage`. Chỉ có quyền quản lý provider thì chưa đủ. Người vận hành runtime cần quyền quản trị tenant trong workspace đích. CLI cũng tuân theo phạm vi workspace này. Archive tài nguyên là tệp `.tar.gz` có phiên bản, manifest và mã SHA-256 cho mỗi tệp dữ liệu. Bản xuất bỏ API key, thông tin đăng nhập và thiết lập chứa credential. Manifest liệt kê credential cần nhập lại và provider phụ thuộc máy đã bị loại. Workspace khách hàng chỉ có thể nhập các loại provider được hỗ trợ.
 
 ```bash
 dewee import-export export --kind providers --output providers.tar.gz
