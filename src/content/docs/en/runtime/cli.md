@@ -16,6 +16,7 @@ These references cover selected commands from the stable release. Each page iden
 - [Workflows and schedules](/docs/runtime/cli-automation)
 - [Memory, vault and files](/docs/runtime/cli-knowledge)
 - [Traces and usage](/docs/runtime/cli-observability)
+- [Operator health, broadcasts, pairing and complimentary access](/docs/runtime/cli-operations)
 
 Run `dewee meta commands -o json` for the complete command manifest in your installed binary. Before using a different gateway, run `dewee version --check-server -o json` to check the CLI contract version it accepts. Your credential, edition and enabled features determine which operations will succeed.
 
@@ -171,9 +172,29 @@ Platform operators can use `dewee tenant members list|add|remove` with the gatew
 
 ### Complimentary access for operators
 
-Where enabled, super admins can issue a grant to an explicit email list with `dewee admin access-grants bulk-issue`. Preview first with `--dry-run`, review each recipient's outcome, then run the same request without `--dry-run` and confirm. Keep the same idempotency key after a timeout or partial failure: already issued recipients are replayed and remaining recipients can be retried. Claim emails are opt-in with `--notify`. The limit is 100 recipients per batch and 10 new bulk commits per operator per hour; a retry under the same key does not consume another batch.
+A super admin can preview an explicit list of up to 100 addresses from a file containing one per line. Use a fresh idempotency key for each new batch.
 
-ACP Operations MCP offers `ops_access_grants_issue`, `ops_access_grants_bulk_issue`, `ops_access_grants_revoke` and `ops_access_grants_extend`. These write tools require super-admin `access_grants:admin` and the operator's rollout switches; a read-only connection cannot see or call them. For API or MCP issue calls, preview first and commit with the returned preview digest; REST uses `POST /api/access-grants/bulk`. These are ACP operations, separate from the workspace and website content MCPs. Run `dewee admin access-grants bulk-issue --help` for the current flags and follow the operator's recovery procedure.
+```bash
+dewee admin access-grants bulk-issue --emails-file recipients.txt --mode shared_saas --days 90 --reason "Partner access" --idempotency-key <batch-key> --dry-run
+```
+
+Review each entry. Invalid addresses, duplicates and recipients with an overlapping grant are skipped. To commit, rerun the same CLI request without `--dry-run` and confirm. REST and MCP accept `dryRun: false` and the original `previewDigest` in `confirmDigest`. The result distinguishes `issued`, `already_issued`, `skipped`, `failed` and `not_attempted`. After a timeout or partial result, reuse the same list and key to finish outstanding recipients. Claim emails require `--notify`. Without email, recipients can still [claim a gift using their verified address](/docs/console/support-and-billing). The limit is 10 new bulk commits per operator per hour.
+
+For unattended confirmation or when reading addresses from standard input (`--emails-file -`), pass `--yes`. Blank lines and lines starting with `#` are ignored. The CLI returns `PARTIAL_FAILURE` if any entry failed or was not attempted. A preview mismatch exits 6. Preview the changed request again before committing.
+
+Add `--until-done` to retry entries marked `not_attempted`, up to `--max-rounds` (default 5, maximum 20). Use `--csv <file>` for per-recipient results. The file contains the supplied addresses and omits claim tokens. On REST or MCP, request `resultDetail: "exceptions"` for totals and only the entries that need attention.
+
+The ACP Operations MCP write tools are `ops_access_grants_issue`, `ops_access_grants_bulk_issue`, `ops_access_grants_revoke` and `ops_access_grants_extend`. They require super-admin scope `access_grants:admin` and `DEWEE_ADMIN_ACCESS_GRANT_MCP_WRITES_ENABLED=true`. Bulk issue also requires `DEWEE_ADMIN_ACCESS_GRANT_BULK_ENABLED=true`. A read-only connection cannot discover or invoke these tools. Bulk REST uses `POST /api/access-grants/bulk`. See [released CLI flags](/docs/runtime/cli-operations#dewee-admin-access-grants-bulk-issue).
+
+### Inspect runtime health
+
+With the Gateway token and master scope, run `dewee ops status` for a summary or `dewee ops status -o json` for the structured snapshot. It includes the running version, schema version, uptime, CPU count and load, available memory and disk space, database ping, workspace count, recent runs and failures, and queue backlog. JSON also reports database size when available. A partial response lists measurements the runtime could not collect.
+
+A `503` “not configured” response means the operator needs to configure the runtime's dedicated read-only ops key. See [runtime environment variables](/docs/runtime/environment-variables).
+
+For the admin control plane’s last sample, use `dewee admin cells list --cell <cell-key> -o json` with an admin credential scoped to `ops:read`. Omit `--cell` to list all cells. The equivalent ACP MCP tool is `ops_cells_list` with optional `cellKey`. It shows reachability, admission of new workspaces, alert silence, firing alerts and the last successful snapshot. Check `snapshot.collected_at` when a cell is unreachable. The last probe can be newer. An invalid cell key exits 2. An unknown cell exits 5. MCP clients use the sampled view. The live runtime command requires the Gateway token.
+
+### Data maintenance
 
 Most of these commands run on the gateway host and work on the database and data directory directly. `tenant-transfer` is the exception: it goes through the gateway and needs an owner or admin key.
 

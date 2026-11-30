@@ -3,7 +3,7 @@ title: API overview
 description: "The runtime's REST API, WebSocket RPC, OpenAI-compatible chat, public MCP server and webhooks: what each is for, where the reference lives, how errors look."
 section: api
 order: 1
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 The runtime's API covers what agents do and how they are configured: agents, sessions, providers, channels, tools, memory and more, so that work can be automated as well as clicked. Console-only matters such as members, billing and support stay in the console. The gateway serves all of it on one port: a REST API under `/v1`, a WebSocket for live sessions, and a few endpoints built for other tools to call. This page maps them out; [Authentication](/docs/api/authentication) explains the keys, and [Webhooks and MCP](/docs/api/webhooks-and-mcp) covers the two integration endpoints.
@@ -59,6 +59,18 @@ The WebSocket at `/ws` is what the console uses for live chat. The first frame m
 The reply tells you your role and tenant. Sending `connect` again on the same socket replaces the earlier login entirely, and a rejected `connect` logs the socket out. After that, each request is a `req` frame with a `method` and `params`, answered by a `res` frame with the same `id`. The server pushes `event` frames for streamed replies, tool calls, team tasks, approvals and trace updates. The protocol version is 3; `/health` reports it too.
 
 When using `dewee agent chat` as the WebSocket client, its caller-context flag and environment precedence are described in the [CLI guide](/docs/runtime/cli). That context is not proof of identity or authorization; the gateway still enforces the credential's owner, role, tenant and membership.
+
+### Who receives lifecycle events
+
+An authenticated WebSocket receives lifecycle notices within its tenant. Use the matching read operation to retrieve the current state.
+
+| Event | Audience and read operation |
+|---|---|
+| `device.pair.requested`, `device.pair.resolved` | Runtime administrators in the pairing's tenant who can read `device.pair.list`. A browser pairing request omits the browser sender identifier. On another replica the notice carries only the channel. Refresh the authorized list with `dewee pairing list` or `device.pair.list`. |
+| `cron` | The job user and runtime administrators in the job's tenant. A scoped credential needs permission for `cron.runs`. |
+| `heartbeat` | The agent owner and runtime administrators in the agent's tenant. A scoped credential needs permission for `heartbeat.logs`. |
+
+See the [CLI pairing command](/docs/runtime/cli-operations#dewee-pairing-list).
 
 ## Errors and limits
 
