@@ -3,7 +3,7 @@ title: Nhóm agent và giao việc
 description: Cách agent trong dewee chuyển việc cho nhau, từ tự nhân bản, giao việc qua liên kết, tới vận hành một nhóm có trưởng nhóm, thành viên và bảng task chung.
 section: concepts
 order: 8
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Một agent không phải tự làm mọi việc. Agent trong dewee có thể tự nhân bản để xử lý việc phụ, giao việc cho một agent khác mà nó được liên kết tới, hoặc dẫn dắt một nhóm dùng chung bảng task. Agent làm được điều nào tuỳ thuộc vào cách nó được thiết lập, chứ không phải một công tắc trong prompt.
@@ -83,7 +83,27 @@ Task tạo trong lượt của trưởng nhóm được điều phối sau khi l
 
 Mỗi nhóm có một workspace chứa file do các thành viên tạo ra. Phạm vi mặc định là `isolated`, mỗi cuộc hội thoại một thư mục, hoặc `shared`, cả nhóm dùng chung một thư mục. Mỗi phạm vi chứa tối đa 100 file, mỗi file tối đa 50 MB.
 
+Với phạm vi `isolated`, agent trưởng nhận việc qua ủy thác, các tác vụ nó giao và lượt nhận kết quả đều dùng thư mục của cuộc hội thoại đã giao việc. Khi gọi qua `/v1/tools/invoke`, mỗi người gọi có thư mục riêng. Phiên chạy không có cả cuộc hội thoại lẫn người dùng, chẳng hạn heartbeat không có đích chat, chỉ được đọc tệp của nhóm.
+
 Console và API nhận các sự kiện trực tiếp `delegation.*` và `team.task.*`, nên bảng task cập nhật ngay khi công việc tiến triển.
+
+## Phòng hội thoại chung (Team Rooms)
+
+Team Room giúp nhiều agent phối hợp trả lời trong cùng cuộc hội thoại với khách hàng hoặc trong nhóm chat. Bảng tác vụ của team dùng để giao và theo dõi công việc. Chọn Team Room khi các agent cùng tiếp một nhóm người và cần xác định ai sẽ trả lời.
+
+| Cuộc hội thoại | Cách trả lời |
+|---|---|
+| Nhóm Telegram, kênh Discord hoặc Slack, nhóm chat Bitrix24 | Agent được gọi tên trả lời bằng tài khoản riêng. Nếu tin nhắn không gọi tên ai, gateway chọn một agent. |
+| Hộp thư Facebook Page, Zalo Official Account và Zalo Bot | Khách nhận câu trả lời từ agent kết nối với tài khoản đó. Agent có thể hỏi đồng nghiệp qua liên kết giữa các agent. |
+| Chat trên website | Khi tích hợp có ít nhất hai agent đang hoạt động, agent tiếp khách có thể hỏi agent còn lại. |
+
+Bản v3.65.0 chưa hỗ trợ Team Rooms trên Feishu, WhatsApp, Zalo Personal và Pancake. Tính năng mặc định tắt. Sau khi người vận hành bật tính năng trên gateway, chủ sở hữu hoặc quản trị viên workspace bật `team_room.enabled`. Để agent được gửi tin, bật thêm `team_room.publish.enabled`. Gateway trả về `feature_disabled` khi tính năng chưa được bật.
+
+Chủ sở hữu và quản trị viên có thể xem phòng, thành viên đã xác minh và nhật ký sự kiện tại **Team Rooms** trên dashboard, qua các công cụ Workspace MCP `team_rooms_*`, hoặc bằng các lệnh `dewee rooms list`, `get`, `members` và `events`. Dùng `dewee rooms pause` để giữ lại tin đang chờ gửi. Khi tiếp tục hoạt động, phòng nhận tin mới và không gửi lại các tin đã giữ.
+
+Khi người vận hành cho phép liên kết phòng giữa hai workspace, cả hai bên phải cấp quyền. Quản lý quyền bằng `dewee rooms grants`; mỗi bên đều có thể thu hồi. Workspace bên kia chỉ thấy ID, tên định danh và quyền đăng tin của các agent tham gia. Lịch sử phòng vẫn thuộc workspace của phòng. Workspace trả lời câu hỏi chịu chi phí.
+
+Mỗi phòng hộp thư hoặc chat trên website có giới hạn 10 câu hỏi và 400.000 token mỗi giờ. Trong thời gian nhân viên tiếp quản, khách không nhận câu trả lời từ agent.
 
 ## Liên quan
 
