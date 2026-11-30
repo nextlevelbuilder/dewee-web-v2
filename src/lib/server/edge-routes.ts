@@ -12,6 +12,7 @@
  *  - /_seo/* (build manifest for the discovery routes) → 404
  */
 import { BRAND_REDIRECTS } from "../../content/site";
+import { withSecurityHeaders } from "./response-headers";
 import { WEBCHAT_PREFIX, webchatRoute } from "./webchat/webchat-backend";
 import { handleChatLead } from "./webchat/webchat-lead";
 import { markdownTwin } from "./markdown-twin";
