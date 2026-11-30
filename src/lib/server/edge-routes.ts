@@ -1,6 +1,7 @@
 /**
  * Requests the worker answers before Astro renders anything:
  *  - www.dewee.sh → dewee.sh (301, path and query kept)
+ *  - docs.dewee.sh/* → the canonical page on dewee.sh/docs (301, query kept), see legacy-docs-redirect
  *  - brand links (/discord, /facebook, /x, /github) → 302 to the social profile
  *  - /api/dewee/* → the website chat widget backend (CCP webchat ingress), see webchat/webchat-backend
  *  - /api/chat/lead → a lead the visitor confirmed in the chat, see webchat/webchat-lead
@@ -16,6 +17,7 @@ import { handleChatLead } from "./webchat/webchat-lead";
 import { markdownTwin } from "./markdown-twin";
 import { POSTHOG_PROXY_PREFIX, proxyPosthog } from "./posthog-proxy";
 import { handleOAuthToken, OAUTH_TOKEN_PATH } from "./auth/oauth-token-route";
+import { isLegacyDocsHost, legacyDocsRedirect } from "./legacy-docs-redirect";
 
 type Render = (req: Request) => Promise<Response>;
 
@@ -26,6 +28,8 @@ export async function handleEdge(request: Request, env: Env, ctx: ExecutionConte
     url.hostname = url.hostname.slice(4);
     return Response.redirect(url.toString(), 301);
   }
+
+  if (isLegacyDocsHost(url.hostname)) return withSecurityHeaders(legacyDocsRedirect(request, env.SITE_URL), env);
 
   const brand = BRAND_REDIRECTS[url.pathname.replace(/\/$/, "")];
   if (brand) {
