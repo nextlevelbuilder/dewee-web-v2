@@ -3,7 +3,7 @@ title: LLM and voice providers
 description: The model providers dewee connects to, from Anthropic, OpenAI and Gemini to local Ollama and coding agents, plus the speech providers behind voice features.
 section: integrations
 order: 2
-updated: 2026-09-25
+updated: 2026-11-30
 ---
 
 dewee does not ship its own model. Each workspace connects the providers it already uses, with its own keys or subscriptions, and pays those providers directly; our prices never include model usage. Each agent then picks a provider and model, with other providers as fallbacks. This page lists what you can connect. How a provider is chosen at run time is in [Providers, fallback and reasoning](/docs/concepts/providers-and-routing), and the steps in the console are in [Providers and models](/docs/console/providers-and-models).
@@ -58,6 +58,24 @@ Agents can listen and speak when a voice provider is set up:
 | Text to speech, for spoken replies | OpenAI, ElevenLabs, Edge, MiniMax, Gemini |
 
 Voice notes are transcribed on Telegram, Discord and Feishu; WhatsApp stays off until an admin turns it on. See [Chat channels](/docs/integrations/channels).
+
+**Gemini voice on v3.65.0.** The default is `gemini-3.8-flash-tts`; the picker also offers `gemini-3.8-flash-lite-tts`. A workspace with no saved model uses the new default automatically. If you explicitly chose `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts` or `gemini-2.5-pro-preview-tts`, the TTS settings retain your choice and offer a switch. The runtime records 18 December 2026 as the shutdown date and names the replacement if a retired preview is used. On self-hosted installations, upgrade and switch before that date. For 3.8, put delivery directions in `style` and pass only the words to speak as text. Temperature, seed and penalty settings have no effect.
+
+## Cloudflare Workers AI
+
+To connect an account in v3.65.0, supply its 32-character Cloudflare account ID and a Workers AI API token. The gateway derives the endpoint from the account ID. With the token available in the named environment variable, run:
+
+```bash
+dewee providers create --type cloudflare_workers_ai --name workers-ai --account-id <account-id> --model @cf/zai-org/glm-5.3 --api-key-env CLOUDFLARE_API_TOKEN
+```
+
+Replace `<account-id>` with your account ID. Omit `--model` to use the built-in default, `@cf/zai-org/glm-5.3`. Other provider types reject these two preset-specific flags with validation exit code 2. To change a saved default, use `dewee providers update <provider> --model <id>`. An empty model string clears the override and preserves the other settings.
+
+The model picker and `GET /v1/providers/{id}/models` list the account's text-generation models. Workers AI Read or Write permits discovery. Inference requires the Workers AI token permissions for invoking models. The picker keeps exact model IDs and filters experimental, deprecated, scheduled-for-retirement and LoRA adapter entries. It caches successful discovery for an hour. During an outage it can use the last good list for up to 24 hours and retries failed discovery at most once every two minutes. With missing or rejected credentials it shows the 15-model starter catalog shipped in v3.65.0. A listed model can still lack tool use, vision or reasoning.
+
+**Model retirement.** On the Providers and Agents pages, check warnings for saved defaults, agent overrides and fallback candidates, including inherited providers. Use `dewee providers retirements --json`, `GET /v1/providers/model-retirements` or the workspace MCP tool `providers_model_retirements` to inspect affected configurations and dates. Choose a replacement in the provider or agent settings. Saved selections stay in place until changed. After the retirement date a run names the retired model or moves to its next configured fallback.
+
+**Thinking level.** On supported models the agent picker offers the levels declared for that exact model ID. For example, GLM 5.3 supports `low`, `high` and `max`; DeepSeek V4.1 Flash 1017 supports `none`, `low`, `high` and `max`; Qwen 3.8 27B supports `low`, `medium` and `xhigh`. An unsupported level is downgraded. The default agent setting, `off`, disables reasoning where supported. GLM 5.3 still runs at low effort and its reasoning is hidden. Select `auto` to keep the model's default effort.
 
 ## From the command line
 
