@@ -4,7 +4,7 @@ description: Thay đổi cài đặt workspace với một thanh lưu chung, xem
 section: console
 order: 13
 screens: [settings, backup]
-updated: 2026-10-16
+updated: 2026-11-30
 ---
 
 **Cài đặt** chứa các tuỳ chọn áp dụng cho toàn workspace, từ tên và múi giờ mặc định tới những cài đặt mà runtime cho phép bạn thay đổi. **Sao lưu** cho biết dữ liệu của bạn được bảo vệ thế nào theo hình thức triển khai, và cách yêu cầu xuất hay khôi phục dữ liệu. Trên Dedicated và On-Premises, chủ workspace còn có thêm vài trang để quản lý runtime do chính họ vận hành.
@@ -20,6 +20,8 @@ updated: 2026-10-16
 | Gắn giấy phép, Cấu hình hệ thống, Nhập / xuất, Workstations | Chủ workspace, trên Dedicated và On-Premises |
 
 Xem [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys).
+
+Khi mục **Workspace → Chia sẻ dữ liệu sử dụng** được bật, chủ sở hữu có thể chọn số liệu sản phẩm mà workspace chia sẻ. Quản trị viên có thể xem trước báo cáo. [Chia sẻ dữ liệu sử dụng](/vi/docs/security/usage-data-sharing)
 
 ## Cài đặt
 
