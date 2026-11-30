@@ -8,7 +8,7 @@ updated: 2026-11-30
 
 Agent trong dewee ghi nhớ theo nhiều lớp: cuộc hội thoại đang diễn ra, bản tóm tắt các session trước, và một knowledge graph về những người và sự vật mà agent đã biết. Kho tri thức nằm phía trên, liên kết các tài liệu với nhau và tìm kiếm trên mọi lớp cùng lúc. Tất cả đều gói gọn trong tenant và agent, và thường là theo từng người dùng.
 
-## Ba tầng bộ nhớ
+## <span id="3-tier-memory-architecture">Ba tầng bộ nhớ</span>
 
 | Tầng | Nội dung | Thời gian lưu |
 |---|---|---|
@@ -68,7 +68,7 @@ Bộ nhớ kênh thụ động cho phép agent học từ những cuộc trò ch
 
 Tin nhắn được che thông tin nhạy cảm trước khi trích xuất: secret, token, chuỗi kết nối, số giống số thẻ thanh toán, địa chỉ email, số điện thoại, cùng những người dùng hoặc mẫu mà bạn loại trừ. Các mục được phê duyệt trở thành bản tóm tắt session và đi vào knowledge graph giống như bộ nhớ từ session.
 
-## Kho tri thức
+## <span id="knowledge-vault">Kho tri thức</span>
 
 Kho tri thức (vault), tức màn hình **Kho tri thức** trong console, là nơi đăng ký tài liệu. Kho lưu đường dẫn, tiêu đề, loại, mã hash và embedding của từng tài liệu; nội dung vẫn nằm trong file.
 

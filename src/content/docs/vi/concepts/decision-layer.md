@@ -72,7 +72,7 @@ Bỏ `--price-model` để đặt giá cho model ra quyết định đang cấu 
 
 Một số tác vụ nền biến hội thoại và tài liệu thành bộ nhớ: gom tin nhắn theo kênh, trích xuất knowledge graph, dreaming (hợp nhất bộ nhớ), tóm tắt phiên episodic và memory flush ở cuối mỗi lượt. Mỗi tác vụ là một **seam**, nơi dewee có thể hỏi Jev trước khi gọi LLM tốn kém rằng nội dung có đáng giữ hay không. Seam thứ sáu, `retrieval`, hoạt động ở phía đọc: nó quyết định những ký ức đã truy xuất nào đáng đưa vào lượt hiện tại.
 
-### Các mode
+### <span id="modes">Các mode</span>
 
 | Mode | Hành vi |
 |---|---|
