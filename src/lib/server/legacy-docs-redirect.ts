@@ -16,6 +16,7 @@ export function legacyDocsRedirect(request: Request, siteUrl: string | undefined
   }
   const url = new URL(request.url);
   const resolved = resolveLegacyDocsPath(url.pathname);
+  if (resolved.kind === "not-found") return new Response(null, { status: 404 });
   if (resolved.kind === "gone") {
     return new Response("Gone. The documentation lives at https://dewee.sh/docs.\n", {
       status: 410,
