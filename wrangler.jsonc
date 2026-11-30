@@ -16,7 +16,8 @@
   },
   "routes": [
     { "pattern": "dewee.sh", "custom_domain": true },
-    { "pattern": "www.dewee.sh", "custom_domain": true }
+    { "pattern": "www.dewee.sh", "custom_domain": true },
+    { "pattern": "docs.dewee.sh/*", "zone_name": "dewee.sh" }
   ],
   "vars": {
     "SITE_URL": "https://dewee.sh",
