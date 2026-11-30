@@ -94,6 +94,8 @@ Trang chi tiết chỉ cho xem:
 
 Mở dòng tóm tắt hoạt động dưới câu trả lời để xem phần suy luận, từng bước gọi công cụ và số token của phiên. Thẻ phê duyệt, lỗi và kết quả vẫn hiển thị trong hội thoại. Nếu thiếu quyền xử lý thẻ, hãy nhờ chủ workspace hoặc quản trị viên. Làm mới trạng thái nếu yêu cầu đã được quyết định, hết hạn hoặc không còn tồn tại. Thử lại khi runtime tạm thời không khả dụng. Nếu chưa rõ thao tác đã thành công chưa, kiểm tra trạng thái trước khi thử lại. Lệnh trợ giúp như `dewee channels --help` chỉ hiển thị hướng dẫn và không cần phê duyệt. Truyền `--help=false` sẽ chạy lệnh bình thường.
 
+Nếu cùng lệnh từng bắt đầu trong workspace nhưng chưa có kết quả, trang Tác vụ yêu cầu xác nhận lần nữa. Kiểm tra lượt trước khi chọn **Vẫn phê duyệt**. Từ chối không cần xác nhận thêm. Khi chưa xác nhận, `exec.approval.approve` trả `FAILED_PRECONDITION` với lý do `approval_prior_outcome_unknown`, ID và thời gian thực thi của lần duyệt trước. Đặt rõ `confirm_unknown_outcome: true` để xác nhận chạy lại. CLI hiển thị cùng lý do khi dùng `dewee packages approvals approve`.
+
 Nếu bạn nhắn khi agent đang bận, tin bổ sung liên quan có thể khởi động lại yêu cầu hiện tại với thông tin mới. Yêu cầu khác hoặc chưa rõ liên quan sẽ chạy riêng. Sau khi lượt chạy riêng thành công, tin nhắn, tệp đính kèm và câu trả lời được đưa vào lịch sử theo thời điểm ban đầu. Việc lưu không gửi lại câu trả lời. Yêu cầu lỗi, bị dừng hoặc bị thay thế không được ghi vào lịch sử theo cách này. Cách xử lý áp dụng cho web chat, API, webhook và các kênh nhắn tin.
 
 ## Liên quan

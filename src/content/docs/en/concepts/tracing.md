@@ -85,7 +85,7 @@ dewee traces timeline <trace-id>
 
 `list` returns up to 200 traces a page. To read traces on a remote gateway, pass `--server` and `--token`, or set `DEWEE_SERVER` and `DEWEE_API_KEY`. Explicit flags win.
 
-An export includes the requested trace and up to 10 child levels. A deeper tree is refused with HTTP 422 and `trace_export_too_deep`; export a deeper sub-trace by its own ID. Cyclic parent links are refused with `trace_export_cycle` (a cycle beyond the depth limit can be reported as too deep). The CLI writes no file on refusal. Previously pruned child traces can still be absent.
+An export includes the requested trace and up to 10 child levels. A deeper tree is refused with HTTP 422 and `trace_export_too_deep`; export a deeper sub-trace by its own ID. Cyclic parent links are refused with `trace_export_cycle` (a cycle beyond the depth limit can be reported as too deep). The CLI writes no file on refusal. Previously pruned child traces can still be absent. On an export refusal, the dashboard displays the reason.
 
 A missing trace returns not found. A temporary storage error is a server error, not proof that the trace was deleted; retry when the service recovers. Failed export collection does not produce a successful download. Retry a download interrupted in transit.
 

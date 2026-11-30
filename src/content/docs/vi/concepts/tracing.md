@@ -85,7 +85,7 @@ dewee traces timeline <trace-id>
 
 `list` trả về tối đa 200 trace mỗi trang. Để đọc trace trên một gateway từ xa, hãy truyền `--server` và `--token`, hoặc đặt `DEWEE_SERVER` và `DEWEE_API_KEY`. Cờ truyền trực tiếp được ưu tiên.
 
-Bản xuất gồm trace được yêu cầu và tối đa 10 cấp trace con. Cây sâu hơn bị từ chối với HTTP 422 và mã `trace_export_too_deep`; hãy xuất trace con sâu hơn bằng ID riêng. Liên kết cha tạo vòng lặp bị từ chối với mã `trace_export_cycle` (vòng vượt quá giới hạn độ sâu có thể được báo là quá sâu). CLI không ghi file khi bị từ chối. Các trace con đã bị dọn trước đó vẫn có thể vắng mặt.
+Bản xuất gồm trace được yêu cầu và tối đa 10 cấp trace con. Cây sâu hơn bị từ chối với HTTP 422 và mã `trace_export_too_deep`; hãy xuất trace con sâu hơn bằng ID riêng. Liên kết cha tạo vòng lặp bị từ chối với mã `trace_export_cycle` (vòng vượt quá giới hạn độ sâu có thể được báo là quá sâu). CLI không ghi file khi bị từ chối. Các trace con đã bị dọn trước đó vẫn có thể vắng mặt. Khi từ chối xuất, dashboard hiển thị lý do.
 
 Trace không tồn tại trả về lỗi không tìm thấy. Lỗi lưu trữ tạm thời là lỗi máy chủ, không chứng minh trace đã bị xoá; hãy thử lại khi dịch vụ phục hồi. Nếu thu thập bản xuất thất bại, không có lượt tải thành công. Hãy tải lại nếu kết nối bị ngắt giữa chừng.
 
