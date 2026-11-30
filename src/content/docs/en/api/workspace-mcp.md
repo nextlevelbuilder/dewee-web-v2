@@ -1,181 +1,100 @@
 ---
 title: Workspace MCP
-description: Connect Claude Code, Cursor, VS Code, ChatGPT or Gemini CLI to /mcp/workspace with Dewee sign-in, read agents, workflows and schedules, and toggle a schedule.
+description: Connect ChatGPT or Claude to your Dewee workspace, choose what the app can do, review requests in the approval inbox and disconnect apps when access should end.
 section: api
 order: 4
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
-The workspace MCP endpoint, `/mcp/workspace`, lets an AI client manage a workspace **as you**: list agents, workflows and schedules, check usage and health, and switch a schedule on or off. It is a different endpoint from the [public MCP server](/docs/api/webhooks-and-mcp#the-public-mcp-server) at `/mcp/server`, where a client acts as one agent with an MCP API key. Here there is no agent and no API key: you sign in with your Dewee account and approve the client on a consent page.
-
-> [!WARNING]
-> The endpoint shipped in dewee v3.47.0, is **off by default** and is **not yet approved for production**. It is being tested on staging first. Until an operator enables it for your workspace, `/mcp/workspace` answers `404` and the steps below do not work.
+Workspace MCP lets an AI app manage one workspace with **your** Dewee identity. To list your schedules or edit a workflow draft, use the **Workspace MCP** card. To call tools exported by one agent, use the separate [Agent MCP connection](/docs/api/webhooks-and-mcp). To give a Dewee agent tools from an external server, see [Tools, MCP and hooks](/docs/console/tools-mcp-and-hooks). The internal bridge and platform administration service are outside the client setup.
 
 ## Before you start
 
-An operator turns the endpoint on per gateway and per workspace. Every switch defaults to off:
+The hosted endpoint is available for eligible workspaces on Dewee Cloud. Select a workspace connected to a runtime where you have permission to manage API access. Eligibility makes the sign-in available. You choose the app and its access during consent.
 
-| Setting | Env variable | Effect |
-|---|---|---|
-| `tools.mcp.workspace.enabled` | `GOCLAW_MCP_WORKSPACE_ENABLED` | Master switch. Off: the route does not exist and answers `404` |
-| `tools.mcp.workspace.read` | `GOCLAW_MCP_WORKSPACE_READ` | Serves the read tools |
-| `tools.mcp.workspace.config_write` | `GOCLAW_MCP_WORKSPACE_CONFIG_WRITE` | Serves the configuration writes (today only `cron_toggle`) |
-| `tools.mcp.workspace.oauth` | `GOCLAW_MCP_WORKSPACE_OAUTH` | Accepts Dewee sign-in tokens. Off: the route stays but refuses every credential with `401` |
-| `tools.mcp.workspace.resource_origin` | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` | The gateway's public origin, set explicitly. Required when the endpoint is on; it is never guessed from request headers |
-| `tools.mcp.workspace.tenants` | `GOCLAW_MCP_WORKSPACE_TENANTS` | The workspace ids the endpoint serves. Empty serves none |
-
-There is also `privileged_write`, for actions that run or govern things. No such tool exists yet, so leave it off.
-
-With `oauth` on, the gateway refuses to start unless the Dewee sign-in issuer and its keys (`GOCLAW_MCP_PUBLIC_OAUTH_ISSUER`, `GOCLAW_MCP_PUBLIC_OAUTH_JWKS_URI`), a gateway token and the PostgreSQL grant registry (migration `000178` or later) are in place. The Lite edition has no grant registry, so it cannot serve this endpoint.
-
-To connect, you need a member account in an enabled workspace with permission to manage API access there; otherwise the consent page says you cannot connect apps to that workspace.
+For a self-hosted deployment, Workspace MCP is **off by default**. It requires PostgreSQL, a configured public resource origin and OAuth issuer, and the workspace endpoint, OAuth and read switches. Lite lacks the OAuth grant registry. When the workspace allowlist is omitted, eligible existing and new workspaces can connect for reads. An explicit list restricts access to its entries, and an explicitly empty list serves none. Writes require the relevant configuration or privileged switch and either a listed workspace or `default_write` with the list omitted. See [runtime environment variables](/docs/runtime/environment-variables).
 
 ## Connect a client
 
-The address is your gateway's public origin followed by `/mcp/workspace`, for example `https://dewee.example.com/mcp/workspace`. Add it to your client as a remote (HTTP) MCP server without any key or header. On the first request the gateway answers `401` and points the client at `/.well-known/oauth-protected-resource/mcp/workspace`; from there the client finds Dewee's sign-in and opens it in your browser.
-
-On the consent page, pick the workspace and choose what the client may do:
-
-- **See the workspace** (`workspace.read`) is always included.
-- **Also change the workspace's configuration** (`workspace.configure`) is off unless you tick it. Leave it off unless you want the client to make changes.
-
-Dewee does not offer dynamic client registration. A client identifies itself with a Client ID Metadata Document, the newer OAuth method for MCP clients, or with a client id the operator registered for it. A client that can only register dynamically cannot sign in.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http dewee-workspace https://dewee.example.com/mcp/workspace
-```
-
-Then run `/mcp` in Claude Code, select `dewee-workspace` and authenticate.
-
-### Cursor
-
-In `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
-
-```json
-{
-  "mcpServers": {
-    "dewee-workspace": {
-      "url": "https://dewee.example.com/mcp/workspace"
-    }
-  }
-}
-```
-
-Cursor shows a sign-in prompt for the server in its MCP settings.
-
-### VS Code
-
-In `.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "dewee-workspace": {
-      "type": "http",
-      "url": "https://dewee.example.com/mcp/workspace"
-    }
-  }
-}
-```
-
-Start the server from the file or from the MCP server list, and VS Code asks you to sign in.
-
-### Gemini CLI
-
-In `~/.gemini/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "dewee-workspace": {
-      "httpUrl": "https://dewee.example.com/mcp/workspace"
-    }
-  }
-}
-```
-
-Gemini CLI starts sign-in when the server answers `401`; you can also run `/mcp auth dewee-workspace`.
+1. In the Dewee console, select your workspace. Open **Administration → API Keys & Docs → Connect an MCP client → Workspace MCP**. Copy the connection URL. On Cloud it is `https://app.dewee.sh/mcp/workspace`, and the OAuth issuer is `https://app.dewee.sh`.
+2. In ChatGPT, add a custom connector/app with that URL and OAuth. In Claude Desktop or claude.ai, add the URL as a custom connector. Start the connection in the AI app, sign in to Dewee, and check the selected workspace.
+3. Choose the smallest access that covers the task. **Read** (`workspace.read`) allows reads. **Configuration** (`workspace.configure`) allows configuration changes. **Privileged operations** (`workspace.privileged`) allows eligible execution or governance actions. **Platform management** (`workspace.operator`) additionally requires a current platform owner, the platform workspace and enabled operator access. A workspace owner on an ordinary workspace stays within that workspace.
+4. Choose automatic renewal separately, approve, and return to the AI app. For an existing connection that needs more access, authorize the new scopes and refresh its tools. An existing read grant keeps its original scope.
 
 ### ChatGPT
 
-Create a custom connector in ChatGPT's settings (it needs developer mode), give it the endpoint address and choose OAuth as the authentication. ChatGPT connects from the internet, so the origin must be publicly reachable; a gateway on a private network will not work.
+Use OAuth for the custom connector and refresh tools after changing scopes. ChatGPT connects over the internet, so the resource must be publicly reachable.
 
-> [!NOTE]
-> Menu names and sign-in support change between client versions. If a client cannot sign in, check that its version supports OAuth for remote MCP servers with a Client ID Metadata Document.
+Other remote HTTP clients must support a Client ID Metadata Document or a pre-registered client ID and an accepted redirect URI. Dynamic client registration is unavailable here.
+
+### Cursor
+
+A client using a private `cursor://` redirect cannot complete this sign-in. An MCP API key works only with the separate Agent MCP endpoint.
+
+### Claude Code
+
+Use the URL shown in the card, then select the server in `/mcp` to authenticate:
+
+```bash
+claude mcp add --transport http dewee-workspace https://app.dewee.sh/mcp/workspace
+```
+
+### VS Code
+
+VS Code reads `.vscode/mcp.json`. Add an entry under `servers` with `type` set to `http` and `url` set to the copied workspace URL. Start the server and sign in when prompted.
+
+### Gemini CLI
+
+Gemini CLI reads `mcpServers` in `~/.gemini/settings.json`. Set the server's `httpUrl` to the copied URL, then run `/mcp auth dewee-workspace` if you named it `dewee-workspace`.
 
 ## What the client can see
 
-The token lasts 5 minutes and the client refreshes it on its own. It carries the permissions (`customer.*` scopes) your role gives you when the token is issued, and they are read again at every refresh, so a change applies within 5 minutes. A removal from the workspace or a lower role is refused on the next request. `tools/list` shows only the tools that the gateway serves, your connection's consent covers and your permissions allow.
+After sign-in, request `tools/list`. Each tool reports its name, purpose and input schema for this connection. Availability depends on the deployment, current role, OAuth scopes and access to the object. Even owners can only open their own personal conversations, task lists and connected browsers through this endpoint.
 
-| Tool | Returns | Needs |
-|---|---|---|
-| `agents_list` | Active agents you can use: your own, defaults and agents shared with you (key, name, model, provider, type, status) | `customer.agents.manage` |
-| `agents_links_list` | The delegation links of an agent you can access (`agentId`, optional `direction`: `from`, `to` or `all`) | `customer.agents.manage` |
-| `cron_list` | Your own schedules, without their bound credentials (`includeDisabled` to add disabled ones) | `customer.tasks.manage` |
-| `workflows_list` | The workspace's workflows, filtered by `enabled` or `query`, with `limit` and `offset` | `customer.tasks.manage` |
-| `workflows_get` | One workflow by `id` or `slug`, including its draft | `customer.tasks.manage` |
-| `workflows_node_types` | The workflow node types the gateway supports, with their settings | `customer.tasks.manage` |
-| `channels_list` | The names and types of the workspace's channels | `customer.integrations.manage` |
-| `quota_usage` | Today's requests, tokens and cost for the workspace, with the busiest users' counts | `customer.observability.read` |
-| `workspace_setup_readiness_read` | Workspace health: a verified model provider, the Super Agent, running channels, pending approvals, and how to fix each failed check | `customer.observability.read` |
-
-Each tool runs through the same checks as the console, as you. Objects of other workspaces are never returned; another workspace's workflow id is `NOT_FOUND`.
-
-The client never acts as a workspace admin. If you are an owner or admin, `cron_list` still shows only your own schedules and `agents_list` only the agents you own or were shared, not the whole workspace.
-
-Arguments are checked against each tool's schema. An argument the tool does not list, such as `cron_list`'s admin-only `createdVia`, is refused with `invalid_arguments` before anything runs.
-
-`cron_status`, `cron_runs` and `hooks_list` are not available.
+| Task | How to use the tool |
+|---|---|
+| Find a schedule | `cron_list` returns `jobs`, `hasMore` and a `nextCursor` when there is another page. It defaults to 20 jobs and accepts a `limit` of 1–100. While `hasMore` is true, pass the returned cursor as `cursor` with the same filters, including `includeDisabled`. Omit the cursor to restart and see newly added jobs. An empty or invalid cursor is rejected. |
+| Edit a workflow draft | Read the current draft with `workflows_get`. For `workflows_update`, supply its `id`, the edited `draft` and the full `updated_at` as `expected_version`. A stale version returns `VERSION_CONFLICT`. Reload and reconcile before submitting again. The default policy requires approval for this update. Saving the draft and publishing it are separate actions. See [Workflows](/docs/concepts/workflows). |
+| Manage group writers | `channels_writers_read` supports `groups`, `list` and `test`. `channels_writers_write` supports `add` and `remove`. Use the `instance_id` and the returned `group_id`. Both tools request approval under the default policy. See [Channels and contacts](/docs/console/channels-and-contacts). |
+| Manage a connected browser | List or rename your own browsers, inspect active grants, or request revocation. To share a tab with an agent, use the extension. See [Chrome extension](/docs/integrations/chrome-extension). |
 
 ## Change a schedule
 
-`cron_toggle` switches one of your schedules on or off. It needs both the `config_write` switch on the gateway and the `workspace.configure` consent on your connection.
+Read the job ID and its `updatedAtMs`. Call `cron_toggle` with `jobId`, the desired `enabled` value and, to guard against a concurrent edit, `expected_version` as a string. Follow the approval response if the gateway requests confirmation.
 
-| Argument | Meaning |
+For example, to pause a job, use `{"jobId":"<job-id>","enabled":false,"expected_version":"<updatedAtMs>"}` with the values you just read. If there is a version conflict, inspect the latest schedule before deciding whether to pause it.
+
+## Approvals and retries
+
+When a call returns a pending `approval_id`, open its `decision_url` in the signed-in console. Check the operation, object and proposed change. For an ordinary workspace approval, another owner or admin decides. If you are the only owner or admin, you decide your own ordinary request in the console inbox. An API key, chat message or email reply cannot make that decision.
+
+Call `approval_status` with your `approval_id` to check its operation and state. While pending, the reply includes a next step and the inbox link when configured. Pending and approved requests show their expiry. If approved, repeat the original call with identical arguments and the returned `approval_id` to run it once. A denied, expired or consumed approval cannot authorize another execution. If your role changes or a second approver joins while your sole-approver request is pending, request a new decision without the old ID.
+
+The gateway setting `tools.mcp.workspace.direct_execution` (`GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION`) controls when a human decision is needed:
+
+| Mode or policy | What happens |
 |---|---|
-| `jobId` | Required. The schedule id from `cron_list` |
-| `enabled` | Required. `true` to switch the schedule on, `false` to switch it off |
-| `expected_version` | Optional. The schedule's `updatedAtMs` from `cron_list`, as a string. The change is refused if the schedule moved since you read it |
-| `validate_only` | Optional. Preview the change without making it |
-| `idempotency_key` | Optional, 8 to 128 characters. A retry with the same key and arguments returns the first result instead of switching again |
+| `off` (default) | Operations marked for approval open a case. Operations without that requirement run directly. |
+| `shadow` | The same approvals apply. Traces or logs record which calls could have run directly. |
+| `on` and `direct_when_authorized` | With sufficient consent, role and scope, the operation runs immediately. A plan-first operation still requires its matching `plan_hash`. An eligible member or operator can request a one-call escalation for certain admin operations. Another owner or admin decides. Viewers cannot escalate. |
+| `mandatory_control` | The human decision is required in every mode, including for backups and personal browser revocation. No approval supplies missing OAuth consent, scope or workspace access. |
 
-A safe first write reads, previews, then writes:
+Platform writes and sensitive reads require exact hosted confirmation. The personal writes `sessions_patch`, `session_tasks_ensure`, `session_tasks_update`, `session_tasks_items_add`, `session_tasks_items_update`, `native_task_update` and `browser_devices_rename` run directly on the owner's own records. A live platform owner can confirm their own platform request when that policy is enabled.
 
-1. Call `cron_list` and note the schedule's `id` and `updatedAtMs`.
-2. Call `cron_toggle` with `{"jobId": "<id>", "enabled": false, "expected_version": "<updatedAtMs>", "validate_only": true}`. The answer shows `enabled` from and to and the current `version`; nothing changes.
-3. Call it again without `validate_only` and with an `idempotency_key`. The answer includes `previousEnabled`, and the change is written to the workspace audit log as `cron.toggled`.
+Use the same `idempotency_key` when retrying the same action if its schema supports it. For an already completed, approved `sessions_patch`, the identical arguments, key and approval can return the original result even after token refresh. Current access and session ownership are checked again. A changed action or deleted session cannot recover that result. For other operations, check their own retry contract before resubmitting a write.
 
-The version is checked just before the switch, not in the same step, and a schedule's own runs also move `updatedAtMs`. If you get `VERSION_CONFLICT`, read the schedule again and retry with the new version.
-
-| Error | Meaning |
-|---|---|
-| `VERSION_CONFLICT` | The schedule changed since you read it |
-| `IDEMPOTENCY_KEY_REUSED` | The key was used before with other arguments |
-| `IDEMPOTENCY_IN_PROGRESS` | A call with this key is still running |
-| `NOT_FOUND` | No schedule with that id in your own list, including another member's schedule |
-| `UNAVAILABLE` | The gateway cannot store the idempotency key right now |
-
-Errors come back as tool errors that contain only the code; an unexpected failure is `operation_failed`. A tool your connection may not call is answered as an unknown tool.
+In direct mode, a tool may still list `approval_id` so clients can finish an earlier request. Inspect the current schema and the server’s reply. Workspace operation traces record the execution path, including direct execution, planning and approval. For recognized refusals, the MCP and API-key HTTP routes return a safe hint and correlation ID.
 
 ## Disconnect a client
 
-A workspace member with permission to manage API access can disconnect any connected app from the workspace's MCP connection settings in the Dewee app. The client's refresh token stops working at once and its access token is refused on the next request, because the gateway re-reads the grant every time. A client can also revoke its own token at Dewee's OAuth revocation endpoint.
-
-To cut off every client at once, an operator removes the workspace from `tools.mcp.workspace.tenants` or turns the endpoint off.
+In **Connected apps** on the workspace's MCP tab, check **Read only**, **Read and write** or **Platform management** for each connection. With automatic renewal, the app must refresh at least once every 30 days and reconnect after 90 days at most. The end date shown is the renewal ceiling. Without renewal, access lasts about five minutes before sign-in is required again. Select **Disconnect** to revoke the grant. The next request is refused. The CLI can also [list and revoke OAuth grants](/docs/api/webhooks-and-mcp#review-and-revoke-connected-apps).
 
 ## Errors and limits
 
-| Status | Code | Meaning |
-|---|---|---|
-| `401` | `workspace_credential_rejected` | Not a Dewee sign-in token for this endpoint. MCP API keys, the gateway token, console sessions and `/mcp/server` tokens are all refused here |
-| `401` | `workspace_membership_revoked` | You are no longer a member of the workspace |
-| `401` | `workspace_tenant_inactive` | The workspace is inactive or gone |
-| `403` | `workspace_tenant_not_enabled` | The workspace is not on the endpoint's allowlist |
-| `429` | `rate_limited`, `too_many_concurrent_calls`, `tenant_rate_limited`, `tenant_too_many_concurrent_calls` | Over the limits below; the `tenant_` codes mean the whole workspace is over its budget. Wait for `Retry-After` |
-| `503` | `workspace_oauth_verifier_unavailable` | The gateway cannot check tokens right now; retry later |
-
-The endpoint uses the same limit settings as `/mcp/server` (requests per minute, concurrent tool calls, call timeout and body size) but keeps its own budget for each connection, so traffic on one endpoint never spends the other's. The [workspace budget](/docs/api/webhooks-and-mcp#limits-quota-and-revocation) that all connections of a workspace share applies here too, counted separately from `/mcp/server`. Neither endpoint accepts the other's tokens.
-
-The gateway logs every call with the operation, outcome, workspace, user, client id and token id, never the arguments, the results or the token.
+| What you see | What to do |
+|---|---|
+| Unsupported app before consent | Check the client's registration and redirect URI. For a URL-based client, the OAuth issuer must permit its metadata host. An empty metadata host allowlist refuses these clients even when the Workspace MCP switches are on. |
+| No workspace or platform consent required | Open or create an eligible workspace with permission to manage API access. For a platform workspace, restart authorization from the AI app and select platform access as its current owner. |
+| Missing tools or a refused operation | Refresh tools after reauthorization. Read the error code and `hint`, check your current permissions, then give support the `correlation_id` if needed. Customer trace detail may include a bounded `reason_code` for the refusal. |
+| `401` or workspace access denied | Reconnect from your client. Confirm that the selected workspace is active, enabled and still available to your account. Tokens issued for Agent MCP cannot be used here. |
+| `429` or `503` | For a rate limit, wait for `Retry-After`. If the OAuth verifier is temporarily unavailable, retry when the service recovers. |

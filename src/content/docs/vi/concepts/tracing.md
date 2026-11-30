@@ -55,6 +55,8 @@ Trên span `llm_call`, `cost_provenance` nhận giá trị `estimated`, `referen
 
 Để tìm yêu cầu chạy riêng khi chat đang bận, dùng `dewee traces list --tag chat_concurrency:isolated`. Trên span của agent, `chat_concurrency` ghi quyết định và việc tách lượt chạy. Sự kiện `chat_concurrency.writeback` ghi `written`, `skipped` hoặc `failed` cùng lý do, không chứa nội dung tin nhắn.
 
+Để xem chi phí trên một tác vụ thành công và phân biệt kết quả ước tính với đánh giá của người dùng, xem [Đo chi phí và kết quả của lượt chạy agent](/vi/docs/concepts/run-measurement).
+
 Vào phút thứ năm của mỗi giờ (UTC), một worker chạy nền tổng hợp giờ trước đó thành snapshot mức sử dụng theo agent, kênh, provider và model. Mỗi snapshot gồm số yêu cầu, số lỗi, số người dùng khác nhau, token, chi phí, số lần gọi tool và thời lượng trung bình. Snapshot không bị dọn cùng trace, nên lịch sử sử dụng được giữ lâu hơn khung 7 ngày của trace.
 
 > [!CAUTION]

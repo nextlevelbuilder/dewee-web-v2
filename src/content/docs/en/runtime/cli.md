@@ -90,6 +90,8 @@ dewee mcp list --json
 
 Contact `merge` and `unmerge` accept at most 500 IDs per request, including duplicates. Larger selections return a validation error without partially changing contacts; split them into separate requests and check each result.
 
+Use `dewee contacts merge --contact <id> --contact <id>` to group contacts, or `dewee contacts unmerge --contact <id>` to separate one. For Vault, `dewee vault link batch <doc-id>... -o json` returns the Gateway's array of outgoing links for visible documents in the current tenant. Use full document UUIDs. Split lists longer than 500 before sending them. A refused batch returns no partial output. For links in both directions, use `dewee vault links <doc-id>`.
+
 `dewee agent chat` opens an interactive chat with the agent named by `--name` (default `default`). Add `--message` for a single question and answer, and `--session` to continue a session.
 
 For `dewee agent chat`, caller context resolves in order: explicit `--user-id`, `GOCLAW_GATEWAY_USER_ID`, legacy `GOCLAW_USER_ID`, then `system`. Empty environment values are unset; an explicitly empty flag, whitespace-only selected value or ASCII control characters are rejected before connecting. Surrounding spaces are trimmed. HTTP commands do not use the legacy fallback. This context is not proof of identity or authorization: credential binding, role, tenant and membership checks still apply.
@@ -104,7 +106,7 @@ dewee agent chat --name support-bot --message "Summarise today's open tickets"
 |---|---|
 | `dewee providers` | `list`, `add`, `update`, `delete`, `verify`; `access` for grants and the open/restricted mode |
 | `dewee skills` | `list`, `show`, `upload`, `export`, `promote`, `metrics`, `activity`; plus `access`, `grant`, `revoke`, `deps`, `evolve` and `suggestions` |
-| `dewee mcp` | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` for a client that signs in with Dewee instead of a key); `access`, `grant`, `revoke`; `oauth` for servers that sign in with OAuth; `authorizations` (`list`, `revoke`) for apps connected to the public MCP endpoint by signing in, see [Webhooks and MCP](/docs/api/webhooks-and-mcp#review-and-revoke-connected-apps) |
+| `dewee mcp` | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` for a client that signs in with Dewee instead of a key); `access`, `grant`, `revoke`; `oauth` for servers that sign in with OAuth; `authorizations` (`list`, `revoke`) for OAuth grants to Agent MCP and Workspace MCP, see [Webhooks and MCP](/docs/api/webhooks-and-mcp#review-and-revoke-connected-apps) |
 | `dewee packages` | `list`, `get`, `runtimes`, `install`, `remove`, `verify`, `logs`; `approvals` to approve or deny install requests; `access` for grants and the open/restricted mode |
 | `dewee hooks` | `access` only: which agents a hook runs for and who may change it |
 | `dewee channels` | `list`, `add`, `delete` |

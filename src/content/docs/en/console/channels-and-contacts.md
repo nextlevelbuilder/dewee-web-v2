@@ -4,7 +4,7 @@ description: Connect messaging platforms to your agents, decide who may talk to 
 section: console
 order: 9
 screens: [channels, connectivity, contacts, pending-messages]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Channels put your agents where your customers and colleagues already talk: Telegram, Zalo, Slack and other messaging apps. This page covers four areas in the **Connect** group of the menu: **Channels**, where you connect platforms, **Pairing inbox**, where you approve new senders, **Contacts**, where you see who has written in, and **Pending messages**, where queued messages wait.
@@ -60,6 +60,8 @@ Select **Save changes** to save a channel. Turning **Enabled** off keeps its set
 For Telegram group writer access, reply to the person's message in the group with `/addwriter`. An existing writer in that group can add another; the first grant can be bootstrapped only when the group has no writer rules. An authorized manager can also grant access from **Managers**. Adding a writer checks current permissions, including after a group upgrade; anonymous or channel-authored messages cannot grant access, and an existing explicit denial remains in force. If a grant is refused, ask an authorized manager to review it. A storage error does not confirm a successful grant: check the result before trying again.
 
 Operators can also list and test group writers or add and remove them through [the channel writers CLI](/docs/runtime/cli#channel-group-writers). The same operations are available through the [channel writer API](/docs/api/overview#channel-group-writers-and-batch-selections).
+
+Through [Workspace MCP](/docs/api/workspace-mcp), use `channels_writers_read` for `groups`, `list` or `test`, and `channels_writers_write` for `add` or `remove`. Both require approval under the default execution policy. Use the returned group scope when selecting a group.
 
 With `dewee channels writers`, use `groups <instance-id>` for groups and writer counts, `list <instance-id> --group <scope>` for writers, or `test <instance-id> --group <scope> --user <id>` to check a person. Add with `add <instance-id> --group <scope> --user <id>` (optionally `--display-name`, `--username` or `--dry-run`); remove with the same group and user flags plus `--yes` or `--dry-run`. Removal never prompts. The scope is `group:<channel>:<chatId>`, or `guild:<guildId>:*` for Discord. Every command supports `-o json`; an empty writer list is `[]`, and a test returns `allowed` and `reason`.
 

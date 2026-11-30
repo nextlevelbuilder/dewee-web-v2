@@ -34,6 +34,10 @@ The system prompt only tells the agent to use the memory tools it can actually c
 
 Agents also get relevant memory without asking. Before each turn, dewee checks the user's message against past session summaries and adds up to 5 abstracts that score at least 0.3 to the system prompt, within about 200 tokens. Tune it with `auto_inject_enabled`, `auto_inject_threshold` and `auto_inject_max_tokens`. When retrieval admission is active, knowledge vault documents and graph entities compete for the same slots, even on a turn where no past session matches.
 
+On Lite (SQLite), `auto_inject_threshold` filters summaries by the share of question terms that match. The default 0.3 means roughly a third of the terms. Fillers and stop words are ignored, case is folded and Chinese, Japanese, Korean and Thai text uses overlapping two-character pieces. Recent turns help rank follow-ups. A threshold near 1 leaves few matches. Sharing memory (`share_memory`) and sharing the graph (`share_kg`) are independent. An agent that shares only memory still retrieves graph entities in the user's own scope.
+
+To measure whether more recall would help after a tool returns, set the agent's `memory_config.associative_recall` to `{"mode":"shadow","max_probes_per_run":2,"timeout_ms":1500}`. Shadow probes reuse the turn's tenant, agent and user scope. They record content-free `memory.associative_recall.<outcome>` traces for hits, empty results, skips, errors, timeouts and cancellations. They leave the prompt, reply and stored memories unchanged. The default mode is `off`. Shadow accepts 1–4 probes and a 200–5,000 ms timeout. In stable v3.65.0, active recall requires both agent mode `active` and installation-wide operator opt-in. The operator can set the feature flag or use `DEWEE_ASSOCIATIVE_RECALL_ENABLE=1` as its default. The feature flag overrides that default. The kill switch `DEWEE_ASSOCIATIVE_RECALL_KILL` takes precedence over both.
+
 ## Consolidation
 
 When a run completes, background workers turn it into long-term memory. Consolidation is on by default (`consolidation_enabled`).
@@ -42,6 +46,10 @@ When a run completes, background workers turn it into long-term memory. Consolid
 2. **Semantic.** Extracts entities and relations from the summary into the knowledge graph.
 3. **Dedup.** Merges entities that embeddings show to be the same thing.
 4. **Dreaming.** Waits 10 minutes after new summaries arrive, then synthesises a batch of summaries (10 by default) into longer-term knowledge. Each batch becomes its own memory document under `_system/dreaming/`, which records the exact session summaries it came from, so two batches on the same day never overwrite each other. The summaries are marked as consolidated only after the document is saved and searchable; if either step fails, the batch is retried later.
+
+Set `DEWEE_EPISODIC_SCREEN=1` to screen **new** episode summaries during consolidation. Eligible summaries use one background model call. Flagged episodes stay out of recall, existing episodes are untouched and a failed model call lets normal consolidation continue. Screening is off by default.
+
+With learned facts active, ask “What have you learned?” in a direct conversation. The agent's `memory_fact` tool can `list` facts you may see. Groups receive only eligible shared facts. If private facts were omitted or the list was truncated, the tool marks the result partial. Listing is unavailable in customer conversations.
 
 ## Group chats and passive channel memory
 
@@ -88,7 +96,21 @@ The vault keeps saved files outside tenant workspaces. The Docker sandbox isolat
 
 When upgrading from an earlier store layout, stop all replicas running the old version and mount every tenant volume before starting the new gateway. It migrates the old stores at startup.
 
-**Limits.** Only registered documents sync from disk, one way from file to vault, after a 500 ms debounce. Full-text search covers title and path; content is found through embeddings. The last write wins, and there is no version history yet.
+### Search inside a document
+
+In v3.65.0, keyword search indexes text, Markdown, PDF text layers, DOCX, XLSX and PPTX without an LLM. Results can include a `snippet` around the matching passage, with the page or slide when known. `vault_search` can cite that passage. `vault_read` can return the extracted text of indexed PDF and Office files. PostgreSQL can also search passages by meaning with an embedding provider. Lite matches terms and gives exact phrases priority.
+
+Extraction limits are 50 MiB on disk, 500 pages, 5,000 rows per spreadsheet sheet, 60 seconds and 2 MB of extracted text. Private documents are indexed for the owner's permitted viewer and receive no generated summary or document links. Optional OCR sends scanned PDFs and images to the workspace's document-reading provider and consumes usage. It is off by default. Set `GOCLAW_VAULT_OCR=true` (or `vault.ocr`) and restart to enable it.
+
+Upload a document with `dewee vault upload --file ./guide.pdf`, then run **Vault → Rescan** or `dewee vault rescan` to index existing documents. Use `dewee vault search --query "renewal terms"` to find a passage and `dewee vault get <doc-id>` to inspect **Index**. `GET /v1/vault/documents/{docID}` exposes `index_status` (`not_attempted`, `extracting`, `indexed`, `extract_failed`, `index_failed` or `stale`) and `index_error`. For example, `no_text_layer` means ordinary PDF extraction found no text. Once a changed file is detected, its old passages stop matching while the new version is indexed.
+
+A document outside the viewer's access appears missing. `vault_read` reports “document not found”, and a document read over HTTP returns 404.
+
+### Open a citation
+
+With `vault.evidence_handles` or `GOCLAW_VAULT_EVIDENCE_HANDLES=true` enabled at restart, a matching passage can include an `ev1_` handle. In chat, `vault_read` can use that handle or read one page by document ID. An authorized runtime operator can use **Vault → Open a citation**, `dewee vault evidence <handle> --context 1` (optionally `--agent <id>`), or `GET /v1/vault/evidence/{handle}`. One neighbouring passage on each side is the default, up to three on each side.
+
+Each open rechecks access. A current accessible passage is `resolved` (200), a malformed handle is `invalid` (400), an unreadable or missing document is `not_found` (404), and changed evidence is `stale` (409). Search again for a current citation. The HTTP endpoint requires runtime operator access. Private citations are opened in the owner's eligible conversation.
 
 ## The knowledge graph
 
@@ -116,6 +138,8 @@ Batch writes (vault bulk upload, graph ingest, memory batch upsert) fail as a wh
 Vector search also needs an embedding provider. Without one, search falls back to full-text.
 
 ## Related
+
+- [Look up product knowledge for your build](/docs/resources/product-knowledge).
 
 - [Memory and knowledge in the console](/docs/console/memory-and-knowledge): browsing memory, the Knowledge Base and the graph.
 - [The agent loop](/docs/concepts/agent-loop): compaction and how the prompt is built.
