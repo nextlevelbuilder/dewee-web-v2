@@ -3,7 +3,7 @@ title: Provider, fallback và suy luận
 description: Cách dewee làm việc với 32 loại LLM provider, xử lý lệnh gọi lỗi, giới hạn chi phí, prompt caching, định tuyến thích ứng và mức suy luận của agent.
 section: concepts
 order: 3
-updated: 2026-11-18
+updated: 2026-11-30
 ---
 
 Vòng lặp agent không bao giờ gọi thẳng tới nhà cung cấp model. Nó gọi một giao diện provider duy nhất, và một adapter chuyển từng request sang định dạng riêng của nhà cung cấp. Trang này giải thích các loại provider, điều gì xảy ra khi lệnh gọi thất bại, giới hạn chi phí và các thiết lập suy luận.
@@ -155,6 +155,7 @@ Mỗi adapter quy đổi mức suy luận theo cách riêng:
 |---|---|
 | Anthropic | Ngân sách thinking 4.096, 10.000 và 32.000 token cho low, medium và high. `max_tokens` được nâng lên ít nhất bằng ngân sách cộng 4.096, và temperature không được gửi đi. Các model Claude mới hơn dùng adaptive thinking với mức effort thay cho ngân sách. |
 | OpenAI và Codex | `reasoning_effort`, được điều chỉnh theo khả năng của model. |
+| Cloudflare Workers AI | Mức được phép phụ thuộc đúng ID model. GLM 5.3 hỗ trợ `low/high/max`, DeepSeek V4.1 Flash 1017 có `none/low/high/max`, Qwen 3.8 27B có `low/medium/xhigh`, GPT-OSS 20B/120B có `low/medium/high`. Với `off`, GLM 5.3 và GPT-OSS chạy ở mức thấp và ẩn phần suy luận. `auto` giữ mặc định của model. Xem [thiết lập Workers AI và thay model đã ngừng](/vi/docs/integrations/llm-providers#cloudflare-workers-ai). |
 | DashScope | Ngân sách 4.096, 16.384 và 32.768 token. Khi có tool, câu trả lời không được stream. |
 
 Mức effort thực tế và nguồn gốc của nó được ghi vào metadata của trace (`metadata.reasoning`).

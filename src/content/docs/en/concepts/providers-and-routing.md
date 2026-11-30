@@ -3,7 +3,7 @@ title: Providers, fallback and reasoning
 description: How dewee talks to 32 LLM provider types, handles failed calls, caps usage, caches prompts, routes adaptively and sets reasoning effort per agent.
 section: concepts
 order: 3
-updated: 2026-11-18
+updated: 2026-11-30
 ---
 
 The agent loop never talks to a model vendor directly. It calls one provider interface, and an adapter translates each request into the vendor's wire format. This page covers the provider types, what happens when a call fails, spending caps and reasoning settings.
@@ -155,6 +155,7 @@ Each adapter maps the level in its own way:
 |---|---|
 | Anthropic | Thinking budgets of 4,096, 10,000 and 32,000 tokens for low, medium and high. `max_tokens` is raised to at least the budget plus 4,096, and temperature is not sent. Newer Claude models use adaptive thinking with an effort level instead of a budget. |
 | OpenAI and Codex | `reasoning_effort`, adjusted to what the model supports. |
+| Cloudflare Workers AI | The exact model ID sets the available efforts. GLM 5.3 supports `low/high/max`, DeepSeek V4.1 Flash 1017 supports `none/low/high/max`, Qwen 3.8 27B supports `low/medium/xhigh`, and GPT-OSS 20B/120B support `low/medium/high`. With `off`, GLM 5.3 and GPT-OSS use low effort and hide reasoning. `auto` keeps the model default. See [Workers AI setup and retirements](/docs/integrations/llm-providers#cloudflare-workers-ai). |
 | DashScope | Budgets of 4,096, 16,384 and 32,768 tokens. When tools are present, the reply is not streamed. |
 
 The effort used and where it came from are recorded in the trace metadata (`metadata.reasoning`).

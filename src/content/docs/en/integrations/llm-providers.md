@@ -73,9 +73,32 @@ Replace `<account-id>` with your account ID. Omit `--model` to use the built-in 
 
 The model picker and `GET /v1/providers/{id}/models` list the account's text-generation models. Workers AI Read or Write permits discovery. Inference requires the Workers AI token permissions for invoking models. The picker keeps exact model IDs and filters experimental, deprecated, scheduled-for-retirement and LoRA adapter entries. It caches successful discovery for an hour. During an outage it can use the last good list for up to 24 hours and retries failed discovery at most once every two minutes. With missing or rejected credentials it shows the 15-model starter catalog shipped in v3.65.0. A listed model can still lack tool use, vision or reasoning.
 
-**Model retirement.** On the Providers and Agents pages, check warnings for saved defaults, agent overrides and fallback candidates, including inherited providers. Use `dewee providers retirements --json`, `GET /v1/providers/model-retirements` or the workspace MCP tool `providers_model_retirements` to inspect affected configurations and dates. Choose a replacement in the provider or agent settings. Saved selections stay in place until changed. After the retirement date a run names the retired model or moves to its next configured fallback.
-
 **Thinking level.** On supported models the agent picker offers the levels declared for that exact model ID. For example, GLM 5.3 supports `low`, `high` and `max`; DeepSeek V4.1 Flash 1017 supports `none`, `low`, `high` and `max`; Qwen 3.8 27B supports `low`, `medium` and `xhigh`. An unsupported level is downgraded. The default agent setting, `off`, disables reasoning where supported. GLM 5.3 still runs at low effort and its reasoning is hidden. Select `auto` to keep the model's default effort.
+
+Older saved settings can also reference retired IDs. DeepSeek V4 Flash 0731 and V4 Pro 0813 accepted `none/low/high/max`, Kimi K2.6 accepted `none/high`, GLM 5.2 accepted `none/high/max` and GLM 5.3 Flash accepted `low/high/max`. Replace these IDs before running the agent.
+
+### Choose a model before connecting an account
+
+Run `dewee providers models list --type cloudflare_workers_ai --json` to see the catalog for a new provider. This reads the caller's catalog override or the built-in list, without a Cloudflare token or an upstream request. Once connected, use the saved provider's model picker for live discovery. For inference, use Cloudflare's Workers AI token template or grant both Workers AI Read and Edit on the intended account. Use `--dry-run` with the create command above to preview the account ID and settings.
+
+The authenticated API is `GET /v1/providers/types/{type}/models`. It returns `models`, `model_catalog` and `retiring_models`. An unknown type gets HTTP 400. Workspace credentials need `customer.provider.manage`; the read-only Workspace MCP equivalent is `providers_type_models`. Built-in lists omit scheduled retirements. An operator's saved override is returned as saved.
+
+### Replace a retired model
+
+On the Providers and Agents pages, check warnings for saved defaults, agent overrides and fallback candidates, including inherited providers. Use `dewee providers retirements --json`, `GET /v1/providers/model-retirements` or the workspace MCP tool `providers_model_retirements` to inspect affected configurations and dates. Choose a replacement in the provider or agent settings. Saved selections stay in place until changed. After the retirement date a run names the retired model or moves to its next configured fallback.
+
+The v3.65.0 retirement schedule lists the following IDs for 20 November 2026. Combine the prefix and name to match a saved ID exactly.
+
+| ID prefix | Retired model names |
+|---|---|
+| `@cf/deepseek-ai/` | `deepseek-r1-distill-qwen-32b`, `deepseek-v4-flash-0731`, `deepseek-v4-pro-0813` |
+| `@cf/meta/` | `llama-3.1-8b-instruct-fp8`, `llama-3.2-1b-instruct`, `llama-3.2-3b-instruct` |
+| `@cf/moonshotai/` | `kimi-k2.6`, `kimi-k2.7-code` |
+| `@cf/nvidia/` | `nemotron-3-120b-a12b` |
+| `@cf/qwen/` | `qwen3-30b-a3b-fp8`, `qwq-32b` |
+| `@cf/zai-org/` | `glm-5.2`, `glm-5.3-flash` |
+
+Update the provider's **Default model** or the agent's explicit choice or fallback. The retirement report includes shared master-workspace providers used by this workspace. `PATCH /v1/providers/{id}/settings` accepts `model` for Workers AI and preserves other settings. To clear a saved override in the CLI, run `dewee providers update <provider> --model ""`. After retirement, the run error identifies the model and date. A chat channel tells the user the agent's model has been retired.
 
 ## From the command line
 
