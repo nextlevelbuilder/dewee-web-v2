@@ -91,3 +91,59 @@ Use `--json` for JSON output.
 ## dewee skills show
 
 `dewee skills show [name] [flags]`
+
+## dewee rooms list
+
+`dewee rooms list [flags]`
+
+Flags: `--json` · `--limit <int>` · `--offset <int>` · `-o, --output <string>` · `--status <string>`
+
+Manifest output formats: `table`, `json`.
+
+## dewee devbox list
+
+`dewee devbox list [flags]`
+
+Flags: `--json`
+
+Use `--json` for JSON output.
+
+## dewee mcp list
+
+`dewee mcp list [flags]`
+
+Flags: `--json`
+
+Use `--json` for JSON output.
+
+## dewee product info
+
+`dewee product info [flags]`
+
+Flags: `-o, --output <string>`
+
+Manifest output formats: `table`, `json`.
+
+## dewee providers models list
+
+`dewee providers models list --type <provider-type> [flags]`
+
+Flags: `--json` · `-o, --output <string>` · `--type <string>`
+
+Manifest output formats: `table`, `json`.
+
+## dewee providers retirements
+
+`dewee providers retirements [flags]`
+
+Flags: `--json` · `-o, --output <string>`
+
+Manifest output formats: `table`, `json`.
+
+## dewee router status
+
+`dewee router status [flags]`
+
+Flags: `--direct` · `--json` · `-o, --output <string>` · `--project-id <string>`
+
+Manifest output formats: `table`, `json`.

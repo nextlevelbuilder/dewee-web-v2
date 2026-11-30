@@ -22,7 +22,7 @@ In the workspace console, open **Connect → Event triggers**. Use **Sources** t
 dewee triggers rules create --source <source-id> --name "Summarize for triage" --event-type resource.label.added --subject-type issue --match "data.label == 'needs-summary'" --agent <agent-key> --task "Summarize the issue for the triage team" --on-complete source.comment
 ```
 
-A matching label alone cannot authorize a run. Dewee verifies the webhook signature, the source's repository list and the sender's permissions. Treat issue titles, descriptions and MCP event data as untrusted input. When rotating a GitHub source's signing secret, update the GitHub webhook with the newly issued value.
+<strong id="security">A matching label alone cannot authorize a run.</strong> Dewee verifies the webhook signature, the source's repository list and the sender's permissions. Treat issue titles, descriptions and MCP event data as untrusted input. When rotating a GitHub source's signing secret, update the GitHub webhook with the newly issued value.
 
 ## Policy defaults
 
