@@ -119,7 +119,7 @@ export function resolveLegacyDocsPath(pathname: string): LegacyResolution {
   if (asset && LEGACY_DOC_ASSETS.includes(asset)) return { kind: "redirect", location: asset.to, route: asset };
 
   // Pages resolves its explicit directory indexes before serving the old page.
-  let path = pathname.replace(/\/index(?:\.html)?$/, "/");
+  let path = pathname.replace(/\/index(?:\.html|\/)?$/, "/");
   let twin = false;
   if (path.endsWith(".md")) {
     twin = true;
