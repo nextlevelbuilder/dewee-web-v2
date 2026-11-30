@@ -65,6 +65,14 @@ describe("resolveLegacyDocsPath", () => {
     expect(resolveLegacyDocsPath("/index.md")).toMatchObject({ location: "/docs.md" });
   });
 
+  it.each(["/index", "/index.html"])("preserves the published Pages directory alias %s", (suffix) => {
+    for (const route of LEGACY_DOC_PAGES) {
+      const path = route.from.replace(/\/$/, "") + suffix;
+      expect(resolveLegacyDocsPath(path)).toMatchObject({ kind: "redirect", location: route.to });
+    }
+    expect(resolveLegacyDocsPath("/no-such-topic" + suffix)).toEqual({ kind: "not-found" });
+  });
+
   it("keeps machine-readable formats", () => {
     expect(resolveLegacyDocsPath("/llms.txt")).toMatchObject({ location: "/llms.txt" });
     expect(resolveLegacyDocsPath("/llms-full.txt")).toMatchObject({ location: "/llms-full.txt" });
