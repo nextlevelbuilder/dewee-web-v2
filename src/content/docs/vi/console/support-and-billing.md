@@ -79,6 +79,25 @@ Khi môi trường hỗ trợ nhận quà bằng email đã xác minh, hãy đă
 
 Bạn cũng có thể mở liên kết nhận quà, nhập mã trên trang nhận quà hoặc dùng thẻ Thanh toán của workspace. Mở liên kết chưa kích hoạt quà: hãy chọn **Áp dụng** để xác nhận. Trong lúc đăng nhập hoặc tạo workspace, mã được giữ trong 30 phút, kể cả khi magic link mở ở tab khác hoặc phiên đăng nhập hết hạn trong lúc thiết lập. Hãy đăng nhập lại để tiếp tục. Đăng xuất xóa mã được giữ; trang nhận quà thông thường không dùng lại mã của tài khoản trước. Khi hết thời gian lưu, hãy mở lại liên kết hoặc dán lại mã. Người dùng Self-install nhận quà trên trang được lưu trữ rồi làm theo các bước kích hoạt thông thường.
 
+### Khi quyền sử dụng được tặng có hiệu lực
+
+Quyền được tặng cho workspace được lưu trữ có hiệu lực với gói Annual đến ngày kết thúc hiển thị. Với bản tự cài đặt, người nhận được giấy phép có cùng ngày kết thúc cho việc kích hoạt và sử dụng ngoại tuyến. Quà tặng không tạo đăng ký trả phí hoặc đơn hàng. Hạ tầng Dedicated và On-Premises cần được cấp phát riêng.
+
+Hệ thống ưu tiên lệnh tạm khóa vì lý do bảo mật, sau đó tới gói trả phí đang hoạt động hoặc đang dùng thử, quyền được tặng còn hiệu lực, rồi mới tới trạng thái đăng ký hiện có hoặc gói Free. Riêng việc hết hạn quà tặng không lên lịch xóa dữ liệu workspace. Quyền được tính lại mỗi lần đọc thông tin gói và được đối soát trong vòng 15 phút đối với workspace đang nhàn rỗi. Thu hồi quà tặng chấm dứt ngay quyền trên workspace được lưu trữ. Runtime tự cài đặt ghi nhận thu hồi ở lần heartbeat tiếp theo hoặc khi hết thời gian cho phép ngoại tuyến, chậm nhất vào ngày quà hết hạn. Xem [các lệnh cấp quyền của người vận hành](/vi/docs/runtime/cli).
+
+### Dùng mã giảm giá
+
+Khi mua bản tự cài đặt, mở trang nhập mã `/buy/license/code` trên ứng dụng được lưu trữ. Với workspace dùng gói Annual, tài khoản có quyền quản lý thanh toán có thể gửi mã trong yêu cầu thanh toán bên dưới. Kiểm tra giá tạm tính rồi xem lại giá cuối cùng và thuế tại Polar. Mã thay thế ưu đãi tự động và áp dụng cho lần mua đầu tiên. Khi gia hạn, giá thông thường có hiệu lực. Mã gồm 3–64 chữ cái hoặc chữ số sau khi bỏ khoảng trắng và dấu gạch ngang, không phân biệt hoa thường.
+
+Trên ứng dụng khách hàng được lưu trữ, các yêu cầu cùng nguồn sau kiểm tra quyền dùng mã trước khi thanh toán:
+
+| Sản phẩm | Yêu cầu xem trước |
+|---|---|
+| Tự cài đặt | `POST /api/billing/self-install/promo-code` với `{"code":"<code>"}`. |
+| Annual được lưu trữ | `POST /api/workspaces/{workspaceId}/billing/promo-code` với `{"promoCode":"<code>"}`. Truyền cùng `promoCode` khi thanh toán cho workspace. |
+
+Mã bị từ chối trả HTTP 422 và lý do như mã không hợp lệ, hết hạn, đã dùng hết, sản phẩm hoặc khách hàng không đủ điều kiện, hay mã đã được đổi. Nếu đang có phiên thanh toán với giá theo mã khác, hãy hoàn tất hoặc chờ hết hạn rồi thử lại (HTTP 409). Xem trước và thanh toán dùng chung giới hạn 10 lần thử mỗi giờ, theo IP với bản tự cài đặt và theo workspace với gói Annual. Khi đạt giới hạn, chờ trước khi thử mã khác (HTTP 429).
+
 ### Đăng ký gói
 
 1. Chọn **Đăng ký** trên **Gói hàng năm**.
