@@ -58,7 +58,7 @@ dewee router usage --direct --project-id <project-id> --period 7d
 
 `dewee router topup` prints the account's payment page when the operator has set `DEWEE_ROUTER_TOPUP_URL` to its HTTPS URL. In direct mode, set that variable in the CLI environment and run `dewee router topup --direct`. Opening the page does not charge the account.
 
-For hosted checkout through the gateway, `dewee router topup --amount 25` requests a $25 top-up (supported range $5–$1,000). A second owner or admin approves the request. Repeat it with `--approval-id <id>` to get the checkout link. The balance changes after payment confirmation.
+For hosted checkout through the gateway, `dewee router topup --amount 25` requests a $25 top-up (supported range $5–$1,000). The requester and the second person who approves the request must each be a workspace owner or admin with `billing.manage`. Repeat it with `--approval-id <id>` to get the checkout link. The balance changes after payment confirmation.
 
 ## From MCP
 

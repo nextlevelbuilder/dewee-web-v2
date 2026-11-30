@@ -19,7 +19,7 @@ dewee usage runs --group-by model
 dewee usage runs --agent-id <agent-uuid> --outcome failure --include-runs -o json
 ```
 
-Dùng `--from` và `--to` (định dạng RFC 3339) để chọn khoảng thời gian kết thúc lượt chạy, mặc định là 14 ngày. Có thể lọc theo UUID của agent, nhà cung cấp, model, ID tuyến, kênh hoặc kết quả. Dùng `--group-by agent|provider|model|route` để xem số liệu theo từng nhóm.
+Dùng `--from` và `--to` (định dạng RFC 3339) để chọn khoảng thời gian kết thúc lượt chạy, mặc định là 14 ngày. Có thể lọc theo UUID của agent, nhà cung cấp, model, ID tuyến, kênh hoặc kết quả. Dùng `--group-by agent|provider|model|route` để xem số liệu theo từng nhóm. Phiên bản này còn chấp nhận `cohort` để nhóm theo thử nghiệm, qua `--group-by` hoặc trường `group_by` của API và MCP.
 
 API đã xác thực nhận cùng bộ lọc tại `GET /v1/usage/runs`. Dùng dấu gạch dưới cho `agent_id`, `route_id`, `group_by` và `include_runs`. Ví dụ, `GET /v1/usage/runs?group_by=model&include_runs=true` trả về số tổng hợp, các nhóm và tối đa 200 lượt chạy gần nhất. Mặc định, báo cáo tổng hợp 1.000 kết quả mới nhất khớp bộ lọc. Nếu `truncated` là true, hãy thu hẹp khoảng thời gian hoặc tăng `--limit` (tối đa 10.000).
 

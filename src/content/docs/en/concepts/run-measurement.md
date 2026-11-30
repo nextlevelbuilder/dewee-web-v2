@@ -19,7 +19,7 @@ dewee usage runs --group-by model
 dewee usage runs --agent-id <agent-uuid> --outcome failure --include-runs -o json
 ```
 
-Use `--from` and `--to` to select an RFC 3339 time window by run end time (default 14 days). Filter by agent UUID, provider, model, route ID, channel or outcome. Use `--group-by agent|provider|model|route` to see the same measures for each group.
+Use `--from` and `--to` to select an RFC 3339 time window by run end time (default 14 days). Filter by agent UUID, provider, model, route ID, channel or outcome. Use `--group-by agent|provider|model|route` to see the same measures for each group. The release also accepts `cohort` for experiment groups through `--group-by` or the API and MCP field `group_by`.
 
 The authenticated API accepts the same filters at `GET /v1/usage/runs`. Use snake case for `agent_id`, `route_id`, `group_by` and `include_runs`. For example, `GET /v1/usage/runs?group_by=model&include_runs=true` returns a summary, groups and up to 200 recent run records. The summary covers the latest 1,000 matches by default. If `truncated` is true, narrow the window or raise `--limit` (maximum 10,000).
 

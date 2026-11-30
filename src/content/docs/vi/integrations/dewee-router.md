@@ -58,7 +58,7 @@ dewee router usage --direct --project-id <project-id> --period 7d
 
 `dewee router topup` in đường dẫn đến trang thanh toán khi người vận hành đặt `DEWEE_ROUTER_TOPUP_URL` thành URL HTTPS của trang đó. Ở chế độ trực tiếp, đặt biến này trong môi trường CLI và chạy `dewee router topup --direct`. Việc mở trang chưa phát sinh giao dịch.
 
-Khi dùng dịch vụ thanh toán do Dewee vận hành qua gateway, `dewee router topup --amount 25` yêu cầu nạp 25 USD (được phép từ 5 đến 1.000 USD). Một chủ sở hữu hoặc quản trị viên khác duyệt yêu cầu. Chạy lại lệnh kèm `--approval-id <id>` để lấy đường dẫn thanh toán. Số dư được cập nhật sau khi thanh toán được xác nhận.
+Khi dùng dịch vụ thanh toán do Dewee vận hành qua gateway, `dewee router topup --amount 25` yêu cầu nạp 25 USD (được phép từ 5 đến 1.000 USD). Cả người yêu cầu và người duyệt phải là chủ sở hữu hoặc quản trị viên workspace có quyền `billing.manage`. Hai người phải khác nhau. Chạy lại lệnh kèm `--approval-id <id>` để lấy đường dẫn thanh toán. Số dư được cập nhật sau khi thanh toán được xác nhận.
 
 ## Dùng MCP
 
