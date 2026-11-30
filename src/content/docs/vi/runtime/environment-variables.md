@@ -3,7 +3,7 @@ title: Biến môi trường
 description: Toàn bộ biến môi trường mà trình cài đặt, gateway và bảng điều khiển dewee đọc, kèm giá trị mặc định, tác dụng, điều kiện đi kèm và biến nào cần giữ bí mật.
 section: runtime
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Trang này liệt kê các biến môi trường dewee đọc, chia theo thành phần đọc chúng. Nếu bạn cần các bước cài đặt, hãy bắt đầu từ [Cài đặt và chạy gateway](/docs/runtime/install-and-run) hoặc [Tự cài đặt](/docs/get-started/self-install).
@@ -271,14 +271,14 @@ Endpoint quản lý workspace tại `/mcp/workspace`. Các công tắc này ch�
 | `GOCLAW_MCP_WORKSPACE_ENABLED` | Bật endpoint. | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` | Origin công khai của endpoint. Không bao giờ lấy từ yêu cầu. | |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ALIAS_ORIGINS` | Các origin khác cũng trỏ tới endpoint, cách nhau bằng dấu phẩy. | |
-| `GOCLAW_MCP_WORKSPACE_TENANTS` | ID các workspace được dùng, cách nhau bằng dấu phẩy. Chưa đặt nghĩa là mọi workspace đủ điều kiện; danh sách rỗng nghĩa là không workspace nào. Workspace master không bao giờ được phép. | |
+| `GOCLAW_MCP_WORKSPACE_TENANTS` | Các ID workspace, cách nhau bằng dấu phẩy. Bỏ trống cấu hình này để áp dụng cho mọi workspace đủ điều kiện. Khai báo danh sách rỗng để chặn tất cả. Workspace nền tảng dùng các công tắc riêng. | |
 | `GOCLAW_MCP_WORKSPACE_READ` | Quyền chỉ đọc. | |
 | `GOCLAW_MCP_WORKSPACE_CONFIG_WRITE` | Thay đổi cấu hình ít rủi ro. | `_TENANTS` hoặc `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_PRIVILEGED_WRITE` | Chạy, xuất bản và thay đổi quyền truy cập. | `_TENANTS` hoặc `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_DEFAULT_WRITE` | Quyền ghi cho các workspace đủ điều kiện khi chưa đặt `_TENANTS`. | |
 | `GOCLAW_MCP_WORKSPACE_OAUTH` | Đăng nhập OAuth cho endpoint. | `GOCLAW_MCP_PUBLIC_OAUTH_ISSUER`, `_JWKS_URI`, PostgreSQL |
-| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off`, `shadow` hoặc `on`. | |
-| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Thao tác chỉ dành cho người vận hành trên workspace master, cần một người vận hành khác duyệt. | |
+| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off` (mặc định) giữ bước duyệt, `shadow` ghi nhận các lệnh có thể chạy trực tiếp, `on` cho người đủ quyền chạy trực tiếp các thao tác đủ điều kiện. Thao tác bắt buộc duyệt vẫn cần xác nhận ở mọi chế độ. | |
+| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Bật nhóm thao tác dành cho người vận hành nền tảng. Chủ sở hữu nền tảng còn phải chọn quyền vận hành khi cấp quyền OAuth. | |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_WRITE` | Thay đổi phạm vi toàn hệ thống qua workspace master. | `_PLATFORM_OPERATOR` |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_OWNER_CONFIRMATION` | Cho chủ nền tảng tự xác nhận yêu cầu vận hành hoặc yêu cầu trên workspace master của chính mình, không phải chờ người thứ hai. | |
 

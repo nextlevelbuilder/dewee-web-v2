@@ -4,7 +4,7 @@ description: "Create and manage the agents in a workspace: their model, instruct
 section: console
 order: 3
 screens: [agents]
-updated: 2026-10-14
+updated: 2026-11-30
 ---
 
 An agent is a configured assistant that runs on the workspace runtime. It has its own model, instructions and context files, and a set of skills and tools it is allowed to use. People reach it through Chat, connected channels, schedules, workflows or the API. The **Agents** page is where you create agents and keep them in shape.
@@ -14,6 +14,8 @@ An agent is a configured assistant that runs on the workspace runtime. It has it
 Opening **Agents** requires `agents.manage`. Without it, the page tells you your role doesn't include agent management. Creating, editing, pausing or deleting an agent also requires the workspace owner or Admin role; anyone else with `agents.manage` sees the page read-only. Built-in agents marked **System** are read-only for everyone.
 
 Changing who may use an agent is open to workspace admins and to people holding **Manage** on it. Anyone else sees the list of people with a view-only notice. See [Members, roles and API keys](/docs/console/members-roles-and-api-keys).
+
+When automating a configuration change, read the agent’s `updated_at` and pass it with `dewee agent update <agent> --name <name> --expected-version <updated_at>`. HTTP accepts `expected_version` and WebSocket `agents.update` accepts `expectedVersion`. The CLI uses `PUT /v1/agents/{id}/conditional` and refuses an unsupported gateway without issuing an unguarded write. A stale version returns `VERSION_CONFLICT` (HTTP 409, CLI exit 6). Reload the agent, reconcile the edit and submit the new version. Omitting the precondition keeps the existing update behavior. Name and avatar changes commit with the configuration.
 
 ## What an agent holds
 

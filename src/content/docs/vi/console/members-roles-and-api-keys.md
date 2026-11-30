@@ -4,7 +4,7 @@ description: Mời người khác vào workspace, quyết định mỗi người
 section: console
 order: 12
 screens: [members, roles, api-keys]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Một workspace được nhiều người dùng chung và được các chương trình gọi tới. **Thành viên** quyết định ai thuộc workspace, **Vai trò** quyết định mỗi người được làm gì, còn **API key & tài liệu** cho phép CLI, mã của bạn và các AI client bên ngoài gọi vào workspace mà không cần ai đăng nhập.
@@ -116,6 +116,8 @@ Việc tạo và xoay vòng key bị giới hạn 20 lần mỗi giờ, còn thu
 > Bất kỳ ai giữ key đều thao tác được trên workspace trong phạm vi quyền của key. Hãy chọn mức truy cập hẹp nhất, đặt hạn dùng, và xoay vòng ngay key nào bạn nghi đã bị lộ.
 
 ### Kết nối MCP client
+
+Nếu muốn client quản lý workspace bằng danh tính của bạn, hãy chọn thẻ **Workspace MCP** trong tab này, đăng nhập rồi chọn quyền. Quyền chỉ đọc vẫn giữ nguyên cho đến khi bạn cấp thêm quyền. Xem [Workspace MCP](/docs/api/workspace-mcp) để biết workspace nào đủ điều kiện, cách tự động gia hạn và cách phê duyệt.
 
 Tab **Kết nối MCP client** cho phép một công cụ AI như Claude Code, Cursor, VS Code hoặc Gemini CLI dùng công cụ của agent trong workspace này. Tab hướng dẫn qua năm bước:
 

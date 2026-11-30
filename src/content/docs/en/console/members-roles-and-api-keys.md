@@ -4,7 +4,7 @@ description: Invite people to your workspace, decide what each person can do wit
 section: console
 order: 12
 screens: [members, roles, api-keys]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 A workspace is shared by people and reached by programs. **Members** controls who belongs to the workspace, **Roles** controls what each person may do, and **API keys & docs** lets the CLI, your own code and external AI clients call the workspace without a person signing in.
@@ -116,6 +116,8 @@ Creating and rotating keys is limited to 20 an hour, and revoking to 30 an hour.
 > Anyone holding a key can act on the workspace within its access. Prefer the narrowest access and a set expiry, and rotate any key you think has leaked.
 
 ### Connect an MCP client
+
+For a client that should manage the workspace as you, select the **Workspace MCP** card on this tab, sign in and choose its permissions. Existing read grants stay read-only until you authorize more access. See [Workspace MCP](/docs/api/workspace-mcp) for eligible workspaces, automatic renewal and approvals.
 
 The **Connect an MCP client** tab lets an AI tool such as Claude Code, Cursor, VS Code or Gemini CLI use this workspace's agent tools. It walks through five steps:
 
