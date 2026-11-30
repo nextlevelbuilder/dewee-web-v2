@@ -3,7 +3,7 @@ title: Frequently asked questions
 description: "Straight answers to what CTOs and operators ask about dewee: the GoClaw names, data location, licence checks, safe defaults, models, backups and chat channels."
 section: resources
 order: 1
-updated: 2026-09-25
+updated: 2026-11-30
 ---
 
 Questions about prices, plans and refunds are answered on the [pricing page](/pricing). This page covers the technical side.
@@ -59,6 +59,18 @@ They are encrypted in the database with the runtime's encryption key, and the AP
 Every run leaves a trace of its model and tool calls, risky shell commands can require approval, and you can abort a reply in the console chat or send `/stop` in a chat channel. See [The agent loop](/docs/concepts/agent-loop).
 
 ## Operations
+
+### How do I diagnose a runtime failure?
+
+On a runtime you operate, run `dewee doctor` on the gateway host. Check the config path and database status it reports. If you use Dewee Cloud, record the time, affected workspace and visible error for [Support](/docs/console/support-and-billing).
+
+| Symptom | What to check |
+|---|---|
+| The reverse proxy returns 502 | Check the gateway service or container, then request `/health` at its configured origin. A healthy local response points you toward the proxy's upstream address and port. |
+| PostgreSQL refuses the connection | Check that the configured database service is running and reachable from the gateway, then verify its database and credentials. If the error concerns vectors after connecting, check that the required pgvector extension is installed. Lite uses SQLite. |
+| The gateway refuses to save a provider | Read the returned validation or permission error. Check your workspace role, provider settings and endpoint. If the error mentions encryption, verify that the running gateway loads the original `GOCLAW_ENCRYPTION_KEY` from its secret environment. Replacing the key would make existing encrypted values unreadable. |
+
+See [runtime diagnostics](/docs/runtime/install-and-run) for health checks and [secret storage](/docs/security/secrets-roles-and-audit) for the encryption settings.
 
 ### How do we back up and upgrade?
 

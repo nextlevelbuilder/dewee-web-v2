@@ -3,7 +3,7 @@ title: Security overview
 description: What dewee locks down by default, which agent capabilities stay open until you tighten them, and the five layers of checks between a message and your systems.
 section: security
 order: 1
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 This page is written for the person who has to sign off on dewee: what is protected out of the box, what you are expected to configure, and where each check lives. It describes what the runtime does today, including the defaults that are permissive. The product-level summary is on the [Security](/security) page.
@@ -91,6 +91,18 @@ When an agent needs a credentialed CLI such as `gh`, `aws`, `gcloud`, `kubectl` 
 ## Multi-tenant isolation
 
 Every tenant-owned table carries a tenant ID, and every query filters on it. Events are filtered by tenant on the server, file links are signed, and each channel connection belongs to exactly one tenant. Suspending a tenant stops its runtime work, and revoked access is pushed to connected clients immediately. Details are in [Multi-tenancy](/docs/concepts/multi-tenancy).
+
+## Outbound connections and delegated tools
+
+Workspace-saved MCP servers are checked on save, import, test and connection. Direct connections reject private or reserved destinations by default. Redirects to another origin are refused. If an outbound proxy resolves the destination, its operator must enforce the same network restrictions. A runtime owner at master scope can grant one saved MCP server access to a specific private host and ports. The grant is audited, and revocation closes the server's open connections. See [MCP servers and access](/docs/console/tools-mcp-and-hooks).
+
+Custom model and speech provider URLs are checked when saved. Speech providers recheck the address before use and follow same-origin redirects only. For a trusted self-hosted provider network, review the scope of the installation-wide setting in [runtime environment variables](/docs/runtime/environment-variables) before enabling private provider URLs.
+
+Tenant agents may read permitted system skills and data in their own tenant. A master-tenant agent's broader access to shared skills grants no access to another tenant's data. Provider session prompt files stay outside agent file access. Subagents and native workers inherit tool denials and file boundaries. A worker's allowlist can narrow those permissions.
+
+## Platform administration credentials
+
+The Admin Control Plane (ACP) checks its own operations and permissions. Sign in with an authorized operator account or use a scoped ACP credential for automation. A super admin can issue an API key with selected scopes and an expiry of up to 90 days. The secret is shown once. Check the active identity with `dewee admin whoami`. Revoke a key to deny its next request, or rotate it with an overlap while clients switch. Gateway and workspace credentials are scoped to their own services. The ACP audits successful and refused operations without recording credentials.
 
 ## Before you go live
 
