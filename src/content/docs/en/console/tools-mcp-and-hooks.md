@@ -68,6 +68,20 @@ The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: 
 
 Revoke a grant from the **Access** tab. Turning a server off keeps it configured but unavailable to agents.
 
+### Development preview — connect from a chat
+
+This flow requires a Gateway build containing [the chat installation and readiness changes](https://github.com/nextlevelbuilder/dewee/commit/f384e3ce78b9bffbfd8dcb13cd5ec9cec35ed444). It is absent from v3.65.0 and v3.66.0-beta.1.
+
+1. In a direct chat, send the agent a remote MCP endpoint URL and ask it to connect. Send a URL without credentials. The request defaults to a private connection. A separate authorized approver reviews the endpoint, scope and agent in the approval inbox. If the approver requests more information, reply in that case or give the agent the requested details.
+2. When the provider requires a key or OAuth, follow the secure form or provider sign-in from the card. A shared connection can require an admin to finish setup on the server’s page. Use direct chat for private setup. A linked sender can request a shared connection in a supported group. The platform’s master workspace does not offer personal credential handoff.
+3. Check the reported state. If a server already exists and is ready, start a fresh turn yourself and ask for its tools. If it needs a credential or sign-in, finish that step. For an unreachable server, check the URL and ask an admin to test it. If it was installed without a grant, an owner or admin grants access from the server page. If tool search says results are truncated, narrow the query or ask the agent for the next page from that server.
+
+Owners and admins can enable **MCP Install Request** in built-in tools, set an eligible approver and check **Connect MCP servers from chat** on the agent overview. The read-only CLI check is `dewee agent credential-policy mcp-chat-readiness <agent>`. A person with owner or admin rights can change one listed switch with `dewee agent credential-policy mcp-chat-flag <agent> <flag> <on|off>`. Chat-specific policy can further limit what the agent can use on a particular turn.
+
+### Development preview — approve external MCP actions
+
+On a build containing [the oversight changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9), the `mcp_tool_oversight` feature switch applies an agent’s **Human Oversight** rules to external MCP tools. It is off by default. Review existing broad rules before enabling it. If an action requires approval, review the exact action in the approval inbox before the agent proceeds. A changed action requires its own review. After an interrupted action with an unknown outcome, check the external service before attempting it again.
+
 ## Hooks
 
 A hook runs your own handler when an agent event happens, to allow, block or add context to what comes next.

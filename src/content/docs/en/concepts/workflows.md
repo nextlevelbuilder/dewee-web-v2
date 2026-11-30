@@ -102,6 +102,10 @@ dewee workflows runs retry <run-id> --from-node <node-id>
 
 Add `-o json` to any command for machine-readable output.
 
+## Development preview — recover a run waiting after approval
+
+The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. If the approval has already been granted but the run stays on the approval step, a workspace admin can inspect it and run `dewee workflows runs recover-approval <run-id>`. Use the original run ID and check the resulting run status before doing anything else. Recovery does not repeat an external write when its previous outcome is unknown. If an approval expired or the decision is missing, inspect the failed run before starting a replacement. A tenant archive is a separate recovery path. Before using replace mode, read [tenant backup and restore](/docs/concepts/multi-tenancy). Replace removes existing tenant data and requires explicit confirmation.
+
 ## Related
 
 - [Schedules and workflows in the console](/docs/console/schedules-and-workflows): the canvas, versions and run history.

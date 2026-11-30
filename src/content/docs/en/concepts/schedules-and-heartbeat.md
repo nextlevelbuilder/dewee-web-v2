@@ -35,6 +35,12 @@ The payload decides what a run does. `agent_turn` sends the job's message to the
 
 If the agent's reply contains `NO_REPLY` as a word, delivery is skipped for that run.
 
+### Development preview — message delivery
+
+The following requires a Gateway build containing [the scheduled delivery change](https://github.com/nextlevelbuilder/dewee/commit/35a30bce799b5bdc06a81c589b87edbbc3dc6f20). It is absent from v3.65.0 and v3.66.0-beta.1.
+
+For a job that delivers to chat, give the agent the exact message you want sent. It can provide that message as `content` in `cron` → `report_outcome`. The message goes through the usual reply checks and formatting before delivery. With no reported message, the agent’s final reply is used. If the agent reports again, omitting `content` keeps the previous value and an empty string clears it. A run that chooses `NO_REPLY` sends neither text nor attachments. Check the run history and the destination chat before relying on a new scheduled notification.
+
 ## Retries, timeouts and run history
 
 The `cron` section of the gateway config sets these defaults:

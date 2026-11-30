@@ -62,6 +62,14 @@ dewee devbox runtimes update "$BOX_ID" --max-age 24h
 
 To update tools on wake, put `dewee-devbox-runtimes update all --max-age 86400` in the wakeup script. The helper skips runtimes updated in the last day. Home-installed tools take precedence over the image version and survive recreation. Installers download over HTTPS from the vendor. The Pi installer also verifies the release checksum.
 
+### Development preview — sign in to a runtime account
+
+This flow requires a Gateway, control plane and DevBox image containing [the DevBox account change](https://github.com/nextlevelbuilder/dewee/commit/e316394b17965bd0d3e23916289b62981767301b). It is absent from v3.65.0 and v3.66.0-beta.1. An older image may require recreating the box.
+
+Use the DevBox panel or `dewee devbox accounts list <box-id>` to check which runtimes can sign in. To sign in or out you need permission to configure the box. Use the vendor link the login action provides. For a Claude code handoff from the CLI, use `dewee devbox accounts code --help` and supply the code through stdin or a file. If the handoff expired or the Gateway restarted, cancel the attempt through logout and start again. After logout, check the account status.
+
+A signed-in account lives in the box’s persistent home. Anyone allowed to execute code in that box can use the account. Use a box with an appropriate access list before signing in.
+
 ## API
 
 The authenticated workspace determines which boxes you can access. A box ID from another workspace returns 404. Use `GET` or `POST /v1/devboxes` to list or create boxes. Under `/v1/devboxes/{id}`, use `GET`, `PATCH` or `DELETE ?confirm={id}` for the box and `POST` to `wake`, `sleep`, `stop` or `recreate` for its lifecycle.

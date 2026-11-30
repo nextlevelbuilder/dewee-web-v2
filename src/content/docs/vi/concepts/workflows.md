@@ -102,6 +102,10 @@ dewee workflows runs retry <run-id> --from-node <node-id>
 
 Thêm `-o json` vào bất kỳ lệnh nào để nhận kết quả dạng máy đọc được.
 
+## Bản phát triển — khôi phục lượt vẫn chờ sau khi đã phê duyệt
+
+Phần dưới đây cần bản chứa [thay đổi về chính sách workspace](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). Các thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1. Nếu yêu cầu đã được phê duyệt nhưng lượt chạy vẫn dừng ở bước duyệt, quản trị viên workspace có thể kiểm tra rồi dùng `dewee workflows runs recover-approval <run-id>`. Dùng ID của lượt ban đầu và xem trạng thái mới trước khi thao tác tiếp. Quá trình khôi phục không lặp lại thao tác ghi ra bên ngoài khi kết quả lần trước chưa rõ. Nếu phê duyệt đã hết hạn hoặc thiếu quyết định, kiểm tra lượt lỗi trước khi chạy lượt khác. Khôi phục tenant từ bản sao lưu là quy trình riêng. Trước khi dùng chế độ thay thế, xem [sao lưu và khôi phục tenant](/docs/concepts/multi-tenancy). Chế độ này xóa dữ liệu tenant hiện có và yêu cầu xác nhận rõ ràng.
+
 ## Liên quan
 
 - [Lịch chạy và workflow trong console](/docs/console/schedules-and-workflows): canvas, phiên bản và lịch sử chạy.

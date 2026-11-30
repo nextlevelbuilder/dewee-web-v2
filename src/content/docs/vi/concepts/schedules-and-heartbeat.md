@@ -35,6 +35,12 @@ Payload quyết định lượt chạy làm gì. `agent_turn` gửi tin nhắn c
 
 Nếu câu trả lời của agent chứa từ `NO_REPLY`, lượt chạy đó sẽ không gửi kết quả đi.
 
+### Bản phát triển — nội dung gửi theo lịch
+
+Phần này cần bản Gateway chứa [thay đổi về gửi tin theo lịch](https://github.com/nextlevelbuilder/dewee/commit/35a30bce799b5bdc06a81c589b87edbbc3dc6f20). Tính năng chưa có trong v3.65.0 và v3.66.0-beta.1.
+
+Khi đặt lịch gửi vào chat, hãy giao cho agent đúng nội dung bạn muốn gửi. Agent có thể báo nội dung qua trường `content` của thao tác `report_outcome` trong công cụ `cron`. Tin nhắn đi qua các bước kiểm tra và định dạng như một câu trả lời thông thường. Khi chưa có nội dung được báo, hệ thống dùng câu trả lời cuối của agent. Nếu agent báo lại, bỏ qua trường `content` sẽ giữ nội dung trước đó, còn chuỗi rỗng sẽ xóa nội dung đã báo. Lượt chọn `NO_REPLY` sẽ không gửi văn bản hay tệp đính kèm. Kiểm tra lịch sử và chat đích trước khi dùng lịch mới để gửi thông báo thật.
+
 ## Thử lại, thời gian chờ và lịch sử chạy
 
 Phần `cron` trong cấu hình gateway đặt các giá trị mặc định sau:
