@@ -5,7 +5,8 @@
  */
 import { getCollection, type CollectionEntry } from "astro:content";
 import { LOCALES, localePath, type Locale } from "~/i18n/config";
-import { ccpShotProps, ccpShotSrc, type CcpScreenId } from "~/content/ccp-screens";
+import { markdownForExport } from "./doc-markdown-export";
+export { markdownForExport } from "./doc-markdown-export";
 import { DOC_SECTION_IDS, type DocSectionId } from "~/content/pages/docs";
 import { SHOT_LINE_RE } from "./docs-plain-text";
 
@@ -67,14 +68,6 @@ export async function assertDocsMirrored(): Promise<void> {
     ...[...vi].filter((s) => !en.has(s)).map((s) => `en/${s}.md`),
   ];
   if (missing.length) throw new Error(`Docs are not mirrored; missing: ${missing.join(", ")}`);
-}
-
-/** Replace screenshot markers with Markdown images so the raw body reads well outside the site. */
-export function markdownForExport(body: string, locale: Locale): string {
-  return body.replace(SHOT_LINE_RE, (_m, id: string) => {
-    const shot = ccpShotProps(id as CcpScreenId, locale);
-    return `![${shot.title}: ${shot.caption}](${ccpShotSrc(id as CcpScreenId, "light")})`;
-  });
 }
 
 /** Every docs page of a locale with its raw Markdown body, in sidebar order. */
