@@ -16,6 +16,7 @@ Các trang sau giới thiệu một số lệnh trong bản ổn định. Mỗi 
 - [Quy trình và lịch chạy](/vi/docs/runtime/cli-automation)
 - [Bộ nhớ, kho tài liệu và tệp](/vi/docs/runtime/cli-knowledge)
 - [Trace và mức sử dụng](/vi/docs/runtime/cli-observability)
+- [Tình trạng runtime, thông báo nhóm, ghép đôi và cấp quyền miễn phí](/vi/docs/runtime/cli-operations)
 
 Chạy `dewee meta commands -o json` để xem toàn bộ danh mục lệnh của bản CLI đang cài. Trước khi dùng một gateway khác, chạy `dewee version --check-server -o json` để kiểm tra phiên bản giao thức CLI mà gateway chấp nhận. Các thao tác bạn thực hiện được phụ thuộc vào quyền truy cập, phiên bản sản phẩm và những tính năng đã bật.
 
@@ -142,6 +143,8 @@ Mọi lệnh đều nhận `-o json`. Phạm vi nhóm là `group:<channel>:<chat
 | `dewee heartbeat` | `get`, `set`, `toggle`, `test`, `logs`, `targets` |
 | `dewee reflex` | `status`, `config` (`set`, `set-key`, `reset`), `settings`, `overrides` (`set`, `reset`), `decisions`, `test`, `eval`; xem [Lớp quyết định](/docs/concepts/decision-layer) |
 
+Dùng `workflows create <slug> <name> --agent <id-or-key>` hoặc `workflows set-agent <workflow> <agent>` để gắn workflow với agent. `workflows set-agent <workflow> --clear` gỡ liên kết. Xem [quyền trên agent và cách workflow chạy](/vi/docs/concepts/workflows).
+
 Workflow có thể được giữ dưới dạng file và áp dụng từ CI:
 
 ```bash
@@ -182,9 +185,29 @@ Người vận hành nền tảng có thể dùng `dewee tenant members list|add
 
 ### Cấp quyền miễn phí cho người vận hành
 
-Ở nơi tính năng được bật, super admin có thể cấp quyền cho danh sách email cụ thể bằng `dewee admin access-grants bulk-issue`. Trước tiên chạy `--dry-run`, xem kết quả từng người nhận, rồi chạy cùng yêu cầu không có `--dry-run` và xác nhận. Giữ cùng idempotency key sau khi hết thời gian chờ hoặc lỗi một phần: các lượt đã cấp được phát lại và các lượt còn lại có thể thử tiếp. Email nhận quà chỉ được gửi khi chọn `--notify`. Giới hạn là 100 người mỗi lô và 10 lượt commit lô mới mỗi người vận hành mỗi giờ; thử lại với cùng key không tính thêm lô.
+Super admin có thể xem trước một lô bằng tệp chứa tối đa 100 địa chỉ, mỗi dòng một địa chỉ. Dùng idempotency key mới cho mỗi lô mới.
 
-ACP Operations MCP cung cấp `ops_access_grants_issue`, `ops_access_grants_bulk_issue`, `ops_access_grants_revoke` và `ops_access_grants_extend`. Các tool ghi cần scope `access_grants:admin` của super admin và các công tắc triển khai do người vận hành bật; kết nối chỉ đọc không thấy hoặc gọi được chúng. Với API hoặc MCP, hãy xem trước rồi commit bằng preview digest trả về; REST dùng `POST /api/access-grants/bulk`. Đây là thao tác ACP, tách biệt với MCP workspace và MCP nội dung website. Chạy `dewee admin access-grants bulk-issue --help` để biết các cờ hiện tại và làm theo quy trình khôi phục của người vận hành.
+```bash
+dewee admin access-grants bulk-issue --emails-file recipients.txt --mode shared_saas --days 90 --reason "Partner access" --idempotency-key <batch-key> --dry-run
+```
+
+Kiểm tra kết quả từng dòng. Hệ thống bỏ qua địa chỉ sai, mục trùng lặp và người đã có quyền cùng loại còn hiệu lực. Để cấp quyền, chạy lại đúng lệnh CLI sau khi bỏ `--dry-run` và xác nhận. Với REST hoặc MCP, đặt `dryRun: false` và chuyển `previewDigest` ban đầu vào `confirmDigest`. Kết quả từng dòng là `issued` (vừa cấp), `already_issued` (đã cấp), `skipped` (bỏ qua), `failed` (lỗi) hoặc `not_attempted` (chưa xử lý). Nếu hết thời gian chờ hoặc chỉ một phần lô hoàn tất, hãy dùng lại danh sách và key cũ để xử lý tiếp. Thêm `--notify` để gửi email. Người nhận cũng có thể [nhận quà bằng địa chỉ email đã xác minh](/vi/docs/console/support-and-billing). Mỗi người vận hành được xác nhận tối đa 10 lô mới mỗi giờ.
+
+Khi xác nhận ở chế độ không tương tác hoặc đọc danh sách từ đầu vào chuẩn (`--emails-file -`), thêm `--yes`. Các dòng trống và dòng bắt đầu bằng `#` được bỏ qua. CLI trả `PARTIAL_FAILURE` nếu có dòng lỗi hoặc chưa được xử lý. Nếu yêu cầu khác với bản xem trước, CLI báo xung đột (mã thoát 6). Hãy xem trước yêu cầu đã thay đổi rồi mới xác nhận.
+
+Thêm `--until-done` để tự động xử lý tiếp các dòng `not_attempted`, với số vòng tối đa do `--max-rounds` quy định (mặc định 5, tối đa 20). Dùng `--csv <file>` để lưu kết quả từng người nhận. Tệp có địa chỉ email trong danh sách bạn cung cấp và lược bỏ token nhận quà. Với REST hoặc MCP, đặt `resultDetail: "exceptions"` để nhận số liệu tổng hợp cùng các dòng cần xử lý.
+
+Các công cụ ghi của ACP Operations MCP gồm `ops_access_grants_issue`, `ops_access_grants_bulk_issue`, `ops_access_grants_revoke` và `ops_access_grants_extend`. Các công cụ này yêu cầu scope `access_grants:admin` của super admin và `DEWEE_ADMIN_ACCESS_GRANT_MCP_WRITES_ENABLED=true`. Cấp theo lô còn yêu cầu `DEWEE_ADMIN_ACCESS_GRANT_BULK_ENABLED=true`. Kết nối chỉ đọc không thể tìm thấy hoặc gọi các công cụ này. Với REST, dùng `POST /api/access-grants/bulk`. Xem [các tùy chọn CLI của bản phát hành](/vi/docs/runtime/cli-operations#dewee-admin-access-grants-bulk-issue).
+
+### Kiểm tra tình trạng runtime
+
+Dùng Gateway token có master scope để chạy `dewee ops status` và xem bản tóm tắt. Chạy `dewee ops status -o json` để đọc kết quả có cấu trúc. Kết quả gồm phiên bản runtime và schema, thời gian hoạt động, số CPU và mức tải, bộ nhớ và dung lượng đĩa còn trống, độ trễ cơ sở dữ liệu, số workspace, số lượt chạy và số lượt lỗi gần đây cùng số lượt đang chờ. JSON còn trả về dung lượng cơ sở dữ liệu khi đo được. Nếu thiếu số liệu, kết quả liệt kê những mục chưa thu thập được.
+
+Nếu nhận mã `503` với thông báo “not configured”, quản trị viên cần cấu hình cặp khóa chỉ đọc dành riêng cho trạng thái runtime. Xem [biến môi trường runtime](/vi/docs/runtime/environment-variables).
+
+Để đọc lần lấy mẫu gần nhất của nền tảng quản trị, dùng `dewee admin cells list --cell <cell-key> -o json` với thông tin xác thực quản trị có scope `ops:read`. Bỏ `--cell` để liệt kê mọi cell. Công cụ ACP MCP tương ứng là `ops_cells_list`, có thể lọc theo `cellKey`. Kết quả cho biết cell có kết nối được và còn nhận workspace mới hay không, cảnh báo nào đang tắt thông báo, cảnh báo nào đang diễn ra và số liệu lần cuối thu thập thành công. Nếu mất kết nối, kiểm tra `snapshot.collected_at` để biết tuổi của số liệu. Lần thăm dò gần nhất có thể mới hơn. Cell key sai định dạng cho mã thoát 2, còn cell không tồn tại cho mã 5. Client MCP dùng số liệu đã lấy mẫu. Lệnh đọc trực tiếp runtime yêu cầu Gateway token.
+
+### Bảo trì dữ liệu
 
 Phần lớn các lệnh này chạy trên máy chủ gateway và làm việc trực tiếp với cơ sở dữ liệu và thư mục dữ liệu. Riêng `tenant-transfer` đi qua gateway và cần key của owner hoặc admin.
 

@@ -33,7 +33,7 @@ function commandSection(command: Command, locale: Locale): string {
   const flags = command.flags.map(flagSignature);
   // Use only the release's structured syntax. Descriptions, examples and defaults can contain private operator data.
   if (!command.usage.startsWith(`dewee ${command.path}`) || !/^[a-zA-Z0-9 <>\[\]._-]+$/.test(command.usage) ||
-      command.mutating !== false || command.destructive !== false) {
+      command.mutating !== (command.path === "admin access-grants bulk-issue") || command.destructive !== false) {
     throw new Error(`Review the changed public command: ${command.path}`);
   }
   const lines = [`## dewee ${command.path}`, "", `\`${command.usage}\``];

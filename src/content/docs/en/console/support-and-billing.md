@@ -75,6 +75,8 @@ The page has these cards:
 
 Where claiming by verified email is available, sign in at [the claim page](https://app.dewee.sh/claim) with the verified address the gift was sent to. Under **Gifts waiting for you**, choose **Apply** and select an owned workspace if asked. If the gift is missing, check that the account email is verified and matches the recipient address, and that the claim window has not expired. If this option is not available yet, use the claim link or code supplied by the sender.
 
+A magic-link sign-in verifies your address. A linked Google or GitHub sign-in also works when the provider-verified address matches your account email. If GitHub shares no verified address, follow the guidance on the sign-in page.
+
 You can also open a claim link or enter a code on the claim page, or use the workspace Billing card. Opening a link does not redeem it: select **Apply** to confirm. During sign-in or workspace setup the code is held for 30 minutes, including when a magic link opens in another tab or your session expires during setup. Sign in again to resume. Sign-out clears it; a plain claim page does not reuse a previous account's held code. After the handoff expires, reopen the link or paste the code again. Self-install recipients claim on the hosted page, then follow the normal activation steps.
 
 ### Subscribe

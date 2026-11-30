@@ -410,7 +410,7 @@ For host requirements and the persistent home, see [DevBox environments](/docs/r
 | Variable | Default | What it does |
 |---|---|---|
 | `DEWEE_GATEWAY_CCP_URL`, `DEWEE_GATEWAY_CCP_KEY_ID`, `DEWEE_GATEWAY_CCP_SECRET` | unset | Signed channel from the runtime to the control plane. All three are needed or the channel stays off. The URL must be HTTPS except on loopback; the secret has at least 32 characters and is **secret**. |
-| `DEWEE_OPS_KEY_ID`, `DEWEE_OPS_SECRET` | unset | Read-only key for the operations status endpoint. Both are needed. The secret is **secret**. |
+| `DEWEE_OPS_KEY_ID`, `DEWEE_OPS_SECRET` | unset | Dedicated read-only runtime status key. Set both values before using `dewee ops status`. Use a key ID and secret distinct from provisioning credentials. Keep the secret private. |
 | `DEWEE_ROUTER_URL`, `ROUTER_OPERATOR_TOKEN` | unset | Router service address (HTTPS) and operator token (**secret**) for creating accounts. The token is optional when account-token linking is enabled. |
 | `DEWEE_ROUTER_TOKEN_LINK_ENABLED` | off | Lets workspace owners and admins link an existing account. |
 | `DEWEE_ROUTER_TOPUP_URL` | unset | HTTPS payment page shown by `dewee router topup`. See [Dewee Router](/docs/integrations/dewee-router). |

@@ -60,4 +60,19 @@ export const cliTopics = [
       intro: "Liệt kê các trace gần đây, rồi dùng một ID trong kết quả với `traces timeline` để xem diễn biến theo thứ tự. Dùng `usage summary` để xem tổng số và `usage list` để xem từng bản ghi.",
     },
   },
+  {
+    slug: "cli-operations",
+    paths: ["ops status", "admin cells list", "pairing list", "broadcast targets", "broadcast get", "admin access-grants bulk-issue"],
+    example: "dewee admin access-grants bulk-issue --help",
+    en: {
+      title: "CLI commands for runtime operations",
+      description: "Look up released CLI flags for runtime health, pairing requests, channel broadcasts and issuing complimentary access to a list of recipients.",
+      intro: "Choose a command for the operation you need. Runtime health requires master scope. Complimentary access requires a super admin. Use the CLI guide for the preview and confirmation steps before issuing a grant.",
+    },
+    vi: {
+      title: "Lệnh CLI cho người vận hành runtime",
+      description: "Tra cứu các tùy chọn CLI để kiểm tra runtime, liệt kê yêu cầu ghép đôi, xem thông báo nhóm và cấp quyền truy cập miễn phí cho danh sách người nhận.",
+      intro: "Chọn lệnh cho thao tác bạn cần. Kiểm tra tình trạng runtime yêu cầu master scope. Cấp quyền truy cập miễn phí yêu cầu super admin. Xem hướng dẫn CLI để biết cách xem trước và xác nhận trước khi cấp quyền.",
+    },
+  },
 ] as const;
