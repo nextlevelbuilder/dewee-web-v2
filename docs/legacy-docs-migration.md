@@ -20,9 +20,9 @@ target does not exist in both languages, when a route is listed twice, or when s
 
 Behaviour on the legacy host (`src/lib/server/legacy-docs-redirect.ts`):
 
-- `GET`/`HEAD` → `301` to the canonical page on `SITE_URL`, query string kept.
+- `GET`/`HEAD` redirect to the canonical page on `SITE_URL` and retain the query string. A trial uses `302` with `Cache-Control: no-store`. Only `LEGACY_DOCS_REDIRECT_MODE=permanent` enables cacheable `301` redirects.
 - `<page>.md` and `/index.md` → the canonical page's `.md` twin; `llms.txt`, `llms-full.txt`,
-  sitemaps and `robots.txt` → their canonical equivalents; the OpenAPI file → `/api-docs/openapi.json`.
+  sitemaps and `robots.txt` → their canonical equivalents. OpenAPI GET goes to `/api-docs/openapi.json`. The canonical API Worker currently answers HEAD with 404. HEAD on the exact legacy spec path therefore uses a temporary redirect to the same public file on `dewee-docs.pages.dev`. Both methods preserve the query. Keep that Pages asset until the canonical endpoint also passes HEAD. [API Worker follow-up](https://github.com/nextlevelbuilder/dewee/issues/3289)
 - Unmapped paths return `404` so broken inbound links can be identified. The retired search index `/pagefind/*` → `410`.
 - `/manifest.json` maps to `/docs/markdown-manifest.json`. Legacy topic keys resolve to the current Markdown twin. Each content hash and token estimate is computed from the published Markdown.
 - `/changelog.json` maps to the archived customer feed at `/changelog/legacy.json`. The archive preserves the entries published by the stable v3.65.0 legacy application. New releases use the Atom feed at `/changelog/feed.xml`.
@@ -58,23 +58,29 @@ which today is still served by the Cloudflare Pages project `dewee-docs`.
 
 Keep the legacy Pages project serving its current domain while this gap exists. To cut over in stages, first prove a page-level exception on a preview hostname: legacy HTML requests for both `/products/cli` and `/products/cli/` must reach a stable, reviewed copy of the CLI reference that serves the original sections. The CLI Markdown twin must continue to return Markdown. An archive must be tied to a release and digest, with examples and defaults reviewed for sensitive data. Verify its rendered IDs against the full inventory and open representative deep links in a browser before changing domain ownership. The current Worker route has no archive exception.
 
-Before any approved switch record the active Pages deployment ID, its immutable deployment URL and the current domain binding. Keep that deployment and project available. If the CLI, its Markdown twin or another smoke check fails, remove the new Worker's custom-domain binding, restore the hostname to the recorded Pages project and restore the recorded deployment as its production version. Verify the restored HTML and Markdown on the legacy hostname, including a command-family fragment and a deep subcommand fragment in a browser.
+### Prove the route and its rollback
 
-1. Confirm the `migrate` pages that matter for inbound traffic have canonical content
-   (`pnpm docs:health`), or accept the interim targets.
-2. Remove the `docs.dewee.sh` custom domain from the Pages project `dewee-docs`.
-3. Add `{ "pattern": "docs.dewee.sh", "custom_domain": true }` to the production `routes` in
-   `wrangler.jsonc` and deploy through the normal `dev` → `main` promotion.
-4. Smoke test: `curl -sI https://docs.dewee.sh/start/install/` → `301` to
-   `https://dewee.sh/docs/get-started/self-install`; repeat for `/llms.txt`, `/index.md`,
-   `/products/cli/?x=1`, and `curl -sI -X POST https://docs.dewee.sh/` → `405`.
-5. Observe for at least two weeks (404s on dewee.sh, search console coverage) before removing
-   `apps/dewee-docs` and its workflow (`.github/workflows/docs.yaml`) from the dewee repo. Keep the CLI
-   exporter and OpenAPI validation.
+After a local production build, run `pnpm exec wrangler dev --local --port 4412 --local-upstream docs.dewee.sh` and request `http://127.0.0.1:4412/start/install.md` to exercise the legacy hostname handler. The local upstream sets the request hostname for the Worker. Stop the preview before running another test on that port.
 
-**Rollback:** remove the `docs.dewee.sh` route from `wrangler.jsonc` and redeploy, then re-attach the
-custom domain to the Pages project `dewee-docs`; its last deployment is still live there until the
-project is deleted.
+1. Read the current Cloudflare zone configuration. On 30 November 2026, `docs.dewee.sh` had a proxied CNAME to `dewee-docs.pages.dev` and an active Pages custom domain on project `dewee-docs`. No Workers route covered the docs hostname. The separate `dewee.sh/api-docs*` route served the API console. Record the current Pages production deployment ID, immutable deployment URL, DNS record, custom domain status and matching route patterns privately before the change. Confirm the hostname and the Pages origin both serve the installation guide, CLI Markdown and OpenAPI metadata.
+2. Deploy the reviewed website Worker with the default trial behavior through the normal release process. Keep the Pages project, its production deployment, custom domain and CNAME active. Cloudflare routes run in front of an existing proxied hostname. A Worker Custom Domain would instead make the Worker the origin and conflicts with the Pages CNAME. [Cloudflare route precedence](https://developers.cloudflare.com/workers/configuration/routing/routes/) · [Cloudflare Custom Domain requirements](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+3. With owner approval, attach one exact production **zone route** to the existing website Worker, for example `{"pattern":"docs.dewee.sh/start/install.md","zone_name":"dewee.sh"}`. Record the route ID and ensure the same pattern is represented in the production Wrangler configuration for as long as it should remain active. Test this exact URL without a query. Both GET and HEAD must return 302 with `no-store` and the canonical Markdown destination. Follow each redirect to 200 and verify the media type. Adjacent `/start/install/` must still serve the old HTML directly.
+4. Remove that one route and confirm both GET and HEAD of the same Markdown URL again return 200 directly from Pages. The production DNS and Pages custom-domain records should match the saved baseline. Record the observed responses and time. A local Worker run verifies response handling; this public rehearsal verifies Cloudflare actually switches back to Pages.
+5. Once the CLI archive, its fragments, the release references and the machine representations below have passed on production, obtain owner approval for `{"pattern":"docs.dewee.sh/*","zone_name":"dewee.sh"}` in the production routes of the website Worker. Publish through the normal reviewed deployment and keep the trial mode active. The host wildcard covers paths on this hostname only. Do not change the apex API Worker or its nonce and proxy handlers.
+
+### Verify the full-host trial
+
+| Request on the legacy host | Acceptance |
+|---|---|
+| `GET` and `HEAD /start/install/?x=1`, `/index.md` and the CLI Markdown twin | 302, `no-store`, original query retained, HTML or Markdown at the final URL as appropriate. Check representative CLI deep links in a browser. |
+| `/manifest.json` and `/changelog.json` | GET and HEAD reach JSON. Compare the 47 legacy topic keys and validate their Markdown targets. The archived release entries match the old JSON. |
+| `/openapi/dewee.openapi.3.1.json?x=1` | GET reaches the canonical JSON spec. HEAD reaches the retained Pages JSON asset with status 200 and an empty body. Compare the two GET representations as parsed OpenAPI documents. |
+| `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/changelog.md` and the three sitemap aliases | GET and HEAD reach the corresponding text, Markdown or XML representations from the migration map. |
+| A missing article, a retired `/pagefind/` asset and POST to a legacy docs path | 404, 410 and 405 respectively. The 405 includes `Allow: GET, HEAD` and no redirect. |
+
+On regression, remove only the site Worker route for this hostname and reconcile the reviewed configuration so a later deploy cannot restore it. Recheck Pages 200 for HTML, Markdown, JSON and the saved deep links, plus the unchanged apex API console. If the Pages deployment itself changed, compare it with the recorded immutable deployment before considering a Pages rollback.
+
+After the successful trial the owner can promote the setting to `permanent` and repeat the checks, expecting 301 for ordinary redirects. Permanent redirects are cacheable for 24 hours and existing browser caches can outlast a route removal. Observe legacy-host 404s, canonical traffic and search coverage for at least two weeks before retiring the Pages site and its deployment workflow. Retirement also requires a working replacement for the legacy OpenAPI HEAD fallback. Preserve the independently owned API Docs Worker, its deployment and its interactive proxy tests.
 
 ## Migration coverage
 

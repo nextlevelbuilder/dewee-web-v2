@@ -102,13 +102,13 @@ describe("legacyDocsRedirect", () => {
   });
 
   it("redirects permanently to the canonical origin and keeps the query", () => {
-    const res = legacyDocsRedirect(req("/products/cli/?format=md"), "https://dewee.sh");
+    const res = legacyDocsRedirect(req("/products/cli/?format=md"), "https://dewee.sh", "permanent");
     expect(res.status).toBe(301);
     expect(res.headers.get("location")).toBe("https://dewee.sh/docs/runtime/cli?format=md");
   });
 
   it("redirects HEAD and refuses writes instead of redirecting them", () => {
-    expect(legacyDocsRedirect(req("/", "HEAD"), "https://dewee.sh").status).toBe(301);
+    expect(legacyDocsRedirect(req("/", "HEAD"), "https://dewee.sh", "permanent").status).toBe(301);
     const post = legacyDocsRedirect(req("/api/rest/", "POST"), "https://dewee.sh");
     expect(post.status).toBe(405);
     expect(post.headers.get("allow")).toBe("GET, HEAD");
