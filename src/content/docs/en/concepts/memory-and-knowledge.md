@@ -118,7 +118,7 @@ When evidence handles are enabled, a workspace member with Vault read access can
 
 ### Development preview — choose the audience for a new document
 
-The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. When creating or importing a Vault document, choose who can read it. Pick an agent for **Personal**, a team for **Team**, or **Shared** for the workspace. For a document imported earlier with too broad an audience, an admin can inspect candidates with `dewee vault import-review list` and use `dewee vault import-review reclassify --help` to narrow one document at a time. Check the document and its intended readers, supply a reason and confirm before applying the change. The review only shows documents the caller is authorized to see.
+The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. When creating or importing a Vault document, choose who can read it. Pick an agent for **Personal**, a team for **Team**, or **Shared** for the workspace. For a document imported earlier with too broad an audience, an admin can inspect candidates with `dewee vault import-review list` and check `dewee vault import-review reclassify --help` for the required options, then run `reclassify` for one document at a time. Check the document and its intended readers, supply a reason and confirm before applying the change. The review only shows documents the caller is authorized to see.
 
 ## <span id="knowledge-graph">The knowledge graph</span>
 

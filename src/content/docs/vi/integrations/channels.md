@@ -24,7 +24,7 @@ Channel kết nối agent với một ứng dụng chat, để mọi người tr
 | Pancake (pages.fm) | Webhook | Page trên Facebook, Zalo, Instagram và các nền tảng khác; trả lời inbox và bình luận |
 | Bitrix24 | Bot đăng ký trên portal của bạn | Nhiều bot có thể dùng chung một portal |
 
-Trong bản ổn định v3.65.0, bảng điều khiển hỗ trợ cấu hình Telegram, Discord, Slack, WhatsApp, ba loại Zalo, Feishu/Lark và Bitrix24. Với Facebook và Pancake, dùng dashboard tích hợp sẵn của Gateway hoặc API trên runtime On-Premises của bạn.
+Trong bản ổn định v3.65.0, bảng điều khiển hỗ trợ cấu hình Telegram, Discord, Slack, WhatsApp, ba loại Zalo, Feishu/Lark và Bitrix24. Với Facebook và Pancake, dùng dashboard tích hợp sẵn của Gateway hoặc API. Nếu cần kết nối hai kênh này trong workspace do Dewee vận hành, hãy [liên hệ với chúng tôi](/contact).
 
 > [!WARNING]
 > Zalo Personal dùng một giao thức không chính thức, không phải API của Zalo. Zalo có thể khoá hoặc cấm tài khoản. Hãy dùng một tài khoản riêng cho việc này, đừng dùng tài khoản chính của ai.

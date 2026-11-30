@@ -98,7 +98,7 @@ The agent's full page has a header with **Chat** and a **More** menu with **Paus
 
 ## Development preview — inspect the effective agent policy
 
-The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. With the `agent_policy_read` feature switch enabled, use **Agent Permissions** or `dewee agent policy --help` to inspect the effective configuration and tool policy. Reading or editing the separate credential-request policy also depends on the gateway’s `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED` and `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` settings and the caller’s role. If the console reports a disabled feature or insufficient permission, ask a workspace owner to check those conditions before trying again.
+The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. With the `agent_policy_read` feature switch enabled, use **Agent Permissions** or `dewee agent policy <agent-id-or-key>` to inspect the effective configuration and tool policy. Reading or editing the separate credential-request policy also depends on the gateway’s `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED` and `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` settings and the caller’s role. If the console reports a disabled feature or insufficient permission, ask a workspace owner to check those conditions before trying again.
 
 ## Related
 

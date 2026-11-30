@@ -118,7 +118,7 @@ Khi Gateway bật mã trích dẫn, thành viên có quyền đọc kho tri th�
 
 ### Bản phát triển — chọn người đọc khi tạo tài liệu
 
-Phần dưới đây cần bản chứa [thay đổi về chính sách workspace](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). Các thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1. Khi tạo hoặc nhập tài liệu vào kho tri thức, chọn người có thể đọc. Chọn agent cho phạm vi **Cá nhân**, nhóm cho **Nhóm**, hoặc **Chia sẻ** cho workspace. Với tài liệu từng được nhập và chia sẻ quá rộng, quản trị viên có thể dùng `dewee vault import-review list` để xem danh sách và `dewee vault import-review reclassify --help` để thu hẹp từng tài liệu. Kiểm tra tài liệu và người cần đọc, ghi lý do rồi xác nhận thay đổi. Danh sách chỉ gồm các tài liệu mà người thao tác có quyền xem.
+Phần dưới đây cần bản chứa [thay đổi về chính sách workspace](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). Các thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1. Khi tạo hoặc nhập tài liệu vào kho tri thức, chọn người có thể đọc. Chọn agent cho phạm vi **Cá nhân**, nhóm cho **Nhóm**, hoặc **Chia sẻ** cho workspace. Với tài liệu từng được nhập và chia sẻ quá rộng, quản trị viên có thể dùng `dewee vault import-review list` để xem danh sách và `dewee vault import-review reclassify --help` để xem tham số bắt buộc rồi chạy `reclassify` cho từng tài liệu. Kiểm tra tài liệu và người cần đọc, ghi lý do rồi xác nhận thay đổi. Danh sách chỉ gồm các tài liệu mà người thao tác có quyền xem.
 
 ## Knowledge graph
 
