@@ -1,6 +1,6 @@
 ---
 title: Workspace MCP
-description: Kết nối ChatGPT hoặc Claude với workspace Dewee, chọn quyền cho ứng dụng, xử lý yêu cầu trong hộp thư phê duyệt và ngắt kết nối khi không còn cần quyền truy cập.
+description: Kết nối ChatGPT hoặc Claude với workspace Dewee, chọn quyền cho ứng dụng, duyệt từng yêu cầu trong hộp thư và ngắt kết nối khi không còn cần truy cập.
 section: api
 order: 4
 updated: 2026-11-30
