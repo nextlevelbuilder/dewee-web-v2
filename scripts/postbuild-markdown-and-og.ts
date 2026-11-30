@@ -16,6 +16,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFi
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { htmlToMarkdown } from "../src/lib/html-to-markdown.ts";
+import { LEGACY_DOC_PAGES } from "../src/lib/legacy-docs-map.ts";
 import { LOCALES, localePath, pick, splitLocale, type Locale } from "../src/i18n/config.ts";
 import { SITE } from "../src/content/site.ts";
 import { CHANGELOG } from "../src/content/pages/changelog.ts";
@@ -191,6 +192,18 @@ export async function runSeoPostbuild(opts: { dir: string; site: string; log?: L
   }
 
   const manifest: SeoManifest = { version: 1, site: origin, generatedAt: new Date().toISOString(), pages };
+  // Starlight emitted an entry per content page. The separate changelog route was never indexed.
+  const legacyManifest = Object.fromEntries(LEGACY_DOC_PAGES.filter(({ from }) => from !== "/changelog").map(({ from, to }) => {
+    const markdown = twins.get(to);
+    if (markdown === undefined) throw new Error(`Missing Markdown twin for ${from} → ${to}`);
+    return [from.slice(1) || "index", {
+      canonicalRoute: origin + to,
+      mdTwinPath: origin + markdownTwinPath(to),
+      tokensEstimate: Math.ceil(markdown.length / 4),
+      contentHash: createHash("sha256").update(markdown).digest("hex").slice(0, 16),
+    }];
+  }));
+  writeFileSync(join(dir, "docs/markdown-manifest.json"), JSON.stringify(legacyManifest));
   mkdirSync(join(dir, "_seo"), { recursive: true });
   writeFileSync(join(dir, "_seo/manifest.json"), JSON.stringify(manifest));
   writeFileSync(join(dir, "_seo/llms-full.md"), full.text);
