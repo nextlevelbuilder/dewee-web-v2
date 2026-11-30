@@ -4,7 +4,7 @@ description: Trò chuyện với agent, đính kèm tệp, theo dõi lệnh gọ
 section: console
 order: 2
 screens: [chat, sessions]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 **Trò chuyện** là cách nhanh nhất để làm việc với một agent: bạn gõ tin nhắn, agent trả lời, và bạn thấy được những công cụ mà agent dùng trong lúc xử lý. **Phiên** là nơi lưu mọi cuộc trò chuyện của các agent, cả từ console lẫn từ các kênh đã kết nối, để bạn kiểm tra ai đã nói gì và trace nào thuộc về cuộc trò chuyện đó.
@@ -89,6 +89,14 @@ Trang chi tiết chỉ cho xem:
 
 > [!NOTE]
 > Trên dewee AaaS, quyền truy cập workspace, kể cả trò chuyện, còn phụ thuộc vào gói đăng ký. Xem [Hỗ trợ và thanh toán](/docs/console/support-and-billing).
+
+## Hoạt động, phê duyệt và tin nhắn tiếp theo
+
+Mở dòng tóm tắt hoạt động dưới câu trả lời để xem phần suy luận, từng bước gọi công cụ và số token của phiên. Thẻ phê duyệt, lỗi và kết quả vẫn hiển thị trong hội thoại. Nếu thiếu quyền xử lý thẻ, hãy nhờ chủ workspace hoặc quản trị viên. Làm mới trạng thái nếu yêu cầu đã được quyết định, hết hạn hoặc không còn tồn tại. Thử lại khi runtime tạm thời không khả dụng. Nếu chưa rõ thao tác đã thành công chưa, kiểm tra trạng thái trước khi thử lại. Lệnh trợ giúp như `dewee channels --help` chỉ hiển thị hướng dẫn và không cần phê duyệt. Truyền `--help=false` sẽ chạy lệnh bình thường.
+
+Nếu cùng lệnh từng bắt đầu trong workspace nhưng chưa có kết quả, trang Tác vụ yêu cầu xác nhận lần nữa. Kiểm tra lượt trước khi chọn **Vẫn phê duyệt**. Từ chối không cần xác nhận thêm. Khi chưa xác nhận, `exec.approval.approve` trả `FAILED_PRECONDITION` với lý do `approval_prior_outcome_unknown`, ID và thời gian thực thi của lần duyệt trước. Đặt rõ `confirm_unknown_outcome: true` để xác nhận chạy lại. CLI hiển thị cùng lý do khi dùng `dewee packages approvals approve`.
+
+Theo mặc định, khi cơ chế xử lý tin nhắn lúc agent đang bận được bật, tin bổ sung liên quan có thể khởi động lại yêu cầu hiện tại với thông tin mới. Yêu cầu khác hoặc chưa rõ liên quan thường chạy riêng. Nếu người vận hành chọn chính sách hiển thị cho trường hợp chưa rõ, tin nhắn đó vẫn được hiển thị. Sau khi lượt chạy riêng thành công, tin nhắn, tệp đính kèm và câu trả lời được đưa vào lịch sử theo thời điểm ban đầu. Việc lưu không gửi lại câu trả lời. Yêu cầu lỗi, bị dừng hoặc bị thay thế không được ghi vào lịch sử theo cách này. Cách xử lý áp dụng cho web chat, API, webhook và các kênh nhắn tin.
 
 ## Liên quan
 

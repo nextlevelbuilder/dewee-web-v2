@@ -3,7 +3,7 @@ title: Chat channels
 description: "The chat apps dewee agents work in, from Telegram and Slack to Zalo, Pancake and Bitrix24: what each supports, who can talk to an agent, and how mature each is."
 section: integrations
 order: 1
-updated: 2026-09-25
+updated: 2026-11-30
 ---
 
 A channel connects an agent to a chat app, so people talk to it where they already work. Each connection belongs to one tenant and points at one agent, and a workspace can connect several accounts of the same app. This page is the catalogue; connecting a channel step by step is in [Channels, pairing and contacts](/docs/console/channels-and-contacts).
@@ -60,6 +60,14 @@ In groups, the agent answers only when it is mentioned, unless you turn mention 
 ## Commands in chat
 
 On Telegram, people can control the conversation with commands such as `/help`, `/status`, `/stop`, `/stopall`, `/reset` and `/tasks`. Writers are managed with `/addwriter`, `/removewriter` and `/writers` in Telegram, Feishu and Discord groups.
+
+## Missing replies and system notices
+
+When a person sends a direct message and the agent finishes without text or media, Dewee asks them to try again. A failed tool can instead produce a notice naming the failed step. An intentional `NO_REPLY`, an empty group reply, or an empty scheduled, heartbeat or delegated result stays silent. In trace details, look for `empty_final` on the root agent span. `empty_final_notice: true` means Dewee generated a notice for the empty reply. Check the channel delivery trace to confirm it was sent.
+
+Telegram uses the sender's app language for notices, including a busy agent, a stop confirmation or an unavailable agent. Bitrix24 uses the configured message language. Supported notice languages are English, Vietnamese and Chinese. An unsupported or unreported locale falls back to English.
+
+To find the channels assigned to one agent, run `dewee channels list --agent <id-or-key>`. The HTTP equivalent is `GET /v1/channels/instances?agent_id=<uuid>`; use the UUID in the API query.
 
 ## Sending messages from other systems
 

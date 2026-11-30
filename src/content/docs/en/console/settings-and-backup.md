@@ -4,7 +4,7 @@ description: Change workspace settings with one save bar, see how backups work i
 section: console
 order: 13
 screens: [settings, backup]
-updated: 2026-10-16
+updated: 2026-11-30
 ---
 
 **Settings** holds the options that apply to the whole workspace, from its name and default time zone to the settings your runtime lets you change. **Backup** shows how your data is protected in your deployment mode and how to ask for an export or a restore. On Dedicated and On-Premises, the workspace owner also gets a few pages for the runtime they run themselves.
@@ -20,6 +20,8 @@ updated: 2026-10-16
 | License binding, System configuration, Import / Export, Workstations | Workspace owner, on Dedicated and On-Premises |
 
 See [Members, roles and API keys](/docs/console/members-roles-and-api-keys).
+
+When **Workspace → Usage data sharing** is available, owners can choose which product metrics their workspace shares. Admins can preview the report. [Usage data sharing](/docs/security/usage-data-sharing)
 
 ## Settings
 

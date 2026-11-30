@@ -49,9 +49,13 @@ Previews are cut at the limit, so a long prompt or tool result may be incomplete
 
 ## Cost and usage snapshots
 
-For cost per successful task and the difference between an estimated outcome and an explicit rating, see [Measure the cost and outcome of agent runs](/docs/concepts/run-measurement).
+Trace cost and usage caps look up the same price, starting with a tenant override, then `telemetry.model_pricing`, then the synced OpenRouter catalog. If any billable dimension is unpriced, `total_cost` is empty. Explicit zero input and output prices can describe a free model. Zero cache or reasoning rates in configuration mean no rate was supplied for those dimensions; the catalog can fill them in. A negative price is unknown. OpenAI-family totals can be lower because cached input is counted once.
 
-dewee prices each model call from the rates you set under `telemetry.model_pricing`, keyed by `provider/model` or by the model name alone. Input, output, cache read and cache write tokens each have a rate, and reasoning tokens can have their own. A model with no pricing entry shows a cost of 0.
+On `llm_call`, `cost_provenance` is `estimated`, `reference` or `unknown`. `pricing_source` identifies `override`, `config`, `config+catalog` or `catalog`. Inspect `priced_coverage` (0–1), `cost_missing_dimensions`, `cost_micros` and `priced_model_id` when reconciling a total. Config completed by the catalog has `reference` provenance.
+
+To inspect a separate request on a busy chat, use `dewee traces list --tag chat_concurrency:isolated`. The agent span's `chat_concurrency` records the decision and isolation. Its `chat_concurrency.writeback` event reports `written`, `skipped` or `failed` with a reason, without the message text.
+
+For cost per successful task and the difference between an estimated outcome and an explicit rating, see [Measure the cost and outcome of agent runs](/docs/concepts/run-measurement).
 
 At five minutes past every hour (UTC), a background worker rolls the previous hour into usage snapshots per agent, channel, provider and model. A snapshot holds requests, errors, unique users, tokens, cost, tool calls and average duration. Snapshots are not pruned with traces, so usage history outlives the 7-day trace window.
 
@@ -83,7 +87,7 @@ dewee traces timeline <trace-id>
 
 `list` returns up to 200 traces a page. To read traces on a remote gateway, pass `--server` and `--token`, or set `DEWEE_SERVER` and `DEWEE_API_KEY`. Explicit flags win.
 
-An export includes the requested trace and up to 10 child levels. A deeper tree is refused with HTTP 422 and `trace_export_too_deep`; export a deeper sub-trace by its own ID. Cyclic parent links are refused with `trace_export_cycle` (a cycle beyond the depth limit can be reported as too deep). The CLI writes no file on refusal. Previously pruned child traces can still be absent.
+An export includes the requested trace and up to 10 child levels. A deeper tree is refused with HTTP 422 and `trace_export_too_deep`; export a deeper sub-trace by its own ID. Cyclic parent links are refused with `trace_export_cycle` (a cycle beyond the depth limit can be reported as too deep). The CLI writes no file on refusal. Previously pruned child traces can still be absent. On an export refusal, the dashboard displays the reason.
 
 A missing trace returns not found. A temporary storage error is a server error, not proof that the trace was deleted; retry when the service recovers. Failed export collection does not produce a successful download. Retry a download interrupted in transit.
 

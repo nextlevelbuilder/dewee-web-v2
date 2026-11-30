@@ -77,7 +77,7 @@ export const LEGACY_DOC_PAGES: readonly LegacyDocRoute[] = [
   page("/ops/migration", "/docs/runtime/install-and-run"),
   page("/ops/security", "/docs/security/overview", "migrate"),
   page("/ops/troubleshooting", "/docs/resources/faq", "migrate"),
-  page("/ops/usage-data-sharing", "/privacy", "migrate"),
+  page("/ops/usage-data-sharing", "/docs/security/usage-data-sharing"),
   page("/resources", "/docs"),
   page("/changelog", "/changelog"),
 ];

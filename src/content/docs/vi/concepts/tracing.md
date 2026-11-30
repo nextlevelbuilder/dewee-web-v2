@@ -49,9 +49,13 @@ Bản xem trước bị cắt ở giới hạn, nên một prompt hay kết qu�
 
 ## Chi phí và snapshot mức sử dụng
 
-Để xem chi phí trên một tác vụ thành công và phân biệt kết quả ước tính với đánh giá của người dùng, xem [Đo chi phí và kết quả của lượt chạy agent](/vi/docs/concepts/run-measurement).
+Chi phí trace và hạn mức sử dụng tra cùng nguồn giá, theo thứ tự: giá tùy chỉnh của tenant, `telemetry.model_pricing`, rồi danh mục OpenRouter đã đồng bộ. Nếu thiếu giá cho bất kỳ phần nào cần tính phí, `total_cost` để trống. Giá đầu vào và đầu ra được đặt rõ bằng 0 có thể biểu thị model miễn phí. Giá cache hoặc suy luận bằng 0 trong cấu hình có nghĩa là chưa có mức giá cho phần đó; danh mục có thể bổ sung. Giá âm được xem là chưa biết. Tổng chi phí của các model họ OpenAI có thể giảm vì token đầu vào đã cache chỉ được tính một lần.
 
-dewee tính giá mỗi lần gọi model theo mức giá bạn đặt trong `telemetry.model_pricing`, với khoá là `provider/model` hoặc chỉ tên model. Token đầu vào, đầu ra, token đọc cache và ghi cache đều có mức giá riêng, và token suy luận cũng có thể có mức giá riêng. Model không có mục giá sẽ hiện chi phí bằng 0.
+Trên span `llm_call`, `cost_provenance` nhận giá trị `estimated`, `reference` hoặc `unknown`. Trường `pricing_source` cho biết nguồn là `override`, `config`, `config+catalog` hay `catalog`. Khi đối soát, xem `priced_coverage` (0–1), `cost_missing_dimensions`, `cost_micros` và `priced_model_id`. Giá cấu hình được danh mục bổ sung có nguồn gốc `reference`.
+
+Để tìm yêu cầu chạy riêng khi chat đang bận, dùng `dewee traces list --tag chat_concurrency:isolated`. Trên span của agent, `chat_concurrency` ghi quyết định và việc tách lượt chạy. Sự kiện `chat_concurrency.writeback` ghi `written`, `skipped` hoặc `failed` cùng lý do, không chứa nội dung tin nhắn.
+
+Để xem chi phí trên một tác vụ thành công và phân biệt kết quả ước tính với đánh giá của người dùng, xem [Đo chi phí và kết quả của lượt chạy agent](/vi/docs/concepts/run-measurement).
 
 Vào phút thứ năm của mỗi giờ (UTC), một worker chạy nền tổng hợp giờ trước đó thành snapshot mức sử dụng theo agent, kênh, provider và model. Mỗi snapshot gồm số yêu cầu, số lỗi, số người dùng khác nhau, token, chi phí, số lần gọi tool và thời lượng trung bình. Snapshot không bị dọn cùng trace, nên lịch sử sử dụng được giữ lâu hơn khung 7 ngày của trace.
 
@@ -83,7 +87,7 @@ dewee traces timeline <trace-id>
 
 `list` trả về tối đa 200 trace mỗi trang. Để đọc trace trên một gateway từ xa, hãy truyền `--server` và `--token`, hoặc đặt `DEWEE_SERVER` và `DEWEE_API_KEY`. Cờ truyền trực tiếp được ưu tiên.
 
-Bản xuất gồm trace được yêu cầu và tối đa 10 cấp trace con. Cây sâu hơn bị từ chối với HTTP 422 và mã `trace_export_too_deep`; hãy xuất trace con sâu hơn bằng ID riêng. Liên kết cha tạo vòng lặp bị từ chối với mã `trace_export_cycle` (vòng vượt quá giới hạn độ sâu có thể được báo là quá sâu). CLI không ghi file khi bị từ chối. Các trace con đã bị dọn trước đó vẫn có thể vắng mặt.
+Bản xuất gồm trace được yêu cầu và tối đa 10 cấp trace con. Cây sâu hơn bị từ chối với HTTP 422 và mã `trace_export_too_deep`; hãy xuất trace con sâu hơn bằng ID riêng. Liên kết cha tạo vòng lặp bị từ chối với mã `trace_export_cycle` (vòng vượt quá giới hạn độ sâu có thể được báo là quá sâu). CLI không ghi file khi bị từ chối. Các trace con đã bị dọn trước đó vẫn có thể vắng mặt. Khi từ chối xuất, dashboard hiển thị lý do.
 
 Trace không tồn tại trả về lỗi không tìm thấy. Lỗi lưu trữ tạm thời là lỗi máy chủ, không chứng minh trace đã bị xoá; hãy thử lại khi dịch vụ phục hồi. Nếu thu thập bản xuất thất bại, không có lượt tải thành công. Hãy tải lại nếu kết nối bị ngắt giữa chừng.
 
