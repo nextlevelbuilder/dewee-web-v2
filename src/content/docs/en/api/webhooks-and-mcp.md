@@ -8,6 +8,8 @@ updated: 2026-11-30
 
 Two endpoints exist for other software to call dewee. **Webhooks** let a system you run, such as a CRM, a form or a monitoring tool, start an agent or post a message to a chat app. The **public MCP server** lets an AI coding assistant search a workspace's memory and skills and work with its workflows. Both are narrow on purpose: each accepts only its own kind of credential and exposes a fixed set of actions.
 
+To start a run only when a GitHub label or MCP server event matches a rule, see [Event triggers](/docs/api/event-triggers).
+
 ## Webhooks
 
 There are two kinds of webhook:
