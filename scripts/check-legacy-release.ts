@@ -46,7 +46,8 @@ for (const [ref, cross] of [...fragments.entries()].sort()) {
       cache.set(target, root.querySelectorAll("[id]").map(el => el.getAttribute("id")!));
     }
     const count = cache.get(target)!.filter(value => value === id).length;
-    if (cross && count !== 1) throw new Error("Expected one rendered target for " + ref + " at " + target + ", got " + count);
+    const restored = cross || path === "/products/cli" || ref === "/capabilities/devbox#availability";
+    if (restored && count !== 1) throw new Error("Expected one rendered target for " + ref + " at " + target + ", got " + count);
     if (count === 1) languages.push(prefix ? "vi" : "en");
   }
   if (cross) crossPage++;

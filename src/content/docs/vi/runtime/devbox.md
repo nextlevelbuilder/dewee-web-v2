@@ -10,7 +10,7 @@ DevBox là môi trường Linux dành cho chủ sở hữu hoặc quản trị v
 
 ## Điều kiện sử dụng
 
-DevBox mặc định tắt trên cả PostgreSQL và SQLite. Người vận hành gateway đặt `DEWEE_DEVBOX=true` để mở `/v1/devboxes`. Khi tắt, các đường dẫn này trả 404. Để chạy box, cần đặt thêm `DEWEE_DEVBOX_BACKEND=docker-gvisor` và chuẩn bị máy Linux có Docker, gVisor (`runsc`), image và mạng dành cho DevBox. Nếu backend chưa sẵn sàng, bạn vẫn lưu được thông tin box và script. Thao tác cần chạy box trả HTTP 503 với mã `DEVBOX_BACKEND_UNAVAILABLE`.
+<span id="availability"></span>DevBox mặc định tắt trên cả PostgreSQL và SQLite. Người vận hành gateway đặt `DEWEE_DEVBOX=true` để mở `/v1/devboxes`. Khi tắt, các đường dẫn này trả 404. Để chạy box, cần đặt thêm `DEWEE_DEVBOX_BACKEND=docker-gvisor` và chuẩn bị máy Linux có Docker, gVisor (`runsc`), image và mạng dành cho DevBox. Nếu backend chưa sẵn sàng, bạn vẫn lưu được thông tin box và script. Thao tác cần chạy box trả HTTP 503 với mã `DEVBOX_BACKEND_UNAVAILABLE`.
 
 ## Môi trường bên trong box
 
