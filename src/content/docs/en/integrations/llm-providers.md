@@ -100,6 +100,12 @@ The v3.65.0 retirement schedule lists the following IDs for 20 November 2026. Co
 
 Update the provider's **Default model** or the agent's explicit choice or fallback. The retirement report includes shared master-workspace providers used by this workspace. `PATCH /v1/providers/{id}/settings` accepts `model` for Workers AI and preserves other settings. To clear a saved override in the CLI, run `dewee providers update <provider> --model ""`. After retirement, the run error identifies the model and date. A chat channel tells the user the agent's model has been retired.
 
+## Atlas Cloud chat models
+
+Select **Atlas Cloud** in Providers, enter the API key and choose **Verify connection** with a specific model. On v3.65.0, `atlascloud` uses the Bearer-authenticated API at `https://api.atlascloud.ai/v1` and defaults to `deepseek-ai/deepseek-v4.1-flash`. The public picker can populate before the key has been verified. Use the full vendor-prefixed model ID. For the CLI, use `dewee providers create --type atlascloud --name atlas-cloud --api-key-env ATLASCLOUD_API_KEY`, then `dewee providers verify <provider-id> --model <model-id>`. Operators can configure `GOCLAW_ATLASCLOUD_API_KEY` and optionally `GOCLAW_ATLASCLOUD_API_BASE`.
+
+This integration uses Chat Completions for streaming, tool calls and usage reporting. Verify the chosen model supports the capabilities you need before setting it as a default or fallback. Embeddings and asynchronous media generation use different interfaces and are unavailable through this provider.
+
 ## From the command line
 
 On a runtime you operate, `dewee providers` lists, adds, updates, deletes and verifies providers, and `dewee tts` lists voice providers and voices and tests a provider's connection. See [CLI](/docs/runtime/cli).
