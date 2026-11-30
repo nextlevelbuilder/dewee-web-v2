@@ -3,7 +3,7 @@ title: Webhooks and MCP
 description: Let other systems trigger agents and send channel messages through signed webhooks, and connect Claude Code, Cursor, VS Code or Gemini CLI to dewee over MCP.
 section: api
 order: 3
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Two endpoints exist for other software to call dewee. **Webhooks** let a system you run, such as a CRM, a form or a monitoring tool, start an agent or post a message to a chat app. The **public MCP server** lets an AI coding assistant search a workspace's memory and skills and work with its workflows. Both are narrow on purpose: each accepts only its own kind of credential and exposes a fixed set of actions.
@@ -135,6 +135,8 @@ The output also says how each client starts the sign-in. Without `--auth`, or wi
 - Cursor cannot sign in this way yet, because its `cursor://` redirect is not accepted. Keep the default API-key configuration for Cursor.
 
 ### Review and revoke connected apps
+
+These commands cover OAuth grants for both Agent MCP (`/mcp/server`) and Workspace MCP (`/mcp/workspace`). In list JSON, check the grant’s resource and scopes before revoking its ID. Revocation ends access for that grant’s resource.
 
 | Command | What it does |
 |---|---|

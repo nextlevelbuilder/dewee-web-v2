@@ -3,7 +3,7 @@ title: Environment variables
 description: Every environment variable the dewee installer, gateway and control panel read, with defaults, what each one does, what it needs and which ones are secrets.
 section: runtime
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 This page lists the environment variables dewee reads, grouped by the part that reads them. For the steps to install and run, start with [Install and run the gateway](/docs/runtime/install-and-run) or [Self-install](/docs/get-started/self-install).
@@ -271,14 +271,14 @@ The workspace management endpoint at `/mcp/workspace`. These switches are strict
 | `GOCLAW_MCP_WORKSPACE_ENABLED` | Turns the endpoint on. | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ORIGIN` | Public origin of the endpoint. Never taken from the request. | |
 | `GOCLAW_MCP_WORKSPACE_RESOURCE_ALIAS_ORIGINS` | Other origins that also reach it, comma-separated. | |
-| `GOCLAW_MCP_WORKSPACE_TENANTS` | Comma-separated workspace IDs that may use it. Unset means every eligible workspace; an empty list means none. The master workspace is never allowed. | |
+| `GOCLAW_MCP_WORKSPACE_TENANTS` | Comma-separated workspace IDs. Unset includes eligible workspaces. An explicitly empty list serves none. The separate platform switches govern the platform workspace. | |
 | `GOCLAW_MCP_WORKSPACE_READ` | Read-only access. | |
 | `GOCLAW_MCP_WORKSPACE_CONFIG_WRITE` | Low-risk configuration changes. | `_TENANTS` or `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_PRIVILEGED_WRITE` | Running, publishing and access changes. | `_TENANTS` or `_DEFAULT_WRITE` |
 | `GOCLAW_MCP_WORKSPACE_DEFAULT_WRITE` | Write access for eligible workspaces when `_TENANTS` is unset. | |
 | `GOCLAW_MCP_WORKSPACE_OAUTH` | OAuth sign-in for the endpoint. | `GOCLAW_MCP_PUBLIC_OAUTH_ISSUER`, `_JWKS_URI`, PostgreSQL |
-| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off`, `shadow` or `on`. | |
-| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Operator-only actions on the master workspace, approved by a second operator. | |
+| `GOCLAW_MCP_WORKSPACE_DIRECT_EXECUTION` | `off` (default) keeps approvals, `shadow` records eligible direct calls, and `on` runs eligible operations for authorized callers. Mandatory approvals apply in every mode. | |
+| `GOCLAW_MCP_WORKSPACE_PLATFORM_OPERATOR` | Enables the platform-operator class. The platform owner also needs explicit operator consent. | |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_WRITE` | Install-wide changes through the master workspace. | `_PLATFORM_OPERATOR` |
 | `GOCLAW_MCP_WORKSPACE_PLATFORM_OWNER_CONFIRMATION` | Lets a platform owner confirm their own operator or master-workspace request, instead of waiting for a second person. | |
 

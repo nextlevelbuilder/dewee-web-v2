@@ -3,7 +3,7 @@ title: Chrome extension
 description: "Chat with your dewee agents in Chrome's side panel and answer credential requests without pasting secrets into chat, on Dewee Cloud or a self-hosted gateway."
 section: integrations
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 The [Dewee Chrome extension](https://github.com/nextlevelbuilder/dewee-chrome-ext) (MIT) opens a side panel on the right of Chrome where you chat with your dewee agents. Super Agent is always pinned first. When an agent needs an API key or an OAuth connection, the panel shows a credential card, so you never paste a secret into the chat.
@@ -128,6 +128,24 @@ Both features are off until you turn them on, and Chrome asks for website access
 
 In the gateway dashboard's built-in tools, an administrator can open **Settings** for Browser and configure connected browsing using the existing form, even when its defaults are empty or only a workspace override exists. This does not change the authorization required to save settings.
 
+On Cloud, tab sharing requires an enabled browser relay for the selected workspace. If your deployment offers only extension chat, ask the workspace administrator about relay availability before sharing a tab.
+
+## Manage your browsers and grants
+
+The extension registers the browser and creates access grants when you share a tab or site. To review that access later, open the extension or use [Workspace MCP](/docs/api/workspace-mcp). Each member's `customer.browser.manage` scope covers only their own devices and grants, including for owners and admins. The connection must also have consent for the operation.
+
+| What you need | Workspace MCP tool | Equivalent CLI command |
+|---|---|---|
+| Names, online status and control state of your browsers | `browser_devices_list` | `dewee browser devices list --json` |
+| Active grants for a browser, including the agent, sites, capabilities, expiry and any shared tab | `browser_grants_list` | `dewee browser grants list --device <device-id> --json` |
+| Change a browser's name | `browser_devices_rename` (`validate_only` previews the trimmed name) | `dewee browser devices rename <device-id> <name>` |
+| End one grant and cancel its active commands | `browser_grants_revoke` | `dewee browser grants revoke <grant-id>` |
+| Disconnect a browser, revoke its grants and cancel its active commands | `browser_devices_revoke` | `dewee browser devices revoke <device-id>` |
+
+For either MCP revocation, you confirm your own request in the signed-in console. Repeat the same call with its `approval_id`. A second admin is unnecessary. To give access again, create a new grant in the extension.
+
+If Cloud chat works but **Connected browser** cannot attach, ask the runtime operator to check `GOCLAW_PUBLIC_URL`. It must be the gateway's public HTTPS origin, reachable by Chrome, so the relay can return a usable WebSocket URL. After choosing **Stop**, later calls using that grant return `grant_revoked`.
+
 ## Troubleshooting
 
 | What you see | What to do |
@@ -151,6 +169,6 @@ In the gateway dashboard's built-in tools, an administrator can open **Settings*
 - The gateway master token is never accepted; self-hosted mode uses a personal key scoped to one tenant.
 - Cards come from a fixed list of kinds and are validated before they render. The agent's own text is shown as plain text, and Markdown is sanitized, so an agent cannot draw its own form.
 - No remote code and a strict content security policy. Host access is requested only when you need it: your gateway address, plus websites only if you turn on **Ask Dewee** or allow sites under **Connected browser**.
-- The extension never reads the pages you visit, except text you select and send with **Ask Dewee**, and tabs an agent opened on a site you allowed under **Connected browser**.
+- The extension never reads the pages you visit, except text you select and send with **Ask Dewee**, tabs you share, and tabs an agent opened on a site you allowed under **Connected browser**.
 
 The reasoning behind these rules is in the repository's [authentication threat model](https://github.com/nextlevelbuilder/dewee-chrome-ext/blob/main/docs/auth-threat-model.md) and [credential request threat model](https://github.com/nextlevelbuilder/dewee-chrome-ext/blob/main/docs/credential-threat-model.md).
