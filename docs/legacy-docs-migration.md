@@ -54,13 +54,8 @@ which today is still served by the Cloudflare Pages project `dewee-docs`.
 custom domain to the Pages project `dewee-docs`; its last deployment is still live there until the
 project is deleted.
 
-## Content still to migrate
+## Migration coverage
 
-Unique content is migrated topic by topic in focused PRs (EN + VI, verified against the released
-build, flags and editions), never as a mechanical copy of all legacy pages. When a page lands, change
-its entry in the map to `redirect` and point it at the new page. Grouped by journey:
+The route map links every legacy topic to its canonical destination. Run `pnpm docs:health` to check bilingual coverage and count any entries marked for migration. The [CLI guide](https://dewee.sh/docs/runtime/cli) indexes the generated reference for the stable release.
 
-| Journey | Legacy pages |
-|---|---|
-| Build with Dewee | generated CLI reference |
-| Advocates | `/products/advocates` (publish only once the programme is released) |
+The former Advocates page now leads to the personal account connection guide, including the old self-hosted and personal-grant section anchors. Hosted enrollment, public offers and payout availability remain subject to the separate program rollout tracked in [#186](https://github.com/nextlevelbuilder/dewee-web-v2/issues/186).
