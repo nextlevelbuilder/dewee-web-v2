@@ -3,7 +3,7 @@ title: Workflows
 description: How dewee workflows run a fixed graph of steps the same way every time, how drafts are published and versioned, and which limits and retries apply to each run.
 section: concepts
 order: 7
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 A workflow is a fixed graph of steps that dewee runs the same way every time. Use one when a process must not skip a step, such as checking an order before replying or reviewing a post before it goes out. The model only works inside bounded nodes, and the graph decides what happens next. Workflows are in beta.
@@ -101,6 +101,10 @@ dewee workflows runs retry <run-id> --from-node <node-id>
 ```
 
 Add `-o json` to any command for machine-readable output.
+
+## Development preview — recover a run waiting after approval
+
+The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. If the approval has already been granted but the run stays on the approval step, ask the Gateway operator to enable `workflow_approval_recovery` (`DEWEE_WORKFLOW_APPROVAL_RECOVERY_ENABLED=1`) if it is off, then restart the Gateway. A workspace admin can inspect the run and use `dewee workflows runs recover-approval <run-id>`. Use the original run ID and check the resulting run status before doing anything else. Recovery does not repeat an external write when its previous outcome is unknown. If an approval expired or the decision is missing, inspect the failed run before starting a replacement. A tenant archive is a separate recovery path. Before using replace mode, read [tenant backup and restore](/docs/concepts/multi-tenancy). Replace removes existing tenant data and requires explicit confirmation.
 
 ## Related
 

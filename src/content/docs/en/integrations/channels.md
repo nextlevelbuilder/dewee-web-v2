@@ -24,13 +24,21 @@ A channel connects an agent to a chat app, so people talk to it where they alrea
 | Pancake (pages.fm) | Webhook | Pages on Facebook, Zalo, Instagram and other platforms; inbox and comment replies |
 | Bitrix24 | Bot registered on your portal | Several bots can share one portal |
 
-The console's channel form offers Telegram, Discord, Slack, WhatsApp, the three Zalo types, Feishu/Lark and Bitrix24. Facebook and Pancake are connected through the gateway's built-in dashboard or the API; [contact us](/contact) if you need them on a workspace we host.
+In stable v3.65.0, the console's channel form offers Telegram, Discord, Slack, WhatsApp, the three Zalo types, Feishu/Lark and Bitrix24. Use the gateway's built-in dashboard or API for Facebook and Pancake. [Contact us](/contact) if you need them on a workspace we host.
 
 > [!WARNING]
 > Zalo Personal uses an unofficial protocol, not a Zalo API. Zalo may lock or ban the account. Use a dedicated account, never a person's main one.
 
 > [!NOTE]
 > Maturity differs by channel. Telegram has been validated in production with real users. Slack, Discord, WhatsApp, Feishu/Lark, Zalo OA and Zalo Personal are implemented but have not yet been tested end to end in production. Try a channel with a small group before you roll it out widely.
+
+## Development preview — Pancake and Facebook in the control plane
+
+This setup requires a control plane and Gateway build containing [the channel onboarding change](https://github.com/nextlevelbuilder/dewee/commit/e888c9a1fb82f6102f3d0b7e1c6c6219bf60a0ad). The flow is absent from v3.65.0 and v3.66.0-beta.1.
+
+1. As a workspace owner or admin, open **Connect → Channels**. Choose **Pancake** or **Facebook** and enter the page ID. For Pancake, choose the platform and supply the API key, page access token and webhook secret. For Facebook, supply the Page access token, app secret and verify token. Set the reply options for the inbox, comments or first private message as needed.
+2. Copy the webhook URL in the setup panel into Pancake or Meta. A channel with missing or unusable verification credentials can be saved disabled. Correct those credentials before enabling the channel.
+3. In the saved, enabled channel, choose **Test delivery** and send the one-time code from your own account. Check that the panel confirms both receipt and the agent’s reply. If no message arrives, check the configured webhook URL, page and signing credentials before trying again.
 
 ## Who can talk to an agent
 

@@ -112,6 +112,14 @@ With `vault.evidence_handles` or `GOCLAW_VAULT_EVIDENCE_HANDLES=true` enabled at
 
 Each open rechecks access. A current accessible passage is `resolved` (200), a malformed handle is `invalid` (400), an unreadable or missing document is `not_found` (404), and changed evidence is `stale` (409). Search again for a current citation. The HTTP endpoint requires runtime operator access. Private citations are opened in the owner's eligible conversation.
 
+#### Preview in v3.66.0-beta.1 — open a citation in chat
+
+When evidence handles are enabled, a workspace member with Vault read access can select **Source** on a citation in chat. In the customer console, you can also open **Knowledge Base → Open a citation** and paste the handle. Access is checked every time. If the citation is stale, ask the agent to find the source again. If it is unavailable, check the Vault permission and feature setting. A passage withheld by the console stays hidden. This preview is included in [v3.66.0-beta.1](https://github.com/nextlevelbuilder/dewee/releases/tag/v3.66.0-beta.1). Use the CLI/API above on stable v3.65.0.
+
+### Development preview — choose the audience for a new document
+
+The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. When creating or importing a Vault document, choose who can read it. Pick an agent for **Personal**, a team for **Team**, or **Shared** for the workspace. For a document imported earlier with too broad an audience, an admin can inspect candidates with `dewee vault import-review list` and check `dewee vault import-review reclassify --help` for the required options, then run `reclassify` for one document at a time. Check the document and its intended readers, supply a reason and confirm before applying the change. The review only shows documents the caller is authorized to see.
+
 ## <span id="knowledge-graph">The knowledge graph</span>
 
 The graph holds entities such as people, organisations, projects, tasks and locations, and the relations between them. Each fact carries a validity window (`valid_from`, `valid_until`), so an outdated fact is closed instead of deleted. Each entity has at most one current version; an update changes that version in place. Agents query it with `knowledge_graph_search`, which suits multi-hop questions such as who works on which project.

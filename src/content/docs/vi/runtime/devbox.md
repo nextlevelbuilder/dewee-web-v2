@@ -62,6 +62,14 @@ dewee devbox runtimes update "$BOX_ID" --max-age 24h
 
 Để cập nhật công cụ khi đánh thức box, thêm `dewee-devbox-runtimes update all --max-age 86400` vào script wakeup. Công cụ bỏ qua các runtime đã cập nhật trong một ngày qua. Bản cài trong thư mục nhà được ưu tiên hơn bản có sẵn trong image và vẫn còn khi tạo lại box. Trình cài tải qua HTTPS từ nhà cung cấp. Riêng Pi còn kiểm tra mã băm của bản phát hành.
 
+### Bản phát triển — đăng nhập tài khoản runtime
+
+Luồng này cần Gateway, bảng điều khiển và image DevBox chứa [thay đổi về tài khoản DevBox](https://github.com/nextlevelbuilder/dewee/commit/e316394b17965bd0d3e23916289b62981767301b). Luồng chưa có trong v3.65.0 và v3.66.0-beta.1. Image cũ có thể cần tạo lại box.
+
+Mở bảng DevBox hoặc dùng `dewee devbox accounts list <box-id>` để kiểm tra runtime nào có thể đăng nhập. Bạn cần quyền cấu hình box để đăng nhập hoặc đăng xuất. Mở liên kết nhà cung cấp mà thao tác đăng nhập trả về. Khi cần chuyển mã Claude qua CLI, xem `dewee devbox accounts code --help` rồi truyền mã qua stdin hoặc tệp. Nếu phiên chuyển mã đã hết hạn hoặc Gateway vừa khởi động lại, dùng thao tác đăng xuất để hủy phiên rồi bắt đầu lại. Kiểm tra trạng thái tài khoản sau khi đăng xuất.
+
+Tài khoản đã đăng nhập nằm trong thư mục home được lưu lâu dài của box. Bất kỳ ai có quyền chạy mã trong box đều có thể dùng tài khoản đó. Hãy kiểm tra danh sách người có quyền trước khi đăng nhập.
+
 ## API
 
 Bạn chỉ truy cập được các box trong workspace đã xác thực. ID của workspace khác trả 404. Dùng `GET` hoặc `POST /v1/devboxes` để liệt kê hoặc tạo box. Dưới `/v1/devboxes/{id}`, dùng `GET`, `PATCH` hoặc `DELETE ?confirm={id}` để đọc, sửa hoặc xóa box. Gửi `POST` đến `wake`, `sleep`, `stop` hoặc `recreate` để đổi trạng thái.

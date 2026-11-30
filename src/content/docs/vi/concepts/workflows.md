@@ -3,7 +3,7 @@ title: Workflow
 description: Cách workflow trong dewee chạy một chuỗi bước cố định theo cùng một cách mỗi lần, cách bản nháp được xuất bản thành phiên bản, cùng giới hạn và cơ chế thử lại.
 section: concepts
 order: 7
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Workflow là một đồ thị các bước cố định mà dewee chạy theo cùng một cách mỗi lần. Hãy dùng workflow khi một quy trình không được phép bỏ sót bước nào, chẳng hạn kiểm tra đơn hàng trước khi trả lời, hoặc xét duyệt bài trước khi đăng. Model chỉ làm việc bên trong các node có giới hạn rõ ràng, còn đồ thị quyết định bước tiếp theo. Workflow đang ở giai đoạn beta.
@@ -101,6 +101,10 @@ dewee workflows runs retry <run-id> --from-node <node-id>
 ```
 
 Thêm `-o json` vào bất kỳ lệnh nào để nhận kết quả dạng máy đọc được.
+
+## Bản phát triển — khôi phục lượt vẫn chờ sau khi đã phê duyệt
+
+Phần dưới đây cần bản chứa [thay đổi về chính sách workspace](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). Các thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1. Nếu yêu cầu đã được phê duyệt nhưng lượt chạy vẫn dừng ở bước duyệt, hãy nhờ người vận hành bật `workflow_approval_recovery` (`DEWEE_WORKFLOW_APPROVAL_RECOVERY_ENABLED=1`) nếu tính năng đang tắt, rồi khởi động lại Gateway. Sau đó, quản trị viên workspace có thể kiểm tra và dùng `dewee workflows runs recover-approval <run-id>`. Dùng ID của lượt ban đầu và xem trạng thái mới trước khi thao tác tiếp. Quá trình khôi phục không lặp lại thao tác ghi ra bên ngoài khi kết quả lần trước chưa rõ. Nếu phê duyệt đã hết hạn hoặc thiếu quyết định, kiểm tra lượt lỗi trước khi chạy lượt khác. Khôi phục tenant từ bản sao lưu là quy trình riêng. Trước khi dùng chế độ thay thế, xem [sao lưu và khôi phục tenant](/docs/concepts/multi-tenancy). Chế độ này xóa dữ liệu tenant hiện có và yêu cầu xác nhận rõ ràng.
 
 ## Liên quan
 

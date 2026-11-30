@@ -130,6 +130,8 @@ Encode page text as UTF-8. JSON Unicode escape sequences count against the byte 
 
 ## Credential requests in website chat
 
+For a self-hosted trial, pair a Gateway with server-side membership enforcement with a widget build that supports workspace account linking and the trusted form origin. Both widget controls are present in [v0.5.0-beta.7](https://github.com/nextlevelbuilder/dewee-webchat/releases/tag/v0.5.0-beta.7). The stable widget v0.4.2 lacks these controls.
+
 Where the gateway and widget support it, an agent can ask a signed-in workspace member for a credential with a card in the website conversation. This capability is off by default. It requires the gateway to verify both the visitor's chat identity and current workspace membership on the server; a verified chat identity alone is not enough. Keep it disabled on gateway versions that do not enforce this membership check. Anonymous visitors cannot use the card, and membership does not grant credential administration.
 
 On a supporting self-hosted gateway, set `GOCLAW_WEBCHAT_CREDENTIAL_REQUESTS_ENABLED=true` and configure `GOCLAW_CREDENTIAL_LINK_BASE_URL`. Enable `credential_requests` for the agent. In the widget backend, configure `transport: "ccp"`, signed-in visitor identity and `credentialRequests: { formOrigin: "https://forms.example.com" }`. Replace the example with the trusted HTTPS origin serving the form, without a path. The backend advertises cards only when these settings are present. To allow members to link their website chat identity, also set `GOCLAW_IDENTITY_EXCHANGE_ENABLED=true` and `GOCLAW_WEBCHAT_MEMBER_LINK_PROOF_ENABLED=true`. Check the deployed gateway and widget versions before enabling these settings.

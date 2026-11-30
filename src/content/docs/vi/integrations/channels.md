@@ -24,13 +24,21 @@ Channel kết nối agent với một ứng dụng chat, để mọi người tr
 | Pancake (pages.fm) | Webhook | Page trên Facebook, Zalo, Instagram và các nền tảng khác; trả lời inbox và bình luận |
 | Bitrix24 | Bot đăng ký trên portal của bạn | Nhiều bot có thể dùng chung một portal |
 
-Form channel trong console có Telegram, Discord, Slack, WhatsApp, ba loại Zalo, Feishu/Lark và Bitrix24. Facebook và Pancake được kết nối qua dashboard tích hợp sẵn của gateway hoặc qua API trên runtime On-Premises của bạn.
+Trong bản ổn định v3.65.0, bảng điều khiển hỗ trợ cấu hình Telegram, Discord, Slack, WhatsApp, ba loại Zalo, Feishu/Lark và Bitrix24. Với Facebook và Pancake, dùng dashboard tích hợp sẵn của Gateway hoặc API. Nếu cần kết nối hai kênh này trong workspace do Dewee vận hành, hãy [liên hệ với chúng tôi](/contact).
 
 > [!WARNING]
 > Zalo Personal dùng một giao thức không chính thức, không phải API của Zalo. Zalo có thể khoá hoặc cấm tài khoản. Hãy dùng một tài khoản riêng cho việc này, đừng dùng tài khoản chính của ai.
 
 > [!NOTE]
 > Mức độ hoàn thiện khác nhau giữa các channel. Telegram đã được kiểm chứng trong môi trường thật với người dùng thật. Slack, Discord, WhatsApp, Feishu/Lark, Zalo OA và Zalo Personal đã được xây dựng nhưng chưa được kiểm thử đầu cuối trong môi trường thật. Hãy thử một channel với một nhóm nhỏ trước khi triển khai rộng.
+
+## Bản phát triển — thiết lập Pancake và Facebook trong bảng điều khiển
+
+Luồng này cần bảng điều khiển và bản Gateway chứa [thay đổi về thiết lập kênh](https://github.com/nextlevelbuilder/dewee/commit/e888c9a1fb82f6102f3d0b7e1c6c6219bf60a0ad). Luồng chưa có trong v3.65.0 và v3.66.0-beta.1.
+
+1. Với vai trò chủ workspace hoặc quản trị viên, mở **Kết nối → Kênh**. Chọn **Pancake** hoặc **Facebook** rồi nhập ID trang. Với Pancake, chọn nền tảng, nhập khóa API, token truy cập trang và khóa bí mật webhook. Với Facebook, nhập token truy cập Trang, khóa bí mật ứng dụng và token xác minh. Chọn cách trả lời hộp thư, bình luận hoặc gửi tin nhắn riêng đầu tiên tùy nhu cầu.
+2. Sao chép URL webhook trong bảng thiết lập sang Pancake hoặc Meta. Bạn vẫn có thể lưu kênh ở trạng thái tắt khi thiếu hoặc sai thông tin xác minh. Sửa thông tin đó trước khi bật kênh.
+3. Trong kênh đã lưu và đã bật, chọn **Kiểm tra gửi nhận** rồi gửi mã một lần từ tài khoản của bạn. Kiểm tra bảng thiết lập đã xác nhận cả tin nhắn đến và phản hồi của agent. Nếu tin không đến, hãy kiểm tra URL webhook, trang đã chọn và thông tin dùng để xác minh chữ ký trước khi thử lại.
 
 ## Ai được trò chuyện với agent
 

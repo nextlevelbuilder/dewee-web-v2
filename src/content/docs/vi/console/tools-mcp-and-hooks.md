@@ -4,7 +4,7 @@ description: Bật hoặc tắt tool tích hợp cho workspace, kết nối MCP 
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Tool là cách agent hành động: tìm kiếm trên web, đọc file, gọi một API. dewee mặc định từ chối mọi thứ, nên agent chỉ dùng được một tool sau khi bạn cho phép. Trang này nói về ba khu vực quyết định agent được gọi những gì và điều gì chạy quanh các lần gọi đó, cùng hai khu vực **Gói runtime** và **Giọng nói**.
@@ -67,6 +67,20 @@ Trang của server sẽ mở ra. Nếu server dùng OAuth, trang mở ở tab **
 - **Hoạt động**: các thay đổi về cấu hình, quyền truy cập và thông tin xác thực của server.
 
 Bạn thu hồi quyền trong tab **Quyền truy cập**. Tắt một server sẽ giữ nguyên cấu hình nhưng agent không dùng được nữa.
+
+### Bản phát triển — kết nối MCP từ chat
+
+Luồng này cần bản Gateway chứa [thay đổi về cài đặt từ chat và kiểm tra điều kiện sử dụng](https://github.com/nextlevelbuilder/dewee/commit/f384e3ce78b9bffbfd8dcb13cd5ec9cec35ed444). Luồng chưa có trong v3.65.0 và v3.66.0-beta.1.
+
+1. Trong chat riêng, gửi URL máy chủ MCP từ xa và nhờ agent kết nối. Dùng URL không chứa thông tin xác thực. Mặc định đây là kết nối cá nhân. Một người khác có quyền phê duyệt sẽ xem địa chỉ, phạm vi và agent trong hộp thư phê duyệt. Nếu họ cần thêm thông tin, hãy trả lời trong yêu cầu hoặc gửi chi tiết được hỏi cho agent.
+2. Khi nhà cung cấp yêu cầu khóa hoặc OAuth, mở biểu mẫu bảo mật hoặc trang đăng nhập của nhà cung cấp từ thẻ. Kết nối dùng chung có thể cần quản trị viên hoàn tất từ trang máy chủ. Thiết lập cá nhân thực hiện trong chat riêng. Người gửi đã liên kết tài khoản có thể yêu cầu kết nối dùng chung trong nhóm được hỗ trợ. Workspace quản trị cấp nền tảng không hỗ trợ bàn giao thông tin xác thực cá nhân.
+3. Xem trạng thái kết nối. Nếu máy chủ đã có và sẵn sàng, tự gửi một tin nhắn mới và yêu cầu agent dùng công cụ của máy chủ đó. Nếu thiếu khóa hoặc đăng nhập, hãy hoàn tất bước được yêu cầu. Nếu không liên lạc được với máy chủ, kiểm tra URL và nhờ quản trị viên thử kết nối. Nếu đã cài nhưng chưa có quyền dùng, chủ workspace hoặc quản trị viên cấp quyền ở trang máy chủ. Nếu kết quả tìm công cụ bị cắt bớt, thu hẹp từ khóa hoặc nhờ agent xem trang kế tiếp của máy chủ đó.
+
+Chủ workspace và quản trị viên có thể bật **MCP Install Request** trong danh sách công cụ tích hợp, đảm bảo có một chủ workspace hoặc quản trị viên khác có thể phê duyệt rồi xem mục kết nối MCP từ chat trong tổng quan agent. Lệnh chỉ đọc là `dewee agent credential-policy mcp-chat-readiness <agent>`. Chủ workspace hoặc quản trị viên có thể dùng `dewee agent credential-policy mcp-chat-flag <agent> <flag> <on|off>` để đổi từng công tắc được liệt kê. Chính sách của từng cuộc trò chuyện có thể tiếp tục giới hạn các công cụ trong một lượt.
+
+### Bản phát triển — phê duyệt thao tác trên MCP bên ngoài
+
+Trên bản chứa [thay đổi về phê duyệt thao tác](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9), công tắc `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) áp dụng quy tắc giám sát của agent cho công cụ MCP bên ngoài. Công tắc mặc định tắt. Hãy xem lại các quy tắc có phạm vi rộng trước khi bật. Khi một thao tác cần phê duyệt, kiểm tra đúng nội dung thao tác trong hộp thư phê duyệt trước khi agent tiếp tục. Thao tác đã thay đổi cần được duyệt riêng. Nếu thao tác bị gián đoạn và chưa rõ kết quả, hãy kiểm tra dịch vụ bên ngoài trước khi thử lại. Thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1.
 
 ## Hook
 

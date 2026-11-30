@@ -96,6 +96,10 @@ Trang đầy đủ của agent có phần đầu với **Trò chuyện** và men
 > [!WARNING]
 > Xoá agent là không thể hoàn tác. Nếu có thể còn cần tới agent, hãy tạm dừng thay vì xoá.
 
+## Bản phát triển — xem chính sách đang áp dụng cho agent
+
+Phần dưới đây cần bản chứa [thay đổi về chính sách workspace](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). Các thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1. Khi bật công tắc `agent_policy_read`, mở phần quyền của agent hoặc dùng `dewee agent policy <agent-id-or-key>` để xem cấu hình và chính sách công cụ đang áp dụng. Quyền đọc hoặc sửa chính sách yêu cầu thông tin xác thực còn phụ thuộc vào các cấu hình Gateway `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED`, `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` và vai trò của người thao tác. Nếu bảng điều khiển báo tính năng đang tắt hoặc thiếu quyền, hãy nhờ chủ workspace kiểm tra các điều kiện đó trước khi thử lại.
+
 ## Liên quan
 
 - [Vòng lặp agent](/docs/concepts/agent-loop)
