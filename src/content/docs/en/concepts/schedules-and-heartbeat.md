@@ -3,7 +3,7 @@ title: Schedules and heartbeat
 description: How dewee runs agents on a timer, from cron jobs with retries and run history to the heartbeat checklist, and how queued messages share the scheduler.
 section: concepts
 order: 9
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 A dewee agent does not have to wait for someone to message it. A cron job runs an agent turn or a workflow at a set time or interval. A heartbeat wakes an agent on a fixed interval to work through its own checklist. Both go through the same scheduler that queues chat messages, so timed work and live conversations do not collide.
@@ -34,6 +34,12 @@ The payload decides what a run does. `agent_turn` sends the job's message to the
 | `deleteAfterRun` | Remove the job after it has run |
 
 If the agent's reply contains `NO_REPLY` as a word, delivery is skipped for that run.
+
+### Development preview — message delivery
+
+The following requires a Gateway build containing [the scheduled delivery change](https://github.com/nextlevelbuilder/dewee/commit/35a30bce799b5bdc06a81c589b87edbbc3dc6f20). It is absent from v3.65.0 and v3.66.0-beta.1.
+
+For a job that delivers to chat, give the agent the exact message you want sent. It can provide that message as `content` in `cron` → `report_outcome`. The message goes through the usual reply checks and formatting before delivery. With no reported message, the agent’s final reply is used. If the agent reports again, omitting `content` keeps the previous value and an empty string clears it. A run that chooses `NO_REPLY` sends neither text nor attachments. Check the run history and the destination chat before relying on a new scheduled notification.
 
 ## Retries, timeouts and run history
 

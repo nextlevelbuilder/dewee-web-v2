@@ -130,6 +130,8 @@ Mã hóa nội dung trang bằng UTF-8. Chuỗi escape Unicode trong JSON cũng 
 
 ## Yêu cầu thông tin xác thực trong chat website
 
+Khi thử trên hệ thống tự host, dùng Gateway kiểm tra tư cách thành viên phía máy chủ cùng bản widget hỗ trợ liên kết tài khoản workspace và cấu hình origin tin cậy của biểu mẫu. Widget [v0.5.0-beta.7](https://github.com/nextlevelbuilder/dewee-webchat/releases/tag/v0.5.0-beta.7) có cả hai phần. Widget ổn định v0.4.2 chưa có các phần này.
+
 Khi gateway và widget hỗ trợ, agent có thể dùng một thẻ trong cuộc trò chuyện trên website để yêu cầu thông tin xác thực từ thành viên workspace đã đăng nhập. Tính năng này mặc định tắt. Gateway phải kiểm tra cả danh tính chat của khách lẫn tư cách thành viên workspace hiện tại ở phía server; chỉ xác minh danh tính chat là chưa đủ. Giữ tính năng tắt trên những phiên bản gateway chưa thực thi kiểm tra thành viên này. Khách ẩn danh không dùng được thẻ, và tư cách thành viên không cấp quyền quản trị thông tin xác thực.
 
 Trên gateway tự host có hỗ trợ, đặt `GOCLAW_WEBCHAT_CREDENTIAL_REQUESTS_ENABLED=true` và cấu hình `GOCLAW_CREDENTIAL_LINK_BASE_URL`. Bật `credential_requests` cho agent. Trong backend của widget, cấu hình `transport: "ccp"`, danh tính khách đã đăng nhập và `credentialRequests: { formOrigin: "https://forms.example.com" }`. Thay tên miền ví dụ bằng origin HTTPS tin cậy phục vụ biểu mẫu, không kèm đường dẫn. Backend chỉ công bố hỗ trợ thẻ khi có đủ các thiết lập này. Để thành viên liên kết danh tính chat website, đặt thêm `GOCLAW_IDENTITY_EXCHANGE_ENABLED=true` và `GOCLAW_WEBCHAT_MEMBER_LINK_PROOF_ENABLED=true`. Hãy kiểm tra phiên bản gateway và widget đã triển khai trước khi bật các thiết lập này.
