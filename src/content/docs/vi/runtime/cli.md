@@ -20,6 +20,8 @@ Các trang sau giới thiệu một số lệnh trong bản ổn định. Mỗi 
 
 Chạy `dewee meta commands -o json` để xem toàn bộ danh mục lệnh của bản CLI đang cài. Trước khi dùng một gateway khác, chạy `dewee version --check-server -o json` để kiểm tra phiên bản giao thức CLI mà gateway chấp nhận. Các thao tác bạn thực hiện được phụ thuộc vào quyền truy cập, phiên bản sản phẩm và những tính năng đã bật.
 
+Bản [lưu CLI v3.65.0](/vi/archive/cli/v3-65-0) giữ đủ 989 mục lệnh của bản phát hành, gồm tên cờ và các liên kết sâu của tài liệu gốc.
+
 ### Tra cứu theo nhóm lệnh
 
 | Nhóm lệnh | Hướng dẫn |

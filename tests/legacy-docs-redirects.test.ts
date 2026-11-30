@@ -15,6 +15,7 @@ const PAGES = join(ROOT, "src/pages");
 
 /** Site paths served by a route file outside the docs collection (null: served by the API docs worker). */
 const NON_DOC_TARGETS: Record<string, string | null> = {
+  "/archive/cli/v3-65-0": "[...lang]/archive/cli/v3-65-0.astro",
   "/docs": "[...lang]/docs/index.astro",
   "/use-cases": "[...lang]/use-cases/index.astro",
   "/privacy": "[...lang]/privacy.astro",
@@ -104,7 +105,7 @@ describe("legacyDocsRedirect", () => {
   it("redirects permanently to the canonical origin and keeps the query", () => {
     const res = legacyDocsRedirect(req("/products/cli/?format=md"), "https://dewee.sh");
     expect(res.status).toBe(301);
-    expect(res.headers.get("location")).toBe("https://dewee.sh/docs/runtime/cli?format=md");
+    expect(res.headers.get("location")).toBe("https://dewee.sh/archive/cli/v3-65-0?format=md");
   });
 
   it("redirects HEAD and refuses writes instead of redirecting them", () => {
