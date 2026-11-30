@@ -23,7 +23,7 @@ Behaviour on the legacy host (`src/lib/server/legacy-docs-redirect.ts`):
 - `GET`/`HEAD` redirect to the canonical page on `SITE_URL` and retain the query string. A trial uses `302` with `Cache-Control: no-store`. Only `LEGACY_DOCS_REDIRECT_MODE=permanent` enables cacheable `301` redirects.
 - `<page>.md` and `/index.md` → the canonical page's `.md` twin; `llms.txt`, `llms-full.txt`,
   sitemaps and `robots.txt` → their canonical equivalents. OpenAPI GET goes to `/api-docs/openapi.json`. The canonical API Worker currently answers HEAD with 404. HEAD on the exact legacy spec path therefore uses a temporary redirect to the same public file on `dewee-docs.pages.dev`. Both methods preserve the query. Keep that Pages asset until the canonical endpoint also passes HEAD. [API Worker follow-up](https://github.com/nextlevelbuilder/dewee/issues/3289)
-- Unmapped paths return `404` so broken inbound links can be identified. The retired search index `/pagefind/*` → `410`.
+- Unmapped paths return `404` so broken inbound links can be identified. The Worker returns `410` for the retired search index. During the trial, a more-specific zone route keeps the original index on Pages for cached legacy documents.
 - `/manifest.json` maps to `/docs/markdown-manifest.json`. Legacy topic keys resolve to the current Markdown twin. Each content hash and token estimate is computed from the published Markdown.
 - `/changelog.json` maps to the archived customer feed at `/changelog/legacy.json`. The archive preserves the entries published by the stable v3.65.0 legacy application. New releases use the Atom feed at `/changelog/feed.xml`.
 - Any other method → `405` with `Allow: GET, HEAD`. Writes are never redirected to an HTML page.
@@ -62,6 +62,15 @@ The successful runtime [stable docs build](https://github.com/nextlevelbuilder/d
 
 ### Prove the route and its rollback
 
+During the trial, retain two more-specific zone routes without an assigned Worker:
+`docs.dewee.sh/_astro/*` and `docs.dewee.sh/pagefind/*`. Cloudflare lets these requests
+continue to the existing Pages origin. Cached pages need their original same-origin scripts,
+CSS, logo and search files. The November 30 preflight found requests in both directories.
+Create the exceptions before attaching the wildcard, and keep them out of the website
+Worker's Wrangler routes, which assign a script. Verify the original asset bodies and MIME
+types, including with query strings, after each deployment. To roll back, remove the website
+wildcard first and verify direct Pages responses before removing the two trial exceptions.
+
 After a local production build, run `pnpm exec wrangler dev --local --port 4412 --local-upstream docs.dewee.sh` and request `http://127.0.0.1:4412/start/install.md` to exercise the legacy hostname handler. The local upstream sets the request hostname for the Worker. Stop the preview before running another test on that port.
 
 1. Read the current Cloudflare zone configuration. On 30 November 2026, `docs.dewee.sh` had a proxied CNAME to `dewee-docs.pages.dev` and an active Pages custom domain on project `dewee-docs`. No Workers route covered the docs hostname. The separate `dewee.sh/api-docs*` route served the API console. Record the current Pages production deployment ID, immutable deployment URL, DNS record, custom domain status and matching route patterns privately before the change. Confirm the hostname and the Pages origin both serve the installation guide, CLI Markdown and OpenAPI metadata.
@@ -78,7 +87,7 @@ After a local production build, run `pnpm exec wrangler dev --local --port 4412 
 | `/manifest.json` and `/changelog.json` | GET and HEAD reach JSON. Compare the 47 legacy topic keys and validate their Markdown targets. The archived release entries match the old JSON. |
 | `/openapi/dewee.openapi.3.1.json?x=1` | GET reaches the canonical JSON spec. HEAD reaches the retained Pages JSON asset with status 200 and an empty body. Compare the two GET representations as parsed OpenAPI documents. |
 | `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/changelog.md` and the three sitemap aliases | GET and HEAD reach the corresponding text, Markdown or XML representations from the migration map. |
-| A missing article, a retired `/pagefind/` asset and POST to a legacy docs path | 404, 410 and 405 respectively. The 405 includes `Allow: GET, HEAD` and no redirect. |
+| A missing article, a published `/pagefind/` asset and POST to a legacy docs path | 404, direct 200 from Pages during the trial, and 405 respectively. The 405 includes `Allow: GET, HEAD` and no redirect. |
 
 On regression, remove only the site Worker route for this hostname and reconcile the reviewed configuration so a later deploy cannot restore it. Recheck Pages 200 for HTML, Markdown, JSON and the saved deep links, plus the unchanged apex API console. If the Pages deployment itself changed, compare it with the recorded immutable deployment before considering a Pages rollback.
 
