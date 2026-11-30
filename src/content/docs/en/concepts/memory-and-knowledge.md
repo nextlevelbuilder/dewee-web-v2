@@ -3,7 +3,7 @@ title: Memory and knowledge vault
 description: How dewee agents remember across sessions, how memory is searched and consolidated, and how the knowledge vault and graph organise what agents know.
 section: concepts
 order: 6
-updated: 2026-10-31
+updated: 2026-11-30
 ---
 
 A dewee agent remembers in layers: the conversation in front of it, summaries of past sessions, and a knowledge graph of the people and things it has learned about. The knowledge vault sits on top, linking documents together and searching every layer at once. All of it is scoped to the tenant and the agent, and usually to the user as well.
@@ -82,7 +82,11 @@ dewee vault link create --from <doc-id> --to <doc-id>
 
 **Agent tools.** `vault_search` queries vault documents, session summaries and graph entities in parallel, weighted 0.4, 0.3 and 0.3, and returns 10 results by default. `vault_read` returns a document's full text by ID, including shared and team documents outside the agent's workspace, up to 500,000 bytes by default. There is no agent tool for creating links.
 
-**Saved documents.** A file a person asks the agent to keep with `vault_save` (shared or private) is copied into the vault's own store, outside every workspace. Only `vault_read` and `vault_search` reach it, after their access check. Shell commands cannot: a tenant's sandboxed or kernel-confined commands never see the store, and on a host that cannot confine shell commands, a tenant's `exec` is refused once that tenant has saved documents. Use the Docker sandbox, or a Linux host with Landlock (kernel 6.2+), to keep shell access for such tenants. When you upgrade, the gateway moves stores kept by earlier releases out of the workspaces at startup: stop replicas of the older release first, and mount every per-tenant volume before the first start.
+**Saved documents (v3.65.0).** Use `vault_search` to find a document and `vault_read` to read its text. A private document is available only to its verified owner in a direct chat. Ordinary file tools cannot browse, edit, send or share files in the vault store. For a saved image, PDF or audio file, a supported media tool can open the current version when the run has `vault_read` permission, the viewer can read the document and the path is in the run's allowed workspace.
+
+The vault keeps saved files outside tenant workspaces. The Docker sandbox isolates tenant commands from the store, as does Linux host confinement with Landlock ABI 3 or later. On a host without confinement, the gateway refuses **new tenant shell commands** once **any** tenant or master store contains saved documents. Previously started processes can continue. On these hosts master commands are trusted. Use the Docker sandbox for shell-enabled agents that need isolation.
+
+When upgrading from an earlier store layout, stop all replicas running the old version and mount every tenant volume before starting the new gateway. It migrates the old stores at startup.
 
 **Limits.** Only registered documents sync from disk, one way from file to vault, after a 500 ms debounce. Full-text search covers title and path; content is found through embeddings. The last write wins, and there is no version history yet.
 
