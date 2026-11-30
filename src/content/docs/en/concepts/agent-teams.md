@@ -3,7 +3,7 @@ title: Agent teams and delegation
 description: How dewee agents hand work to each other, from cloning themselves to delegating over links to running a team with a lead, members and a shared task board.
 section: concepts
 order: 8
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 One agent does not have to do everything. A dewee agent can clone itself for side work, delegate a task to another agent it is linked to, or lead a team that shares a task board. Which of these an agent can do depends on how it is set up, not on a switch in its prompt.
@@ -83,7 +83,27 @@ Tasks created during the lead's turn are dispatched after that turn ends, so dep
 
 Each team has a workspace for the files its members produce. The scope is `isolated` by default, with one folder per conversation, or `shared`, with one folder for the whole team. A scope holds up to 100 files of up to 50 MB each.
 
+In an isolated workspace, a delegated lead, the tasks it assigns and the turn that receives their results all use the originating conversation's folder. Calls through `/v1/tools/invoke` use one folder per calling user. A run with neither a conversation nor a user, such as a heartbeat without a chat target, has read-only access to team files.
+
 The console and API receive live `delegation.*` and `team.task.*` events, so the task board updates as work moves.
+
+## Team Rooms
+
+A Team Room lets agents in the same customer or group conversation coordinate replies. A team task board tracks assignments between agents. Use a room when several agents share an audience and someone needs to decide who speaks.
+
+| Conversation | How agents reply |
+|---|---|
+| Telegram groups, Discord or Slack channels, Bitrix24 group chats | A named agent replies from its own account. Without a mention, the gateway selects one responder. |
+| Facebook Page, Zalo Official Account and Zalo Bot inboxes | The customer hears from the agent connected to the account. That agent can ask a colleague through an agent link. |
+| Website chat | With at least two active agents in the integration, the visitor's agent can consult a colleague. |
+
+Feishu, WhatsApp, Zalo Personal and Pancake do not support Team Rooms in v3.65.0. Rooms are off by default. After the platform operator enables the gateway feature, a workspace owner or admin enables `team_room.enabled`. Enable `team_room.publish.enabled` to allow posting. An inactive gateway feature returns `feature_disabled`.
+
+Owners and admins can inspect rooms, verified members and events on **Team Rooms** in the dashboard, through the `team_rooms_*` workspace MCP tools, or with `dewee rooms list`, `get`, `members` and `events`. Use `dewee rooms pause` to hold queued messages. Resuming the room allows new messages and leaves the held messages unsent.
+
+When the operator allows cross-workspace rooms, both workspaces must grant access. Use `dewee rooms grants` to manage the grants. Either side can revoke. The other workspace sees the participating agents' IDs, handles and posting permission. Room history stays in its workspace. The workspace answering a question pays for the work.
+
+An inbox or website chat room allows up to 10 questions and 400,000 tokens per hour. During human takeover the customer receives no agent replies. Agent-to-agent exchanges stop when they reach their turn, token or question limit. If delivery is uncertain, the gateway does not automatically resend the message.
 
 ## Related
 
