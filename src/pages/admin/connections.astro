@@ -9,7 +9,7 @@ import AdminLayout from "~/components/admin/AdminLayout.astro";
 import Icon from "~/components/ui/Icon.astro";
 import { ADMIN } from "~/components/admin/admin-strings";
 import { OAUTH_UI } from "~/components/admin/oauth-strings";
-import { adminForm, field, requireAdmin } from "~/components/admin/admin-guard";
+import { adminForm, field, privateRedirect, requireAdmin } from "~/components/admin/admin-guard";
 import { platformEnv } from "~/lib/server/api/platform-env";
 import { audit } from "~/lib/server/auth/audit-log";
 import { listConnections, revokeConnection } from "~/lib/server/auth/oauth-connections";
@@ -33,12 +33,14 @@ if (Astro.request.method === "POST") {
     const result = await revokeConnection(db, clientId, email);
     if (result) {
       await audit(db, auth.session.email, "oauth.revoke", clientId, { host: result.clientHost, email, tokens: result.deleted });
-      message = { kind: "success", text: T.revoked };
+      return privateRedirect("/admin/connections?revoked=1");
     } else {
       Astro.response.status = 404;
       message = { kind: "error", text: T.notFound };
     }
   }
+} else if (Astro.request.method === "GET" && Astro.url.searchParams.get("revoked") === "1") {
+  message = { kind: "success", text: T.revoked };
 }
 
 const connections = await listConnections(db);
