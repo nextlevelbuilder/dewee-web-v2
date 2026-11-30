@@ -39,7 +39,7 @@ for (let i = 0; i < chunks.length; i += 3) {
     commands++;
     const summary = body.trim().split("\n")[0].replaceAll("\\_", "_");
     // Only the single public summary line and syntax are retained. Longer prose,
-    // defaults, credential values and examples can contain deployment-specific data.
+    // defaults and literal example arguments can contain deployment-specific data.
     if (!summary || summary.length > 200 || /https?:|@|[\u0000-\u001f<>]|[A-Za-z0-9]{40,}/.test(summary)) throw new Error("Review public summary: " + command);
     const usage = body.split(tick.repeat(3) + "bash\n")[1]?.split("\n")[0];
     if (!usage?.startsWith(command) || !/^[a-zA-Z0-9 ().,/<>=:[\]_|-]+$/.test(usage)) throw new Error("Review syntax: " + command);
@@ -59,6 +59,14 @@ for (let i = 0; i < chunks.length; i += 3) {
   } else if (title === "Examples") {
     if (!command) throw new Error("Example has no owning command");
     section.help = command + " --help";
+    if (/ (list|get|show|status|version)$/.test(command)) {
+      const examples = body.split("\n").filter(line => {
+        if (line !== command && !line.startsWith(command + " ")) return false;
+        const args = line.slice(command.length).trim();
+        return !args || args.split(/\s+/).every(arg => /^(--?[a-z][a-z0-9-]*|<[A-Za-z0-9_-]+>|json|table|yaml|[0-9]{1,2})$/.test(arg));
+      });
+      if (examples.length) section.examples = examples;
+    }
   } else if (!["dewee CLI Reference", "Command Tree Overview", "Commands"].includes(title)) throw new Error("Unreviewed section");
   sections.push(section);
 }

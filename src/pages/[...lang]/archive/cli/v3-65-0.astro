@@ -15,8 +15,8 @@ const description = vi
   : "Browse the released syntax and flags for all 989 CLI entries in Dewee v3.65.0. The archive preserves the original command names and every heading link.";
 const groups = archive.sections.filter(s => s.level === 3);
 const note = vi
-  ? "Cú pháp, tên lệnh và mô tả bên dưới dùng tiếng Anh như bản phát hành. Mỗi mục ví dụ cho biết cách mở trợ giúp của chính lệnh đó trên máy. Phần cờ chỉ liệt kê tên và kiểu dữ liệu."
-  : "Command names, descriptions and syntax follow the English release. Each example shows how to open local help for that command. Flag tables list names and types.";
+  ? "Cú pháp, tên lệnh và mô tả bên dưới dùng tiếng Anh như bản phát hành. Mỗi mục ví dụ có lệnh mở trợ giúp trên máy. Một số mục còn giữ ví dụ tra cứu từ bản phát hành. Phần cờ chỉ liệt kê tên và kiểu dữ liệu."
+  : "Command names, descriptions and syntax follow the English release. Example sections include local help for the owning command and selected lookup examples from the release. Flag tables list names and types.";
 ---
 <!doctype html>
 <html lang={locale}>
@@ -44,6 +44,7 @@ const note = vi
           {s.summary && <p lang="en">{s.summary}</p>}
           {s.usage && <pre><code>{s.usage}</code></pre>}
           {s.flags && <table><thead><tr><th scope="col">{vi ? "Cờ" : "Flag"}</th><th scope="col">{vi ? "Kiểu" : "Type"}</th></tr></thead><tbody>{s.flags.map(([flag, type]) => <tr><td><code>{flag}</code></td><td><code>{type}</code></td></tr>)}</tbody></table>}
+          {s.examples?.map(example => <pre><code>{example}</code></pre>)}
           {s.help && <pre><code>{s.help}</code></pre>}
         </section>;
       })}
