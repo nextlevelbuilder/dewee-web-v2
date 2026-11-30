@@ -4,10 +4,10 @@ description: Review and curate what your agents remember, build a knowledge base
 section: console
 order: 10
 screens: [memory, knowledge-base, storage]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
-Agents answer better when they can recall what they learned and look things up. The **Data** group of the menu holds the areas for that: **Memory**, what agents keep across sessions, **Knowledge base** and **Knowledge graph**, the documents and entities they can search, and **Storage**, the files shared across the workspace. Everything here stays inside your workspace.
+Agents answer better when they can recall what they learned and look things up. The **Data** group of the menu holds the areas for that: **Memory**, what agents keep across sessions, **Knowledge base** and **Knowledge graph**, the documents and entities they can search, and **Storage**, the files shared across the workspace. Workspace permissions govern what you can read or change.
 
 ## Who can use it
 
@@ -88,6 +88,10 @@ You can edit the graph:
 
 Select an entity to see its description, confidence and relations. Set a **Traverse depth** and select **Run traversal** to see what is connected to it. **Delete entity** also removes its relations.
 
+Choose an agent, then optionally a user. Workspace owners, admins and members with `vault.manage` can select this scope. The URL carries `?agent=` and `user=`. Adding, extracting, merging or deleting entities operates within that selection. Check the scope before changing an entity.
+
+The separate document link graph counts unlinked documents without drawing them. It starts with up to 150 of the best-connected documents. Select **Show more** for the next group, or hover over a node to see its label.
+
 ## Storage
 
 **Storage** is a file browser for the workspace. A folder tree sits on the left with **Storage used**, and a breadcrumb path leads back to the top **Storage** folder.
@@ -98,6 +102,8 @@ Select an entity to see its description, confidence and relations. Set a **Trave
 2. Select **Upload** to add files to the current folder. Any file type works, uploaded one at a time.
 3. Select a file to preview it. Some file types and sizes have no inline preview; download those instead.
 4. From a row's menu, use **Download**, **Rename**, **Move** to pick a **Destination folder**, or **Delete**. Deleting a folder also deletes everything inside it.
+
+The agent's ordinary file tools cannot browse saved vault files, and team-task attachments and auto-sharing exclude them. In v3.65.0, saved files live outside tenant workspaces and do not appear in the workspace's Storage listing or size total. Generic file downloads (`GET /v1/files/{path}`) return 404 for a vault path even with a signed URL, and `POST /v1/files/sign` refuses to sign it. Open documents through the Vault page or an authorized vault tool. Private documents require the eligible viewer described in [Memory and knowledge vault](/docs/concepts/memory-and-knowledge).
 
 > [!WARNING]
 > Deleting a memory document, a knowledge document, a graph entity or a stored file cannot be undone from the console. Archive memory you might need again instead of deleting it.
