@@ -38,7 +38,7 @@ Required permission: `customer.workspace_settings.manage`.
 |---|---|---|
 | `approval_id` | `string` | No |
 
-If the server requires approval, omit `approval_id` on the first call and retry the same operation with the returned ID.
+This tool requires human approval. Omit `approval_id` on the first call, wait for an authorized person to approve it, then repeat the same call with the original arguments and the returned `approval_id`.
 
 ## traces_list
 

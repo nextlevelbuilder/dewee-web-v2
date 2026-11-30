@@ -47,8 +47,8 @@ for (const locale of ["en", "vi"]) {
       lines.push("| " + code(key) + " | " + type + " | " + (required ? (vi ? "Có" : "Yes") : (vi ? "Không" : "No")) + " |");
     }
     if (name === "router_status") lines.push("", vi
-      ? "Nếu máy chủ yêu cầu phê duyệt, hãy gửi yêu cầu đầu tiên không kèm `approval_id` rồi dùng mã được trả về để kiểm tra lại cùng thao tác."
-      : "If the server requires approval, omit `approval_id` on the first call and retry the same operation with the returned ID.");
+      ? "Công cụ này cần người phê duyệt. Gửi yêu cầu đầu tiên không kèm `approval_id`, chờ người có quyền duyệt, rồi gọi lại với cùng tham số và mã `approval_id` được trả về."
+      : "This tool requires human approval. Omit `approval_id` on the first call, wait for an authorized person to approve it, then repeat the same call with the original arguments and the returned `approval_id`.");
     if (name === "usage_runs") lines.push("", vi
       ? "Công cụ đọc dữ liệu toàn workspace. Khi tính năng đo lượt chạy bị tắt, công cụ vẫn có thể xuất hiện và trả về `FEATURE_DISABLED` khi gọi."
       : "This tool reads workspace-wide data. When run measurement is disabled, the tool can remain discoverable and return `FEATURE_DISABLED` on invocation.");

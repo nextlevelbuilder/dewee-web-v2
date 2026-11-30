@@ -14,7 +14,15 @@ describe.each(["en", "vi"])("stable contracts in %s", locale => {
       const target = resolveLegacyDocsPath(path);
       if (target.kind !== "redirect") throw new Error("Missing redirect for " + path);
       const md = read(locale, target.location.replace(/^\/docs\//, ""));
-      for (const anchor of anchors) expect(md.split('id="' + anchor + '"')).toHaveLength(2);
+      for (const anchor of anchors) {
+        expect(md.split('id="' + anchor + '"')).toHaveLength(2);
+        if (path === "/products/cli") {
+          const command = anchor.replace(/^dewee-/, "dewee ").replace("mcp-connect-config", "mcp connect-config").replace("admin-access-grants", "admin access-grants");
+          expect(md).toContain('<code id="' + anchor + '">' + command + "</code>");
+        } else {
+          expect(md).toContain('<a id="' + anchor + '" href="' + (locale === "vi" ? "/vi" : "") + '/docs/console/tools-mcp-and-hooks">');
+        }
+      }
     }
   });
   it("links each reviewed MCP operation to the same tagged source as the CLI reference", () => {
@@ -29,6 +37,7 @@ describe.each(["en", "vi"])("stable contracts in %s", locale => {
       "product_info", "providers_type_models", "providers_model_retirements", "router_status", "traces_list", "usage_runs",
     ]);
     expect(md).toContain("`customer.observability.read`");
+    expect(md).toContain(locale === "en" ? "requires human approval" : "cần người phê duyệt");
     expect(md).toContain("`cohort`");
     expect(md).toContain("`FEATURE_DISABLED`");
     expect(read(locale, "api/workspace-mcp")).toContain("/docs/api/workspace-mcp-reads)");

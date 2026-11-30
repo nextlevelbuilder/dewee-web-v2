@@ -38,7 +38,7 @@ Quyền cần có: `customer.workspace_settings.manage`.
 |---|---|---|
 | `approval_id` | `string` | Không |
 
-Nếu máy chủ yêu cầu phê duyệt, hãy gửi yêu cầu đầu tiên không kèm `approval_id` rồi dùng mã được trả về để kiểm tra lại cùng thao tác.
+Công cụ này cần người phê duyệt. Gửi yêu cầu đầu tiên không kèm `approval_id`, chờ người có quyền duyệt, rồi gọi lại với cùng tham số và mã `approval_id` được trả về.
 
 ## traces_list
 

@@ -76,7 +76,7 @@ for (const ref of [...new Set([...legacyHeadings, ...fragments.keys()])].sort())
         continue;
       }
       const root = parse(readFileSync(file, "utf8"));
-      cache.set(target, root.querySelectorAll("[id]").map(el => el.getAttribute("id")!));
+      cache.set(target, root.querySelectorAll("[id]").filter(el => el.text.trim()).map(el => el.getAttribute("id")!));
     }
     const count = cache.get(target)!.filter(value => value === id).length;
     const restored = cross || (fragments.has(ref) && path === "/products/cli") || ref === "/capabilities/devbox#availability" || ref === "/api/event-triggers#security";

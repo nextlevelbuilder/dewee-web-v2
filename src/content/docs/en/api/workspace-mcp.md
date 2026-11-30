@@ -6,7 +6,7 @@ order: 4
 updated: 2026-11-30
 ---
 
-Workspace MCP lets an AI app manage one workspace with **your** Dewee identity. To list your schedules or edit a workflow draft, use the **Workspace MCP** card. To call tools exported by one agent, use the separate [Agent MCP connection](/docs/api/webhooks-and-mcp). <span id="1--4-managing-external-mcp-servers"></span>To give a Dewee agent tools from an external server, see [Tools, MCP and hooks](/docs/console/tools-mcp-and-hooks). The internal bridge and platform administration service are outside the client setup.
+Workspace MCP lets an AI app manage one workspace with **your** Dewee identity. To list your schedules or edit a workflow draft, use the **Workspace MCP** card. To call tools exported by one agent, use the separate [Agent MCP connection](/docs/api/webhooks-and-mcp). To give a Dewee agent tools from an external server, see <a id="1--4-managing-external-mcp-servers" href="/docs/console/tools-mcp-and-hooks">Tools, MCP and hooks</a>. The internal bridge and platform administration service are outside the client setup.
 
 Look up tool names, permissions and inputs in the [Workspace MCP read reference](/docs/api/workspace-mcp-reads).
 
