@@ -23,6 +23,10 @@ Dùng `--from` và `--to` (định dạng RFC 3339) để chọn khoảng thời
 
 API đã xác thực nhận cùng bộ lọc tại `GET /v1/usage/runs`. Dùng dấu gạch dưới cho `agent_id`, `route_id`, `group_by` và `include_runs`. Ví dụ, `GET /v1/usage/runs?group_by=model&include_runs=true` trả về số tổng hợp, các nhóm và tối đa 200 lượt chạy gần nhất. Mặc định, báo cáo tổng hợp 1.000 kết quả mới nhất khớp bộ lọc. Nếu `truncated` là true, hãy thu hẹp khoảng thời gian hoặc tăng `--limit` (tối đa 10.000).
 
+Khi bật Workspace MCP, công cụ `usage_runs` yêu cầu quyền `customer.observability.read`. Công cụ báo cáo các lượt chạy trong toàn workspace đã xác thực, dùng cùng bộ lọc và cấu trúc JSON như API. Khi phép đo tắt, công cụ vẫn có trong danh mục nhưng trả `FEATURE_DISABLED` nếu được gọi.
+
+Kiểm tra `summary.unpriced_runs` cùng `unpriced_calls` và `decision_unpriced_calls` của từng lượt chạy. Nếu số đếm lớn hơn 0, tổng chi phí chưa xác định.
+
 ## Đọc kết quả
 
 | Chỉ số | Cách hiểu |

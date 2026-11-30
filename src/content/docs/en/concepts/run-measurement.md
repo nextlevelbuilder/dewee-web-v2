@@ -23,6 +23,10 @@ Use `--from` and `--to` to select an RFC 3339 time window by run end time (defau
 
 The authenticated API accepts the same filters at `GET /v1/usage/runs`. Use snake case for `agent_id`, `route_id`, `group_by` and `include_runs`. For example, `GET /v1/usage/runs?group_by=model&include_runs=true` returns a summary, groups and up to 200 recent run records. The summary covers the latest 1,000 matches by default. If `truncated` is true, narrow the window or raise `--limit` (maximum 10,000).
 
+With Workspace MCP enabled, the `usage_runs` tool requires `customer.observability.read`. It reports runs across the authenticated workspace and accepts the same filters and JSON response shape as the API. If measurement is off, the tool stays discoverable but calling it returns `FEATURE_DISABLED`.
+
+Check `summary.unpriced_runs` and, on each returned run, `unpriced_calls` and `decision_unpriced_calls`. A positive count means the full cost is unknown.
+
 ## Interpret the result
 
 | Measure | How to read it |
