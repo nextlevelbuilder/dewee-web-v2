@@ -3,7 +3,7 @@ title: Kênh chat
 description: "Các ứng dụng chat mà agent của dewee có mặt, từ Telegram, Slack tới Zalo, Pancake và Bitrix24: mỗi kênh hỗ trợ gì, ai được trò chuyện và mức độ hoàn thiện."
 section: integrations
 order: 1
-updated: 2026-09-25
+updated: 2026-11-30
 ---
 
 Channel kết nối agent với một ứng dụng chat, để mọi người trò chuyện với agent ngay nơi họ vẫn làm việc. Mỗi kết nối thuộc về một tenant và trỏ tới một agent, và một workspace có thể kết nối nhiều tài khoản của cùng một ứng dụng. Trang này là danh mục; cách kết nối từng bước nằm ở [Kênh, ghép nối và danh bạ](/docs/console/channels-and-contacts).
@@ -60,6 +60,14 @@ Trong nhóm, agent chỉ trả lời khi được mention, trừ khi bạn tắt
 ## Lệnh trong chat
 
 Trên Telegram, mọi người điều khiển cuộc trò chuyện bằng các lệnh như `/help`, `/status`, `/stop`, `/stopall`, `/reset` và `/tasks`. Writer được quản lý bằng `/addwriter`, `/removewriter` và `/writers` trong nhóm Telegram, Feishu và Discord.
+
+## Thiếu câu trả lời và thông báo hệ thống
+
+Nếu một người nhắn trực tiếp và agent kết thúc mà không có văn bản hoặc media, Dewee gửi thông báo đề nghị thử lại. Khi công cụ gặp lỗi, thông báo có thể nêu bước bị lỗi. Agent vẫn im lặng nếu chủ động trả `NO_REPLY`, hoặc nếu kết quả rỗng đến từ chat nhóm, tác vụ theo lịch, heartbeat hay tác vụ ủy thác. Trong chi tiết trace, xem `empty_final` trên span gốc của agent. Giá trị `empty_final_notice: true` cho biết Dewee đã tạo thông báo cho câu trả lời rỗng. Kiểm tra trace gửi tin của kênh để xác nhận thông báo đã được gửi.
+
+Trên Telegram, thông báo agent bận, xác nhận dừng hoặc agent không khả dụng dùng ngôn ngữ ứng dụng của người gửi. Trên Bitrix24, Dewee dùng ngôn ngữ tin nhắn đã cấu hình. Hệ thống hỗ trợ tiếng Anh, tiếng Việt và tiếng Trung. Nếu kênh không gửi mã ngôn ngữ hoặc ngôn ngữ không được hỗ trợ, thông báo dùng tiếng Anh.
+
+Để liệt kê các kênh gắn với một agent, dùng `dewee channels list --agent <id-or-key>`. Qua HTTP, gọi `GET /v1/channels/instances?agent_id=<uuid>` với UUID của agent.
 
 ## Gửi tin nhắn từ hệ thống khác
 
