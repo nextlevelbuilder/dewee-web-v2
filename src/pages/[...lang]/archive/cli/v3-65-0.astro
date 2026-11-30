@@ -3,6 +3,7 @@ import archive from "~/data/cli-archive-v3.65.0.json";
 import { langPaths, type Locale } from "~/i18n/config";
 
 export const prerender = true;
+export const partial = true;
 export const getStaticPaths = () => langPaths();
 const { locale } = Astro.props as { locale: Locale };
 const vi = locale === "vi";
@@ -51,7 +52,7 @@ const note = vi
     </main>
   </body>
 </html>
-<style>
+<style is:inline>
   :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
   body { margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 3rem) 4rem; max-width: 58rem; }
   header { display: flex; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid GrayText; padding: .6rem 0 1rem; }

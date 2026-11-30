@@ -2,7 +2,7 @@
 export const cliTopics = [
   {
     slug: "cli-workspace",
-    paths: ["version", "meta commands", "agent list", "agent get", "teams list", "teams get", "sessions list", "sessions get", "skills list", "skills show"],
+    paths: ["version", "meta commands", "agent list", "agent get", "teams list", "teams get", "sessions list", "sessions get", "skills list", "skills show", "rooms list", "devbox list", "mcp list", "product info", "providers models list", "providers retirements", "router status"],
     example: "dewee meta commands --command \"sessions list\" -o json",
     en: {
       title: "CLI commands for workspace discovery",
@@ -47,7 +47,7 @@ export const cliTopics = [
   },
   {
     slug: "cli-observability",
-    paths: ["traces list", "traces get", "traces timeline", "usage summary", "usage list"],
+    paths: ["traces list", "traces get", "traces timeline", "usage summary", "usage list", "usage runs", "reflex health"],
     example: "dewee traces list --limit 5 -o json",
     en: {
       title: "CLI commands for traces and usage",

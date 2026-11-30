@@ -22,6 +22,31 @@ Chạy `dewee meta commands -o json` để xem toàn bộ danh mục lệnh củ
 
 Bản [lưu CLI v3.65.0](/vi/archive/cli/v3-65-0) giữ đủ 989 mục lệnh của bản phát hành, gồm tên cờ và các liên kết sâu của tài liệu gốc.
 
+### Tra cứu theo nhóm lệnh
+
+| Nhóm lệnh | Hướng dẫn |
+|---|---|
+| <code id="dewee-admin-access-grants">dewee admin access-grants</code> | Xem quy trình cấp quyền ở cuối trang. |
+| <code id="dewee-decisions">dewee decisions</code> | Xem [chính sách quyết định](/vi/docs/concepts/decision-layer). |
+| <code id="dewee-mcp-connect-config">dewee mcp connect-config</code> | Xem cách [kết nối ứng dụng MCP](/vi/docs/api/webhooks-and-mcp). |
+| <code id="dewee-referral">dewee referral</code> | Dùng `dewee referral --help` để xem các lệnh giới thiệu có trong bản CLI đang cài. |
+| <code id="dewee-rooms">dewee rooms</code> | Xem [phòng làm việc của nhóm](/vi/docs/concepts/agent-teams). |
+| <code id="dewee-router">dewee router</code> | Xem [trạng thái và quyền truy cập Dewee Router](/vi/docs/integrations/dewee-router). |
+| <code id="dewee-triggers">dewee triggers</code> | Xem [sự kiện và webhook](/vi/docs/api/webhooks-and-mcp). |
+| <code id="dewee-work-requests">dewee work-requests</code> | Dùng `dewee work-requests --help` để xem các thao tác xử lý yêu cầu công việc. |
+
+### Tìm thêm nhóm lệnh
+
+Thêm `--help` sau tên nhóm để xem các lệnh và tùy chọn trong bản CLI đang cài, ví dụ `dewee fleet --help`.
+
+| Chủ đề | Nhóm lệnh |
+|---|---|
+| CLI và runtime | <code id="dewee-cli-credentials">dewee cli-credentials</code>, <code id="dewee-meta">dewee meta</code>, <code id="dewee-product">dewee product</code>, <code id="dewee-version">dewee version</code>, <code id="dewee-selfhost">dewee selfhost</code>, <code id="dewee-rgd">dewee rgd</code> |
+| Workspace và công cụ của agent | <code id="dewee-workspace">dewee workspace</code>, <code id="dewee-teams">dewee teams</code>, <code id="dewee-devbox">dewee devbox</code>, <code id="dewee-browser">dewee browser</code>, <code id="dewee-tools">dewee tools</code>, <code id="dewee-identity">dewee identity</code>, <code id="dewee-interactions">dewee interactions</code> |
+| Kênh và tích hợp | <code id="dewee-bitrix-portal">dewee bitrix-portal</code>, <code id="dewee-broadcast">dewee broadcast</code>, <code id="dewee-webchat-integrations">dewee webchat-integrations</code> |
+| Cụm máy và vận hành | <code id="dewee-admin">dewee admin</code>, <code id="dewee-fleet">dewee fleet</code>, <code id="dewee-fleet-worker">dewee fleet-worker</code>, <code id="dewee-ops">dewee ops</code>, <code id="dewee-staff">dewee staff</code>, <code id="dewee-tenant">dewee tenant</code>, <code id="dewee-feature-flags">dewee feature-flags</code> |
+| Giá và định tuyến | <code id="dewee-license">dewee license</code>, <code id="dewee-metrics-sharing">dewee metrics-sharing</code>, <code id="dewee-optimize">dewee optimize</code>, <code id="dewee-pricing">dewee pricing</code>, <code id="dewee-routing">dewee routing</code> |
+
 ## Global flag
 
 Các flag này dùng được với mọi lệnh, đặt trước hay sau subcommand đều được.
@@ -74,22 +99,22 @@ dewee mcp list --json
 
 | Lệnh | Tác dụng |
 |---|---|
-| `dewee onboard` | Thiết lập lần đầu trên máy chủ: cơ sở dữ liệu, secret, migration, `.env.local` |
-| `dewee setup` | Trình hướng dẫn cho provider, model, agent và channel. Cần gateway đang chạy |
-| `dewee workspace-setup` | `next` thực hiện lượt tiếp theo của quy trình thiết lập workspace có hướng dẫn trong console; `--replace-key`, có thể kèm `--step <id>`, yêu cầu nhập key mới cho một provider đã lưu. Xem [Trang Tổng quan](/docs/console/overview#trang-tổng-quan) |
-| `dewee doctor` | In phiên bản, đường dẫn cấu hình và trạng thái cơ sở dữ liệu |
-| `dewee config` | `show` (đã che secret), `path`, `validate` |
-| `dewee auth` | `status` và `logout` cho tài khoản ChatGPT kết nối qua gateway |
+| <code id="dewee-onboard">dewee onboard</code> | Thiết lập lần đầu trên máy chủ: cơ sở dữ liệu, secret, migration, `.env.local` |
+| <code id="dewee-setup">dewee setup</code> | Trình hướng dẫn cho provider, model, agent và channel. Cần gateway đang chạy |
+| <code id="dewee-workspace-setup">dewee workspace-setup</code> | `next` thực hiện lượt tiếp theo của quy trình thiết lập workspace có hướng dẫn trong console; `--replace-key`, có thể kèm `--step <id>`, yêu cầu nhập key mới cho một provider đã lưu. Xem [Trang Tổng quan](/docs/console/overview#trang-tổng-quan) |
+| <code id="dewee-doctor">dewee doctor</code> | In phiên bản, đường dẫn cấu hình và trạng thái cơ sở dữ liệu |
+| <code id="dewee-config">dewee config</code> | `show` (đã che secret), `path`, `validate` |
+| <code id="dewee-auth">dewee auth</code> | `status` và `logout` cho tài khoản ChatGPT kết nối qua gateway |
 
 ## Agent và hội thoại
 
 | Lệnh | Subcommand |
 |---|---|
-| `dewee agent` | `list`, `get`, `status`, `add`, `update`, `delete`, `chat`; `files` để đọc và đặt các file ngữ cảnh của agent; `evolution` cho các đề xuất cải thiện; `access` cho quyền chia sẻ agent |
-| `dewee sessions` | `list`, `get`, `history`, `status`, `send`, `rename`, `reset`, `delete` |
-| `dewee contacts` | `list`, `get`, `merge`, `unmerge` |
-| `dewee pairing` | `list`, `approve`, `revoke` cho người gửi từ ứng dụng chat đang chờ được cấp quyền |
-| `dewee tasks` | `comments list` và `comments add` trên task của nhóm agent |
+| <code id="dewee-agent">dewee agent</code> | `list`, `get`, `status`, `add`, `update`, `delete`, `chat`; `files` để đọc và đặt các file ngữ cảnh của agent; `evolution` cho các đề xuất cải thiện; `access` cho quyền chia sẻ agent |
+| <code id="dewee-sessions">dewee sessions</code> | `list`, `get`, `history`, `status`, `send`, `rename`, `reset`, `delete` |
+| <code id="dewee-contacts">dewee contacts</code> | `list`, `get`, `merge`, `unmerge` |
+| <code id="dewee-pairing">dewee pairing</code> | `list`, `approve`, `revoke` cho người gửi từ ứng dụng chat đang chờ được cấp quyền |
+| <code id="dewee-tasks">dewee tasks</code> | `comments list` và `comments add` trên task của nhóm agent |
 
 Lệnh `merge` và `unmerge` contact nhận tối đa 500 ID mỗi yêu cầu, tính cả ID trùng. Lựa chọn lớn hơn trả lỗi kiểm tra mà không thay đổi một phần contact; hãy chia thành nhiều yêu cầu và kiểm tra từng kết quả.
 
@@ -107,13 +132,13 @@ dewee agent chat --name support-bot --message "Summarise today's open tickets"
 
 | Lệnh | Subcommand |
 |---|---|
-| `dewee providers` | `list`, `add`, `update`, `delete`, `verify`; `access` cho quyền và chế độ mở/giới hạn |
-| `dewee skills` | `list`, `show`, `upload`, `export`, `promote`, `metrics`, `activity`; cùng `access`, `grant`, `revoke`, `deps`, `evolve` và `suggestions` |
-| `dewee mcp` | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` cho client đăng nhập bằng Dewee thay vì dùng key); `access`, `grant`, `revoke`; `oauth` cho server đăng nhập bằng OAuth; `authorizations` (`list`, `revoke`) cho quyền OAuth đã cấp với Agent MCP và Workspace MCP, xem [Webhook và MCP](/docs/api/webhooks-and-mcp#xem-và-thu-hồi-ứng-dụng-đã-kết-nối) |
-| `dewee packages` | `list`, `get`, `runtimes`, `install`, `remove`, `verify`, `logs`; `approvals` để phê duyệt hoặc từ chối yêu cầu cài đặt; `access` cho quyền và chế độ mở/giới hạn |
-| `dewee hooks` | Chỉ có `access`: hook chạy cho những agent nào và ai được sửa nó |
-| `dewee channels` | `list`, `add`, `delete` |
-| `dewee tts`, `dewee stt` | Provider giọng nói và `config` của chúng |
+| <code id="dewee-providers">dewee providers</code> | `list`, `add`, `update`, `delete`, `verify`; `access` cho quyền và chế độ mở/giới hạn |
+| <code id="dewee-skills">dewee skills</code> | `list`, `show`, `upload`, `export`, `promote`, `metrics`, `activity`; cùng `access`, `grant`, `revoke`, `deps`, `evolve` và `suggestions` |
+| <code id="dewee-mcp">dewee mcp</code> | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` cho client đăng nhập bằng Dewee thay vì dùng key); `access`, `grant`, `revoke`; `oauth` cho server đăng nhập bằng OAuth; `authorizations` (`list`, `revoke`) cho quyền OAuth đã cấp với Agent MCP và Workspace MCP, xem [Webhook và MCP](/docs/api/webhooks-and-mcp#xem-và-thu-hồi-ứng-dụng-đã-kết-nối) |
+| <code id="dewee-packages">dewee packages</code> | `list`, `get`, `runtimes`, `install`, `remove`, `verify`, `logs`; `approvals` để phê duyệt hoặc từ chối yêu cầu cài đặt; `access` cho quyền và chế độ mở/giới hạn |
+| <code id="dewee-hooks">dewee hooks</code> | Chỉ có `access`: hook chạy cho những agent nào và ai được sửa nó |
+| <code id="dewee-channels">dewee channels</code> | `list`, `add`, `delete` |
+| <code id="dewee-tts">dewee tts</code>, <code id="dewee-stt">dewee stt</code> | Provider giọng nói và `config` của chúng |
 
 Mỗi nhóm `access` có `list`, `grant`, `set-level`, `revoke` và `activity`; riêng provider và package có thêm `mode get` và `mode set`. Các mức quyền, chế độ và những gì được kiểm tra được giải thích ở [Cấp quyền theo tài nguyên](/docs/security/access-grants).
 
@@ -127,10 +152,10 @@ Mọi lệnh đều nhận `-o json`. Phạm vi nhóm là `group:<channel>:<chat
 
 | Lệnh | Subcommand |
 |---|---|
-| `dewee cron` | `list`, `get`, `create`, `update`, `toggle`, `run`, `runs`, `status`, `delete` |
-| `dewee workflows` | `list`, `show`, `create`, `validate`, `apply`, `export`, `publish`, `rollback`, `enable`, `disable`, `trigger`, `delete`, `node-types`; `runs` để liệt kê, xem, theo dõi, huỷ hoặc chạy lại |
-| `dewee heartbeat` | `get`, `set`, `toggle`, `test`, `logs`, `targets` |
-| `dewee reflex` | `status`, `config` (`set`, `set-key`, `reset`), `settings`, `overrides` (`set`, `reset`), `decisions`, `test`, `eval`; xem [Lớp quyết định](/docs/concepts/decision-layer) |
+| <code id="dewee-cron">dewee cron</code> | `list`, `get`, `create`, `update`, `toggle`, `run`, `runs`, `status`, `delete` |
+| <code id="dewee-workflows">dewee workflows</code> | `list`, `show`, `create`, `validate`, `apply`, `export`, `publish`, `rollback`, `enable`, `disable`, `trigger`, `delete`, `node-types`; `runs` để liệt kê, xem, theo dõi, huỷ hoặc chạy lại |
+| <code id="dewee-heartbeat">dewee heartbeat</code> | `get`, `set`, `toggle`, `test`, `logs`, `targets` |
+| <code id="dewee-reflex">dewee reflex</code> | `status`, `config` (`set`, `set-key`, `reset`), `settings`, `overrides` (`set`, `reset`), `decisions`, `test`, `eval`; xem [Lớp quyết định](/docs/concepts/decision-layer) |
 
 Dùng `workflows create <slug> <name> --agent <id-or-key>` hoặc `workflows set-agent <workflow> <agent>` để gắn workflow với agent. `workflows set-agent <workflow> --clear` gỡ liên kết. Xem [quyền trên agent và cách workflow chạy](/vi/docs/concepts/workflows).
 
@@ -149,22 +174,22 @@ dewee workflows apply -f workflow.json
 
 | Lệnh | Subcommand |
 |---|---|
-| `dewee memory` | `list`, `get`, `search`, `chunks`, `put`, `delete`, `index`, `index-all`. Cần `--agent` |
-| `dewee vault` | `list`, `get`, `search`, `tree`, `links`, `graph`, `upload`, `rescan`, `link`, `enrichment` |
-| `dewee kg` | Knowledge graph: `entities`, `entity`, `traverse`, `stats`, `extract`, `dedup`, `merge` |
-| `dewee files` | `list`, `get`, `upload`, `delete`, `move`, `size` |
+| <code id="dewee-memory">dewee memory</code> | `list`, `get`, `search`, `chunks`, `put`, `delete`, `index`, `index-all`. Cần `--agent` |
+| <code id="dewee-vault">dewee vault</code> | `list`, `get`, `search`, `tree`, `links`, `graph`, `upload`, `rescan`, `link`, `enrichment` |
+| <code id="dewee-kg">dewee kg</code> | Knowledge graph: `entities`, `entity`, `traverse`, `stats`, `extract`, `dedup`, `merge` |
+| <code id="dewee-files">dewee files</code> | `list`, `get`, `upload`, `delete`, `move`, `size` |
 
 ## Quan sát và quản trị
 
 | Lệnh | Subcommand |
 |---|---|
-| `dewee traces` | `list`, `get`, `follow`, `timeline`, `export` |
-| `dewee usage` | `summary`, `list`, `timeseries`, `events`, `runs`, `route-choices`, `snapshots` |
-| `dewee activity` | `list` |
-| `dewee api-keys` | `list`, `create`, `revoke` |
-| `dewee settings`, `dewee system-config` | `list`, `get`, `set` (và `reset` cho settings) |
-| `dewee import-export` | `preview`, `import` |
-| `dewee workstations` | `list`, `create`, `delete` |
+| <code id="dewee-traces">dewee traces</code> | `list`, `get`, `follow`, `timeline`, `export` |
+| <code id="dewee-usage">dewee usage</code> | `summary`, `list`, `timeseries`, `events`, `runs`, `route-choices`, `snapshots` |
+| <code id="dewee-activity">dewee activity</code> | `list` |
+| <code id="dewee-api-keys">dewee api-keys</code> | `list`, `create`, `revoke` |
+| <code id="dewee-settings">dewee settings</code>, <code id="dewee-system-config">dewee system-config</code> | `list`, `get`, `set` (và `reset` cho settings) |
+| <code id="dewee-import-export">dewee import-export</code> | `preview`, `import` |
+| <code id="dewee-workstations">dewee workstations</code> | `list`, `create`, `delete` |
 
 Khi đọc hoặc xuất trace, lỗi lưu trữ tạm thời không chứng minh trace đã bị xóa; hãy thử lại sau khi dịch vụ phục hồi. Nếu tải xuống bị gián đoạn, hãy thử lại. `dewee traces export <id>` không ghi file khi cây vượt quá mười cấp con hoặc có vòng lặp; hãy xuất trace con sâu hơn bằng ID riêng. Xem [Tracing](/docs/concepts/tracing) để biết mã lỗi và trace con đã được dọn.
 
@@ -202,12 +227,12 @@ Phần lớn các lệnh này chạy trên máy chủ gateway và làm việc tr
 
 | Lệnh | Tác dụng |
 |---|---|
-| `dewee upgrade` | Nâng cấp schema và dữ liệu. `--status` và `--dry-run` để kiểm tra trước |
-| `dewee migrate` | `up`, `down`, `version`, `force`, `goto` để khắc phục sự cố |
-| `dewee backup` | Sao lưu toàn bộ cơ sở dữ liệu và file |
-| `dewee restore` | Khôi phục bản sao lưu. `--dry-run` để xem trước, `--force` để áp dụng, `smoke` để thử trên cơ sở dữ liệu tạm |
-| `dewee tenant-backup`, `dewee tenant-restore` | Tương tự cho một tenant; xem trước [giới hạn khôi phục dữ liệu riêng tư](/vi/docs/concepts/multi-tenancy) |
-| `dewee tenant-transfer` | Xem trước, sao chép hoặc di chuyển tài nguyên giữa các tenant. Đang beta; chỉ với PostgreSQL |
+| <code id="dewee-upgrade">dewee upgrade</code> | Nâng cấp schema và dữ liệu. `--status` và `--dry-run` để kiểm tra trước |
+| <code id="dewee-migrate">dewee migrate</code> | `up`, `down`, `version`, `force`, `goto` để khắc phục sự cố |
+| <code id="dewee-backup">dewee backup</code> | Sao lưu toàn bộ cơ sở dữ liệu và file |
+| <code id="dewee-restore">dewee restore</code> | Khôi phục bản sao lưu. `--dry-run` để xem trước, `--force` để áp dụng, `smoke` để thử trên cơ sở dữ liệu tạm |
+| <code id="dewee-tenant-backup">dewee tenant-backup</code>, <code id="dewee-tenant-restore">dewee tenant-restore</code> | Tương tự cho một tenant; xem trước [giới hạn khôi phục dữ liệu riêng tư](/vi/docs/concepts/multi-tenancy) |
+| <code id="dewee-tenant-transfer">dewee tenant-transfer</code> | Xem trước, sao chép hoặc di chuyển tài nguyên giữa các tenant. Đang beta; chỉ với PostgreSQL |
 
 Cách dùng an toàn được hướng dẫn trong [Cài đặt và chạy gateway](/docs/runtime/install-and-run#sao-lưu-và-khôi-phục).
 

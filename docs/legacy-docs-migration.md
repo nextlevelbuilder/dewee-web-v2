@@ -33,10 +33,32 @@ Behaviour on the legacy host (`src/lib/server/legacy-docs-redirect.ts`):
 The interactive API console and its confirmation-nonce proxy are a separate worker
 (`dewee-api-docs`, route `dewee.sh/api-docs*`). It is not part of the docs website and is unaffected.
 
+## Check the release references and deep links
+
+Run the following from the website checkout with a runtime checkout containing the stable tag declared in `src/content/facts.ts`.
+
+```sh
+pnpm docs:cli ../dewee --check
+pnpm docs:mcp ../dewee --check
+pnpm build
+pnpm docs:legacy ../dewee
+pnpm docs:legacy ../dewee --inventory
+```
+
+The CLI and Workspace MCP generators publish selected command syntax, read-tool input fields and permission scopes from the tagged commit. Drop `--check` to regenerate both languages, then review the diff. Gateway policy and feature availability apply at invocation time.
+
+The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It requires a unique element in each rendered language for every cross-page link, every linked CLI command family, the DevBox availability link and the event-trigger security link. The JSON inventory includes the tagged Markdown headings, customer changelog release IDs and locally linked fragments. For each it records which rendered languages preserve the ID. Server-rendered changelog targets are flagged for a separate live check. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
+
 ## Cutover (operator steps, needs owner approval)
 
 The redirect code ships dark: it answers only when a request arrives with host `docs.dewee.sh`,
 which today is still served by the Cloudflare Pages project `dewee-docs`.
+
+**CLI archive.** The dark redirect maps both legacy HTML spellings of `/products/cli` to `/archive/cli/v3-65-0`. Its Markdown twin maps to the versioned Markdown twin. Both languages retain all 2,183 original IDs and 989 command entries. The usual CLI guide remains at `/docs/runtime/cli`. The archive uses the English command schema in both languages. It retains syntax, short summaries and flag names and types. Examples use local help or selected lookups without literal identifiers. The archive omits source scripts, original flag defaults and deployment-specific examples.
+
+The successful runtime [stable docs build](https://github.com/nextlevelbuilder/dewee/actions/runs/45868274785) published the [immutable CLI artifact](https://6a40eb67.dewee-docs.pages.dev/products/cli/) and [Markdown twin](https://6a40eb67.dewee-docs.pages.dev/products/cli.md). Download the two files to a temporary directory and run `node scripts/archive-cli-release.mjs <public-html> <public-markdown> --check`. The script verifies both SHA-256 digests before reading any fields and compares the reviewed result with the checked-in snapshot. The build checks every heading in both rendered HTML pages and Markdown twins.
+
+Before any approved switch record the active Pages deployment ID, its immutable deployment URL and the current domain binding. Keep that deployment and project available. If the CLI, its Markdown twin or another smoke check fails, remove the new Worker's custom-domain binding, restore the hostname to the recorded Pages project and restore the recorded deployment as its production version. Verify the restored HTML and Markdown on the legacy hostname, including a command-family fragment and a deep subcommand fragment in a browser.
 
 1. Confirm the `migrate` pages that matter for inbound traffic have canonical content
    (`pnpm docs:health`), or accept the interim targets.
