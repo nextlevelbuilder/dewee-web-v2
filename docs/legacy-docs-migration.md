@@ -47,12 +47,14 @@ pnpm docs:legacy ../dewee --inventory
 
 The CLI and Workspace MCP generators publish selected command syntax, read-tool input fields and permission scopes from the tagged commit. Drop `--check` to regenerate both languages, then review the diff. Gateway policy and feature availability apply at invocation time.
 
-The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It requires a unique element in each rendered language for every cross-page link, every linked CLI command family, the DevBox availability link and the event-trigger security link. The JSON inventory includes the tagged Markdown headings, customer changelog release IDs and locally linked fragments. For each it records which rendered languages preserve the ID. Server-rendered changelog targets are flagged for a separate live check. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
+The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It requires a unique element in each rendered language for every cross-page link, every linked CLI command family and all 196 published non-CLI headings. The JSON inventory includes the tagged Markdown headings, customer changelog release IDs and locally linked fragments. For each it records which rendered languages preserve the ID. Server-rendered changelog targets are flagged for a separate live check. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
 
 ## Cutover (operator steps, needs owner approval)
 
 The redirect code ships dark: it answers only when a request arrives with host `docs.dewee.sh`,
 which today is still served by the Cloudflare Pages project `dewee-docs`.
+
+Old non-CLI bookmarks land on the matching section when the canonical page has one. For the remaining sections, visiting the fragment reveals a keyboard-accessible link to the original English heading on the [pinned v3.65.0 Pages deployment](https://6a40eb67.dewee-docs.pages.dev/). The link works with JavaScript disabled. When two old pages shared the same bookmark on a combined destination, the notice names both. Keep this deployment available after detaching the legacy custom domain. The referral program and deployment environment bookmarks lead to current public guidance.
 
 **CLI archive.** The dark redirect maps both legacy HTML spellings of `/products/cli` to `/archive/cli/v3-65-0`. Its Markdown twin maps to the versioned Markdown twin. Both languages retain all 2,183 original IDs and 989 command entries. The usual CLI guide remains at `/docs/runtime/cli`. The archive uses the English command schema in both languages. It retains syntax, short summaries and flag names and types. Examples use local help or selected lookups without literal identifiers. The archive omits source scripts, original flag defaults and deployment-specific examples.
 

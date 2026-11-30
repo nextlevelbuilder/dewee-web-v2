@@ -87,7 +87,7 @@ Với phạm vi `isolated`, agent trưởng nhận việc qua ủy thác, các t
 
 Console và API nhận các sự kiện trực tiếp `delegation.*` và `team.task.*`, nên bảng task cập nhật ngay khi công việc tiến triển.
 
-## Phòng hội thoại chung (Team Rooms)
+## <span id="team-rooms">Phòng hội thoại chung (Team Rooms)</span>
 
 Team Room giúp nhiều agent phối hợp trả lời trong cùng cuộc hội thoại với khách hàng hoặc trong nhóm chat. Bảng tác vụ của team dùng để giao và theo dõi công việc. Chọn Team Room khi các agent cùng tiếp một nhóm người và cần xác định ai sẽ trả lời.
 

@@ -8,7 +8,7 @@ updated: 2026-11-30
 
 Hệ thống Dewee mới cài hoặc vừa nâng cấp bắt đầu ở mức `local_only`. Với bản ổn định v3.65.0, bạn có thể xem trước chính xác phần số liệu mà workspace sẽ đóng góp rồi mới quyết định chia sẻ. Cài đặt này áp dụng cho báo cáo sản phẩm. Việc theo dõi tình trạng dịch vụ, tính phí và xuất dữ liệu giám sát theo cấu hình riêng có cơ chế kiểm soát riêng.
 
-## Các mức chia sẻ
+## <span id="levels">Các mức chia sẻ</span>
 
 | Mức | Phạm vi cho phép |
 |---|---|
@@ -22,7 +22,7 @@ Workspace dùng mức mặc định của hệ thống cho tới khi có ngườ
 
 Khi hạ mức, runtime ngừng chia sẻ phần chi tiết vượt quá mức mới và xóa số liệu tổng hợp tương ứng tại chỗ. Khi nâng mức, phần chi tiết mới được phép chỉ bắt đầu tính từ thời điểm đó. Khoảng thời gian bạn từng từ chối chia sẻ sẽ không được tính bù.
 
-## Ai có thể thay đổi
+## <span id="who-can-change-it">Ai có thể thay đổi</span>
 
 Trong bảng điều khiển khách hàng, mở **Workspace → Chia sẻ dữ liệu sử dụng**, kiểm tra **mức có hiệu lực** rồi xem trước mức muốn chọn. Thao tác xem trước không gửi báo cáo và không đổi cài đặt. Chủ sở hữu có thể lưu lựa chọn, kể cả chọn `local_only` để dừng chia sẻ. Quản trị viên workspace có thể đọc và xem trước trong bảng điều khiển khách hàng.
 
@@ -41,7 +41,7 @@ Báo cáo dùng schema `dewee.product_metrics.v1`. Mỗi lượt chạy gốc đ
 
 Kiểm tra `coverage.errors_supported` và `coverage.features_supported` trước khi diễn giải một danh sách rỗng. Trên SQLite hoặc khi tắt tính năng tổng hợp hoạt động, hệ thống không thu thập các số liệu này. Bản xem trước cũng có thể báo một nhóm số liệu chưa khả dụng nếu workspace chưa thu thập dữ liệu ở mức tương ứng.
 
-## Cờ tính năng
+## <span id="feature-flags">Cờ tính năng</span>
 
 Người vận hành có quyền trên toàn hệ thống (master scope) có thể xem mức mặc định và mức trần bằng `dewee metrics-sharing install get --json`. Để thay đổi, dùng `dewee metrics-sharing install set --default-level <level>` hoặc `--ceiling <level>`. Mức trần đặt qua biến môi trường vẫn có hiệu lực.
 
@@ -52,7 +52,7 @@ Người vận hành có quyền trên toàn hệ thống (master scope) có th�
 | `DEWEE_METRICS_SHARING_CEILING` | Giới hạn tất cả workspace. Khi biến chưa được đặt, môi trường không áp thêm mức trần. Giá trị không hợp lệ sẽ giới hạn ở `local_only`. Để ngừng chia sẻ trên toàn hệ thống, đặt `local_only`, khởi động lại từng bản sao runtime rồi kiểm tra mức có hiệu lực. |
 | `DEWEE_DEPLOYMENT_KIND` | Ghi hình thức triển khai trong báo cáo: `shared_saas`, `cloud_dedicated`, `on_prem` hoặc `self_install`. Giá trị khác được ghi là `unknown`. |
 
-## Gửi từ hệ thống dành riêng hoặc tự triển khai
+## <span id="sending-from-a-dedicated-or-self-hosted-install">Gửi từ hệ thống dành riêng hoặc tự triển khai</span>
 
 Bên nhận trên dịch vụ hosted chấp nhận báo cáo khi người vận hành bật `DEWEE_APP_PRODUCT_METRICS_RECEIVER=true`. Khi tắt, bên nhận trả về 404. Hãy dùng thông tin xác thực riêng cho báo cáo với tiền tố `dpm_`. Bên gửi từ chối token của gateway và khóa vận hành.
 

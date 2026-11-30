@@ -4,6 +4,7 @@
  * three "start here" pages and a contents page listing every section with its pages.
  * Copy: src/content/pages/docs.ts. Pages: the `docs` content collection.
  */
+import LegacySectionArchive from "~/components/docs/LegacySectionArchive.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import PageHero from "~/components/blocks/PageHero.astro";
 import SectionHead from "~/components/blocks/SectionHead.astro";
@@ -44,6 +45,7 @@ const sections = DOC_SECTIONS.map((s) => ({
   path="/docs"
   breadcrumbs={[{ name: ui.meta.crumb, path: "/docs" }]}
 >
+  <LegacySectionArchive path="/docs" locale={locale} />
   <PageHero eyebrow={ui.hero.eyebrow} title={ui.hero.title} lede={ui.hero.lede} note={ui.hero.note} mascot={{ mood: "focused", accessory: "glasses" }} />
 
   <section class="section section--tight dhome-find" aria-label={ui.search.label}>

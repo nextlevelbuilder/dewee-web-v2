@@ -4,6 +4,7 @@
  * then the "one very full timetable" signature visual and an invitation to bring your own.
  * Copy: src/content/pages/use-cases.ts. Case stories: src/content/use-cases/.
  */
+import LegacySectionArchive from "~/components/docs/LegacySectionArchive.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { langPaths, localePath, pick, type Locale } from "~/i18n/config";
 import { USE_CASES_PAGE, USE_CASE_DETAIL_UI, USE_CASE_TIMETABLE } from "~/content/pages/use-cases";
@@ -54,6 +55,7 @@ const rows = USE_CASE_TIMETABLE.map((period) => ({
   path="/use-cases"
   breadcrumbs={[{ name: ui.crumb, path: "/use-cases" }]}
 >
+  <LegacySectionArchive path="/use-cases" locale={locale} />
   <PageHero eyebrow={t.hero.eyebrow} title={t.hero.title} lede={t.hero.lede} note={t.hero.note} mascot={{ mood: "wink" }} />
 
   <section class="section uc-index" aria-labelledby="uc-browse">
