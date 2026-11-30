@@ -1,8 +1,9 @@
 /**
- * The latest stable dewee releases, EN + VI, newest first. The /features calendar and its caption
+ * Selected stable dewee releases, EN + VI, newest first. The /features calendar and its caption
  * follow RELEASES[0], and secondary-pages-copy.test.ts checks that it matches FACTS.stableRelease.
  *
- * Source (verified 2026-10-29): GitHub release notes v3.28.0 → v3.41.0 and v3.43.0, and the
+ * v3.65.0: verified against the stable GitHub release published 2026-11-26. The changelog lists every release.
+ * Earlier entries (verified 2026-10-29): GitHub release notes v3.28.0 → v3.41.0 and v3.43.0, and the
  * non-merge commits between v3.41.0 and v3.42.0 (that release's notes are only a promotion PR),
  * stable only.
  * v3.38.1 is a single fix whose notes are only a compare link, so it has no entry. Beta releases
@@ -20,8 +21,17 @@ export type Release = {
   items: Bi<string[]>;
 };
 
-/** Stable releases since v3.28 (September and October 2026), newest first. */
+/** Stable release highlights since v3.28, newest first. */
 export const RELEASES: Release[] = [
+  {
+    version: "3.65.0",
+    date: "2026-11-26",
+    title: { en: "Group chats keep their run context", vi: "Trò chuyện nhóm giữ được ngữ cảnh của các lượt chạy" },
+    items: {
+      en: ["When a group chat migrates, its run context moves with it."],
+      vi: ["Khi cuộc trò chuyện nhóm được di chuyển, ngữ cảnh của các lượt chạy cũng được chuyển theo."],
+    },
+  },
   {
     version: "3.43.0",
     date: "2026-10-29",
