@@ -129,6 +129,8 @@ Mọi lệnh đều nhận `-o json`. Phạm vi nhóm là `group:<channel>:<chat
 | `dewee heartbeat` | `get`, `set`, `toggle`, `test`, `logs`, `targets` |
 | `dewee reflex` | `status`, `config` (`set`, `set-key`, `reset`), `settings`, `overrides` (`set`, `reset`), `decisions`, `test`, `eval`; xem [Lớp quyết định](/docs/concepts/decision-layer) |
 
+Dùng `workflows create <slug> <name> --agent <id-or-key>` hoặc `workflows set-agent <workflow> <agent>` để gắn workflow với agent. `workflows set-agent <workflow> --clear` gỡ liên kết. Xem [quyền trên agent và cách workflow chạy](/vi/docs/concepts/workflows).
+
 Workflow có thể được giữ dưới dạng file và áp dụng từ CI:
 
 ```bash

@@ -27,6 +27,28 @@ An agent you allowed to request credentials never asks you to paste a key into t
 
 If you ask from a group or a thread, the link is sent to you in a direct message, never to the group; the group only hears that a private message was sent. This works on Telegram, Discord and Slack. If the bot cannot message you privately (for example, you never started a chat with it, or the channel has no direct messages), the request is cancelled and the link revoked, and the agent asks you to continue in a direct chat or in the console. Scheduled and other automatic runs never send a credential link on a chat app.
 
+### Sign in to a personal MCP server from chat
+
+When an agent needs your account for a per-user MCP server, the member who owns the chat session can open the approval card or its private Dewee link. The agent must be allowed to request credentials for that server and have `mcp_user_oauth_requests` enabled. Sign in on the hosted page with your workspace account, then authorize your own account at the provider. Return to the same conversation. The agent refreshes the tools for your identity after authorization. If you cancel, or provider sign-in fails or expires, reopen the card to retry. If the request itself has expired, ask the agent for a fresh request.
+
+For supported external chats the agent also needs `mcp_user_credential_requests`, and the requester must link their workspace account.
+
+A new channel link opens `/credential-requests/open#token=…`. The browser removes the fragment from the address bar and continues to the form. Legacy links and the website-chat handoff can still use a query string. Self-hosted operators should upgrade the customer control plane before or alongside the Gateway. Reopen the original link after upgrading if the old page could not read it. Retain only the path in access logs for this route.
+
+### Grant limited use of a service account
+
+A workspace owner or admin can use **Connections** in the customer console, or **Credentials** in the runtime dashboard, to grant a member or role use of a specific agent's service account. Choose the exact repository or MCP server, allowed operations or tool names, any additional operations requiring approval, and an expiry of up to 30 days. A foreground request uses a matching personal credential first. If that credential fails, reconnect it. Fallback applies only when a suitable personal credential is absent. Scheduled and delegated runs use their own job grants.
+
+Self-hosted operators control visibility, grant changes and runtime use independently with `GOCLAW_CREDENTIAL_FALLBACK_READ_ENABLED`, `GOCLAW_CREDENTIAL_FALLBACK_WRITE_ENABLED` and `GOCLAW_CREDENTIAL_FALLBACK_EFFECT_ENABLED`. All are off by default. A Git push or a changing `gh` operation requires approval from a different administrator on each use.
+
+For example, grant one member a day of fetch access to a single repository:
+
+```bash
+dewee cli-credentials fallback-grants create --agent coder --binary git --target github.com/example/project --user <member-id> --operation git.fetch --ttl 24h --yes -o json
+```
+
+Inspect the grant with `list` or `get <grant-id>` under the same command group. Revoke it in the console or with `dewee cli-credentials fallback-grants revoke <grant-id> --yes` to prevent further use. The [Gateway OpenAPI reference](/api-docs/openapi.json) documents `/v1/credential-fallback-grants`.
+
 ## Workspace roles in the console
 
 The console has three built-in roles and any number of custom ones.
