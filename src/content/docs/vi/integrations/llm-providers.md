@@ -100,6 +100,12 @@ Trong lịch của v3.65.0, các ID sau ngừng hoạt động ngày 20 tháng 1
 
 Đổi **Default model** của provider hoặc đổi lựa chọn riêng hay model dự phòng của agent. Báo cáo bao gồm các provider được chia sẻ từ workspace chính mà workspace này sử dụng. `PATCH /v1/providers/{id}/settings` nhận trường `model` cho Workers AI và giữ nguyên thiết lập khác. Để xóa lựa chọn đã lưu, chạy `dewee providers update <provider> --model ""`. Sau ngày ngừng, lỗi của lượt chạy nêu rõ model và ngày. Kênh chat báo cho người dùng biết nhà cung cấp đã ngừng model của agent.
 
+## Mô hình chat của Atlas Cloud
+
+Chọn **Atlas Cloud** trong Providers, nhập API key rồi chọn **Kiểm tra kết nối** với một mô hình cụ thể. Trên v3.65.0, `atlascloud` dùng Bearer token cho API tại `https://api.atlascloud.ai/v1` và mặc định chọn `deepseek-ai/deepseek-v4.1-flash`. Danh sách công khai có thể hiện trước khi key được xác minh. Giữ cả tiền tố nhà cung cấp trong ID mô hình. Với CLI, dùng `dewee providers create --type atlascloud --name atlas-cloud --api-key-env ATLASCLOUD_API_KEY`, rồi `dewee providers verify <provider-id> --model <model-id>`. Người vận hành có thể đặt `GOCLAW_ATLASCLOUD_API_KEY` và tùy chọn `GOCLAW_ATLASCLOUD_API_BASE`.
+
+Tích hợp này dùng Chat Completions cho streaming, gọi tool và báo cáo mức sử dụng. Kiểm tra mô hình có hỗ trợ tác vụ cần dùng trước khi chọn làm mặc định hoặc dự phòng. Tích hợp này chưa hỗ trợ embedding và tạo media bất đồng bộ.
+
 ## Từ dòng lệnh
 
 Trên runtime On-Premises của bạn, `dewee providers` liệt kê, thêm, cập nhật, xoá và verify provider, còn `dewee tts` liệt kê provider giọng nói, danh sách giọng và kiểm tra kết nối tới một provider. Xem [CLI](/docs/runtime/cli).

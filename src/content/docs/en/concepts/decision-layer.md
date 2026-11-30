@@ -221,6 +221,22 @@ Every path fails open. If TypeSafe is slow, down or unreachable, dewee behaves a
 
 Thresholds ship as conservative starting values, not calibrated ones. Use `dewee reflex eval` with labels written by a person, not by the model, before you move a seam from `shadow` to `gate`.
 
+## Decide whether to answer an incoming message
+
+A human administrator can write one `DECISIONS.md` per agent. Include one fenced YAML block with `version: 1`, a `handle_message` question, instructions, options and a confidence threshold. Text outside the block is for people. An overlay can refine instructions, options or confidence for a channel, group or sender. More specific matches override earlier values. Jev receives the redacted, truncated triggering message.
+
+Start with `off` (the default) or `shadow`, which records `decision.evaluate` while the conversation continues unchanged. In `active`, `continue` runs the agent normally, `request_clarification` asks the agent to seek one detail, and `ignore` suppresses a group message. Direct messages cannot be ignored. Unavailable or uncertain decisions continue. Tool permissions still apply.
+
+Before enabling active mode, replay the exact document with 20–100 human-labelled messages. At least 90% need a decision. Each non-continue option and each overlay need three or more examples. Required precision is 95% for ignore and 90% for clarification, including applicable overlays. A passing replay opens a 30-day window for that document. A changed active document needs a new passing replay.
+
+```bash
+dewee decisions replay <agent> --fixtures cases.jsonl --file DECISIONS.md --require-pass
+dewee decisions set <agent> --file DECISIONS.md --mode active
+dewee decisions evaluations <agent> --json
+```
+
+Inspect policies, tests and replay evidence in the agent's **Decisions** tab. Use the runtime dashboard or an authorized human CLI session to change the mode. The customer dashboard supports reading, testing and replaying.
+
 ## Related
 
 - [Memory and knowledge vault](/docs/concepts/memory-and-knowledge): the memory jobs that the admission seams sit in front of.
