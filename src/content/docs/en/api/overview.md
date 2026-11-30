@@ -60,6 +60,14 @@ The reply tells you your role and tenant. Sending `connect` again on the same so
 
 When using `dewee agent chat` as the WebSocket client, its caller-context flag and environment precedence are described in the [CLI guide](/docs/runtime/cli). That context is not proof of identity or authorization; the gateway still enforces the credential's owner, role, tenant and membership.
 
+After `connect` succeeds, send a message with the conversation's session key. Keep the request ID distinct from earlier calls.
+
+```json
+{"type":"req","id":"2","method":"chat.send","params":{"sessionKey":"<your-session-key>","message":"Hello"}}
+```
+
+Match the `res` frame to request `2`. Subsequent `event: "chat"` frames carry a payload type such as `chunk`, `thinking` or `message`. Agent lifecycle frames use `event: "agent"` with `run.started`, `tool.call`, `tool.result`, `run.completed` or `run.failed`. In authorized workspace trace detail, a bounded `reason_code` can identify a failed operation. Use that classification when troubleshooting.
+
 ## Errors and limits
 
 - Errors come back as JSON with an `error` field and the usual status codes: `400`, `401`, `403`, `404`, `409`, `429` and `500`.

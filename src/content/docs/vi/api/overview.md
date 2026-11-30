@@ -60,6 +60,14 @@ Phản hồi cho biết vai trò và tenant của bạn. Gửi `connect` lần n
 
 Khi dùng `dewee agent chat` làm client WebSocket, xem thứ tự ưu tiên của cờ và biến môi trường cho ngữ cảnh người gọi trong [hướng dẫn CLI](/vi/docs/runtime/cli). Ngữ cảnh đó không chứng minh danh tính hay quyền; gateway vẫn kiểm tra chủ sở hữu credential, vai trò, tenant và tư cách thành viên.
 
+Sau khi `connect` thành công, gửi tin với session key của cuộc trò chuyện. Mỗi yêu cầu dùng một ID khác nhau.
+
+```json
+{"type":"req","id":"2","method":"chat.send","params":{"sessionKey":"<your-session-key>","message":"Xin chào"}}
+```
+
+Ghép frame `res` với yêu cầu `2`. Các frame `event: "chat"` tiếp theo mang loại payload như `chunk`, `thinking` hoặc `message`. Frame vòng đời của agent dùng `event: "agent"` với `run.started`, `tool.call`, `tool.result`, `run.completed` hoặc `run.failed`. Trong chi tiết trace được phép đọc, trường `reason_code` có thể cho biết nhóm nguyên nhân của thao tác thất bại để hỗ trợ chẩn đoán.
+
 ## Lỗi và giới hạn
 
 - Lỗi trả về dạng JSON có trường `error` cùng các mã trạng thái quen thuộc: `400`, `401`, `403`, `404`, `409`, `429` và `500`.

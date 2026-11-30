@@ -100,6 +100,18 @@ Trên các hình thức triển khai này, workspace sở hữu runtime của ri
 > [!NOTE]
 > Không bao giờ dán khoá giấy phép hay token runtime vào phiếu hỗ trợ. Khoá giấy phép do người vận hành cung cấp sau khi thanh toán.
 
+## Chuyển cấu hình provider giữa các workspace
+
+Mở **Nhập / xuất → Providers** hoặc dùng ba lệnh bên dưới. Archive tài nguyên là tệp `.tar.gz` có phiên bản, manifest và mã SHA-256 cho mỗi tệp dữ liệu. Bản xuất bỏ API key, thông tin đăng nhập và thiết lập chứa credential. Manifest liệt kê credential cần nhập lại và provider phụ thuộc máy đã bị loại. Workspace khách hàng chỉ có thể nhập các loại provider được hỗ trợ.
+
+```bash
+dewee import-export export --kind providers --output providers.tar.gz
+dewee import-export preview --kind providers --file providers.tar.gz --conflict rename
+dewee import-export import --kind providers --file providers.tar.gz --conflict rename
+```
+
+Xem báo cáo trước khi nhập. Mặc định `skip` giữ provider hiện có. `rename` nhập thêm một bản riêng. `replace` chỉ giữ key cũ khi cùng loại và cùng endpoint. Hệ thống từ chối thay đổi nếu thao tác sẽ chuyển thông tin đăng nhập ChatGPT sang nơi khác. Nhập lại credential cần thiết trước khi bật provider vừa nhập. Nếu có `PARTIAL_FAILURE`, xem kết quả từng mục ở dạng JSON trước khi thử lại. Khi thiếu manifest, sai phiên bản, sai loại tài nguyên hoặc sai checksum, hãy xuất lại archive tương thích. Mỗi lần nhập chỉ tác động trong workspace đích.
+
 ## Liên quan
 
 - [Chọn cách triển khai](/docs/get-started/deployment-options)

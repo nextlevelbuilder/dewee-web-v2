@@ -100,6 +100,18 @@ On these deployments the workspace owns its runtime, so the owner gets four more
 > [!NOTE]
 > Never paste license keys or runtime tokens into a support ticket. Your operator provides license keys after payment.
 
+## Move provider configuration between workspaces
+
+Open **Import / export → Providers** or use the three commands below. A resource archive is a versioned `.tar.gz` with a manifest and a SHA-256 checksum for each data file. Export omits API keys, sign-in details and credential-bearing settings. The manifest lists missing credentials and excluded host-bound providers. Customer workspaces can import only supported provider types.
+
+```bash
+dewee import-export export --kind providers --output providers.tar.gz
+dewee import-export preview --kind providers --file providers.tar.gz --conflict rename
+dewee import-export import --kind providers --file providers.tar.gz --conflict rename
+```
+
+Preview the report before importing. The default `skip` preserves an existing provider. `rename` imports a separate copy. `replace` preserves the existing key only for the same type and endpoint. A change that would transfer a ChatGPT sign-in is refused. Re-enter required credentials before enabling an imported provider. With `PARTIAL_FAILURE`, inspect the per-item JSON report before trying again. A missing manifest, unsupported version, family mismatch or checksum mismatch calls for a compatible fresh archive. Each import is limited to its target workspace.
+
 ## Related
 
 - [Choose a deployment](/docs/get-started/deployment-options)
