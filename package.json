@@ -28,13 +28,13 @@
     "dewee-webchat": "0.4.2",
     "marked": "^18.0.14",
     "mermaid": "12.2.0",
-    "micromark": "4.0.2",
     "node-html-parser": "^9.0.4",
     "zod": "^4.6.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^5.20260923.1",
+    "@lezer/markdown": "^1.8.2",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^24.13.6",
     "lucide-static": "^1.47.0",

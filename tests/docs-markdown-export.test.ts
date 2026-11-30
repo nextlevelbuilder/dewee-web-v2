@@ -32,6 +32,19 @@ describe("Markdown for the public docs corpus", () => {
     expect(markdownForExport(body, "vi")).toBe(expected);
   });
 
+  it("keeps image-only reference destinations unchanged, including extensionless assets", () => {
+    const source = "![diagram][diagram]\n\n[diagram]: /assets/diagram";
+    expect(markdownForExport(source, "vi")).toBe(source);
+  });
+
+  it("localizes links that share an image definition, preserving titles and image URLs", () => {
+    const source = '![diagram][guide] [Guide][] [guide] [read][GUIDE] [![x][guide]][guide]\n\n[GUIDE]: </docs/intro> "Title"';
+    const target = '(</vi/docs/intro> "Title")';
+    expect(markdownForExport(source, "vi")).toBe(
+      `![diagram][guide] [Guide]${target} [guide]${target} [read]${target} [![x][guide]]${target}\n\n[GUIDE]: </docs/intro> "Title"`,
+    );
+  });
+
   it.each(["en", "vi"] as const)("exports screenshot paragraphs and preserves fenced examples in %s", (locale) => {
     const marker = '::shot{id="agents"}';
     const fence = ["~~~md", marker, "~~~"].join("\n");
