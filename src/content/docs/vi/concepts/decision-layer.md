@@ -3,7 +3,7 @@ title: Lớp quyết định (Jev by TypeSafe)
 description: Cách dewee hỏi TypeSafe Jev những câu hỏi nhỏ, có kiểu rõ ràng để chặn ghi bộ nhớ, phân loại ý định khi agent đang bận và gắn nhãn trace. Mọi thứ đều tắt sẵn.
 section: concepts
 order: 12
-updated: 2026-10-16
+updated: 2026-11-30
 ---
 
 Lớp quyết định cho phép dewee hỏi một model nhỏ và nhanh những câu hỏi hẹp, có kiểu rõ ràng, thay vì tốn cả một lần gọi LLM cho chúng. Model này là **Jev**, một model "System One" của TypeSafe. Mỗi câu hỏi có khuôn cố định, chẳng hạn "nội dung này có đáng giữ không?" hay "tin nhắn này thuộc ý định nào trong bốn ý định?", và Jev trả lời bằng một lựa chọn hoặc một điểm số kèm độ tin cậy.
@@ -46,6 +46,27 @@ dewee reflex config reset mode seam_modes.kg_chunk intent_confidence_threshold
 ```
 
 API key không được đặt lại theo cách này; hãy thay nó bằng `set-key`.
+
+## Kiểm tra tình trạng và giá của provider ra quyết định
+
+Người vận hành ở phạm vi master có thể chạy `dewee reflex health` để kiểm tra model ra quyết định chính và các model dự phòng đã cấu hình. Đối tượng `health` cũng có trong `dewee reflex status` và `GET /v1/reflex/status`. Việc đọc chỉ dùng cấu hình tại gateway, trạng thái ngắt mạch và bảng giá. Khi cần thử thông tin xác thực đã lưu với nhà cung cấp, hãy dùng `dewee reflex test`.
+
+| Trạng thái | Cần kiểm tra gì |
+|---|---|
+| `off` | Chưa bật tính năng nào dùng model ra quyết định. |
+| `unconfigured` | Có tính năng đang bật nhưng thiếu khóa, hoặc nhà cung cấp từ chối khóa hay model. |
+| `degraded` | Xem `issues` để biết có mạch đang ngắt hay model chưa có giá. |
+| `ok` | Có tính năng đang bật và chưa ghi nhận vấn đề. |
+
+Trên PostgreSQL, người vận hành có thể nhập mức giá theo hợp đồng vào bảng giá dùng chung. Giá token tính bằng USD trên một triệu token, còn giá theo yêu cầu tính bằng USD cho mỗi lần gọi. Trong ví dụ sau, thay biến shell bằng mức giá và ID model của bạn:
+
+```bash
+dewee reflex config set --price-input-per-mtok "$INPUT_USD_PER_MTOK" --price-output-per-mtok "$OUTPUT_USD_PER_MTOK" --price-note "Contract rate"
+dewee reflex config set --price-model "$FALLBACK_MODEL" --price-per-request "$USD_PER_CALL"
+dewee reflex health
+```
+
+Bỏ `--price-model` để đặt giá cho model ra quyết định đang cấu hình. Mức giá không khai báo được coi là chưa biết. Nếu thiếu giá thì chi phí của model chưa xác định. Bản Lite dùng SQLite, chưa có bảng giá ghi được cho model ra quyết định trong phiên bản này. Yêu cầu ghi giá trả HTTP 503.
 
 ## Kiểm duyệt ghi bộ nhớ
 

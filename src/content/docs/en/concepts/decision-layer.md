@@ -3,7 +3,7 @@ title: Decision layer (Jev by TypeSafe)
 description: How dewee asks TypeSafe Jev small, typed questions to gate memory writes, read busy-agent intent and label traces. Each use stays off until an operator opts in.
 section: concepts
 order: 12
-updated: 2026-10-16
+updated: 2026-11-30
 ---
 
 The decision layer lets dewee ask a small, fast model narrow, typed questions instead of paying a full LLM call for them. The model is **Jev**, a "System One" model from TypeSafe. Each question has a fixed shape, such as "is this worth keeping?" or "which of these four intents is this message?", and Jev answers with a choice or a score plus a confidence.
@@ -46,6 +46,27 @@ dewee reflex config reset mode seam_modes.kg_chunk intent_confidence_threshold
 ```
 
 The API key is not reset this way; replace it with `set-key`.
+
+## Decision provider health and pricing
+
+As an operator at master scope, run `dewee reflex health` to inspect the primary decision model and configured fallbacks. The same `health` object is in `dewee reflex status` and `GET /v1/reflex/status`. Reading it uses local configuration, circuit breakers and catalog prices. Use `dewee reflex test` when you need to exercise the stored credential against the provider.
+
+| State | What to check |
+|---|---|
+| `off` | No decision consumer is active. |
+| `unconfigured` | A consumer is active but its key is missing or the provider rejected the key or model. |
+| `degraded` | Check `issues` for an open circuit breaker or an unpriced model. |
+| `ok` | An active consumer has no reported issue. |
+
+On PostgreSQL, an operator can record the contracted rates in the shared pricing catalog. Token rates are USD per million tokens. Per-request rates are USD per call. In these examples, replace the shell variables with your own rates and model ID:
+
+```bash
+dewee reflex config set --price-input-per-mtok "$INPUT_USD_PER_MTOK" --price-output-per-mtok "$OUTPUT_USD_PER_MTOK" --price-note "Contract rate"
+dewee reflex config set --price-model "$FALLBACK_MODEL" --price-per-request "$USD_PER_CALL"
+dewee reflex health
+```
+
+Omit `--price-model` to price the configured decision model. An omitted rate remains unknown. A missing price leaves the model cost unknown. Lite uses SQLite, which has no writable decision pricing catalog in this release; a pricing write returns HTTP 503.
 
 ## Memory admission
 
