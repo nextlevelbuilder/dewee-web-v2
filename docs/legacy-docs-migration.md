@@ -23,9 +23,11 @@ Behaviour on the legacy host (`src/lib/server/legacy-docs-redirect.ts`):
 - `GET`/`HEAD` → `301` to the canonical page on `SITE_URL`, query string kept.
 - `<page>.md` and `/index.md` → the canonical page's `.md` twin; `llms.txt`, `llms-full.txt`,
   sitemaps and `robots.txt` → their canonical equivalents; the OpenAPI file → `/api-docs/openapi.json`.
-- Unknown paths → `/docs` (no inbound link dead-ends). The retired search index `/pagefind/*` → `410`.
+- Unmapped paths return `404` so broken inbound links can be identified. The retired search index `/pagefind/*` → `410`.
+- `/manifest.json` maps to `/docs/markdown-manifest.json`. Legacy topic keys resolve to the current Markdown twin. Each content hash and token estimate is computed from the published Markdown.
+- `/changelog.json` maps to the archived customer feed at `/changelog/legacy.json`. The archive preserves the entries published by the stable v3.65.0 legacy application. New releases use the Atom feed at `/changelog/feed.xml`.
 - Any other method → `405` with `Allow: GET, HEAD`. Writes are never redirected to an HTML page.
-- Fragments never reach the server, so `#anchor` links land on the top of the mapped page. Links we
+- Browsers retain the fragment across a redirect that omits it. Verify matching heading IDs before switching the hostname. Links we
   control (README, apps, CLI) are rewritten to canonical URLs instead of relying on the redirect.
 
 The interactive API console and its confirmation-nonce proxy are a separate worker

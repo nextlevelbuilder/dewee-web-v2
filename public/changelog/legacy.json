@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "version": "3.33.0",
+      "date": "2026-09-24",
+      "highlights": [
+        "Subscribing works again after an abandoned checkout: an expired checkout is replaced with a fresh one.",
+        "Usage shows your workspace's real token and cost totals, with the time the data was last updated.",
+        "You stay signed in while you keep using the control plane (up to 90 days), and an expired session returns you to the page you were on.",
+        "Runtime problems show a clear message with a next step instead of asking you to sign in again.",
+        "Agent Evolution and Routing tabs load for workspace managers; Routing appears only for agents that use ChatGPT OAuth routing."
+      ],
+      "fixes": [
+        "API examples use your runtime's public URL.",
+        "Event details show a fixed set of safe fields instead of the full upstream payload."
+      ],
+      "breaking": []
+    }
+  ]
+}

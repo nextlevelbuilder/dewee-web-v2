@@ -20,7 +20,8 @@ const NON_DOC_TARGETS: Record<string, string | null> = {
   "/privacy": "[...lang]/privacy.astro",
   "/changelog": "[...lang]/changelog.astro",
   "/changelog.md": "[...lang]/changelog.astro",
-  "/changelog/feed.xml": "changelog/feed.xml.ts",
+  "/changelog/legacy.json": "../../public/changelog/legacy.json",
+  "/docs/markdown-manifest.json": "../../scripts/postbuild-markdown-and-og.ts",
   "/llms.txt": "llms.txt.ts",
   "/llms-full.txt": "llms-full.txt.ts",
   "/sitemap.xml": "sitemap.xml.ts",
@@ -40,7 +41,7 @@ describe("legacy docs migration map", () => {
   });
 
   it.each(all.map((r) => [r.from, r.to] as const))("%s → %s exists on the site", (_from, to) => {
-    if (to.startsWith("/docs/")) {
+    if (to.startsWith("/docs/") && !(to in NON_DOC_TARGETS)) {
       expect(docTargetExists(to), `${to} must exist in EN and VI`).toBe(true);
       return;
     }
@@ -71,14 +72,28 @@ describe("resolveLegacyDocsPath", () => {
     expect(resolveLegacyDocsPath("/changelog.md")).toMatchObject({ location: "/changelog.md" });
   });
 
-  it("sends unknown paths to the docs home and retires the search index", () => {
-    expect(resolveLegacyDocsPath("/no/such/page/")).toMatchObject({ kind: "redirect", location: "/docs", route: null });
+  it("keeps the legacy JSON assets machine-readable", () => {
+    expect(resolveLegacyDocsPath("/changelog.json")).toMatchObject({ location: "/changelog/legacy.json" });
+    expect(resolveLegacyDocsPath("/manifest.json")).toMatchObject({ location: "/docs/markdown-manifest.json" });
+    const archive = JSON.parse(readFileSync(join(ROOT, "public/changelog/legacy.json"), "utf8"));
+    expect(archive.entries).toContainEqual(expect.objectContaining({
+      version: "3.33.0", date: "2026-09-24", highlights: expect.any(Array), fixes: expect.any(Array), breaking: [],
+    }));
+  });
+
+  it("retires the search index", () => {
     expect(resolveLegacyDocsPath("/pagefind/pagefind.js")).toEqual({ kind: "gone" });
   });
 });
 
 describe("legacyDocsRedirect", () => {
   const req = (path: string, method = "GET") => new Request(`https://docs.dewee.sh${path}`, { method });
+
+  it.each(["/missing.json", "/missing.js", "/missing.md", "/missing/page", "/manifest.json.md"])("returns 404 for %s", (path) => {
+    const response = legacyDocsRedirect(req(path), "https://dewee.sh");
+    expect(response.status).toBe(404);
+    expect(response.headers.has("location")).toBe(false);
+  });
 
   it("answers only the legacy host", () => {
     expect(isLegacyDocsHost("docs.dewee.sh")).toBe(true);

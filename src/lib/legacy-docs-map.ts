@@ -93,8 +93,8 @@ export const LEGACY_DOC_ASSETS: readonly LegacyDocRoute[] = [
   page("/changelog.md", "/changelog.md"),
   // The runtime OpenAPI document is published by the API docs worker on dewee.sh/api-docs.
   page("/openapi/dewee.openapi.3.1.json", "/api-docs/openapi.json"),
-  // The JSON changelog had no consumer outside the legacy app; the RSS feed replaces it.
-  page("/changelog.json", "/changelog/feed.xml"),
+  page("/changelog.json", "/changelog/legacy.json"),
+  page("/manifest.json", "/docs/markdown-manifest.json"),
 ];
 
 /** Legacy path prefixes with no public consumer (the client-side search index). */
@@ -103,12 +103,13 @@ export const LEGACY_RETIRED_PREFIXES: readonly string[] = ["/pagefind/"];
 const byPath = new Map([...LEGACY_DOC_PAGES, ...LEGACY_DOC_ASSETS].map((r) => [r.from, r]));
 
 export type LegacyResolution =
-  | { kind: "redirect"; location: string; route: LegacyDocRoute | null }
+  | { kind: "redirect"; location: string; route: LegacyDocRoute }
+  | { kind: "not-found" }
   | { kind: "gone" };
 
 /**
  * Where a legacy docs.dewee.sh path now lives. Trailing slashes and `index.md` / `<page>.md` twins are
- * understood; an unknown path goes to the docs home rather than a 404, so no inbound link dead-ends.
+ * understood. Unmapped links return 404 so missing migrations can be identified.
  * The query string is kept by the caller; fragments never reach the server.
  */
 export function resolveLegacyDocsPath(pathname: string): LegacyResolution {
@@ -126,8 +127,9 @@ export function resolveLegacyDocsPath(pathname: string): LegacyResolution {
   }
   path = path.replace(/\/+$/, "") || "/";
 
-  const route = byPath.get(path) ?? null;
-  const target = route?.to ?? "/docs";
+  const route = byPath.get(path);
+  if (!route || LEGACY_DOC_ASSETS.includes(route)) return { kind: "not-found" };
+  const target = route.to;
   // Canonical pages answer `<page>.md` with their Markdown twin; the docs home is `/docs.md`.
   return { kind: "redirect", location: twin ? `${target}.md` : target, route };
 }
