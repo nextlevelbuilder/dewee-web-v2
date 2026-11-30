@@ -224,9 +224,9 @@ See [Providers and routing](/docs/concepts/providers-and-routing) for what these
 
 | Variable | What it does | Notes |
 |---|---|---|
-| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Allows agents to use associative recall in active mode. Shadow mode is set per agent and does not need this. | Exactly `1`. |
-| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Turns active associative recall off for every agent. | Any value except `0` or `false` turns it on. |
-| `DEWEE_EPISODIC_SCREEN` | Checks each new memory episode for injected instructions and keeps flagged ones out of recall. Costs one background model call per episode. | Exactly `1`. |
+| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Sets the installation default for agents configured for active recall. An operator feature flag overrides it. The kill switch always takes precedence. | Exactly `1`. |
+| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Turns active associative recall off for every agent. | Any nonempty value except `0` or `false` turns it on. |
+| `DEWEE_EPISODIC_SCREEN` | Screens new episode summaries during consolidation with one background model call per eligible summary. Flagged episodes stay out of recall. Model failures allow normal consolidation to continue and existing episodes are never rescreened. | Exactly `1`. |
 
 ### Proactive agents
 
