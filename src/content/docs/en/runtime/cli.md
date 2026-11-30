@@ -20,6 +20,8 @@ These references cover selected commands from the stable release. Each page iden
 
 Run `dewee meta commands -o json` for the complete command manifest in your installed binary. Before using a different gateway, run `dewee version --check-server -o json` to check the CLI contract version it accepts. Your credential, edition and enabled features determine which operations will succeed.
 
+The [v3.65.0 CLI archive](/archive/cli/v3-65-0) preserves all 989 released command entries, including flags and deep links from the original reference.
+
 ## Global flags
 
 These flags work with every command, before or after the subcommand.

@@ -1,0 +1,65 @@
+---
+import archive from "~/data/cli-archive-v3.65.0.json";
+import { langPaths, type Locale } from "~/i18n/config";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+const { locale } = Astro.props as { locale: Locale };
+const vi = locale === "vi";
+const path = "/archive/cli/v3-65-0";
+const prefix = vi ? "/vi" : "";
+const canonical = new URL(prefix + path, Astro.site).href;
+const title = vi ? "Kho lưu tham chiếu CLI Dewee v3.65.0" : "Dewee CLI archive for v3.65.0";
+const description = vi
+  ? "Tra cứu cú pháp và các cờ của 989 mục lệnh CLI trong bản Dewee v3.65.0. Bản lưu giữ nguyên tên lệnh bằng tiếng Anh và các liên kết sâu của tài liệu gốc."
+  : "Browse the released syntax and flags for all 989 CLI entries in Dewee v3.65.0. The archive preserves the original command names and every heading link.";
+const groups = archive.sections.filter(s => s.level === 3);
+const note = vi
+  ? "Cú pháp, tên lệnh và mô tả bên dưới dùng tiếng Anh như bản phát hành. Mỗi mục ví dụ cho biết cách mở trợ giúp của chính lệnh đó trên máy. Phần cờ chỉ liệt kê tên và kiểu dữ liệu."
+  : "Command names, descriptions and syntax follow the English release. Each example shows how to open local help for that command. Flag tables list names and types.";
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(path, Astro.site).href} />
+    <link rel="alternate" hreflang="vi" href={new URL("/vi" + path, Astro.site).href} />
+    <link rel="alternate" type="text/markdown" href={prefix + path + ".md"} />
+  </head>
+  <body>
+    <header><a href={prefix + "/docs/runtime/cli"}>{vi ? "Tham chiếu CLI hiện tại" : "Current CLI guide"}</a><a href={prefix + path + ".md"}>Markdown</a><a href={(vi ? "" : "/vi") + path} hreflang={vi ? "en" : "vi"}>{vi ? "English" : "Tiếng Việt"}</a></header>
+    <main>
+      {archive.sections.map(s => {
+        const Tag = ("h" + s.level) as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+        return <section>
+          <Tag id={s.id} lang="en">{s.title}</Tag>
+          {s.id === "dewee-cli-reference" && <><p>{description}</p><p>{note}</p><p>{vi ? "Bản phát hành" : "Release"} <strong>{archive.source.release}</strong> · <code>{archive.source.commit}</code></p></>}
+          {s.id === "command-tree-overview" && <ul class="groups">{groups.map(group => <li><a href={"#" + group.id}><code>{group.title}</code></a></li>)}</ul>}
+          {s.id === "commands" && <p>{vi ? "Tra cứu nhóm lệnh theo tên. Thêm " : "Find a command by name. Append "}<code>--help</code>{vi ? " để xem trợ giúp của bản CLI đang dùng." : " to read help from your installed CLI."}</p>}
+          {s.summary && <p lang="en">{s.summary}</p>}
+          {s.usage && <pre><code>{s.usage}</code></pre>}
+          {s.flags && <table><thead><tr><th scope="col">{vi ? "Cờ" : "Flag"}</th><th scope="col">{vi ? "Kiểu" : "Type"}</th></tr></thead><tbody>{s.flags.map(([flag, type]) => <tr><td><code>{flag}</code></td><td><code>{type}</code></td></tr>)}</tbody></table>}
+          {s.help && <pre><code>{s.help}</code></pre>}
+        </section>;
+      })}
+    </main>
+  </body>
+</html>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
+  body { margin: 0 auto; padding: 1rem clamp(1rem, 5vw, 3rem) 4rem; max-width: 58rem; }
+  header { display: flex; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid GrayText; padding: .6rem 0 1rem; }
+  a { color: LinkText; } main { overflow-wrap: anywhere; }
+  section { margin: 1.6rem 0; } h1, h2, h3 { line-height: 1.25; } h3 { border-top: 1px solid GrayText; padding-top: 1.2rem; }
+  h4, h5, h6 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+  :target { outline: 2px solid LinkText; outline-offset: .2rem; scroll-margin-top: 1rem; }
+  .groups { columns: 13rem; } li { break-inside: avoid; }
+  pre, table { border: 1px solid GrayText; border-radius: .25rem; }
+  pre { overflow-x: auto; padding: .75rem; } table { border-collapse: collapse; max-width: 100%; }
+  td, th { text-align: left; padding: .2rem .8rem; vertical-align: top; }
+</style>
