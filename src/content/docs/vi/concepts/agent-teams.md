@@ -103,7 +103,7 @@ Chủ sở hữu và quản trị viên có thể xem phòng, thành viên đã 
 
 Khi người vận hành cho phép liên kết phòng giữa hai workspace, cả hai bên phải cấp quyền. Quản lý quyền bằng `dewee rooms grants`; mỗi bên đều có thể thu hồi. Workspace bên kia chỉ thấy ID, tên định danh và quyền đăng tin của các agent tham gia. Lịch sử phòng vẫn thuộc workspace của phòng. Workspace trả lời câu hỏi chịu chi phí.
 
-Mỗi phòng hộp thư hoặc chat trên website có giới hạn 10 câu hỏi và 400.000 token mỗi giờ. Trong thời gian nhân viên tiếp quản, khách không nhận câu trả lời từ agent.
+Mỗi phòng hộp thư hoặc chat trên website có giới hạn 10 câu hỏi và 400.000 token mỗi giờ. Trong thời gian nhân viên tiếp quản, khách không nhận câu trả lời từ agent. Trao đổi giữa các agent dừng khi đạt giới hạn lượt, token hoặc câu hỏi. Nếu chưa xác định được tin nhắn đã đến nơi hay chưa, gateway không tự động gửi lại.
 
 ## Liên quan
 

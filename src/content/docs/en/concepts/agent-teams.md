@@ -103,7 +103,7 @@ Owners and admins can inspect rooms, verified members and events on **Team Rooms
 
 When the operator allows cross-workspace rooms, both workspaces must grant access. Use `dewee rooms grants` to manage the grants. Either side can revoke. The other workspace sees the participating agents' IDs, handles and posting permission. Room history stays in its workspace. The workspace answering a question pays for the work.
 
-An inbox or website chat room allows up to 10 questions and 400,000 tokens per hour. During human takeover the customer receives no agent replies.
+An inbox or website chat room allows up to 10 questions and 400,000 tokens per hour. During human takeover the customer receives no agent replies. Agent-to-agent exchanges stop when they reach their turn, token or question limit. If delivery is uncertain, the gateway does not automatically resend the message.
 
 ## Related
 
