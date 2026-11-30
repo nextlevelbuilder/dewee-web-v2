@@ -4,7 +4,7 @@ description: Find guidance, open and follow support tickets, request runtime pac
 section: console
 order: 14
 screens: [support, billing]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 **Support** is where you ask for help with your workspace: find guidance, open a ticket, or request a runtime package. **Billing** is where a dewee AaaS workspace manages its subscription, payment method, invoices and refunds. On Dedicated and On-Premises, access comes from your annual licence instead, so there is no plan to buy here.
@@ -108,6 +108,12 @@ After the window closes, the card says so.
 ### Dedicated and On-Premises
 
 A workspace that runs on infrastructure you manage shows the plan as **Self-hosted**: billing is handled through your licence, not this page. The **Dedicated runtime** card's **Open activation** button leads to **License binding**, where the owner binds the annual licence key. See [Settings and backup](/docs/console/settings-and-backup).
+
+## Reopening a support ticket
+
+Save the ticket link with its `dtk_` identifier. Earlier links with an issue number still open the ticket and accept replies. If submission times out, retry the same form. Retrying or submitting it twice preserves one ticket. A **Filed by agent** badge identifies tickets created by an agent.
+
+Self-hosted operators configure `GITHUB_SUPPORT_REPO` as `owner/name` for new tickets. An invalid value prevents ticket creation. When moving repositories, `GITHUB_SUPPORT_LEGACY_REPOS` accepts a comma-separated list of previous repositories so existing tickets stay accessible. Apply the self-hosted support migration `0055` during upgrade.
 
 ## Related
 

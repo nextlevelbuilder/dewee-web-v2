@@ -4,7 +4,7 @@ description: Tìm hướng dẫn, mở và theo dõi phiếu hỗ trợ, yêu c�
 section: console
 order: 14
 screens: [support, billing]
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 **Hỗ trợ** là nơi bạn nhờ trợ giúp cho workspace của mình: tìm hướng dẫn, mở phiếu hỗ trợ, hoặc yêu cầu cài một gói runtime. **Thanh toán** là nơi workspace dewee AaaS quản lý gói đăng ký, phương thức thanh toán, hoá đơn và hoàn tiền. Trên Dedicated và On-Premises, quyền sử dụng đến từ license thường niên, nên bạn không mua gói nào ở đây.
@@ -108,6 +108,12 @@ Khi đã quá thời hạn, thẻ này sẽ báo như vậy.
 ### Dedicated và On-Premises
 
 Workspace chạy trên hạ tầng do bạn quản lý hiển thị gói là **Self-hosted**: việc thanh toán đi qua license của bạn chứ không qua trang này. Nút **Mở kích hoạt** trong thẻ **Runtime chuyên dụng** dẫn tới trang **Gắn giấy phép**, nơi chủ workspace gắn license key thường niên. Xem [Cài đặt và sao lưu](/docs/console/settings-and-backup).
+
+## Mở lại phiếu hỗ trợ
+
+Lưu liên kết của phiếu có mã `dtk_`. Liên kết cũ dùng số issue vẫn mở được phiếu và cho phép trả lời. Nếu gửi biểu mẫu bị timeout, hãy gửi lại cùng biểu mẫu. Gửi lại hoặc nhấn gửi hai lần vẫn chỉ tạo một phiếu. Nhãn **Do agent tạo** cho biết ai đã lập phiếu.
+
+Khi tự vận hành, đặt `GITHUB_SUPPORT_REPO` theo dạng `owner/name` cho phiếu mới. Nếu định dạng sai, hệ thống không thể tạo phiếu. Khi chuyển repository, đặt `GITHUB_SUPPORT_LEGACY_REPOS` thành danh sách các repository cũ, phân cách bằng dấu phẩy, để tiếp tục đọc và trả lời phiếu cũ. Áp dụng migration hỗ trợ `0055` khi nâng cấp bản tự vận hành.
 
 ## Liên quan
 
