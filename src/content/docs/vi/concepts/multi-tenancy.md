@@ -101,6 +101,8 @@ Các runtime đời mới có thể sao chép hoặc chuyển những tài nguy�
 
 Nếu một lần chuyển bị gián đoạn trước khi lấy được lease runtime, cơ chế khôi phục đánh dấu thất bại thay vì để nó chạy mãi. Hãy kiểm tra trạng thái trước: thử lại với cùng key sẽ trả kết quả đã khôi phục đó. Sau khi xem xét, hãy bắt đầu thao tác mới nếu cần. Các lần chuyển đang hoạt động hoặc đã commit vẫn giữ các lớp bảo vệ hiện có.
 
+Sau khi cơ sở dữ liệu đã commit, hệ thống chờ tiến trình đang thực hiện hoàn tất các thay đổi tệp và nhả lease. Nếu công việc bị gián đoạn, hệ thống có thể khôi phục ngay cả khi replica ban đầu vẫn hoạt động. Xung đột tại đích sau bước xem trước sẽ dừng lần chuyển. Kiểm tra `dewee tenant-transfer status <operation-id> --json` trước khi quyết định có cần tạo thao tác mới.
+
 ## Liên quan
 
 - [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys): quản lý ai thuộc về workspace.

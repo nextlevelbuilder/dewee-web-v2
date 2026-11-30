@@ -101,6 +101,8 @@ Newer runtimes can copy or move selected resources between two tenants on the sa
 
 If a transfer is interrupted before acquiring a runtime lease, recovery marks it failed rather than leaving it indefinitely in progress. Check status first: a retry with the same key reports that recovered outcome. After reviewing it, start a new operation if needed. Active and committed transfers retain their existing safeguards.
 
+After a database commit, recovery waits for the active executor to finish changing files and release its lease. If that work is interrupted, recovery can resume even while the original replica is healthy. A conflict at the destination after preview stops the transfer. Check `dewee tenant-transfer status <operation-id> --json` before deciding whether another operation is needed.
+
 ## Related
 
 - [Members, roles and API keys](/docs/console/members-roles-and-api-keys): managing who belongs to a workspace.

@@ -42,6 +42,8 @@ To change what a member can do, select **Change custom roles** in their row menu
 
 New members can open authorized runtime pages without sending a chat message first. Runtime session refresh applies current membership and permissions. If the runtime is temporarily unavailable during removal, the pending state is not confirmation of runtime revocation: synchronization retries automatically, and an authorized owner can retry from this page. Reinviting the person starts a new membership state. Platform-managed membership remains under the platform operator.
 
+When the Super Agent proposes an invitation, the owner accepts the proposal in chat. A different owner or admin then approves the invitation in the workspace console. Return to chat and confirm that the Super Agent should continue. A sole owner can invite the person directly from **Members**. For self-hosted upgrades, update the Gateway before the customer app and retain membership synchronization history during rollback.
+
 The workspace always keeps at least one owner. Only an owner can change an owner's or admin's roles, remove an owner or admin, or change their own custom roles.
 
 ## Roles
