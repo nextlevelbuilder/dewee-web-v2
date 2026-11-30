@@ -3,7 +3,7 @@ title: Bộ nhớ và kho tri thức
 description: Cách agent trong dewee ghi nhớ qua nhiều session, cách bộ nhớ được tìm kiếm và hợp nhất, và cách kho tri thức cùng knowledge graph sắp xếp những gì agent biết.
 section: concepts
 order: 6
-updated: 2026-10-31
+updated: 2026-11-30
 ---
 
 Agent trong dewee ghi nhớ theo nhiều lớp: cuộc hội thoại đang diễn ra, bản tóm tắt các session trước, và một knowledge graph về những người và sự vật mà agent đã biết. Kho tri thức nằm phía trên, liên kết các tài liệu với nhau và tìm kiếm trên mọi lớp cùng lúc. Tất cả đều gói gọn trong tenant và agent, và thường là theo từng người dùng.
@@ -81,6 +81,12 @@ dewee vault link create --from <doc-id> --to <doc-id>
 ```
 
 **Tool của agent.** `vault_search` tìm song song trong tài liệu của kho, bản tóm tắt session và thực thể trong graph, với trọng số 0,4, 0,3 và 0,3, và mặc định trả về 10 kết quả. `vault_read` trả về toàn văn một tài liệu theo ID, kể cả tài liệu dùng chung và tài liệu nhóm nằm ngoài workspace của agent, mặc định tối đa 500.000 byte. Agent không có tool nào để tạo liên kết.
+
+**Tài liệu đã lưu (v3.65.0).** Dùng `vault_search` để tìm tài liệu và `vault_read` để đọc văn bản. Theo mặc định, chỉ chủ sở hữu đã xác minh mới đọc được tài liệu riêng tư trong cuộc trò chuyện trực tiếp. Các công cụ tệp thông thường không thể duyệt, sửa, gửi hoặc chia sẻ tệp trong kho. Với ảnh, PDF hoặc âm thanh đã lưu, công cụ đa phương tiện được hỗ trợ có thể mở phiên bản hiện tại khi phiên chạy có quyền `vault_read`, người xem được phép đọc tài liệu và đường dẫn nằm trong workspace mà phiên được truy cập.
+
+Vault lưu tệp bên ngoài workspace của từng tenant. Khi lệnh của tenant chạy trong Docker sandbox hoặc trên Linux có bật Landlock ABI 3 trở lên, lệnh không thể truy cập kho. Trên máy chủ không có cơ chế cô lập này, ngay khi **bất kỳ** kho nào của tenant hoặc master có tài liệu đã lưu, gateway từ chối **lệnh shell mới của tenant**. Tiến trình đã chạy từ trước vẫn có thể tiếp tục. Trên các máy này, lệnh của master chạy với quyền tin cậy. Hãy dùng Docker sandbox cho những agent cần chạy shell trong môi trường cô lập.
+
+Khi nâng cấp từ phiên bản dùng cấu trúc kho cũ, hãy dừng mọi replica đang chạy bản cũ và gắn đầy đủ volume của từng tenant trước khi khởi động gateway mới. Gateway sẽ chuyển dữ liệu khi khởi động.
 
 **Giới hạn.** Chỉ những tài liệu đã đăng ký mới được đồng bộ từ ổ đĩa, theo một chiều từ file vào kho, sau khoảng chờ 500 ms. Tìm kiếm toàn văn chỉ bao gồm tiêu đề và đường dẫn; nội dung được tìm qua embedding. Lần ghi sau cùng thắng, và hiện chưa có lịch sử phiên bản.
 
