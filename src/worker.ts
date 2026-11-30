@@ -4,7 +4,8 @@
  * the changelog, posts the daily website-chat digest and purges expired OAuth codes and tokens.
  */
 import astro from "@astrojs/cloudflare/entrypoints/server";
-import { handleEdge, withSecurityHeaders } from "./lib/server/edge-routes";
+import { handleEdge } from "./lib/server/edge-routes";
+import { withSecurityHeaders } from "./lib/server/response-headers";
 import { syncChangelog } from "./lib/server/changelog-sync";
 import { runDailyDigest } from "./lib/server/chat-digest-run";
 import { purgeOAuth } from "./lib/server/auth/oauth-connections";
