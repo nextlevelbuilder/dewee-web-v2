@@ -43,6 +43,8 @@ Check `coverage.errors_supported` and `coverage.features_supported` before inter
 
 ## Feature flags
 
+An install operator with master scope can inspect the install default and ceiling with `dewee metrics-sharing install get --json`. To change either, use `dewee metrics-sharing install set --default-level <level>` or `--ceiling <level>`. The environment ceiling still applies.
+
 | Setting | Effect in v3.65.0 |
 |---|---|
 | `DEWEE_APP_METRICS_SHARING=true` | Shows the customer console page for owners and admins. It is hidden by default. |
@@ -51,6 +53,8 @@ Check `coverage.errors_supported` and `coverage.features_supported` before inter
 | `DEWEE_DEPLOYMENT_KIND` | Labels the report as `shared_saas`, `cloud_dedicated`, `on_prem` or `self_install`. Other values appear as `unknown`. |
 
 ## Sending from a dedicated or self-hosted install
+
+The hosted receiver accepts reports when its operator enables `DEWEE_APP_PRODUCT_METRICS_RECEIVER=true`. It returns 404 while disabled. Use a dedicated reporting credential beginning with `dpm_`. The sender rejects gateway tokens and operations keys.
 
 A dedicated or self-hosted install can send an anonymous aggregate for a completed UTC day. The operator must enable `DEWEE_METRICS_REPORTING=true`, configure an HTTPS receiver in `DEWEE_METRICS_REPORT_URL` and supply its dedicated reporting credential through `DEWEE_METRICS_REPORT_TOKEN`. The first eligible day is the first full UTC day after enabling the sender. An empty report is skipped.
 

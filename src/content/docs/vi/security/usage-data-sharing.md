@@ -43,6 +43,8 @@ Kiểm tra `coverage.errors_supported` và `coverage.features_supported` trướ
 
 ## Cờ tính năng
 
+Người vận hành có quyền trên toàn hệ thống (master scope) có thể xem mức mặc định và mức trần bằng `dewee metrics-sharing install get --json`. Để thay đổi, dùng `dewee metrics-sharing install set --default-level <level>` hoặc `--ceiling <level>`. Mức trần đặt qua biến môi trường vẫn có hiệu lực.
+
 | Cấu hình | Tác dụng trong v3.65.0 |
 |---|---|
 | `DEWEE_APP_METRICS_SHARING=true` | Hiện trang chia sẻ dữ liệu trong bảng điều khiển khách hàng cho chủ sở hữu và quản trị viên. Mặc định trang này được ẩn. |
@@ -51,6 +53,8 @@ Kiểm tra `coverage.errors_supported` và `coverage.features_supported` trướ
 | `DEWEE_DEPLOYMENT_KIND` | Ghi hình thức triển khai trong báo cáo: `shared_saas`, `cloud_dedicated`, `on_prem` hoặc `self_install`. Giá trị khác được ghi là `unknown`. |
 
 ## Gửi từ hệ thống dành riêng hoặc tự triển khai
+
+Bên nhận trên dịch vụ hosted chấp nhận báo cáo khi người vận hành bật `DEWEE_APP_PRODUCT_METRICS_RECEIVER=true`. Khi tắt, bên nhận trả về 404. Hãy dùng thông tin xác thực riêng cho báo cáo với tiền tố `dpm_`. Bên gửi từ chối token của gateway và khóa vận hành.
 
 Hệ thống dành riêng hoặc tự triển khai có thể gửi báo cáo tổng hợp ẩn danh cho từng ngày UTC đã kết thúc. Người vận hành cần bật `DEWEE_METRICS_REPORTING=true`, cấu hình địa chỉ HTTPS của bên nhận qua `DEWEE_METRICS_REPORT_URL` và cung cấp thông tin xác thực dành riêng cho việc gửi báo cáo qua `DEWEE_METRICS_REPORT_TOKEN`. Ngày đủ điều kiện đầu tiên là ngày UTC trọn vẹn đầu tiên sau khi bật gửi. Báo cáo rỗng sẽ được bỏ qua.
 
