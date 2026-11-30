@@ -47,6 +47,23 @@ async function rejects(p: Promise<unknown>, code: string) {
 }
 
 describe("MCP OAuth", () => {
+  it("preserves the authorization query when an installed client uses the previous endpoint", async () => {
+    const { GET } = await import("~/pages/oauth/authorize");
+    const url = new URL("https://staging.dewee.sh/oauth/authorize?scope=pages%3Aread+docs%3Aread&state=one%2Btwo&code_challenge=sample");
+    const response = await GET({ url } as Parameters<typeof GET>[0]);
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("/admin/oauth/authorize" + url.search);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("referrer-policy")).toBe("no-referrer");
+  });
+
+  it("offers a new registration locally when a previous client is unknown", async () => {
+    const { d1 } = sqliteD1();
+    expect(await authorize(d1, "retired-client")).toMatchObject({
+      ok: false, redirect: false, error: "invalid_client", description: expect.stringContaining("Dynamic Client Registration"),
+    });
+  });
+
   it("publishes discovery metadata that points at the register, authorize and token endpoints", () => {
     const pr = protectedResourceMetadata("https://dewee.sh");
     expect(pr.resource).toBe("https://dewee.sh/mcp");
@@ -67,7 +84,7 @@ describe("MCP OAuth", () => {
     const parsed = await authorize(d1, client.id);
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
-    const code = await issueCode(d1, parsed.request, ADMIN);
+    const code = await issueCode(d1, parsed.request, ADMIN, ["posts:read", "posts:write"]);
 
     const tokens = await exchangeToken(d1, new URLSearchParams({ grant_type: "authorization_code", client_id: client.id, code, redirect_uri: CALLBACK, code_verifier: VERIFIER }));
     expect(tokens.token_type).toBe("Bearer");
@@ -89,7 +106,7 @@ describe("MCP OAuth", () => {
     const client = await registerClient(d1, claudeRegistration);
     const parsed = await authorize(d1, client.id);
     if (!parsed.ok) throw new Error("authorize failed");
-    const code = await issueCode(d1, parsed.request, ADMIN);
+    const code = await issueCode(d1, parsed.request, ADMIN, ["posts:read", "posts:write"]);
     await rejects(exchangeToken(d1, new URLSearchParams({ grant_type: "authorization_code", client_id: client.id, code, redirect_uri: CALLBACK, code_verifier: "z".repeat(43) })), "invalid_grant");
 
     const foreign = await authorize(d1, client.id, { redirect_uri: "https://evil.example/cb" });
@@ -103,7 +120,7 @@ describe("MCP OAuth", () => {
     const client = await registerClient(d1, claudeRegistration);
     const parsed = await authorize(d1, client.id);
     if (!parsed.ok) throw new Error("authorize failed");
-    await rejects(issueCode(d1, parsed.request, "someone@example.com"), "access_denied");
+    await rejects(issueCode(d1, parsed.request, "someone@example.com", ["posts:read"]), "access_denied");
   });
 
   it("validates registrations", async () => {

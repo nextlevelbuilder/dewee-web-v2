@@ -1,12 +1,14 @@
 /**
  * Worker entry. Edge concerns (host canonicalisation, brand links, Markdown twins, R2 media,
  * the chat WebSocket) are answered here; everything else is rendered by Astro. The hourly cron syncs
- * the changelog and posts the daily website-chat digest.
+ * the changelog, posts the daily website-chat digest and purges expired OAuth codes and tokens.
  */
 import astro from "@astrojs/cloudflare/entrypoints/server";
-import { handleEdge, withSecurityHeaders } from "./lib/server/edge-routes";
+import { handleEdge } from "./lib/server/edge-routes";
+import { withSecurityHeaders } from "./lib/server/response-headers";
 import { syncChangelog } from "./lib/server/changelog-sync";
 import { runDailyDigest } from "./lib/server/chat-digest-run";
+import { purgeOAuth } from "./lib/server/auth/oauth-connections";
 
 export { ChatRoom } from "./lib/server/chat-room";
 export { ChatLimiter } from "./lib/server/chat-limiter";
@@ -24,5 +26,6 @@ export default {
     // Hourly cron; the digest itself decides whether today's post is due (once a day from 01:00 UTC).
     ctx.waitUntil(runDailyDigest(env).then((run) => { if (run !== "not-due" && run !== "already-sent" && run !== "not-production") console.log("chat digest", run); })
       .catch((err) => console.error("chat digest failed", err)));
+    ctx.waitUntil(purgeOAuth(env.DB).catch((err) => console.error("oauth purge failed", err)));
   },
 } satisfies ExportedHandler<Env>;
