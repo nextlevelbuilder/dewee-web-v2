@@ -3,6 +3,8 @@
  * One docs article. Pages come from the `docs` content collection (src/content/docs/{en,vi});
  * EN and VI share the same slug, and the build fails if either side is missing a page.
  */
+import LegacySectionArchive from "~/components/docs/LegacySectionArchive.astro";
+import { parse } from "node-html-parser";
 import DocsLayout from "~/layouts/DocsLayout.astro";
 import DocBody from "~/components/docs/DocBody.astro";
 import type { DocsNavGroup, DocsPagerLink } from "~/components/docs/docs-types";
@@ -79,5 +81,6 @@ const jsonLd = [
   next={toLink(pages[index + 1])}
   jsonLd={jsonLd}
 >
+  <LegacySectionArchive path={`/docs/${slug}`} locale={locale} existingIds={parse(html).querySelectorAll("[id]").map(el => el.id)} />
   <DocBody parts={parts} locale={locale} copyLabels={{ copy: ui.code.copy, copied: ui.code.copied, failed: ui.code.failed }} />
 </DocsLayout>

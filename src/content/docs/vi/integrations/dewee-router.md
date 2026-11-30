@@ -8,15 +8,15 @@ updated: 2026-11-30
 
 Dewee Router trừ chi phí gọi model vào số dư trả trước. Mỗi workspace liên kết với một tài khoản thanh toán và một dự án Router. Cấp khóa gọi model của dự án (`dwr_sk_…`) cho ứng dụng. Token tài khoản (`dwr_at_…`) cấp quyền quản lý và do chủ tài khoản giữ.
 
-## Điều kiện sử dụng
+## <span id="availability">Điều kiện sử dụng</span>
 
 Trên gateway có cơ sở dữ liệu, người vận hành cấu hình `DEWEE_ROUTER_URL`, `GOCLAW_ENCRYPTION_KEY`, rồi chọn `ROUTER_OPERATOR_TOKEN` để mở tài khoản hoặc `DEWEE_ROUTER_TOKEN_LINK_ENABLED=true` để liên kết tài khoản có sẵn. Có thể bật cả hai. Khi chưa cấu hình, `dewee router status --json` trả về `configured: false`. Chế độ CLI trực tiếp dùng token tài khoản riêng và độc lập với cấu hình gateway.
 
-## Trên bảng điều khiển
+## <span id="in-the-dashboard">Trên bảng điều khiển</span>
 
 Chủ sở hữu hoặc quản trị viên mở **Router** trong workspace để xem dự án đang liên kết, số dư và sao kê. Thẻ **Usage** cho biết số yêu cầu, lỗi, token, lượt trúng cache và chi phí trong 24 giờ, 7 ngày hoặc 30 ngày, có thống kê theo model và ngày UTC. Thẻ **Requests** hiển thị ID yêu cầu, khóa, độ trễ, trạng thái và mã lỗi của từng lần gọi. Bạn có thể lọc theo khóa hoặc trạng thái để kiểm tra chi phí bất thường. Nhật ký không chứa nội dung đầu vào hay câu trả lời. Workspace vẫn hiển thị liên kết khi chưa lấy được số dư.
 
-## Dùng CLI
+## <span id="from-the-cli">Dùng CLI</span>
 
 Bắt đầu với `dewee router status`. Nếu gateway cho phép mở tài khoản, `dewee router link --yes` sẽ mở hoặc kết nối lại tài khoản do gateway quản lý. Để dùng tài khoản có sẵn, bật liên kết bằng token rồi nhập token ở lời nhắc ẩn hoặc chuyển qua stdin từ trình quản lý bí mật. Cờ `--account-token` không nhận giá trị token trên dòng lệnh.
 
@@ -60,6 +60,6 @@ dewee router usage --direct --project-id <project-id> --period 7d
 
 Khi dùng dịch vụ thanh toán do Dewee vận hành qua gateway, `dewee router topup --amount 25` yêu cầu nạp 25 USD (được phép từ 5 đến 1.000 USD). Cả người yêu cầu và người duyệt phải là chủ sở hữu hoặc quản trị viên workspace có quyền `billing.manage`. Hai người phải khác nhau. Chạy lại lệnh kèm `--approval-id <id>` để lấy đường dẫn thanh toán. Số dư được cập nhật sau khi thanh toán được xác nhận.
 
-## Dùng MCP
+## <span id="from-mcp">Dùng MCP</span>
 
 Tùy quyền và các công cụ đã bật cho workspace, bạn có thể dùng `router_status`, `router_link`, `router_unlink`, `router_statement`, `router_usage`, `router_calls`, `router_project_write`, `router_cache_purge`, `router_keys_list`, `router_keys_revoke` và `router_topup`. Hãy tạo và đổi khóa trong bảng điều khiển hoặc CLI để nhận trực tiếp giá trị bí mật. Xem [MCP của workspace](/vi/docs/api/workspace-mcp).

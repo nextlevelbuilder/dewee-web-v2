@@ -12,11 +12,11 @@ DevBox là môi trường Linux dành cho chủ sở hữu hoặc quản trị v
 
 <strong id="availability">DevBox mặc định tắt trên cả PostgreSQL và SQLite.</strong> Người vận hành gateway đặt `DEWEE_DEVBOX=true` để mở `/v1/devboxes`. Khi tắt, các đường dẫn này trả 404. Để chạy box, cần đặt thêm `DEWEE_DEVBOX_BACKEND=docker-gvisor` và chuẩn bị máy Linux có Docker, gVisor (`runsc`), image và mạng dành cho DevBox. Nếu backend chưa sẵn sàng, bạn vẫn lưu được thông tin box và script. Thao tác cần chạy box trả HTTP 503 với mã `DEVBOX_BACKEND_UNAVAILABLE`.
 
-## Môi trường bên trong box
+## <span id="how-it-runs">Môi trường bên trong box</span>
 
 Hệ thống tệp gốc chỉ cho đọc. Mỗi box dùng tài khoản không có đặc quyền, chịu giới hạn CPU, bộ nhớ, số tiến trình và có thể truy cập Internet công cộng. Box không truy cập được máy chủ gateway, mạng riêng, dịch vụ metadata của hạ tầng đám mây hay các box khác. Hãy cài công cụ cá nhân dưới `~/.local`.
 
-## Chọn cấu hình
+## <span id="presets">Chọn cấu hình</span>
 
 Chọn cấu hình trước lần khởi động đầu tiên. Các mức `small` (mặc định), `medium`, `large`, `xlarge` lần lượt cấp 1, 2, 4, 8 vCPU và 2, 4, 8, 16 GiB RAM. Nếu vượt tài nguyên của máy chủ, lệnh wake bị từ chối. Phiên bản này chưa hỗ trợ hạn mức đĩa riêng, đổi cấu hình sau lần chạy đầu, chụp hay phục hồi snapshot hoặc tự ngủ khi nhàn rỗi.
 
@@ -32,13 +32,13 @@ dewee devbox scripts set "$BOX_ID" initial --file setup.sh --expected-revision 0
 dewee devbox wake "$BOX_ID" --json
 ```
 
-## Vòng đời
+## <span id="lifecycle">Vòng đời</span>
 
 Ở lần đánh thức đầu tiên, box chạy các script đang bật theo thứ tự `initial`, rồi `wakeup`. Những lần sau chỉ chạy `wakeup`. Nếu script khởi tạo trả mã lỗi hoặc hết thời gian, box chuyển sang `failed`. Hãy sửa script rồi đánh thức box lần nữa. Ngoài trạng thái của box, hãy kiểm tra mã thoát, cờ hết thời gian và đầu ra của từng script (tối đa 64 KiB).
 
 Chạy `dewee devbox sleep "$BOX_ID"` hoặc dùng lệnh `stop` khi xong việc. Lệnh `recreate` thay container, giữ thư mục nhà và chạy khởi tạo lại. Để xóa vĩnh viễn cả container lẫn thư mục nhà, xác nhận bằng chính ID của box trong `dewee devbox delete "$BOX_ID" --confirm "$BOX_ID"`.
 
-## Quản lý script
+## <span id="scripts">Quản lý script</span>
 
 Mỗi lần lưu tạo một phiên bản bất biến. Truyền số phiên bản đã sửa vào `--expected-revision` (dùng 0 cho lần đầu). Nếu bị xung đột, đọc phiên bản đang dùng và xem lại phần khác biệt. Mỗi script tối đa 64 KiB, thời gian chạy từ 1 đến 3.600 giây (mặc định 600). Gateway ghi nhật ký số phiên bản và mã băm, giữ kín nội dung script.
 
@@ -50,7 +50,7 @@ dewee devbox scripts run "$BOX_ID" initial
 
 Rollback lưu nội dung cũ thành phiên bản mới. Các tệp đã bị script thay đổi vẫn giữ nguyên. Khi box ở trạng thái `ready`, lệnh `run` hoặc `apply` chạy phiên bản hiện hành kể cả khi script đang tắt.
 
-## Công cụ lập trình trong box
+## <span id="coding-agents-in-a-box">Công cụ lập trình trong box</span>
 
 Image mặc định có Node.js, Python với uv, Git, bộ công cụ C và Claude Code. Khi box đang chạy, bạn có thể cài Claude Code (`claude`), Codex (`codex`), Pi (`pi`) và Antigravity (`agy`) vào thư mục nhà. Bạn dùng thông tin đăng nhập riêng của từng nhà cung cấp. Phiên bản này chưa có terminal tương tác cho DevBox.
 

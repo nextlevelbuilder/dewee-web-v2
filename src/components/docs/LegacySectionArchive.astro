@@ -1,0 +1,31 @@
+---
+import type { Locale } from "~/i18n/config";
+import { archivedSections } from "~/lib/legacy-section-archive";
+
+interface Props {
+  path: string;
+  locale: Locale;
+  existingIds?: Iterable<string>;
+}
+const { path, locale, existingIds } = Astro.props;
+const sections = archivedSections(path, existingIds);
+const copy = locale === "vi"
+  ? { label: "Tài liệu lưu trữ", one: "Đọc mục này trong tài liệu tiếng Anh của bản v3.65.0.", many: "Có nhiều trang tài liệu v3.65.0 dùng bookmark này. Chọn trang tiếng Anh bạn muốn đọc." }
+  : { label: "Archived documentation", one: "Read this section in the English v3.65.0 documentation.", many: "Several pages in the v3.65.0 documentation used this bookmark. Choose the English page you want to read." };
+---
+{Array.from(sections, ([id, links]) => (
+  <aside id={id} class="archive-notice" tabindex="-1" data-md-skip aria-label={copy.label}>
+    <p>{links.length === 1 ? copy.one : copy.many}</p>
+    <ul>{links.map(link => <li><a lang="en" hreflang="en" href={link.href}>{link.page} · {link.heading}</a></li>)}</ul>
+  </aside>
+))}
+<style>
+  .archive-notice { display: none; }
+  .archive-notice:target {
+    display: block; max-inline-size: 56rem; margin: var(--space-4) auto; padding: var(--space-4);
+    scroll-margin-block-start: calc(var(--header-h) + var(--space-4));
+    background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: var(--radius-2);
+  }
+  .archive-notice ul { padding-inline-start: 1.35rem; }
+  .archive-notice a { display: inline-block; padding-block: .6rem; text-decoration: underline; color: var(--accent-ink); }
+</style>
