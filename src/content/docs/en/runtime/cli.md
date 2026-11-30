@@ -3,10 +3,21 @@ title: CLI reference
 description: "The dewee command line: global flags, how it finds the gateway and your key, output formats, and every command group for agents, skills, workflows and more."
 section: runtime
 order: 2
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 The same `dewee` binary that runs the gateway is also its command-line client. Most commands talk to a running gateway over HTTP or WebSocket, locally or remotely, so an operator can script almost everything the console does. A few maintenance commands work on the database directly and are meant for the host.
+
+## Look up a command
+
+These references cover selected commands from the stable release. Each page identifies its source version and commit.
+
+- [Agents, teams, sessions and skills](/docs/runtime/cli-workspace)
+- [Workflows and schedules](/docs/runtime/cli-automation)
+- [Memory, vault and files](/docs/runtime/cli-knowledge)
+- [Traces and usage](/docs/runtime/cli-observability)
+
+Run `dewee meta commands -o json` for the complete command manifest in your installed binary. Before using a different gateway, run `dewee version --check-server -o json` to check the CLI contract version it accepts. Your credential, edition and enabled features determine which operations will succeed.
 
 ## Global flags
 
@@ -19,19 +30,18 @@ These flags work with every command, before or after the subcommand.
 | `--tenant` | Tenant ID or slug to act in |
 | `--user-id` | User ID recorded for attribution. Default: `system` |
 | `--config` | Config file for commands that read it locally |
+| `--request-id` | Correlation ID for this invocation's gateway requests |
+| `--timeout` | Time limit for a gateway request, for example `30s` |
 | `-v`, `--verbose` | Debug logging |
 
 Running `dewee` with no subcommand starts the gateway; there is no separate start command. `dewee version` prints the version and protocol number, and every command describes its own flags in its built-in help.
 
 ## Talking to a remote gateway
 
-Pass the server and a key as flags, or set them once in the environment:
+Set `DEWEE_API_KEY` through your shell's secret manager, then point the CLI at the gateway that issued the key. For example:
 
 ```bash
-dewee --server https://dewee.example.com --token "<api-key>" agent list
-
 export DEWEE_SERVER=https://dewee.example.com
-export DEWEE_API_KEY=<api-key>
 dewee agent list --json
 ```
 
@@ -47,6 +57,8 @@ The CLI resolves each value in this order:
 Create API keys on the console's **API keys** page, or with `dewee api-keys create`. See [Authentication](/docs/api/authentication) for scopes.
 
 ## Output formats
+
+In JSON mode, read the success document from standard output. If the command fails, read the final line of standard error for the `dewee.error.v1` envelope. Use `error.code` to choose a recovery action. Exit 2 indicates invalid input, 3 an authentication failure, 4 a permission refusal, 5 a missing resource, 6 a conflict and 7 a transport error or client timeout. Other classified failures, including an incompatible CLI, use exit 1.
 
 There is no global output flag. Most read commands accept `--json` for machine-readable output. `traces`, `usage`, `fleet` and `cli-credentials` use `-o table` or `-o json` instead, and `workflows`, `memory`, `vault`, `kg` and `files` accept both forms. On `backup`, `tenant-backup` and `skills export`, `-o` is the output file path.
 

@@ -3,10 +3,21 @@ title: Tham chiếu CLI
 description: "Dòng lệnh dewee: global flag, cách CLI tìm gateway và key của bạn, định dạng đầu ra, và mọi nhóm lệnh cho agent, skill, workflow, bộ nhớ và quản trị."
 section: runtime
 order: 2
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 Chính binary `dewee` dùng để chạy gateway cũng là client dòng lệnh của nó. Phần lớn lệnh nói chuyện với một gateway đang chạy qua HTTP hoặc WebSocket, trên máy hay từ xa, nên người vận hành có thể viết script cho gần như mọi việc làm được trong console. Một vài lệnh bảo trì làm việc trực tiếp với cơ sở dữ liệu và chỉ dùng trên máy chủ.
+
+## Tra cứu lệnh
+
+Các trang sau giới thiệu một số lệnh trong bản ổn định. Mỗi trang ghi rõ phiên bản và commit dùng để lấy cú pháp.
+
+- [Agent, nhóm, phiên làm việc và kỹ năng](/vi/docs/runtime/cli-workspace)
+- [Quy trình và lịch chạy](/vi/docs/runtime/cli-automation)
+- [Bộ nhớ, kho tài liệu và tệp](/vi/docs/runtime/cli-knowledge)
+- [Trace và mức sử dụng](/vi/docs/runtime/cli-observability)
+
+Chạy `dewee meta commands -o json` để xem toàn bộ danh mục lệnh của bản CLI đang cài. Trước khi dùng một gateway khác, chạy `dewee version --check-server -o json` để kiểm tra phiên bản giao thức CLI mà gateway chấp nhận. Các thao tác bạn thực hiện được phụ thuộc vào quyền truy cập, phiên bản sản phẩm và những tính năng đã bật.
 
 ## Global flag
 
@@ -19,19 +30,18 @@ Các flag này dùng được với mọi lệnh, đặt trước hay sau subcom
 | `--tenant` | ID hoặc slug của tenant sẽ thao tác |
 | `--user-id` | User ID ghi nhận cho mục đích truy vết. Mặc định: `system` |
 | `--config` | File cấu hình cho các lệnh đọc cấu hình trên máy |
+| `--request-id` | ID dùng để đối chiếu các yêu cầu gửi tới gateway trong lần chạy này |
+| `--timeout` | Thời gian tối đa cho một yêu cầu tới gateway, ví dụ `30s` |
 | `-v`, `--verbose` | Log ở mức debug |
 
 Chạy `dewee` không kèm subcommand sẽ khởi động gateway; không có lệnh start riêng. `dewee version` in ra phiên bản và số hiệu protocol, và mỗi lệnh đều tự mô tả flag của mình trong phần help đi kèm.
 
 ## Gọi một gateway từ xa
 
-Truyền server và key bằng flag, hoặc đặt một lần trong biến môi trường:
+Đặt `DEWEE_API_KEY` bằng công cụ quản lý bí mật mà bạn dùng với shell, rồi trỏ CLI tới gateway đã cấp key. Ví dụ:
 
 ```bash
-dewee --server https://dewee.example.com --token "<api-key>" agent list
-
 export DEWEE_SERVER=https://dewee.example.com
-export DEWEE_API_KEY=<api-key>
 dewee agent list --json
 ```
 
@@ -47,6 +57,8 @@ CLI xác định từng giá trị theo thứ tự sau:
 Tạo API key ở trang **API key & tài liệu** trong console, hoặc bằng `dewee api-keys create`. Xem [Xác thực](/docs/api/authentication) để biết về phạm vi quyền.
 
 ## Định dạng đầu ra
+
+Ở chế độ JSON, đọc kết quả thành công từ stdout. Khi lệnh thất bại, dòng cuối của stderr chứa lỗi theo định dạng `dewee.error.v1`. Dùng `error.code` để chọn cách xử lý. Mã thoát 2 báo đầu vào không hợp lệ, 3 là lỗi xác thực, 4 là thiếu quyền, 5 là không tìm thấy tài nguyên, 6 là xung đột và 7 là lỗi kết nối hoặc hết thời gian chờ phía CLI. Các lỗi khác, kể cả phiên bản CLI không tương thích, dùng mã 1.
 
 Không có flag đầu ra chung. Phần lớn lệnh đọc dữ liệu nhận `--json` để xuất dạng máy đọc được. `traces`, `usage`, `fleet` và `cli-credentials` dùng `-o table` hoặc `-o json`, còn `workflows`, `memory`, `vault`, `kg` và `files` nhận cả hai. Với `backup`, `tenant-backup` và `skills export`, `-o` là đường dẫn file đầu ra.
 
