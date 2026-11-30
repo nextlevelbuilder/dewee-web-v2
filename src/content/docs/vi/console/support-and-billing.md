@@ -94,9 +94,9 @@ Trên ứng dụng khách hàng được lưu trữ, các yêu cầu cùng ngu�
 | Sản phẩm | Yêu cầu xem trước |
 |---|---|
 | Tự cài đặt | `POST /api/billing/self-install/promo-code` với `{"code":"<code>"}`. |
-| Annual được lưu trữ | `POST /api/workspaces/{workspaceId}/billing/promo-code` với `{"promoCode":"<code>"}`. Truyền cùng `promoCode` khi thanh toán cho workspace. |
+| Annual được lưu trữ | `POST /api/workspaces/{workspaceId}/billing/promo-code` với `{"promoCode":"<code>"}`. Sau đó gọi `POST /api/workspaces/{workspaceId}/billing/checkout` với `{"planCode":"annual","promoCode":"<code>"}`. |
 
-Mã bị từ chối trả HTTP 422 và lý do như mã không hợp lệ, hết hạn, đã dùng hết, sản phẩm hoặc khách hàng không đủ điều kiện, hay mã đã được đổi. Nếu đang có phiên thanh toán với giá theo mã khác, hãy hoàn tất hoặc chờ hết hạn rồi thử lại (HTTP 409). Xem trước và thanh toán dùng chung giới hạn 10 lần thử mỗi giờ, theo IP với bản tự cài đặt và theo workspace với gói Annual. Khi đạt giới hạn, chờ trước khi thử mã khác (HTTP 429).
+Mã bị từ chối trả HTTP 422 và lý do như mã không hợp lệ, hết hạn, đã dùng hết, sản phẩm hoặc khách hàng không đủ điều kiện, hay mã đã được đổi. Nếu đang có phiên thanh toán dùng mã khác hoặc không dùng mã, hãy hoàn tất hoặc chờ hết hạn rồi thử lại (HTTP 409). Xem trước và thanh toán dùng chung giới hạn 10 lần thử mỗi giờ, theo IP với bản tự cài đặt và theo workspace với gói Annual. Khi đạt giới hạn, chờ trước khi thử mã khác (HTTP 429).
 
 ### Đăng ký gói
 

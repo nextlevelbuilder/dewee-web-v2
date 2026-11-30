@@ -94,9 +94,9 @@ From the hosted customer app, these same-origin requests check eligibility befor
 | Product | Preview request |
 |---|---|
 | Self-install | `POST /api/billing/self-install/promo-code` with `{"code":"<code>"}`. |
-| Hosted Annual | `POST /api/workspaces/{workspaceId}/billing/promo-code` with `{"promoCode":"<code>"}`. Pass the same `promoCode` to the workspace billing checkout. |
+| Hosted Annual | `POST /api/workspaces/{workspaceId}/billing/promo-code` with `{"promoCode":"<code>"}`. Then call `POST /api/workspaces/{workspaceId}/billing/checkout` with `{"planCode":"annual","promoCode":"<code>"}`. |
 
-A rejected code returns HTTP 422 and a reason such as invalid, expired, exhausted, ineligible product or customer, or already redeemed. If a checkout priced with another code is open, finish it or wait for expiry before retrying (HTTP 409). Preview and checkout share a limit of 10 code attempts per hour, per IP for self-install and per workspace for Annual. If you reach it, wait before trying another code (HTTP 429).
+A rejected code returns HTTP 422 and a reason such as invalid, expired, exhausted, ineligible product or customer, or already redeemed. If a checkout with a different code or no code is already open, finish it or wait for expiry before retrying (HTTP 409). Preview and checkout share a limit of 10 code attempts per hour, per IP for self-install and per workspace for Annual. If you reach it, wait before trying another code (HTTP 429).
 
 ### Subscribe
 
