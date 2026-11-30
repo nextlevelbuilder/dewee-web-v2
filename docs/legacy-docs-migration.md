@@ -47,12 +47,18 @@ pnpm docs:legacy ../dewee --inventory
 
 The CLI and Workspace MCP generators publish selected command syntax, read-tool input fields and permission scopes from the tagged commit. Drop `--check` to regenerate both languages, then review the diff. Gateway policy and feature availability apply at invocation time.
 
-The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It verifies that each cross-page Markdown fragment, each linked CLI command family and the DevBox availability and event-trigger security fragments resolves to exactly one element in the rendered English and Vietnamese targets. The JSON inventory includes the tagged Markdown headings, customer changelog release IDs and locally linked fragments. For each it records which rendered languages preserve the ID. Server-rendered changelog targets are flagged for a separate live check. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
+The legacy check compares the tagged Starlight collection and standalone Astro pages with the redirect map. It requires a unique element in each rendered language for every cross-page link, every linked CLI command family, the DevBox availability link and the event-trigger security link. The JSON inventory includes the tagged Markdown headings, customer changelog release IDs and locally linked fragments. For each it records which rendered languages preserve the ID. Server-rendered changelog targets are flagged for a separate live check. Inbound bookmarks from other sites require a separate traffic or backlink inventory.
 
 ## Cutover (operator steps, needs owner approval)
 
 The redirect code ships dark: it answers only when a request arrives with host `docs.dewee.sh`,
 which today is still served by the Cloudflare Pages project `dewee-docs`.
+
+**CLI deep links block a whole-host switch.** At v3.65.0 the source has 2,183 CLI heading IDs. The canonical CLI guide retains the 78 command and subcommand IDs that the legacy articles link to. The other 2,105 headings lack a matching section there. HTTP requests omit the fragment, so the edge cannot distinguish a working command link from an unresolved one.
+
+Keep the legacy Pages project serving its current domain while this gap exists. To cut over in stages, first prove a page-level exception on a preview hostname: legacy HTML requests for both `/products/cli` and `/products/cli/` must reach a stable, reviewed copy of the CLI reference that serves the original sections. The CLI Markdown twin must continue to return Markdown. An archive must be tied to a release and digest, with examples and defaults reviewed for sensitive data. Verify its rendered IDs against the full inventory and open representative deep links in a browser before changing domain ownership. The current Worker route has no archive exception.
+
+Before any approved switch record the active Pages deployment ID, its immutable deployment URL and the current domain binding. Keep that deployment and project available. If the CLI, its Markdown twin or another smoke check fails, remove the new Worker's custom-domain binding, restore the hostname to the recorded Pages project and restore the recorded deployment as its production version. Verify the restored HTML and Markdown on the legacy hostname, including a command-family fragment and a deep subcommand fragment in a browser.
 
 1. Confirm the `migrate` pages that matter for inbound traffic have canonical content
    (`pnpm docs:health`), or accept the interim targets.
