@@ -117,7 +117,10 @@ export async function parseAuthorizeRequest(
   params: URLSearchParams,
 ): Promise<{ ok: true; request: AuthorizeRequest } | { ok: false; redirect: boolean; error: string; description: string; redirectUri?: string; state?: string | null }> {
   const client = await getClient(db, params.get("client_id"));
-  if (!client) return { ok: false, redirect: false, error: "invalid_client", description: "Unknown client_id." };
+  if (!client) return {
+    ok: false, redirect: false, error: "invalid_client",
+    description: "This connection is no longer registered. In your MCP client, add this server again and choose Dynamic Client Registration (DCR). Then start a new sign-in.",
+  };
   const redirectUri = params.get("redirect_uri") ?? (client.redirectUris.length === 1 ? client.redirectUris[0] : "");
   if (!client.redirectUris.includes(redirectUri)) return { ok: false, redirect: false, error: "invalid_request", description: "redirect_uri is not registered for this client." };
   const state = params.get("state");
