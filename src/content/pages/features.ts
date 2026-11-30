@@ -42,7 +42,7 @@ export const FEATURES_PAGE: Bi<{
     releases: {
       eyebrow: "Recently shipped",
       title: "Recent releases, *stable* only.",
-      lede: "Every one of them stable, none of them beta. The days circled in red are the days we shipped.",
+      lede: "The calendar marks the stable releases featured here. See the full changelog for every release.",
       weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
       calendarLabel: (month) => `${month} calendar with the release days circled`,
       releasedOn: "Released",
@@ -97,7 +97,7 @@ export const FEATURES_PAGE: Bi<{
     releases: {
       eyebrow: "Vừa phát hành",
       title: "Các bản *ổn định* gần đây.",
-      lede: "Bản nào cũng ổn định, không bản nào là beta. Những ngày khoanh bút đỏ là ngày chúng tôi phát hành.",
+      lede: "Lịch đánh dấu các bản ổn định được giới thiệu ở đây. Bạn có thể xem tất cả các bản phát hành trong nhật ký thay đổi.",
       weekdays: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
       calendarLabel: (month) => `Lịch ${month}, khoanh tròn các ngày phát hành`,
       releasedOn: "Phát hành",

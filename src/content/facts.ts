@@ -6,8 +6,8 @@
 import { CHANNELS, PROVIDERS } from "~/content/integrations";
 
 export const FACTS = {
-  /** Latest stable runtime release (GitHub releases, nextlevelbuilder/dewee, checked 2026-10-29). */
-  stableRelease: { version: "3.43.0", date: "2026-10-29" },
+  /** Latest stable runtime release (GitHub releases, nextlevelbuilder/dewee, checked 2026-11-30). */
+  stableRelease: { version: "3.65.0", date: "2026-11-26" },
   /** Chat channels in the catalogue; it mirrors the adapters in the runtime's internal/channels. */
   channels: CHANNELS.length,
   /** Featured model providers: the vendors the site names (PROVIDERS), not the runtime's provider types. */

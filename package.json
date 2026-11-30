@@ -14,6 +14,8 @@
     "deploy:production": "pnpm build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "build:staging": "CLOUDFLARE_ENV=staging SITE_URL=https://staging.dewee.sh astro build",
     "releases:check": "node scripts/check-stable-release.ts",
+    "docs:cli": "node scripts/generate-cli-reference.ts",
+    "docs:health": "node scripts/docs-health.ts",
     "changelog:snapshot": "node scripts/snapshot-releases.ts",
     "seo:postbuild": "node scripts/postbuild-markdown-and-og.ts"
   },
