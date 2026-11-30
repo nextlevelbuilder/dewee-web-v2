@@ -12,7 +12,7 @@ Chủ sở hữu hoặc quản trị viên workspace quản lý nguồn và quy 
 
 Trong console của workspace, mở **Connect → Event triggers**. Dùng **Sources** để kết nối nhà cung cấp, **Rules** để đặt điều kiện và **Activity** để xem hoạt động gửi nhận. Quản trị viên gateway có các tab tương ứng trong **System → Event Triggers**.
 
-## Kích hoạt từ nhãn GitHub
+## <span id="github-setup-walkthrough">Kích hoạt từ nhãn GitHub</span>
 
 1. Tạo nguồn và chỉ định kho mã được phép gửi sự kiện. Ví dụ, chạy `dewee triggers sources create --provider github --name team-repo --repo example/project --credential-stdin`. Truyền thông tin xác thực GitHub có phạm vi giới hạn trong kho mã qua đầu vào chuẩn. Dewee dùng thông tin này để kiểm tra quyền của người gửi. Nếu quy tắc cần đăng bình luận, hãy cấp quyền ghi phù hợp cho issue hoặc pull request.
 2. Trong **Settings → Webhooks** của kho mã, ghép địa chỉ công khai của gateway với đường dẫn bộ nhận trả về lúc tạo nguồn. Chọn `application/json`, nhập secret ký được hiển thị một lần rồi chọn hai loại sự kiện **Issues** và **Pull requests**. Gateway trả HTTP 200 cho ping, chuyển thao tác gắn nhãn thành `resource.label.added` và bỏ qua loại sự kiện không liên quan.
@@ -24,7 +24,7 @@ dewee triggers rules create --source <source-id> --name "Tom tat issue" --event-
 
 <strong id="security">Chỉ gắn đúng nhãn chưa đủ để chạy agent.</strong> Dewee kiểm tra chữ ký webhook, danh sách kho mã của nguồn và quyền của người gửi. Hãy coi tiêu đề, mô tả issue và dữ liệu sự kiện MCP là đầu vào không đáng tin cậy. Khi xoay secret ký của nguồn GitHub, cập nhật giá trị mới trong webhook GitHub.
 
-## Chính sách mặc định
+## <span id="policy-defaults">Chính sách mặc định</span>
 
 Người gửi sự kiện GitHub cần quyền triage, write, maintain hoặc admin trong kho mã. Nếu nguồn chưa có thông tin xác thực, quy tắc cần danh sách `allowed_actors` cụ thể. Mặc định bot không được kích hoạt quy tắc. Mỗi cặp quy tắc và tài nguyên cho phép mười dispatch mỗi giờ theo mặc định. Số vượt hạn mức bị bỏ qua với lý do `rate_limited`. Ở chế độ `per_resource`, các sự kiện tiếp theo dùng chung hội thoại. Chọn `isolated` để mở phiên riêng cho từng dispatch.
 
@@ -63,13 +63,13 @@ Chạy `dewee triggers rules test <rule-id> --event-file event.json`. Kết qu�
 
 Dùng `dewee triggers events list --source <source-id>` và `dewee triggers dispatches get <dispatch-id>` để xem sự kiện thật, kết quả và trace. Mở trace bằng `dewee traces get <trace-id>` hoặc [trang Traces trong console](/vi/docs/concepts/tracing). Nếu gateway khởi động lại giữa chừng, agent có thể đã thay đổi dữ liệu bên ngoài. Kiểm tra kết quả trước khi chạy `dewee triggers dispatches retry <dispatch-id>`. Tắt quy tắc hoặc nguồn để ngừng nhận việc mới. Dùng `dewee triggers dispatches cancel <dispatch-id>` để hủy việc đang chờ hoặc đang chạy.
 
-## Khắc phục sự cố
+## <span id="troubleshooting">Khắc phục sự cố</span>
 
 Khi không thấy lượt chạy từ GitHub, mở **Settings → Webhooks → Recent Deliveries**. HTTP 401 báo lỗi chữ ký. Hãy kiểm tra secret. HTTP 404 nghĩa là nguồn đã tắt hoặc không tồn tại. Với 429, thử lại sau khi lưu lượng giảm. Với lỗi 5xx hoặc sau khi gateway ngừng hoạt động, gửi lại lần giao thất bại trong GitHub. Dewee nhận biết và bỏ qua lần giao đã lưu. Mã 202 cùng trạng thái `ignored` cho biết loại sự kiện hoặc thao tác nằm ngoài phạm vi hỗ trợ.
 
 Nếu đã nhận sự kiện, xem lý do trong **Activity** hoặc chạy `dewee triggers events get <event-id>`. Với `repository_not_allowed`, kiểm tra danh sách kho mã của nguồn. Với `actor_unverified`, kiểm tra thông tin xác thực dùng để xác minh người gửi. Với `actor_not_allowed`, xem lại danh sách người gửi của quy tắc. Nếu sự kiện đã được chấp nhận nhưng không có dispatch, kiểm tra quy tắc đã bật, loại đối tượng và biểu thức lọc.
 
-## API quản lý
+## <span id="api-routes">API quản lý</span>
 
 Xem nhóm **Event Triggers** trong [tài liệu API](https://dewee.sh/api-docs) để quản lý nguồn và quy tắc, xem sự kiện và dispatch, xoay secret, chạy thử, hủy hoặc thử lại. API trả danh sách nhận `limit` (mặc định 50, tối đa 200) và `offset`. Tiếp tục phân trang cho đến khi số kết quả ít hơn số đã yêu cầu.
 

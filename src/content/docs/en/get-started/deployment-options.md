@@ -8,6 +8,10 @@ updated: 2026-09-25
 
 dewee is the same product in every deployment: the same console, the same agents, tools, memory and API. What changes is where the runtime gateway runs, who operates it, what you may install on it, and how it is licensed. This page lays the four options side by side so you can pick one before you start. In Vietnam, we offer Self-install and On-Premises.
 
+<span id="hosted-environments">For a hosted workspace, open the console at <a href="https://app.dewee.sh">app.dewee.sh</a>. Use the workspace’s assigned Gateway when connecting a client.</span>
+
+<span id="branch-bound-deploy-policy">To check which version your environment runs, compare its reported version with the <a href="/changelog">release history</a>. A beta build can expose features that are still unavailable on the stable channel.</span>
+
 ## At a glance
 
 | | Self-install | AaaS | Dedicated on TOSE | On-Premises |

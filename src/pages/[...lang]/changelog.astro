@@ -6,6 +6,7 @@
  * minor version. Copy lives in src/content/pages/changelog.ts.
  */
 import { env } from "cloudflare:workers";
+import LegacySectionArchive from "~/components/docs/LegacySectionArchive.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { localePath, pick, type Locale } from "~/i18n/config";
 import { CHANGELOG, fill } from "~/content/pages/changelog";
@@ -68,6 +69,7 @@ const labels = { ...t.release };
 
   <section class="section section--tight changelog" id="releases">
     <div class="container">
+      <LegacySectionArchive path="/changelog" locale={locale} existingIds={groups.flatMap(g => [...g.stables, ...g.betas].map(r => r.tag))} />
       <ChangelogChannelNav
         label={t.channels.label}
         channels={channels}

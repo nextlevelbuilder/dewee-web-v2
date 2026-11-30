@@ -8,7 +8,7 @@ updated: 2026-11-30
 
 A dewee agent remembers in layers: the conversation in front of it, summaries of past sessions, and a knowledge graph of the people and things it has learned about. The knowledge vault sits on top, linking documents together and searching every layer at once. All of it is scoped to the tenant and the agent, and usually to the user as well.
 
-## Three tiers of memory
+## <span id="3-tier-memory-architecture">Three tiers of memory</span>
 
 | Tier | What it holds | How long it lasts |
 |---|---|---|
@@ -68,7 +68,7 @@ Passive channel memory lets an agent learn from group conversation that was not 
 
 Messages are redacted before extraction: secrets, tokens, connection strings, payment-like numbers, email addresses, phone numbers, and any users or patterns you exclude. Approved items become session summaries and reach the knowledge graph the same way as session memory.
 
-## The knowledge vault
+## <span id="knowledge-vault">The knowledge vault</span>
 
 The vault, shown in the console as **Knowledge Base**, is a registry of documents. It keeps each document's path, title, type, hash and embedding; the content stays in the file.
 
@@ -112,7 +112,7 @@ With `vault.evidence_handles` or `GOCLAW_VAULT_EVIDENCE_HANDLES=true` enabled at
 
 Each open rechecks access. A current accessible passage is `resolved` (200), a malformed handle is `invalid` (400), an unreadable or missing document is `not_found` (404), and changed evidence is `stale` (409). Search again for a current citation. The HTTP endpoint requires runtime operator access. Private citations are opened in the owner's eligible conversation.
 
-## The knowledge graph
+## <span id="knowledge-graph">The knowledge graph</span>
 
 The graph holds entities such as people, organisations, projects, tasks and locations, and the relations between them. Each fact carries a validity window (`valid_from`, `valid_until`), so an outdated fact is closed instead of deleted. Each entity has at most one current version; an update changes that version in place. Agents query it with `knowledge_graph_search`, which suits multi-hop questions such as who works on which project.
 

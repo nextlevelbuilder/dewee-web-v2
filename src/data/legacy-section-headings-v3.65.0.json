@@ -1,0 +1,433 @@
+{
+  "/": {
+    "title": "Dewee.sh Documentation",
+    "headings": {
+      "core-platform-capabilities": "Core Platform Capabilities"
+    }
+  },
+  "/api/event-triggers": {
+    "title": "Event Triggers",
+    "headings": {
+      "1-create-a-source": "1. Create a source",
+      "2-configure-the-webhook-in-github": "2. Configure the webhook in GitHub",
+      "3-create-a-rule": "3. Create a rule",
+      "4-test-the-rule-without-dispatching": "4. Test the rule without dispatching",
+      "5-trigger-it-for-real": "5. Trigger it for real",
+      "6-rotate-or-revoke": "6. Rotate or revoke",
+      "api-routes": "API routes",
+      "cli": "CLI",
+      "concepts": "Concepts",
+      "delivery-responses": "Delivery responses",
+      "event-triggers": "Event Triggers",
+      "github-setup-walkthrough": "GitHub setup walkthrough",
+      "in-the-web-apps": "In the web apps",
+      "policy-defaults": "Policy defaults",
+      "reason-codes": "Reason codes",
+      "security": "Security",
+      "supported-github-events": "Supported GitHub events",
+      "troubleshooting": "Troubleshooting"
+    }
+  },
+  "/api/mcp": {
+    "title": "MCP Server & Client",
+    "headings": {
+      "1--4-managing-external-mcp-servers": "1 + 4. Managing external MCP servers",
+      "2-connecting-an-ai-client-to-dewee-public-mcp": "2. Connecting an AI client to Dewee (public MCP)",
+      "3-internal-claude-cli-bridge": "3. Internal Claude CLI bridge",
+      "agent-selection": "Agent selection",
+      "client-compatibility": "Client compatibility",
+      "credentials": "Credentials",
+      "endpoint-path-and-the-legacy-mcp": "Endpoint path and the legacy /mcp",
+      "limits": "Limits",
+      "model-context-protocol-mcp": "Model Context Protocol (MCP)",
+      "protocol-version": "Protocol version",
+      "scopes": "Scopes"
+    }
+  },
+  "/api/rest": {
+    "title": "HTTP REST API",
+    "headings": {
+      "endpoints-summary": "Endpoints Summary",
+      "http-rest-api": "HTTP REST API",
+      "interactive-api-console": "Interactive API Console"
+    }
+  },
+  "/api/webhooks": {
+    "title": "Webhook API",
+    "headings": {
+      "webhook-api": "Webhook API",
+      "webhook-types": "Webhook Types",
+      "webhooks-vs-event-triggers": "Webhooks vs Event Triggers"
+    }
+  },
+  "/api/ws": {
+    "title": "WebSocket RPC API",
+    "headings": {
+      "protocol-handshake": "Protocol Handshake",
+      "sending-chat-messages": "Sending Chat Messages",
+      "websocket-rpc-api": "WebSocket RPC API",
+      "wire-event-frames": "Wire Event Frames"
+    }
+  },
+  "/capabilities/atlas-cloud": {
+    "title": "Atlas Cloud Provider",
+    "headings": {
+      "atlas-cloud-provider": "Atlas Cloud Provider",
+      "connect-it": "Connect it",
+      "current-limits": "Current limits",
+      "models": "Models",
+      "what-works-today": "What works today"
+    }
+  },
+  "/capabilities/channels": {
+    "title": "Channels & Messaging",
+    "headings": {
+      "channel-access-gate": "Channel access gate",
+      "channels--messaging": "Channels & Messaging"
+    }
+  },
+  "/capabilities/cron": {
+    "title": "Cron & Scheduling",
+    "headings": {
+      "cli-management-workflows": "CLI Management Workflows",
+      "cron--scheduling-system": "Cron & Scheduling System",
+      "failure-recovery--error-handling": "Failure Recovery & Error Handling",
+      "overview--architecture": "Overview & Architecture",
+      "run-outcomes": "Run Outcomes"
+    }
+  },
+  "/capabilities/decision-policies": {
+    "title": "Decision Policies",
+    "headings": {
+      "decision-policies-decisionsmd": "Decision Policies (DECISIONS.md)",
+      "measure-before-you-switch-it-on": "Measure before you switch it on",
+      "modes": "Modes",
+      "surfaces": "Surfaces",
+      "the-document": "The document"
+    }
+  },
+  "/capabilities/devbox": {
+    "title": "DevBox",
+    "headings": {
+      "api": "API",
+      "availability": "Availability",
+      "cli": "CLI",
+      "coding-agents-in-a-box": "Coding agents in a box",
+      "devbox": "DevBox",
+      "how-it-runs": "How it runs",
+      "lifecycle": "Lifecycle",
+      "presets": "Presets",
+      "scripts": "Scripts"
+    }
+  },
+  "/capabilities/hooks": {
+    "title": "Agent Hooks System",
+    "headings": {
+      "agent-hooks-system": "Agent Hooks System",
+      "supported-hook-events": "Supported Hook Events"
+    }
+  },
+  "/capabilities/knowledge-graph": {
+    "title": "Knowledge Graph",
+    "headings": {
+      "cli-commands": "CLI Commands",
+      "knowledge-graph": "Knowledge Graph"
+    }
+  },
+  "/capabilities/memory": {
+    "title": "3-Tier Memory Architecture",
+    "headings": {
+      "3-tier-memory-architecture": "3-Tier Memory Architecture",
+      "cli": "CLI",
+      "cli-commands": "CLI Commands",
+      "corrections": "Corrections",
+      "delete-and-forget": "Delete and forget",
+      "memory-facts": "Memory facts",
+      "provenance": "Provenance",
+      "review-and-resolve": "Review and resolve",
+      "try-it-on-staging": "Try it on staging"
+    }
+  },
+  "/capabilities/oauth-pools": {
+    "title": "ChatGPT OAuth Pools",
+    "headings": {
+      "chatgpt-oauth-pools": "ChatGPT OAuth Pools"
+    }
+  },
+  "/capabilities/packages": {
+    "title": "Package Management",
+    "headings": {
+      "cli-commands": "CLI Commands",
+      "package-management": "Package Management",
+      "supported-package-sources": "Supported Package Sources",
+      "who-can-change-runtime-packages": "Who can change runtime packages"
+    }
+  },
+  "/capabilities/resource-archives": {
+    "title": "Resource Archives",
+    "headings": {
+      "errors": "Errors",
+      "export": "Export",
+      "import": "Import",
+      "resource-archives": "Resource Archives"
+    }
+  },
+  "/capabilities/sandboxing": {
+    "title": "Sandboxing & Isolation",
+    "headings": {
+      "sandboxing--isolation": "Sandboxing & Isolation",
+      "security-controls": "Security Controls"
+    }
+  },
+  "/capabilities/skills": {
+    "title": "Skills Runtime & Self-Evolution",
+    "headings": {
+      "skills-runtime--self-evolution": "Skills Runtime & Self-Evolution"
+    }
+  },
+  "/capabilities/team-rooms": {
+    "title": "Team Rooms",
+    "headings": {
+      "built-in-limits": "Built-in limits",
+      "team-rooms": "Team Rooms",
+      "turning-it-on": "Turning it on",
+      "watching-and-pausing-rooms": "Watching and pausing rooms",
+      "where-rooms-form": "Where rooms form",
+      "working-with-another-workspace": "Working with another workspace"
+    }
+  },
+  "/capabilities/teams": {
+    "title": "Agent Teams & Orchestration",
+    "headings": {
+      "agent-teams--orchestration": "Agent Teams & Orchestration"
+    }
+  },
+  "/capabilities/tracing": {
+    "title": "Tracing & OpenTelemetry",
+    "headings": {
+      "background-decision-traces": "Background decision traces",
+      "cli-tracing-commands": "CLI Tracing Commands",
+      "tracing--opentelemetry": "Tracing & OpenTelemetry",
+      "tracing-architecture": "Tracing Architecture"
+    }
+  },
+  "/capabilities/tts-media": {
+    "title": "Text-to-Speech (TTS) & Media",
+    "headings": {
+      "text-to-speech-tts--media": "Text-to-Speech (TTS) & Media"
+    }
+  },
+  "/capabilities/vault": {
+    "title": "Knowledge Vault",
+    "headings": {
+      "knowledge-vault": "Knowledge Vault",
+      "optional-features": "Optional features",
+      "try-it-on-staging": "Try it on staging",
+      "unreadable-documents-look-missing": "Unreadable documents look missing",
+      "what-gets-indexed": "What gets indexed"
+    }
+  },
+  "/changelog": {
+    "title": "Changelog",
+    "headings": {
+      "v3.33.0": "v3.33.0 — September 24, 2026"
+    }
+  },
+  "/guides/diagrams": {
+    "title": "Architecture Diagrams",
+    "headings": {
+      "3-tier-progressive-memory-model": "3-Tier Progressive Memory Model",
+      "8-stage-agent-pipeline": "8-Stage Agent Pipeline",
+      "architecture-diagrams": "Architecture Diagrams",
+      "multi-tenant-gateway-architecture": "Multi-Tenant Gateway Architecture"
+    }
+  },
+  "/guides/gallery": {
+    "title": "Screenshots & Visual Gallery",
+    "headings": {
+      "customer-control-plane-ccp": "Customer Control Plane (CCP)",
+      "runtime-gateway-dashboard-rgd": "Runtime Gateway Dashboard (RGD)",
+      "screenshots--visual-gallery": "Screenshots & Visual Gallery"
+    }
+  },
+  "/guides/tutorials": {
+    "title": "Tutorials",
+    "headings": {
+      "1-deploy-a-telegram-bot": "1. Deploy a Telegram Bot",
+      "2-setting-up-an-automated-daily-standup-agent": "2. Setting Up an Automated Daily Standup Agent",
+      "tutorials": "Tutorials"
+    }
+  },
+  "/guides/use-cases": {
+    "title": "Real-World Use Cases",
+    "headings": {
+      "real-world-use-cases": "Real-World Use Cases"
+    }
+  },
+  "/integrations/website-chat": {
+    "title": "Website chat",
+    "headings": {
+      "callback-requests": "Callback requests",
+      "check-on-your-website": "Check on your website",
+      "how-it-works": "How it works",
+      "install-on-your-website": "Install on your website",
+      "make-a-new-secret-or-revoke": "Make a new secret or revoke",
+      "move-from-a-direct-runtime-connection": "Move from a direct runtime connection",
+      "set-it-up-in-the-ccp": "Set it up in the CCP",
+      "signed-in-visitors": "Signed-in visitors",
+      "troubleshooting": "Troubleshooting",
+      "visitor-conversations-stay-the-visitors": "Visitor conversations stay the visitor’s",
+      "website-chat": "Website chat"
+    }
+  },
+  "/ops/best-practices": {
+    "title": "Best Practices",
+    "headings": {
+      "best-practices": "Best Practices",
+      "production-recommendations": "Production Recommendations"
+    }
+  },
+  "/ops/billing": {
+    "title": "Billing & Usage Plans",
+    "headings": {
+      "billing--usage-plans": "Billing & Usage Plans",
+      "complimentary-access-grants": "Complimentary access grants",
+      "discount-codes": "Discount Codes",
+      "error-codes": "Error codes",
+      "expiry": "Expiry",
+      "hosted-annual-plan": "Hosted annual plan",
+      "self-install-licence": "Self-install licence",
+      "which-plan-applies": "Which plan applies"
+    }
+  },
+  "/ops/migration": {
+    "title": "Migration & Compatibility",
+    "headings": {
+      "migration--compatibility": "Migration & Compatibility"
+    }
+  },
+  "/ops/security": {
+    "title": "Security & Permissions",
+    "headings": {
+      "5-layer-security-architecture": "5-Layer Security Architecture",
+      "admin-control-plane-credentials": "Admin Control Plane Credentials",
+      "agent-file-access-across-tenants": "Agent File Access Across Tenants",
+      "outbound-mcp-connections": "Outbound MCP Connections",
+      "provider-base-urls-ssrf": "Provider Base URLs (SSRF)",
+      "security--permissions": "Security & Permissions",
+      "subagents-and-workers": "Subagents and Workers"
+    }
+  },
+  "/ops/troubleshooting": {
+    "title": "Troubleshooting & Diagnostics",
+    "headings": {
+      "common-issues--fixes": "Common Issues & Fixes",
+      "troubleshooting--diagnostics": "Troubleshooting & Diagnostics"
+    }
+  },
+  "/ops/usage-data-sharing": {
+    "title": "Usage Data Sharing",
+    "headings": {
+      "feature-flags": "Feature flags",
+      "levels": "Levels",
+      "sending-from-a-dedicated-or-self-hosted-install": "Sending from a dedicated or self-hosted install",
+      "usage-data-sharing": "Usage Data Sharing",
+      "who-can-change-it": "Who can change it"
+    }
+  },
+  "/products/advocates": {
+    "title": "Dewee Advocates",
+    "headings": {
+      "dewee-advocates": "Dewee Advocates",
+      "from-an-assistant-mcp": "From an assistant: MCP",
+      "from-the-cli-dewee-referral": "From the CLI: dewee referral",
+      "in-the-web-app-referrals": "In the web app: /referrals",
+      "on-a-self-hosted-dewee": "On a self-hosted Dewee",
+      "payout-timing": "Payout timing",
+      "personal-referral-grants": "Personal referral grants"
+    }
+  },
+  "/products/ccp": {
+    "title": "Customer Control Plane (CCP)",
+    "headings": {
+      "conversational-setup": "Conversational Setup",
+      "customer-control-plane-ccp": "Customer Control Plane (CCP)",
+      "key-surfaces": "Key Surfaces",
+      "website-chat": "Website chat"
+    }
+  },
+  "/products/cli-credentials": {
+    "title": "CLI Credential Adapters",
+    "headings": {
+      "cli-credential-adapters": "CLI Credential Adapters",
+      "credentials-during-workspace-setup": "Credentials During Workspace Setup",
+      "git-identity-and-config": "Git Identity and Config",
+      "supported-adapters": "Supported Adapters"
+    }
+  },
+  "/products/rgd": {
+    "title": "Runtime Gateway Dashboard (RGD)",
+    "headings": {
+      "operator-capabilities": "Operator Capabilities",
+      "runtime-gateway-dashboard-rgd": "Runtime Gateway Dashboard (RGD)"
+    }
+  },
+  "/products/router": {
+    "title": "Dewee Router",
+    "headings": {
+      "availability": "Availability",
+      "dewee-router": "Dewee Router",
+      "from-mcp": "From MCP",
+      "from-the-cli": "From the CLI",
+      "in-the-dashboard": "In the dashboard"
+    }
+  },
+  "/resources": {
+    "title": "Resources & AI Hub",
+    "headings": {
+      "developer-resources": "Developer Resources",
+      "machine-readable-ai-endpoints": "Machine-Readable AI Endpoints",
+      "resources--ai-hub": "Resources & AI Hub"
+    }
+  },
+  "/start/environments": {
+    "title": "Environments & Base URLs",
+    "headings": {
+      "branch-bound-deploy-policy": "Branch-Bound Deploy Policy",
+      "hosted-environments": "Hosted Environments"
+    }
+  },
+  "/start/how-it-works": {
+    "title": "How It Works",
+    "headings": {
+      "4-mode-prompt-system": "4-Mode Prompt System",
+      "8-stage-agent-pipeline": "8-Stage Agent Pipeline",
+      "how-it-works": "How It Works"
+    }
+  },
+  "/start/install": {
+    "title": "Installation & Deployment",
+    "headings": {
+      "docker-compose-profiles": "Docker Compose Profiles",
+      "installation--deployment": "Installation & Deployment",
+      "key-environment-variables": "Key Environment Variables"
+    }
+  },
+  "/start/quickstart": {
+    "title": "Quickstart",
+    "headings": {
+      "1-build-and-initialize": "1. Build and Initialize",
+      "2-health-check": "2. Health Check",
+      "3-interactive-terminal-chat": "3. Interactive Terminal Chat",
+      "4-http-api-invocation": "4. HTTP API Invocation",
+      "quickstart": "Quickstart"
+    }
+  },
+  "/start/what-is-dewee": {
+    "title": "What is Dewee",
+    "headings": {
+      "core-architectural-pillars": "Core Architectural Pillars",
+      "what-is-dewee": "What is Dewee?"
+    }
+  }
+}

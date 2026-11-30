@@ -11,6 +11,7 @@ interface Env {
   SITE_URL: string;
   CDN_URL: string;
   ENVIRONMENT: "production" | "staging" | "development";
+  LEGACY_DOCS_REDIRECT_MODE?: string;
   CHANGELOG_REPO: string;
   /** Read-only GitHub token for the hourly changelog sync (optional). */
   GITHUB_TOKEN?: string;
