@@ -126,6 +126,8 @@ Cả hai tính năng đều tắt cho tới khi bạn bật, và chỉ lúc đó
 - **Hỏi Dewee.** Bôi đen văn bản trên trang web rồi chọn **Hỏi Dewee**. Side panel mở ra, đưa trích dẫn, tiêu đề và địa chỉ trang vào ô nhập; không gửi gì cho tới khi bạn bấm Gửi. Tính năng áp dụng cho các trang mở sau khi bật. Tắt sẽ gỡ nút; muốn thu hồi cả quyền truy cập website, dùng phần cài đặt extension của Chrome.
 - **Trình duyệt kết nối.** Đăng ký trình duyệt này, rồi chia sẻ một tab bằng **Cho agent dùng tab này** (Dewee Cloud hoặc gateway tự host; việc chia sẻ kết thúc khi bạn dừng, đóng tab hoặc rời trang, và tối đa sau một giờ), hoặc với gateway tự host, cho phép các agent bạn chọn trên các trang bạn chọn trong 15 phút đến 8 giờ, kể cả khi bạn nhờ agent từ Telegram hay kênh khác. Khi cấp quyền theo trang, agent chỉ mở, đọc và thao tác trong tab do chính nó mở, không bao giờ trong các tab khác của bạn. Thao tác rủi ro phải chờ bạn duyệt, trường mật khẩu và thanh toán không bao giờ bị đọc hay gõ, và việc tạm dừng, dừng hay thu hồi quyền luôn chỉ cách một cú bấm. Tab nào agent đang điều khiển cũng có viền phát sáng kèm nút **Dừng**, tab do agent mở được gom vào nhóm tab **Dewee AI**, và khi bạn tự dùng tab đó thì agent tạm dừng. Quản trị viên workspace cũng phải bật tính năng này cho workspace.
 
+Trong danh sách tool tích hợp của dashboard gateway, quản trị viên có thể mở **Settings** của Browser và cấu hình trình duyệt kết nối bằng biểu mẫu hiện có, kể cả khi mặc định trống hoặc chỉ có ghi đè của workspace. Quyền cần để lưu thiết lập không thay đổi.
+
 ## Xử lý sự cố
 
 | Bạn thấy | Cách xử lý |

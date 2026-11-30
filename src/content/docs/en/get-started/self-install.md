@@ -3,7 +3,7 @@ title: Install dewee yourself
 description: Install dewee on your machine with one script, as a standalone binary or with Docker, then set it up in the local dashboard and add a licence for channels.
 section: get-started
 order: 4
-updated: 2026-10-28
+updated: 2026-11-29
 ---
 
 Self-install puts dewee on a computer or server you control, and you do the setup yourself. Installing it and using agents, providers and skills is free. You need a licence only when you want to connect channels. The public [install page](/install) has the same commands in one place.
@@ -70,6 +70,8 @@ If you put the dashboard behind a reverse proxy, such as nginx on another machin
 Every other setting in `dewee.env`, and the installer options such as `DEWEE_APP_PORT` and `DEWEE_BIND_ADDR`, are listed in [Environment variables](/docs/runtime/environment-variables).
 
 dewee then takes each visitor's address, and whether they connected over https, from the `X-Forwarded-For` and `X-Forwarded-Proto` headers that proxy sends. It reads those headers from no other client. A proxy on the same machine (`127.0.0.1`) is always trusted. Without the setting, every visitor behind the proxy shares the proxy's address, so one busy visitor can use up sign-in and website chat limits for everyone. List only your proxies, as narrowly as you can, never the networks your visitors come from: a visitor inside a listed range can choose their own address. An invalid entry, or a range that covers every address, stops the dashboard from starting.
+
+These settings are for the dashboard. If a proxy on the same host publishes the runtime gateway itself, also set `GOCLAW_REQUIRE_AUTH=1` for the gateway; see [Install and run the gateway](/docs/runtime/install-and-run#behind-a-reverse-proxy-on-the-same-host).
 
 ## Minimum requirements
 
