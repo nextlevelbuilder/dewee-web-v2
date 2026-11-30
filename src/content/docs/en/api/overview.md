@@ -3,7 +3,7 @@ title: API overview
 description: "The runtime's REST API, WebSocket RPC, OpenAI-compatible chat, public MCP server and webhooks: what each is for, where the reference lives, how errors look."
 section: api
 order: 1
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 The runtime's API covers what agents do and how they are configured: agents, sessions, providers, channels, tools, memory and more, so that work can be automated as well as clicked. Console-only matters such as members, billing and support stay in the console. The gateway serves all of it on one port: a REST API under `/v1`, a WebSocket for live sessions, and a few endpoints built for other tools to call. This page maps them out; [Authentication](/docs/api/authentication) explains the keys, and [Webhooks and MCP](/docs/api/webhooks-and-mcp) covers the two integration endpoints.
@@ -67,6 +67,18 @@ After `connect` succeeds, send a message with the conversation's session key. Ke
 ```
 
 Match the `res` frame to request `2`. Subsequent `event: "chat"` frames carry a payload type such as `chunk`, `thinking` or `message`. Agent lifecycle frames use `event: "agent"` with `run.started`, `tool.call`, `tool.result`, `run.completed` or `run.failed`. In authorized workspace trace detail, a bounded `reason_code` can identify a failed operation. Use that classification when troubleshooting.
+
+### Who receives lifecycle events
+
+An authenticated WebSocket receives lifecycle notices within its tenant. Use the matching read operation to retrieve the current state.
+
+| Event | Audience and read operation |
+|---|---|
+| `device.pair.requested`, `device.pair.resolved` | Runtime administrators in the pairing's tenant who can read `device.pair.list`. A browser pairing request omits the browser sender identifier. On another replica the notice carries only the channel. Refresh the authorized list with `dewee pairing list` or `device.pair.list`. |
+| `cron` | The job user and runtime administrators in the job's tenant. A scoped credential needs permission for `cron.runs`. |
+| `heartbeat` | The agent owner and runtime administrators in the agent's tenant. A scoped credential needs permission for `heartbeat.logs`. |
+
+See the [CLI pairing command](/docs/runtime/cli-operations#dewee-pairing-list).
 
 ## Errors and limits
 

@@ -3,7 +3,7 @@ title: Tổng quan API
 description: "REST API, WebSocket RPC, chat tương thích OpenAI, MCP server công khai và webhook của runtime: mỗi phần để làm gì, tài liệu ở đâu, lỗi trông ra sao."
 section: api
 order: 1
-updated: 2026-11-08
+updated: 2026-11-30
 ---
 
 API của runtime bao quát những gì agent làm và cách cấu hình chúng: agent, session, provider, channel, tool, bộ nhớ và nhiều thứ khác, nên các việc này tự động hoá được chứ không chỉ bấm tay. Những phần riêng của console như thành viên, thanh toán và hỗ trợ thì vẫn nằm trong console. Gateway phục vụ tất cả trên cùng một cổng: REST API dưới `/v1`, một WebSocket cho các phiên trực tiếp, và vài endpoint dành cho phần mềm khác gọi vào. Trang này vẽ bản đồ tổng thể; [Xác thực](/docs/api/authentication) giải thích về key, còn [Webhook và MCP](/docs/api/webhooks-and-mcp) nói về hai endpoint tích hợp.
@@ -67,6 +67,18 @@ Sau khi `connect` thành công, gửi tin với session key của cuộc trò ch
 ```
 
 Ghép frame `res` với yêu cầu `2`. Các frame `event: "chat"` tiếp theo mang loại payload như `chunk`, `thinking` hoặc `message`. Frame vòng đời của agent dùng `event: "agent"` với `run.started`, `tool.call`, `tool.result`, `run.completed` hoặc `run.failed`. Trong chi tiết trace được phép đọc, trường `reason_code` có thể cho biết nhóm nguyên nhân của thao tác thất bại để hỗ trợ chẩn đoán.
+
+### Ai nhận thông báo vòng đời
+
+WebSocket đã xác thực nhận các thông báo thuộc tenant của mình. Để lấy trạng thái hiện tại, hãy dùng thao tác đọc tương ứng.
+
+| Sự kiện | Người nhận và thao tác đọc |
+|---|---|
+| `device.pair.requested`, `device.pair.resolved` | Quản trị viên runtime trong tenant sở hữu yêu cầu ghép đôi, có quyền đọc `device.pair.list`. Sự kiện yêu cầu ghép đôi trình duyệt lược bỏ định danh người gửi của trình duyệt. Trên một replica khác, thông báo chỉ chứa channel. Dùng `dewee pairing list` hoặc `device.pair.list` để nạp lại danh sách được phép xem. |
+| `cron` | Người dùng sở hữu tác vụ và quản trị viên runtime cùng tenant với tác vụ. Thông tin xác thực giới hạn theo scope cần quyền đọc `cron.runs`. |
+| `heartbeat` | Chủ sở hữu agent và quản trị viên runtime cùng tenant với agent. Thông tin xác thực giới hạn theo scope cần quyền đọc `heartbeat.logs`. |
+
+Xem [lệnh CLI liệt kê yêu cầu ghép đôi](/vi/docs/runtime/cli-operations#dewee-pairing-list).
 
 ## Lỗi và giới hạn
 

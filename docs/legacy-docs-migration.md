@@ -67,4 +67,3 @@ its entry in the map to `redirect` and point it at the new page. Grouped by jour
 | Runtime capabilities | `/capabilities/sandboxing` |
 | Console | `/products/rgd` |
 | Advocates | `/products/advocates` (publish only once the programme is released) |
-| Cookbook | `/guides/tutorials` |

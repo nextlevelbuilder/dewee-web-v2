@@ -70,7 +70,7 @@ export const LEGACY_DOC_PAGES: readonly LegacyDocRoute[] = [
   page("/capabilities/vault", "/docs/concepts/memory-and-knowledge"),
   page("/guides/diagrams", "/docs/get-started/how-it-works"),
   page("/guides/gallery", "/use-cases"),
-  page("/guides/tutorials", "/docs/get-started/quickstart", "migrate"),
+  page("/guides/tutorials", "/docs/resources/workspace-recipes"),
   page("/guides/use-cases", "/use-cases"),
   page("/ops/best-practices", "/docs/security/overview"),
   page("/ops/billing", "/docs/console/support-and-billing", "migrate"),
