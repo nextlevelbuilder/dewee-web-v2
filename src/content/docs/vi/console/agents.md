@@ -4,7 +4,7 @@ description: "Tạo và quản lý các agent trong workspace: mô hình, chỉ 
 section: console
 order: 3
 screens: [agents]
-updated: 2026-10-14
+updated: 2026-11-30
 ---
 
 Agent là một trợ lý đã được cấu hình và chạy trên runtime của workspace. Mỗi agent có mô hình riêng, chỉ dẫn và tệp ngữ cảnh riêng, cùng một bộ skill và công cụ mà nó được phép dùng. Mọi người làm việc với agent qua Trò chuyện, các kênh đã kết nối, lịch chạy, workflow hoặc API. Trang **Agent** là nơi bạn tạo agent và giữ cho chúng hoạt động đúng ý.
@@ -14,6 +14,8 @@ Agent là một trợ lý đã được cấu hình và chạy trên runtime c�
 Để mở **Agent**, bạn cần khoá quyền `agents.manage`. Nếu thiếu, trang sẽ báo vai trò của bạn không có quyền quản lý agent. Việc tạo, sửa, tạm dừng hoặc xoá agent còn đòi hỏi bạn là chủ workspace hoặc có vai trò Admin; người khác có `agents.manage` chỉ xem được trang. Các agent dựng sẵn mang nhãn **Hệ thống** chỉ xem được với mọi người.
 
 Quản trị viên workspace và người có quyền **Quản lý** trên một agent được thay đổi ai dùng agent đó. Người khác vẫn xem được danh sách, kèm thông báo chỉ được xem. Xem [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys).
+
+Khi tự động hóa thay đổi cấu hình, hãy đọc `updated_at` của agent rồi truyền vào `dewee agent update <agent> --name <name> --expected-version <updated_at>`. HTTP nhận `expected_version`, còn WebSocket `agents.update` nhận `expectedVersion`. CLI dùng `PUT /v1/agents/{id}/conditional` và dừng nếu gateway không hỗ trợ, trước khi gửi bất kỳ thay đổi nào thiếu kiểm tra phiên bản. Nếu phiên bản đã cũ, bạn nhận `VERSION_CONFLICT` (HTTP 409, mã thoát CLI 6). Tải lại agent, đối chiếu thay đổi rồi gửi phiên bản mới. Bỏ điều kiện phiên bản để giữ cách cập nhật hiện có. Tên và ảnh đại diện được lưu cùng cấu hình.
 
 ## Một agent gồm những gì
 
