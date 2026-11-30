@@ -2,7 +2,7 @@
 title: "Danh mục công cụ đọc của Workspace MCP"
 description: "Tra cứu các công cụ đọc của Workspace MCP theo bản phát hành Dewee, gồm quyền cần có và tham số để xem mô hình, trạng thái router, trace và mức sử dụng."
 section: api
-order: 5
+order: 6
 updated: 2026-11-26
 ---
 

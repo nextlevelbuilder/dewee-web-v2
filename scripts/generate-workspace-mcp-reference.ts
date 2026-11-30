@@ -25,7 +25,7 @@ for (const locale of ["en", "vi"]) {
     ? guide + " và gọi " + code("tools/list") + " để lấy danh mục cùng schema đầy đủ cho kết nối hiện tại. Quyền của workspace và cấu hình trên máy chủ quyết định thao tác nào thực hiện được."
     : guide + " and call " + code("tools/list") + " for the available tools and complete schemas on your connection. Workspace permissions and server settings determine which calls can run.";
   const source = (vi ? "Nguồn cho các công cụ dưới đây" : "Source for the tools below") + ": " + code(tag) + ", commit " + code(commit) + ".";
-  const lines = ["---", "title: " + JSON.stringify(title), "description: " + JSON.stringify(description), "section: api", "order: 5", "updated: " + date, "---", "", intro, "", source];
+  const lines = ["---", "title: " + JSON.stringify(title), "description: " + JSON.stringify(description), "section: api", "order: 6", "updated: " + date, "---", "", intro, "", source];
   for (const name of tools) {
     const matches = catalog.filter(op => op.id === name);
     const op = matches[0];

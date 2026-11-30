@@ -79,7 +79,7 @@ for (const ref of [...new Set([...legacyHeadings, ...fragments.keys()])].sort())
       cache.set(target, root.querySelectorAll("[id]").map(el => el.getAttribute("id")!));
     }
     const count = cache.get(target)!.filter(value => value === id).length;
-    const restored = cross || (fragments.has(ref) && path === "/products/cli") || ref === "/capabilities/devbox#availability";
+    const restored = cross || (fragments.has(ref) && path === "/products/cli") || ref === "/capabilities/devbox#availability" || ref === "/api/event-triggers#security";
     if (restored && count !== 1) throw new Error("Expected one rendered target for " + ref + " at " + target + ", got " + count);
     if (count === 1) languages.push(prefix ? "vi" : "en");
   }

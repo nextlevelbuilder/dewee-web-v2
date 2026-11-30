@@ -2,7 +2,7 @@
 title: "Workspace MCP read reference"
 description: "Look up released Workspace MCP read tools, their permission scopes and input fields for product information, provider models, router status, traces and usage."
 section: api
-order: 5
+order: 6
 updated: 2026-11-26
 ---
 
