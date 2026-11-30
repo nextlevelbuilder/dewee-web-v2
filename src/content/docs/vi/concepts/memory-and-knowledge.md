@@ -34,6 +34,10 @@ System prompt chỉ hướng dẫn agent dùng những tool bộ nhớ mà nó t
 
 Agent cũng nhận được bộ nhớ liên quan mà không cần hỏi. Trước mỗi lượt, dewee đối chiếu tin nhắn của người dùng với bản tóm tắt các session trước, rồi thêm tối đa 5 phần tóm lược có điểm từ 0,3 trở lên vào system prompt, trong giới hạn khoảng 200 token. Bạn điều chỉnh bằng `auto_inject_enabled`, `auto_inject_threshold` và `auto_inject_max_tokens`. Khi cơ chế chọn lọc truy hồi (retrieval admission) đang bật, tài liệu trong kho tri thức và thực thể trong graph cũng được cân nhắc cho cùng các vị trí đó, kể cả ở lượt không có session cũ nào khớp.
 
+Trên Lite (SQLite), `auto_inject_threshold` lọc bản tóm tắt theo tỷ lệ từ khóa của câu hỏi khớp với nội dung. Mặc định 0,3 tương ứng với khoảng một phần ba số từ khóa. Hệ thống bỏ qua từ đệm và các từ chức năng thường gặp, không phân biệt hoa thường, và đối chiếu văn bản tiếng Trung, Nhật, Hàn và Thái bằng các cặp ký tự liên tiếp. Các lượt gần đây giúp xếp hạng câu hỏi nối tiếp. Ngưỡng gần 1 thường chỉ còn rất ít kết quả. Quyền chia sẻ bộ nhớ (`share_memory`) độc lập với quyền chia sẻ đồ thị (`share_kg`). Khi agent chỉ chia sẻ bộ nhớ, việc truy xuất thực thể đồ thị vẫn giới hạn theo từng người dùng.
+
+Để đo xem truy xuất thêm sau khi công cụ trả kết quả có hữu ích hay không, đặt `memory_config.associative_recall` của agent thành `{"mode":"shadow","max_probes_per_run":2,"timeout_ms":1500}`. Ở chế độ shadow, mỗi lần dò dùng lại phạm vi tenant, agent và người dùng của lượt hiện tại. Trace `memory.associative_recall.<outcome>` chỉ ghi kết quả như có khớp, rỗng, bỏ qua, lỗi, hết thời gian hoặc bị hủy. Prompt, câu trả lời và bộ nhớ đã lưu được giữ nguyên. Mặc định là `off`. Shadow cho phép 1–4 lần dò, mỗi lần chờ 200–5.000 ms. Bản ổn định v3.65.0 còn có chế độ `active` riêng, cần bật `DEWEE_ASSOCIATIVE_RECALL_ENABLE=1` trên hệ thống.
+
 ## Hợp nhất bộ nhớ
 
 Khi một lượt chạy kết thúc, các worker chạy nền biến nó thành bộ nhớ dài hạn. Việc hợp nhất được bật mặc định (`consolidation_enabled`).
@@ -42,6 +46,10 @@ Khi một lượt chạy kết thúc, các worker chạy nền biến nó thành
 2. **Semantic.** Trích xuất thực thể và quan hệ từ bản tóm tắt vào knowledge graph.
 3. **Dedup.** Gộp các thực thể mà embedding cho thấy là cùng một đối tượng.
 4. **Dreaming.** Chờ 10 phút sau khi có bản tóm tắt mới, rồi tổng hợp một lô bản tóm tắt (mặc định 10) thành tri thức dài hạn hơn. Mỗi lô trở thành một tài liệu bộ nhớ riêng trong `_system/dreaming/`, ghi lại chính xác những bản tóm tắt tạo nên nó, nên hai lô trong cùng một ngày không ghi đè lên nhau. Các bản tóm tắt chỉ được đánh dấu là đã hợp nhất sau khi tài liệu được lưu và tìm kiếm được; nếu một trong hai bước thất bại, lô đó sẽ được chạy lại sau.
+
+Đặt `DEWEE_EPISODIC_SCREEN=1` để kiểm tra bản tóm tắt episode **mới** khi hợp nhất. Mỗi bản đủ điều kiện cần một lần gọi mô hình chạy nền. Episode bị gắn cờ sẽ bị loại khỏi kết quả truy xuất. Các episode cũ không được xét lại. Nếu lần gọi mô hình thất bại, quy trình hợp nhất vẫn tiếp tục như bình thường. Mặc định tính năng này tắt.
+
+Khi tính năng ghi nhớ dữ kiện đã bật ở chế độ active, hãy hỏi “Bạn đã học được những gì?” trong cuộc trò chuyện trực tiếp. Công cụ `memory_fact` có thao tác `list` để liệt kê những dữ kiện bạn được xem. Nhóm chỉ nhận các dữ kiện chung mà nhóm có quyền đọc. Nếu dữ kiện riêng tư bị ẩn hoặc danh sách bị cắt bớt, công cụ báo kết quả chưa đầy đủ. Thao tác liệt kê không khả dụng trong hội thoại với khách hàng.
 
 ## Nhóm chat và bộ nhớ kênh thụ động
 
@@ -88,7 +96,21 @@ Vault lưu tệp bên ngoài workspace của từng tenant. Khi lệnh của ten
 
 Khi nâng cấp từ phiên bản dùng cấu trúc kho cũ, hãy dừng mọi replica đang chạy bản cũ và gắn đầy đủ volume của từng tenant trước khi khởi động gateway mới. Gateway sẽ chuyển dữ liệu khi khởi động.
 
-**Giới hạn.** Chỉ những tài liệu đã đăng ký mới được đồng bộ từ ổ đĩa, theo một chiều từ file vào kho, sau khoảng chờ 500 ms. Tìm kiếm toàn văn chỉ bao gồm tiêu đề và đường dẫn; nội dung được tìm qua embedding. Lần ghi sau cùng thắng, và hiện chưa có lịch sử phiên bản.
+### Tìm trong nội dung tài liệu
+
+Ở v3.65.0, tính năng tìm theo từ khóa lập chỉ mục văn bản, Markdown, lớp văn bản của PDF, DOCX, XLSX và PPTX mà không cần LLM. Kết quả có thể chứa `snippet` là đoạn quanh chỗ khớp, kèm số trang hoặc slide nếu xác định được. `vault_search` có thể trích dẫn đoạn đó. `vault_read` có thể trả về văn bản đã trích xuất của tệp PDF và Office đã lập chỉ mục. PostgreSQL còn hỗ trợ tìm đoạn theo nghĩa nếu đã cấu hình nhà cung cấp embedding. Lite đối chiếu từ khóa và ưu tiên cụm từ khớp chính xác.
+
+Giới hạn trích xuất cho mỗi tệp là 50 MiB trên đĩa, 500 trang, 5.000 dòng mỗi trang tính, 60 giây và 2 MB văn bản trích xuất. Tài liệu riêng tư chỉ được lập chỉ mục trong phạm vi quyền xem của chủ sở hữu, không có bản tóm tắt tự sinh hay liên kết tới tài liệu khác. OCR tùy chọn gửi PDF bản quét và ảnh tới nhà cung cấp đọc tài liệu của workspace, có tính vào mức sử dụng. Mặc định OCR tắt. Đặt `GOCLAW_VAULT_OCR=true` (hoặc `vault.ocr`) rồi khởi động lại để bật.
+
+Tải tài liệu lên bằng `dewee vault upload --file ./guide.pdf`. Dùng **Vault → Quét lại** hoặc `dewee vault rescan` để lập chỉ mục cho tài liệu đã có. Chạy `dewee vault search --query "điều khoản gia hạn"` để tìm đoạn liên quan và `dewee vault get <doc-id>` để xem mục **Index**. `GET /v1/vault/documents/{docID}` trả về `index_status` (`not_attempted`, `extracting`, `indexed`, `extract_failed`, `index_failed` hoặc `stale`) và `index_error`. Ví dụ, `no_text_layer` nghĩa là không trích xuất được lớp văn bản PDF thông thường. Khi phát hiện tệp thay đổi, các đoạn cũ ngừng xuất hiện trong kết quả ngay cả khi phiên bản mới còn đang lập chỉ mục.
+
+Tài liệu ngoài quyền truy cập của người xem được coi như không tồn tại. `vault_read` báo “document not found” và yêu cầu đọc tài liệu qua HTTP trả về 404.
+
+### Mở trích dẫn
+
+Khi bật `vault.evidence_handles` hoặc `GOCLAW_VAULT_EVIDENCE_HANDLES=true` và khởi động lại, đoạn khớp có thể kèm một mã bắt đầu bằng `ev1_`. Trong cuộc trò chuyện, `vault_read` dùng mã đó hoặc đọc một trang theo ID tài liệu. Người vận hành runtime có quyền có thể dùng **Vault → Open a citation**, `dewee vault evidence <handle> --context 1` (thêm `--agent <id>` nếu cần), hoặc `GET /v1/vault/evidence/{handle}`. Mặc định trả thêm một đoạn liền trước và một đoạn liền sau, tối đa ba đoạn mỗi phía.
+
+Quyền truy cập được kiểm tra lại mỗi lần mở. Đoạn hiện hành mà bạn được đọc trả về `resolved` (200), mã sai định dạng trả về `invalid` (400), tài liệu không tồn tại hoặc bạn không có quyền xem trả về `not_found` (404), và trích dẫn đã thay đổi trả về `stale` (409). Hãy tìm lại để lấy trích dẫn mới. Endpoint HTTP yêu cầu quyền vận hành runtime. Trích dẫn riêng tư được mở trong cuộc trò chuyện của chủ sở hữu khi đáp ứng điều kiện truy cập.
 
 ## Knowledge graph
 
@@ -116,6 +138,8 @@ Các thao tác ghi theo lô (tải lên hàng loạt vào kho, nạp dữ liệu
 Tìm kiếm vector còn cần một embedding provider. Nếu không có, việc tìm kiếm quay về dạng toàn văn.
 
 ## Liên quan
+
+- [Tra cứu kiến thức sản phẩm theo bản build](/vi/docs/resources/product-knowledge).
 
 - [Bộ nhớ và kho tri thức trong console](/docs/console/memory-and-knowledge): xem bộ nhớ, Kho tri thức và graph.
 - [Vòng lặp agent](/docs/concepts/agent-loop): bước nén và cách prompt được dựng.

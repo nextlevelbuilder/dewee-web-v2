@@ -3,7 +3,7 @@ title: Environment variables
 description: Every environment variable the dewee installer, gateway and control panel read, with defaults, what each one does, what it needs and which ones are secrets.
 section: runtime
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 This page lists the environment variables dewee reads, grouped by the part that reads them. For the steps to install and run, start with [Install and run the gateway](/docs/runtime/install-and-run) or [Self-install](/docs/get-started/self-install).
@@ -226,7 +226,7 @@ See [Providers and routing](/docs/concepts/providers-and-routing) for what these
 |---|---|---|
 | `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Allows agents to use associative recall in active mode. Shadow mode is set per agent and does not need this. | Exactly `1`. |
 | `DEWEE_ASSOCIATIVE_RECALL_KILL` | Turns active associative recall off for every agent. | Any value except `0` or `false` turns it on. |
-| `DEWEE_EPISODIC_SCREEN` | Checks each new memory episode for injected instructions and keeps flagged ones out of recall. Costs one background model call per episode. | Exactly `1`. |
+| `DEWEE_EPISODIC_SCREEN` | Screens new episode summaries during consolidation with one background model call per eligible summary. Flagged episodes stay out of recall. Model failures allow normal consolidation to continue and existing episodes are never rescreened. | Exactly `1`. |
 
 ### Proactive agents
 

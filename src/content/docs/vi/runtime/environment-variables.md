@@ -3,7 +3,7 @@ title: Biến môi trường
 description: Toàn bộ biến môi trường mà trình cài đặt, gateway và bảng điều khiển dewee đọc, kèm giá trị mặc định, tác dụng, điều kiện đi kèm và biến nào cần giữ bí mật.
 section: runtime
 order: 4
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Trang này liệt kê các biến môi trường dewee đọc, chia theo thành phần đọc chúng. Nếu bạn cần các bước cài đặt, hãy bắt đầu từ [Cài đặt và chạy gateway](/docs/runtime/install-and-run) hoặc [Tự cài đặt](/docs/get-started/self-install).
@@ -226,7 +226,7 @@ Xem [Provider, fallback và suy luận](/docs/concepts/providers-and-routing) đ
 |---|---|---|
 | `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Cho phép agent dùng associative recall ở chế độ chủ động. Chế độ shadow được đặt theo từng agent và không cần biến này. | Đúng `1`. |
 | `DEWEE_ASSOCIATIVE_RECALL_KILL` | Tắt associative recall chủ động cho mọi agent. | Giá trị bất kỳ trừ `0` hoặc `false` đều kích hoạt. |
-| `DEWEE_EPISODIC_SCREEN` | Kiểm tra từng episode bộ nhớ mới xem có lệnh bị chèn vào không, và loại những episode bị gắn cờ khỏi recall. Tốn một lệnh gọi model chạy nền cho mỗi episode. | Đúng `1`. |
+| `DEWEE_EPISODIC_SCREEN` | Kiểm tra bản tóm tắt episode mới khi hợp nhất, bằng một lần gọi mô hình chạy nền cho mỗi bản đủ điều kiện. Episode bị gắn cờ bị loại khỏi truy xuất. Lỗi gọi mô hình không chặn hợp nhất. Episode cũ không được xét lại. | Đúng `1`. |
 
 ### Proactive agent
 
