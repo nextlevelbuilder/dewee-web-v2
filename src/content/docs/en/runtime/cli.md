@@ -90,6 +90,8 @@ dewee mcp list --json
 
 Contact `merge` and `unmerge` accept at most 500 IDs per request, including duplicates. Larger selections return a validation error without partially changing contacts; split them into separate requests and check each result.
 
+Use `dewee contacts merge --contact <id> --contact <id>` to group contacts, or `dewee contacts unmerge --contact <id>` to separate one. For Vault, `dewee vault link batch <doc-id>... -o json` returns the Gateway's array of outgoing links for visible documents in the current tenant. Use full document UUIDs. Split lists longer than 500 before sending them. A refused batch returns no partial output. For links in both directions, use `dewee vault links <doc-id>`.
+
 `dewee agent chat` opens an interactive chat with the agent named by `--name` (default `default`). Add `--message` for a single question and answer, and `--session` to continue a session.
 
 For `dewee agent chat`, caller context resolves in order: explicit `--user-id`, `GOCLAW_GATEWAY_USER_ID`, legacy `GOCLAW_USER_ID`, then `system`. Empty environment values are unset; an explicitly empty flag, whitespace-only selected value or ASCII control characters are rejected before connecting. Surrounding spaces are trimmed. HTTP commands do not use the legacy fallback. This context is not proof of identity or authorization: credential binding, role, tenant and membership checks still apply.

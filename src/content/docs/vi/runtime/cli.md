@@ -90,6 +90,8 @@ dewee mcp list --json
 
 Lệnh `merge` và `unmerge` contact nhận tối đa 500 ID mỗi yêu cầu, tính cả ID trùng. Lựa chọn lớn hơn trả lỗi kiểm tra mà không thay đổi một phần contact; hãy chia thành nhiều yêu cầu và kiểm tra từng kết quả.
 
+Dùng `dewee contacts merge --contact <id> --contact <id>` để gộp liên hệ hoặc `dewee contacts unmerge --contact <id>` để tách một liên hệ. Với Vault, `dewee vault link batch <doc-id>... -o json` trả về mảng liên kết đi từ các tài liệu được phép xem trong tenant hiện tại. Dùng UUID đầy đủ của tài liệu. Chia danh sách dài hơn 500 mục trước khi gửi. Nếu yêu cầu bị từ chối, lệnh không trả kết quả từng phần. Dùng `dewee vault links <doc-id>` để xem cả liên kết đi và đến.
+
 `dewee agent chat` mở một cuộc trò chuyện tương tác với agent có tên trong `--name` (mặc định `default`). Thêm `--message` để hỏi đáp một lần, và `--session` để tiếp tục một session.
 
 Với `dewee agent chat`, ngữ cảnh người gọi được chọn theo thứ tự: `--user-id` tường minh, `GOCLAW_GATEWAY_USER_ID`, `GOCLAW_USER_ID` cũ, rồi `system`. Biến môi trường rỗng được coi là chưa đặt; cờ rỗng tường minh, giá trị chỉ có khoảng trắng hoặc chứa ký tự điều khiển ASCII bị từ chối trước khi kết nối. Khoảng trắng hai đầu được bỏ. Lệnh HTTP không dùng giá trị dự phòng cũ. Ngữ cảnh này không chứng minh danh tính hay quyền: gateway vẫn kiểm tra ràng buộc credential, vai trò, tenant và tư cách thành viên.

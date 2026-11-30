@@ -42,6 +42,8 @@ Mỗi lời mời có hiệu lực trong 7 ngày. Tab **Lời mời** liệt kê
 
 Thành viên mới có thể mở các trang runtime được phép mà không cần gửi tin nhắn chat trước. Việc làm mới phiên runtime áp dụng tư cách thành viên và quyền hiện tại. Nếu runtime tạm thời không khả dụng khi gỡ, trạng thái đang chờ chưa xác nhận quyền runtime đã bị thu hồi: hệ thống tự thử đồng bộ lại, và owner có thẩm quyền có thể thử lại từ trang này. Mời lại người đó bắt đầu một trạng thái thành viên mới. Tư cách thành viên do nền tảng quản lý vẫn thuộc người vận hành nền tảng.
 
+Khi Super Agent đề xuất mời thành viên, owner chấp thuận đề xuất trong chat. Một owner hoặc admin khác duyệt lời mời trong bảng điều khiển workspace. Sau đó, owner quay lại chat để xác nhận cho Super Agent tiếp tục. Nếu workspace chỉ có một owner, người đó có thể mời trực tiếp từ **Thành viên**. Khi tự host, hãy nâng cấp Gateway trước ứng dụng khách hàng và giữ lịch sử đồng bộ thành viên khi quay về phiên bản trước.
+
 Workspace luôn phải còn ít nhất một owner. Chỉ owner mới đổi được vai trò của owner hoặc admin, gỡ owner hoặc admin, hay đổi vai trò tuỳ chỉnh của chính mình.
 
 ## Vai trò
