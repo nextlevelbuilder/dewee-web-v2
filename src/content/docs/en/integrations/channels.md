@@ -45,7 +45,7 @@ Each channel has a policy for direct messages and one for groups:
 
 The console's channel form starts every channel on `pairing`, except Zalo Personal, which starts on `allowlist`.
 
-A pairing code has 8 characters and is valid for 60 minutes, and an account can have at most three waiting. An admin approves it in the **Pairing inbox** or with `dewee pairing approve`. An approved pairing lasts 30 days by default; the workspace can choose a different period or no expiry, and a single channel can override it.
+A pairing code has 8 characters and is valid for 60 minutes, and an account can have at most three waiting. An admin approves it in the **Pairing inbox** or with `dewee pairing approve`. An approved pairing lasts 30 days by default; the workspace can choose a different period or no expiry, and a single channel can override it. See the [Gateway WebSocket event contract](/docs/api/overview#websocket-rpc) for who can receive pairing notices.
 
 In groups, the agent answers only when it is mentioned, unless you turn mention gating off. Messages it was not mentioned in are kept as context for when it is. On Telegram, Feishu and Discord, only designated writers can make the agent change files, and on Telegram only they can reset the conversation.
 
@@ -57,11 +57,38 @@ In groups, the agent answers only when it is mentioned, unless you turn mention 
 - **Link previews**: on Telegram, turn a channel's **Link Preview** setting off to stop the app showing a preview card for links in the agent's answers. A message that carries a single-use link, such as a link to connect an account or to enter a credential, is always sent with previews off on Telegram, Slack, Discord and Bitrix24, so the app's preview fetcher never opens the link before the person does.
 - **Replies out loud**: agents can answer with synthesised speech when a voice provider is set up. See [LLM and voice providers](/docs/integrations/llm-providers).
 
+## Send an announcement to groups
+
+A workspace owner or admin can enable broadcasts for the workspace and register a sender for an agent's channel instance. For Telegram, use the sender's numeric Telegram user ID.
+
+```bash
+dewee broadcast enable
+dewee broadcast senders add --channel <instance> <telegram-user-id>
+```
+
+From that account, send the agent a direct message asking it to announce your text. Review the message and target groups in the preview. To send, reply in the same direct chat with the six-digit code within 15 minutes. Broadcasts are off by default. A group appears after the agent receives a message there on an enabled channel.
+
+From the CLI, list the targets, preview the message for one group, then run the send command again without `--dry-run` and confirm. For unattended sends, `--yes` confirms delivery. Omitting `--target` selects all eligible groups. Name a forum topic explicitly to send to that topic.
+
+```bash
+dewee broadcast targets --agent <agent>
+dewee broadcast send --agent <agent> --message "Maintenance starts at noon." --target <target-id> --dry-run
+dewee broadcast get <broadcast-id>
+```
+
+A broadcast accepts up to 4,000 characters and 50 targets. Delivery runs at about one target per second. Inspect each group's outcome with `broadcast get` before retrying a partial delivery.
+
+One agent can start up to 10 broadcasts in a rolling hour across replicas, with one send in progress at a time. A quota refusal leaves a pending confirmation usable until it expires. A running gateway checks every five minutes for deliveries still marked as sending after about 31 minutes. If delivery is interrupted, inspect the affected groups before sending again. A group marked `interrupted` may already have received the message.
+
+From [Workspace MCP](/docs/api/workspace-mcp), an owner or admin can find explicit target IDs with `channel_broadcasts_targets`, request delivery to 1–50 of them using `channel_broadcasts_send`, and check progress with `channel_broadcasts_read`. Review the message and named targets in the signed-in approval inbox. Provide an `idempotency_key`. After approval, repeat the same request with that key and the returned `approval_id`. The gateway handles the confirmation code. If delivery has started, use the read tool to check the eventual result.
+
 ## Commands in chat
 
 On Telegram, people can control the conversation with commands such as `/help`, `/status`, `/stop`, `/stopall`, `/reset` and `/tasks`. Writers are managed with `/addwriter`, `/removewriter` and `/writers` in Telegram, Feishu and Discord groups.
 
 In Telegram and Feishu groups, adding or removing a writer checks current permissions. The last writer cannot be removed. On Telegram, send `/addwriter` as yourself. Anonymous or channel-authored messages cannot grant access. An explicit deny on a person or on `*` still applies after a group upgrade. Ask an authorized admin to review **Managers** if a deny blocks the change. Use `/writers` to check the result. Refreshing names leaves removed writers off the list. If a store check fails, retry when the service recovers. In a Telegram group, `/reset` also waits for a successful writer check before clearing the conversation. Direct chats keep their usual reset behavior.
+
+If someone writes while the agent is busy, a related follow-up can restart the active request. An unrelated or unclear message normally runs separately. On success, its attachments, original message and final answer enter the conversation once with their original times. Failed, stopped and superseded runs are excluded. See [busy-chat options](/docs/console/chat-and-sessions) and [the trace filter and writeback result](/docs/concepts/tracing).
 
 ## Missing replies and system notices
 

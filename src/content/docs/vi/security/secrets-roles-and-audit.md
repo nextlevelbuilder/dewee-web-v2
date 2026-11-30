@@ -27,6 +27,28 @@ Agent được bạn cho phép xin credential không bao giờ bảo bạn dán 
 
 Nếu bạn yêu cầu từ một nhóm hoặc một thread, link được gửi cho bạn qua tin nhắn riêng, không bao giờ vào nhóm; nhóm chỉ được báo là đã gửi tin nhắn riêng. Tính năng này hoạt động trên Telegram, Discord và Slack. Nếu bot không nhắn riêng được cho bạn (ví dụ bạn chưa từng bắt đầu chat với bot, hoặc kênh không hỗ trợ tin nhắn riêng), yêu cầu bị huỷ, link bị thu hồi và agent sẽ đề nghị bạn tiếp tục trong chat riêng hoặc trong console. Các lần chạy theo lịch hoặc tự động khác không bao giờ gửi link credential trên ứng dụng chat.
 
+### Đăng nhập MCP cá nhân từ chat
+
+Khi agent cần tài khoản của bạn cho một MCP server dùng danh tính riêng của từng người, thành viên sở hữu phiên chat có thể mở thẻ phê duyệt hoặc liên kết Dewee gửi riêng. Agent phải được phép yêu cầu thông tin xác thực cho server đó và bật `mcp_user_oauth_requests`. Đăng nhập trang Dewee bằng tài khoản workspace, sau đó cấp quyền cho tài khoản của chính bạn tại nhà cung cấp. Quay lại cuộc trò chuyện cũ. Agent sẽ làm mới danh sách tool cho đúng người vừa cấp quyền. Nếu bạn hủy hoặc lượt đăng nhập thất bại hay hết hạn, mở lại thẻ để thử lại. Nếu chính yêu cầu đã hết hạn, hãy nhờ agent tạo yêu cầu mới.
+
+Với kênh chat bên ngoài có hỗ trợ, agent còn cần bật `mcp_user_credential_requests` và người yêu cầu phải liên kết tài khoản workspace.
+
+Liên kết mới trên kênh chat mở `/credential-requests/open#token=…`. Trình duyệt xóa phần sau dấu # khỏi thanh địa chỉ rồi mở biểu mẫu. Liên kết cũ và luồng chuyển tiếp từ chat website vẫn có thể dùng query string. Khi tự host, nâng cấp bảng điều khiển khách hàng trước hoặc cùng lúc với Gateway. Nếu trang cũ không đọc được liên kết, hãy mở lại sau khi nâng cấp. Với tuyến này, chỉ lưu đường dẫn trong access log.
+
+### Cho phép dùng tài khoản dịch vụ trong phạm vi giới hạn
+
+Owner hoặc admin workspace có thể vào **Connections** trên bảng điều khiển khách hàng hoặc **Credentials** trên dashboard runtime để cấp cho thành viên hoặc vai trò quyền dùng tài khoản dịch vụ của một agent. Chọn đúng kho mã hoặc MCP server, thao tác hoặc tên tool được dùng, thao tác cần phê duyệt thêm và thời hạn tối đa 30 ngày. Với yêu cầu trực tiếp, agent ưu tiên thông tin xác thực cá nhân phù hợp. Nếu xác thực thất bại, hãy kết nối lại tài khoản. Quyền dự phòng chỉ áp dụng khi chưa có thông tin xác thực cá nhân phù hợp. Tác vụ theo lịch hoặc được ủy nhiệm dùng quyền riêng của tác vụ.
+
+Khi tự host, ba cờ `GOCLAW_CREDENTIAL_FALLBACK_READ_ENABLED`, `GOCLAW_CREDENTIAL_FALLBACK_WRITE_ENABLED` và `GOCLAW_CREDENTIAL_FALLBACK_EFFECT_ENABLED` lần lượt điều khiển việc xem quyền, sửa quyền và sử dụng quyền lúc chạy. Cả ba mặc định tắt. Mỗi lần đẩy mã bằng Git hoặc thay đổi dữ liệu bằng `gh` đều cần một quản trị viên khác phê duyệt.
+
+Ví dụ, cho phép một thành viên tải thay đổi từ một kho mã trong một ngày:
+
+```bash
+dewee cli-credentials fallback-grants create --agent coder --binary git --target github.com/example/project --user <member-id> --operation git.fetch --ttl 24h --yes -o json
+```
+
+Dùng `list` hoặc `get <grant-id>` trong cùng nhóm lệnh để kiểm tra. Thu hồi trong console hoặc chạy `dewee cli-credentials fallback-grants revoke <grant-id> --yes` để chặn các lượt dùng tiếp theo. Xem `/v1/credential-fallback-grants` trong [đặc tả OpenAPI của Gateway](/api-docs/openapi.json).
+
 ## Vai trò trong workspace trên console
 
 Console có ba vai trò dựng sẵn và bao nhiêu vai trò tuỳ chỉnh cũng được.

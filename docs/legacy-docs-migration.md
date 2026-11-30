@@ -68,4 +68,3 @@ its entry in the map to `redirect` and point it at the new page. Grouped by jour
 | Router and providers | `/capabilities/atlas-cloud` |
 | Console | `/products/rgd` |
 | Advocates | `/products/advocates` (publish only once the programme is released) |
-| Cookbook | `/guides/tutorials` |

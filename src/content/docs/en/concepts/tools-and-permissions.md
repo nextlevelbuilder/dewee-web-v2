@@ -27,7 +27,7 @@ Built-in tools are organised into groups that you can name as `group:<name>` in 
 | `product` | `product_info`, `product_search`, `product_tree`, `product_read`, available when the running build's bundle is installed |
 | `dewee` | Every native tool, including media, skill and delegation tools |
 
-Ordinary file tools cannot open, send or edit saved vault files. Access to the current version of a saved media document also requires permission to use `vault_read`. See [saved documents and citations](/docs/concepts/memory-and-knowledge).
+Ordinary file tools cannot open, send or edit saved vault files. Access to the current version of a saved media document also requires permission to use `vault_read`. The team-task `attach` action refuses files under `.vault/`. Automatic file sharing skips those files when copying into the team workspace. See [saved documents and citations](/docs/concepts/memory-and-knowledge).
 
 All profiles except `minimal` include the available product tools. See [product knowledge for your build](/docs/resources/product-knowledge).
 

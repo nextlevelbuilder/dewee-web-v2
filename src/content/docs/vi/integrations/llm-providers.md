@@ -73,9 +73,32 @@ Thay `<account-id>` bằng ID tài khoản. Bỏ `--model` để dùng model m�
 
 Bộ chọn model và `GET /v1/providers/{id}/models` liệt kê các model sinh văn bản của tài khoản. Quyền Workers AI Read hoặc Write cho phép lấy danh sách. Để chạy model, token phải có quyền gọi model của Workers AI. Bộ chọn giữ nguyên ID và lọc bỏ bản thử nghiệm, bản đã bị đánh dấu deprecated, model thuộc lịch ngừng hỗ trợ của Dewee và bộ điều hợp LoRA. Kết quả được lưu một giờ. Khi dịch vụ gián đoạn, Dewee có thể dùng danh sách thành công gần nhất trong tối đa 24 giờ và chỉ thử lại tối đa một lần mỗi hai phút. Nếu thiếu thông tin xác thực hoặc token bị từ chối, v3.65.0 dùng danh mục ban đầu gồm 15 model. Có mặt trong danh sách không bảo đảm model hỗ trợ gọi công cụ, hình ảnh hoặc suy luận.
 
-**Khi model ngừng hoạt động.** Trang Providers và Agents cảnh báo về model mặc định đã lưu, model agent chọn riêng và model dự phòng, kể cả provider được kế thừa. Xem cấu hình bị ảnh hưởng và ngày ngừng qua `dewee providers retirements --json`, `GET /v1/providers/model-retirements` hoặc công cụ Workspace MCP `providers_model_retirements`. Chọn model thay thế trong thiết lập của provider hoặc agent. Lựa chọn đã lưu được giữ nguyên cho đến khi bạn đổi. Sau ngày ngừng hỗ trợ, phiên chạy báo tên model đã ngừng hoặc chuyển sang model dự phòng kế tiếp.
-
 **Mức suy luận.** Với model có hỗ trợ, bộ chọn của agent hiện các mức dành cho đúng ID model đó. GLM 5.3 có `low`, `high`, `max`; DeepSeek V4.1 Flash 1017 có `none`, `low`, `high`, `max`; Qwen 3.8 27B có `low`, `medium`, `xhigh`. Dewee hạ mức khi model không hỗ trợ lựa chọn. Thiết lập mặc định `off` tắt suy luận nếu model cho phép. GLM 5.3 vẫn chạy ở mức thấp và ẩn phần suy luận. Chọn `auto` để giữ mức mặc định của model.
+
+Thiết lập cũ có thể còn trỏ vào ID đã ngừng. DeepSeek V4 Flash 0731 và V4 Pro 0813 từng nhận `none/low/high/max`, Kimi K2.6 nhận `none/high`, GLM 5.2 nhận `none/high/max`, GLM 5.3 Flash nhận `low/high/max`. Hãy thay các ID này trước khi chạy agent.
+
+### Chọn model trước khi kết nối tài khoản
+
+Chạy `dewee providers models list --type cloudflare_workers_ai --json` để xem danh mục dành cho provider mới. Lệnh đọc danh mục đã ghi đè cho phạm vi hiện tại hoặc danh mục tích hợp, không cần token Cloudflare hay gửi yêu cầu ra ngoài. Khi đã kết nối, dùng bộ chọn model của provider vừa lưu để lấy danh sách trực tiếp. Để gọi model, dùng mẫu token Workers AI của Cloudflare hoặc cấp cả quyền Workers AI Read và Edit trên đúng tài khoản. Thêm `--dry-run` vào lệnh tạo ở trên để xem trước ID tài khoản và các thiết lập.
+
+API cần xác thực là `GET /v1/providers/types/{type}/models`, trả về `models`, `model_catalog` và `retiring_models`. Loại provider không hợp lệ trả HTTP 400. Thông tin xác thực của workspace cần quyền `customer.provider.manage`. Công cụ Workspace MCP tương ứng là `providers_type_models`, chỉ cho đọc. Danh mục tích hợp loại các model đã có lịch ngừng. Danh mục do người vận hành ghi đè được trả nguyên như đã lưu.
+
+### Thay model ngừng hoạt động
+
+Trang Providers và Agents cảnh báo về model mặc định đã lưu, model agent chọn riêng và model dự phòng, kể cả provider được kế thừa. Xem cấu hình bị ảnh hưởng và ngày ngừng qua `dewee providers retirements --json`, `GET /v1/providers/model-retirements` hoặc công cụ Workspace MCP `providers_model_retirements`. Chọn model thay thế trong thiết lập của provider hoặc agent. Lựa chọn đã lưu được giữ nguyên cho đến khi bạn đổi. Sau ngày ngừng hỗ trợ, phiên chạy báo tên model đã ngừng hoặc chuyển sang model dự phòng kế tiếp.
+
+Trong lịch của v3.65.0, các ID sau ngừng hoạt động ngày 20 tháng 11 năm 2026. Ghép tiền tố và tên để đối chiếu chính xác với ID đã lưu.
+
+| Tiền tố ID | Tên model đã ngừng |
+|---|---|
+| `@cf/deepseek-ai/` | `deepseek-r1-distill-qwen-32b`, `deepseek-v4-flash-0731`, `deepseek-v4-pro-0813` |
+| `@cf/meta/` | `llama-3.1-8b-instruct-fp8`, `llama-3.2-1b-instruct`, `llama-3.2-3b-instruct` |
+| `@cf/moonshotai/` | `kimi-k2.6`, `kimi-k2.7-code` |
+| `@cf/nvidia/` | `nemotron-3-120b-a12b` |
+| `@cf/qwen/` | `qwen3-30b-a3b-fp8`, `qwq-32b` |
+| `@cf/zai-org/` | `glm-5.2`, `glm-5.3-flash` |
+
+Đổi **Default model** của provider hoặc đổi lựa chọn riêng hay model dự phòng của agent. Báo cáo bao gồm các provider được chia sẻ từ workspace chính mà workspace này sử dụng. `PATCH /v1/providers/{id}/settings` nhận trường `model` cho Workers AI và giữ nguyên thiết lập khác. Để xóa lựa chọn đã lưu, chạy `dewee providers update <provider> --model ""`. Sau ngày ngừng, lỗi của lượt chạy nêu rõ model và ngày. Kênh chat báo cho người dùng biết nhà cung cấp đã ngừng model của agent.
 
 ## Từ dòng lệnh
 
