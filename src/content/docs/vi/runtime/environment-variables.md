@@ -224,8 +224,8 @@ Xem [Provider, fallback và suy luận](/docs/concepts/providers-and-routing) đ
 
 | Biến | Tác dụng | Ghi chú |
 |---|---|---|
-| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Cho phép agent dùng associative recall ở chế độ chủ động. Chế độ shadow được đặt theo từng agent và không cần biến này. | Đúng `1`. |
-| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Tắt associative recall chủ động cho mọi agent. | Giá trị bất kỳ trừ `0` hoặc `false` đều kích hoạt. |
+| `DEWEE_ASSOCIATIVE_RECALL_ENABLE` | Đặt mặc định toàn hệ thống cho các agent đã chọn truy xuất chủ động. Cờ tính năng do quản trị viên đặt được ưu tiên hơn mặc định này. Công tắc dừng có hiệu lực cao nhất. | Đúng `1`. |
+| `DEWEE_ASSOCIATIVE_RECALL_KILL` | Tắt associative recall chủ động cho mọi agent. | Mọi giá trị khác rỗng trừ `0` hoặc `false` đều kích hoạt. |
 | `DEWEE_EPISODIC_SCREEN` | Kiểm tra bản tóm tắt episode mới khi hợp nhất, bằng một lần gọi mô hình chạy nền cho mỗi bản đủ điều kiện. Episode bị gắn cờ bị loại khỏi truy xuất. Lỗi gọi mô hình không chặn hợp nhất. Episode cũ không được xét lại. | Đúng `1`. |
 
 ### Proactive agent
