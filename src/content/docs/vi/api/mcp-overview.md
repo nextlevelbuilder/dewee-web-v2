@@ -21,7 +21,7 @@ Model Context Protocol (MCP) cho phép một ứng dụng AI gọi công cụ tr
 | Hoạt động với tư cách | Một agent của workspace, chọn bằng `X-Dewee-Agent` hoặc `?agent=`, mặc định là `default` | Chính bạn, người đã đăng nhập, trong một workspace |
 | Đăng nhập | API key MCP (`mcp.tools.read`, có thể thêm `mcp.tools.write`) hoặc đăng nhập bằng Dewee (OAuth) | Chỉ đăng nhập bằng Dewee (OAuth). API key MCP và token của Agent MCP bị từ chối |
 | Mức quyền | Đọc; quyền ghi thêm tạo và sửa bản nháp workflow | `workspace.read`, `workspace.configure`, `workspace.privileged`, và `workspace.operator` cho quản trị nền tảng |
-| Công cụ | Bộ nhỏ cố định: `memory_search`, `memory_get`, `skill_search`, `web_search` và `workflow` | Tối đa 308 thao tác dành cho khách hàng. Xem [danh mục công cụ](/vi/docs/api/workspace-mcp-tools) |
+| Công cụ | Bộ nhỏ cố định: `memory_search`, `memory_get`, `skill_search`, `web_search` và `workflow` | Tối đa 312 thao tác dành cho khách hàng. Xem [danh mục công cụ](/vi/docs/api/workspace-mcp-tools) |
 | Người duyệt | Không có. Bộ công cụ không chạy lệnh, không gửi tin, không xuất bản | Thao tác nhạy cảm trả về `approval_id` để chủ workspace hoặc quản trị viên quyết định trong hộp thư của console |
 | Mặc định khi tự cài | Tắt cho đến khi đặt `GOCLAW_MCP_PUBLIC_ENABLED=1`; sau đó mỗi workspace được bật | Tắt; cần PostgreSQL, địa chỉ công khai, OAuth issuer và các công tắc Workspace MCP |
 | Hướng dẫn đầy đủ | [Webhook và MCP](/vi/docs/api/webhooks-and-mcp) | [Workspace MCP](/vi/docs/api/workspace-mcp) |

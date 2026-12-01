@@ -21,7 +21,7 @@ The Model Context Protocol (MCP) lets an AI app call tools on another system. De
 | Acts as | One agent of the workspace, chosen with `X-Dewee-Agent` or `?agent=`, otherwise `default` | You, the signed-in person, within one workspace |
 | Sign-in | An MCP API key (`mcp.tools.read`, optionally `mcp.tools.write`) or sign-in with Dewee (OAuth) | Sign-in with Dewee (OAuth) only. An MCP API key or an Agent MCP token is refused |
 | Access levels | Read; write adds workflow draft create and update | `workspace.read`, `workspace.configure`, `workspace.privileged`, plus `workspace.operator` for platform management |
-| Tools | A small fixed set: `memory_search`, `memory_get`, `skill_search`, `web_search` and `workflow` | Up to 308 customer operations. See the [tool catalog](/docs/api/workspace-mcp-tools) |
+| Tools | A small fixed set: `memory_search`, `memory_get`, `skill_search`, `web_search` and `workflow` | Up to 312 customer operations. See the [tool catalog](/docs/api/workspace-mcp-tools) |
 | Human approval | None. The tool set never runs commands, sends messages or publishes | Sensitive operations return an `approval_id` that an owner or admin decides in the console inbox |
 | Self-hosted default | Off until `GOCLAW_MCP_PUBLIC_ENABLED=1`; each workspace then active | Off; needs PostgreSQL, a public origin, an OAuth issuer and the Workspace MCP switches |
 | Full guide | [Webhooks and MCP](/docs/api/webhooks-and-mcp#the-public-mcp-server) | [Workspace MCP](/docs/api/workspace-mcp) |

@@ -3,7 +3,7 @@ title: Tổng quan bảo mật
 description: Những gì dewee khoá sẵn theo mặc định, những năng lực của agent còn mở cho tới khi bạn siết lại, và năm lớp kiểm tra giữa một tin nhắn với hệ thống của bạn.
 section: security
 order: 1
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Trang này viết cho người phải ký duyệt việc dùng dewee: cái gì được bảo vệ ngay từ đầu, cái gì bạn cần tự cấu hình, và mỗi lớp kiểm tra nằm ở đâu. Nội dung mô tả đúng những gì runtime đang làm, kể cả các mặc định còn thoáng. Bản tóm tắt ở mức sản phẩm có tại trang [Bảo mật](/security).
@@ -58,7 +58,8 @@ Mọi tin nhắn đến được kiểm tra với sáu mẫu prompt injection, n
 ### Tool
 
 - **Nhóm lệnh shell bị chặn** gồm bảy loại: thao tác phá huỷ file và ổ đĩa, lệnh hệ thống, fork bomb, thực thi mã từ xa như `curl | sh`, reverse shell và eval injection.
-- **Bảo vệ đường dẫn** không cho tool ra khỏi workspace của agent.
+- **Bảo vệ đường dẫn** không cho tool ra khỏi workspace của agent. Danh sách chặn của workspace cũng áp dụng cho đường dẫn đi qua liên kết, nên `list_files` và `search_files` không hiện các liên kết trỏ vào đường dẫn bị chặn.
+- **File gửi ra ngoài** qua `message`, `send_file` hoặc `write_file` có gửi kèm tới kênh chat được sao chép ra khỏi tầm với của lượt chạy trước khi gửi. Từ Gateway v3.66.0, file lớn hơn 200 MB, file bị thay đổi trong lúc kiểm tra, hoặc file vượt quá 64 file hay 1 GB đang chờ gửi cho cuộc hội thoại đó sẽ bị từ chối, và lý do trả về dưới dạng kết quả của tool. Chat trên web, CLI và agent con không cần sao chép.
 - **Chống SSRF** chặn địa chỉ nội bộ, loopback, link-local, metadata và các dải dành riêng, kể cả địa chỉ IPv4 nằm bên trong địa chỉ IPv6 NAT64 hoặc 6to4. Cơ chế này cũng cố định kết quả DNS và kiểm tra lại mọi lần chuyển hướng.
 - **Phê duyệt lệnh** có thể giữ lệnh lại cho tới khi một người phê duyệt.
 

@@ -3,7 +3,7 @@ title: Nhóm agent và giao việc
 description: Cách agent trong dewee chuyển việc cho nhau, từ tự nhân bản, giao việc qua liên kết, tới vận hành một nhóm có trưởng nhóm, thành viên và bảng task chung.
 section: concepts
 order: 8
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Một agent không phải tự làm mọi việc. Agent trong dewee có thể tự nhân bản để xử lý việc phụ, giao việc cho một agent khác mà nó được liên kết tới, hoặc dẫn dắt một nhóm dùng chung bảng task. Agent làm được điều nào tuỳ thuộc vào cách nó được thiết lập, chứ không phải một công tắc trong prompt.
@@ -97,7 +97,7 @@ Team Room giúp nhiều agent phối hợp trả lời trong cùng cuộc hội 
 | Hộp thư Facebook Page, Zalo Official Account và Zalo Bot | Khách nhận câu trả lời từ agent kết nối với tài khoản đó. Agent có thể hỏi đồng nghiệp qua liên kết giữa các agent. |
 | Chat trên website | Khi tích hợp có ít nhất hai agent đang hoạt động, agent tiếp khách có thể hỏi agent còn lại. |
 
-Bản v3.65.0 chưa hỗ trợ Team Rooms trên Feishu, WhatsApp, Zalo Personal và Pancake. Tính năng mặc định tắt. Sau khi người vận hành bật tính năng trên gateway, chủ sở hữu hoặc quản trị viên workspace bật `team_room.enabled`. Để agent được gửi tin, bật thêm `team_room.publish.enabled`. Gateway trả về `feature_disabled` khi tính năng chưa được bật.
+Bản v3.65.0 chưa hỗ trợ Team Rooms trên Feishu, WhatsApp, Zalo Personal và Pancake. Team Room cần công tắc `team_room.enabled` trên gateway; chỉ người vận hành nền tảng đặt công tắc này và mặc định nó tắt. Gateway trả về `feature_disabled` khi tính năng chưa được bật. Từ Gateway v3.66.0, khi công tắc gateway đang bật, mọi workspace đều có Team Room, trừ khi chủ sở hữu hoặc quản trị viên đặt `team_room.enabled` của workspace thành `false`. Quyền gửi tin cũng vậy: workspace theo `team_room.publish.enabled` của gateway, trừ khi tự đặt thành `false` để phòng chỉ quan sát. Phòng liên workspace và relay (`team_room.cross_workspace.enabled`, `team_room.relay.enabled`) vẫn tắt cho tới khi người vận hành bật.
 
 Chủ sở hữu và quản trị viên có thể xem phòng, thành viên đã xác minh và nhật ký sự kiện tại **Team Rooms** trên dashboard, qua các công cụ Workspace MCP `team_rooms_*`, hoặc bằng các lệnh `dewee rooms list`, `get`, `members` và `events`. Dùng `dewee rooms pause` để giữ lại tin đang chờ gửi. Khi tiếp tục hoạt động, phòng nhận tin mới và không gửi lại các tin đã giữ.
 

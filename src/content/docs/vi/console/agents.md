@@ -4,7 +4,7 @@ description: "Tạo và quản lý các agent trong workspace: mô hình, chỉ 
 section: console
 order: 3
 screens: [agents]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Agent là một trợ lý đã được cấu hình và chạy trên runtime của workspace. Mỗi agent có mô hình riêng, chỉ dẫn và tệp ngữ cảnh riêng, cùng một bộ skill và công cụ mà nó được phép dùng. Mọi người làm việc với agent qua Trò chuyện, các kênh đã kết nối, lịch chạy, workflow hoặc API. Trang **Agent** là nơi bạn tạo agent và giữ cho chúng hoạt động đúng ý.
@@ -89,6 +89,13 @@ Trang đầy đủ của agent có phần đầu với **Trò chuyện** và men
 - **Hoạt động**: các thay đổi gần đây của agent, kèm đường dẫn tới trace và sự kiện của nó.
 - **Nâng cao**: thiết lập riêng của agent, chia theo nhóm: **Mô hình và suy luận**, **Ngữ cảnh và công cụ**, **Hành vi**, **Bộ nhớ và tri thức** và **Khả năng**. Thiết lập nào runtime chưa báo cáo thì vẫn hiện nhưng không đổi được. Cài đặt sandbox, advisor và thư mục làm việc do nhà vận hành nền tảng quản lý.
 
+## Chế độ Proactive
+
+Từ Gateway v3.66.0, chủ workspace hoặc quản trị viên có thể xem trước chế độ Proactive cho phép agent làm gì trước khi bật. Các route Proactive cần bật công tắc `proactive_agents` (`DEWEE_PROACTIVE_AGENTS_ENABLED=1`); khi tắt, chúng trả về 404.
+
+- **Xem trước**: phần xem trước trong tab **Proactive** của agent, `dewee agent proactive preview <agent>` hoặc `GET /v1/agents/{id}/proactive/preview` liệt kê các hành động trong kế hoạch mà agent được tự bắt đầu. Mọi hành động khác, kể cả hành động không xác định, đều chờ một người duyệt. Phần này cũng cho biết khi nào một hành động trong danh sách vẫn phải chờ, hạn mức chi tiêu mỗi ngày (hiện là chưa được áp dụng), số giờ và số lượt review mỗi ngày của từng cấp. Tool, MCP server, kênh, tri thức và thông tin xác thực được ghi là chưa hỗ trợ. Bản xem trước chỉ đọc và dùng được cả trước lẫn sau khi bật chế độ.
+- **Tất cả agent**: **Show all agents** trong tab Proactive, `dewee agent proactive list` hoặc `GET /v1/proactive/agents` liệt kê mọi agent trong workspace theo từng trang: trạng thái và cấp, ai đã bật, lần review kế tiếp và lần gần nhất cùng kết quả, các mục tiêu con theo trạng thái và mục tiêu con bị chặn lâu nhất. Lý do một mục tiêu con bị chặn chưa được ghi lại.
+
 ## Tạm dừng hoặc xoá
 
 **Tạm dừng** khiến agent không trả lời trò chuyện và tin nhắn kênh mới. Hồ sơ, chỉ dẫn và quyền truy cập vẫn được giữ, và **Tiếp tục** bật agent trở lại. **Xoá** gỡ agent cùng cấu hình của nó. Các cuộc trò chuyện hiện có với agent sẽ ngừng hoạt động, và các kênh gắn với agent sẽ ngừng trả lời. Agent mặc định của workspace không xoá được.
@@ -96,9 +103,9 @@ Trang đầy đủ của agent có phần đầu với **Trò chuyện** và men
 > [!WARNING]
 > Xoá agent là không thể hoàn tác. Nếu có thể còn cần tới agent, hãy tạm dừng thay vì xoá.
 
-## Bản phát triển — xem chính sách đang áp dụng cho agent
+## Xem chính sách đang áp dụng cho agent
 
-Phần dưới đây cần bản chứa [thay đổi về chính sách workspace](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). Các thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1. Khi bật công tắc `agent_policy_read`, mở phần quyền của agent hoặc dùng `dewee agent policy <agent-id-or-key>` để xem cấu hình và chính sách công cụ đang áp dụng. Quyền đọc hoặc sửa chính sách yêu cầu thông tin xác thực còn phụ thuộc vào các cấu hình Gateway `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED`, `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` và vai trò của người thao tác. Nếu bảng điều khiển báo tính năng đang tắt hoặc thiếu quyền, hãy nhờ chủ workspace kiểm tra các điều kiện đó trước khi thử lại.
+Các thay đổi dưới đây có từ Gateway v3.66.0. Khi bật công tắc `agent_policy_read`, mở phần quyền của agent hoặc dùng `dewee agent policy <agent-id-or-key>` để xem cấu hình và chính sách công cụ đang áp dụng. Quyền đọc hoặc sửa chính sách yêu cầu thông tin xác thực còn phụ thuộc vào các cấu hình Gateway `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED`, `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` và vai trò của người thao tác. Nếu bảng điều khiển báo tính năng đang tắt hoặc thiếu quyền, hãy nhờ chủ workspace kiểm tra các điều kiện đó trước khi thử lại.
 
 ## Liên quan
 

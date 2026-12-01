@@ -3,10 +3,10 @@ title: Môi trường phát triển DevBox
 description: Tạo môi trường phát triển cho workspace, lưu các phiên bản script khởi tạo, cài công cụ lập trình và khôi phục DevBox khi khởi động lỗi trên máy chủ gVisor.
 section: runtime
 order: 20
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
-DevBox là môi trường Linux dành cho chủ sở hữu hoặc quản trị viên workspace. Hãy lưu mã nguồn, công cụ tự cài và dữ liệu làm việc trong `/home/dev`. Thư mục này được giữ lại khi cho box ngủ, dừng hoặc tạo lại. Khi xóa box, bạn cũng xóa thư mục này.
+DevBox là môi trường Linux để phát triển trong workspace. Quản trị viên workspace tạo box; chủ sở hữu box hoặc quản trị viên có thể cấp quyền dùng box cho thành viên và agent khác. Hãy lưu mã nguồn, công cụ tự cài và dữ liệu làm việc trong `/home/dev`. Thư mục này được giữ lại khi cho box ngủ, dừng hoặc tạo lại. Khi xóa box, bạn cũng xóa thư mục này.
 
 ## Điều kiện sử dụng
 
@@ -52,7 +52,7 @@ Rollback lưu nội dung cũ thành phiên bản mới. Các tệp đã bị scr
 
 ## <span id="coding-agents-in-a-box">Công cụ lập trình trong box</span>
 
-Image mặc định có Node.js, Python với uv, Git, bộ công cụ C và Claude Code. Khi box đang chạy, bạn có thể cài Claude Code (`claude`), Codex (`codex`), Pi (`pi`) và Antigravity (`agy`) vào thư mục nhà. Bạn dùng thông tin đăng nhập riêng của từng nhà cung cấp. Phiên bản này chưa có terminal tương tác cho DevBox.
+Image mặc định có Node.js, Python với uv, Git, bộ công cụ C và Claude Code. Khi box đang chạy, bạn có thể cài Claude Code (`claude`), Codex (`codex`), Pi (`pi`) và Antigravity (`agy`) vào thư mục nhà. Bạn dùng thông tin đăng nhập riêng của từng nhà cung cấp. Để tự mở shell trong box, xem [Terminal](#terminal).
 
 ```bash
 dewee devbox runtimes list "$BOX_ID"
@@ -62,16 +62,57 @@ dewee devbox runtimes update "$BOX_ID" --max-age 24h
 
 Để cập nhật công cụ khi đánh thức box, thêm `dewee-devbox-runtimes update all --max-age 86400` vào script wakeup. Công cụ bỏ qua các runtime đã cập nhật trong một ngày qua. Bản cài trong thư mục nhà được ưu tiên hơn bản có sẵn trong image và vẫn còn khi tạo lại box. Trình cài tải qua HTTPS từ nhà cung cấp. Riêng Pi còn kiểm tra mã băm của bản phát hành.
 
-### Bản phát triển — đăng nhập tài khoản runtime
+### Đăng nhập tài khoản runtime
 
-Luồng này cần Gateway, bảng điều khiển và image DevBox chứa [thay đổi về tài khoản DevBox](https://github.com/nextlevelbuilder/dewee/commit/e316394b17965bd0d3e23916289b62981767301b). Luồng chưa có trong v3.65.0 và v3.66.0-beta.1. Image cũ có thể cần tạo lại box.
+Gateway và bảng điều khiển hỗ trợ luồng này từ v3.66.0. Box cũng cần image DevBox dựng từ v3.66.0 trở lên; box tạo từ image cũ có thể cần tạo lại.
 
-Mở bảng DevBox hoặc dùng `dewee devbox accounts list <box-id>` để kiểm tra runtime nào có thể đăng nhập. Bạn cần quyền cấu hình box để đăng nhập hoặc đăng xuất. Mở liên kết nhà cung cấp mà thao tác đăng nhập trả về. Khi cần chuyển mã Claude qua CLI, xem `dewee devbox accounts code --help` rồi truyền mã qua stdin hoặc tệp. Nếu phiên chuyển mã đã hết hạn hoặc Gateway vừa khởi động lại, dùng thao tác đăng xuất để hủy phiên rồi bắt đầu lại. Kiểm tra trạng thái tài khoản sau khi đăng xuất.
+Mở bảng DevBox hoặc dùng `dewee devbox accounts list <box-id>` để kiểm tra runtime nào có thể đăng nhập. Để đăng nhập hoặc đăng xuất, bạn cần quyền `configure` trên box và phải tự thao tác; agent bị từ chối. Mở liên kết nhà cung cấp mà thao tác đăng nhập trả về. Khi cần chuyển mã Claude qua CLI, xem `dewee devbox accounts code --help` rồi truyền mã qua stdin hoặc tệp. Nếu phiên chuyển mã đã hết hạn hoặc Gateway vừa khởi động lại, dùng thao tác đăng xuất để hủy phiên rồi bắt đầu lại. Kiểm tra trạng thái tài khoản sau khi đăng xuất.
 
 Tài khoản đã đăng nhập nằm trong thư mục home được lưu lâu dài của box. Bất kỳ ai có quyền chạy mã trong box đều có thể dùng tài khoản đó. Hãy kiểm tra danh sách người có quyền trước khi đăng nhập.
+
+## <span id="access-and-quota">Quyền truy cập và hạn mức</span>
+
+Từ v3.66.0, mọi route DevBox đều kiểm tra quyền trên từng box. Tạo box cần quản trị viên workspace. Xóa box và quản lý quyền cần chủ sở hữu box hoặc quản trị viên, và không cấp lại cho người khác được. Chủ sở hữu hoặc quản trị viên có thể cấp cho một thành viên workspace hoặc một agent các quyền sau trên từng box:
+
+| Quyền | Cho phép |
+|---|---|
+| `read` | Xem box, script, runtime, hạn mức, tác vụ và phiên |
+| `execute` | Chạy script và cài runtime, gửi và hủy tác vụ, đọc kết quả tác vụ, theo dõi sự kiện, mở terminal |
+| `configure` | Sửa box và script, đăng nhập hoặc đăng xuất runtime |
+| `lifecycle` | Đánh thức, cho ngủ, dừng và tạo lại box |
+
+Thành viên chưa được cấp quyền nhận lỗi 403, và danh sách box chỉ hiện những box họ được đọc. Agent cần quyền riêng của nó, cộng với quyền của người mà nó thay mặt. Box thuộc workspace khác vẫn trả 404. Dùng tab **Access & quota** của DevBox hoặc CLI:
+
+```bash
+dewee devbox grants add "$BOX_ID" --user u_123 --actions read,lifecycle
+dewee devbox grants add "$BOX_ID" --agent <agent-id> --actions read,execute
+dewee devbox grants list "$BOX_ID"
+dewee devbox quota "$BOX_ID"
+```
+
+`dewee devbox quota` hiện hạn mức của box, workspace và toàn hệ thống cùng mức đã cấp phát. Người vận hành đặt hạn mức bằng `DEWEE_DEVBOX_WORKSPACE_MAX_*` và `DEWEE_DEVBOX_FLEET_MAX_*`; hạn mức chưa đặt hiện là null.
+
+## <span id="tasks-and-sessions">Tác vụ và phiên</span>
+
+Từ v3.66.0, bạn có thể xếp hàng một lượt chạy agent lập trình không giao diện trong box: Claude Code (`claude -p`), Codex (`codex exec`) hoặc Pi (`pi --mode json`). Antigravity chưa được hỗ trợ. Tác vụ cần image DevBox dựng từ v3.66.0 trở lên; với image cũ, tác vụ thất bại với lý do `image_outdated` cho đến khi bạn tạo lại box.
+
+```bash
+dewee devbox tasks submit "$BOX_ID" --runtime claude --prompt-file task.md
+dewee devbox tasks list "$BOX_ID"
+dewee devbox tasks output "$BOX_ID" <task-id>
+dewee devbox tasks cancel "$BOX_ID" <task-id>
+```
+
+Mỗi box chạy một tác vụ một lúc, theo thứ tự gửi. Runtime chạy với toàn quyền bên trong box. Box đang không thức sẽ giữ tác vụ trong hàng đợi và không tự thức dậy. Khi cho ngủ, dừng hoặc tạo lại box, tác vụ đang chạy được đánh dấu `interrupted` và hàng đợi được giữ nguyên. Xóa box sẽ xóa luôn các tác vụ. Prompt chỉ được lưu đến khi tác vụ bắt đầu. Kết quả nằm trong box, tối đa 1 MiB, đọc theo từng trang 64 KiB.
+
+Để tiếp tục một cuộc hội thoại, truyền `--session <session-id>` lấy từ `dewee devbox sessions list "$BOX_ID"`. Claude Code và Pi hỗ trợ việc này; Codex chạy mỗi phiên một tác vụ. `dewee devbox events "$BOX_ID"` phát trực tiếp sự kiện tác vụ vào hàng, bắt đầu, kết thúc và thay đổi trạng thái box. Liệt kê tác vụ và phiên cần `read`; gửi, hủy, đọc kết quả, xem chi tiết phiên và theo dõi sự kiện cần `execute`, quyền mà agent có thể được cấp.
+
+## <span id="terminal">Terminal</span>
+
+Từ v3.66.0, `dewee devbox terminal "$BOX_ID"` mở shell tương tác trong một box đang thức. Bạn cần quyền `execute` và phải tự thao tác; agent bị từ chối. Box cần image dựng từ v3.66.0 trở lên. Mỗi box cho phép tối đa hai terminal trên mỗi gateway. Terminal tự đóng sau 15 phút không hoạt động hoặc tổng cộng 4 giờ, và quyền được kiểm tra lại mỗi 30 giây. Đóng terminal sẽ kết thúc mọi thứ đã chạy trong shell đó. Việc mở và đóng được ghi nhật ký kiểm toán, không kèm nội dung.
 
 ## API
 
 Bạn chỉ truy cập được các box trong workspace đã xác thực. ID của workspace khác trả 404. Dùng `GET` hoặc `POST /v1/devboxes` để liệt kê hoặc tạo box. Dưới `/v1/devboxes/{id}`, dùng `GET`, `PATCH` hoặc `DELETE ?confirm={id}` để đọc, sửa hoặc xóa box. Gửi `POST` đến `wake`, `sleep`, `stop` hoặc `recreate` để đổi trạng thái.
 
-Dưới `scripts/{initial|wakeup}`, dùng `GET` để đọc, `PUT` kèm `expectedRevision` để lưu, đọc `history` hoặc gửi `POST` đến `preview`, `rollback`, `run`, `apply`. Dưới `runtimes`, đọc phiên bản đã cài hoặc gửi `POST` đến `install` hay `update`. Xem cách thiết lập thông tin truy cập trong [Xác thực API](/vi/docs/api/authentication).
+Dưới `scripts/{initial|wakeup}`, dùng `GET` để đọc, `PUT` kèm `expectedRevision` để lưu, đọc `history` hoặc gửi `POST` đến `preview`, `rollback`, `run`, `apply`. Dưới `runtimes`, đọc phiên bản đã cài hoặc gửi `POST` đến `install` hay `update`. Dùng `grants` và `quota` cho quyền truy cập; `tasks`, `tasks/{taskId}/output`, `tasks/{taskId}/cancel`, `sessions` và `events` cho tác vụ; `POST terminal/ticket` để mở terminal. `GET /v1/devboxes/quota` đọc hạn mức của workspace và toàn hệ thống. Xem cách thiết lập thông tin truy cập trong [Xác thực API](/vi/docs/api/authentication).

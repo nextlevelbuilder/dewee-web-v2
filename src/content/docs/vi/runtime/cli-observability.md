@@ -3,7 +3,7 @@ title: "Lệnh CLI để xem trace và mức sử dụng"
 description: "Tra cứu cú pháp và các bộ lọc để liệt kê trace trong Dewee, xem diễn biến của một lượt chạy và đọc số liệu sử dụng tổng hợp hoặc từng bản ghi qua dòng lệnh."
 section: runtime
 order: 8
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 Liệt kê các trace gần đây, rồi dùng một ID trong kết quả với `traces timeline` để xem diễn biến theo thứ tự. Dùng `usage summary` để xem tổng số và `usage list` để xem từng bản ghi.
@@ -12,7 +12,7 @@ Liệt kê các trace gần đây, rồi dùng một ID trong kết quả với 
 dewee traces list --limit 5 -o json
 ```
 
-Nguồn cú pháp: danh mục lệnh của bản ổn định `v3.65.0`, commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`. Quyền truy cập và các tính năng đã bật trên gateway quyết định lệnh nào bạn có thể dùng.
+Nguồn cú pháp: danh mục lệnh của bản ổn định `v3.67.0`, commit `028257a34034e5b6107b0e6e1e0a960e84a27609`. Quyền truy cập và các tính năng đã bật trên gateway quyết định lệnh nào bạn có thể dùng.
 
 Xem cách kết nối và mã thoát trong [Hướng dẫn CLI](/vi/docs/runtime/cli). Thêm `--help` sau lệnh để xem ý nghĩa từng tùy chọn.
 

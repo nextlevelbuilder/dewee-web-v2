@@ -3,7 +3,7 @@ title: "CLI commands for traces and usage"
 description: "Find the syntax and filters to list Dewee traces, inspect the timeline of an agent run and read usage totals or individual records through the command line."
 section: runtime
 order: 8
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 List recent traces, then pass a returned trace ID to `traces timeline` to follow events in order. Use `usage summary` for totals and `usage list` for records.
@@ -12,7 +12,7 @@ List recent traces, then pass a returned trace ID to `traces timeline` to follow
 dewee traces list --limit 5 -o json
 ```
 
-Syntax source: the stable `v3.65.0` command manifest at commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`. Gateway permissions and enabled features determine which commands you can use.
+Syntax source: the stable `v3.67.0` command manifest at commit `028257a34034e5b6107b0e6e1e0a960e84a27609`. Gateway permissions and enabled features determine which commands you can use.
 
 See the [CLI guide](/docs/runtime/cli) for connection options and exit codes. Append `--help` to any command for individual flag descriptions.
 

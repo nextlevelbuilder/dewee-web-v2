@@ -78,6 +78,16 @@ Luồng này có từ Gateway v3.66.0. Các bản trước chưa có.
 
 Chủ workspace và quản trị viên có thể bật **MCP Install Request** trong danh sách công cụ tích hợp, đảm bảo có một chủ workspace hoặc quản trị viên khác có thể phê duyệt rồi xem mục kết nối MCP từ chat trong tổng quan agent. Lệnh chỉ đọc là `dewee agent credential-policy mcp-chat-readiness <agent>`. Chủ workspace hoặc quản trị viên có thể dùng `dewee agent credential-policy mcp-chat-flag <agent> <flag> <on|off>` để đổi từng công tắc được liệt kê. Chính sách của từng cuộc trò chuyện có thể tiếp tục giới hạn các công cụ trong một lượt.
 
+### Để agent tự sửa kết nối MCP
+
+Từ Gateway v3.66.0, MCP server đã cấp mà tool không tải được sẽ được nêu tên trong prompt của agent kèm lý do, ví dụ phiên đăng nhập đã hết hạn. Bật công tắc `mcp_connection_tools` của agent (mặc định tắt; chỉ chủ workspace hoặc quản trị viên được đặt, trong mục kết nối MCP từ chat hoặc bằng `dewee agent credential-policy mcp-chat-flag <agent> mcp_connection_tools on`) để agent có công cụ `mcp_connections`:
+
+- `status` liệt kê từng server đã cấp với trạng thái, lý do và bước tiếp theo.
+- `check` kiểm tra lại một server và kết nối lại, để tool của nó quay lại ở tin nhắn kế tiếp.
+- Với phiên đăng nhập dùng chung đã hết hạn, agent gửi bạn trang của server, nơi chỉ chủ workspace hoặc quản trị viên gia hạn được. Đăng nhập riêng từng người đi qua `request_credentials`.
+
+Agent không bao giờ nhận token hay URL xác thực.
+
 ### Phê duyệt thao tác trên MCP bên ngoài
 
 Từ Gateway v3.66.0, công tắc `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) áp dụng quy tắc giám sát của agent cho công cụ MCP bên ngoài. Công tắc mặc định tắt. Hãy xem lại các quy tắc có phạm vi rộng trước khi bật. Khi một thao tác cần phê duyệt, kiểm tra đúng nội dung thao tác trong hộp thư phê duyệt trước khi agent tiếp tục. Thao tác đã thay đổi cần được duyệt riêng. Nếu thao tác bị gián đoạn và chưa rõ kết quả, hãy kiểm tra dịch vụ bên ngoài trước khi thử lại.

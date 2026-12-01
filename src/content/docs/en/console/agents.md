@@ -4,7 +4,7 @@ description: "Create and manage the agents in a workspace: their model, instruct
 section: console
 order: 3
 screens: [agents]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 An agent is a configured assistant that runs on the workspace runtime. It has its own model, instructions and context files, and a set of skills and tools it is allowed to use. People reach it through Chat, connected channels, schedules, workflows or the API. The **Agents** page is where you create agents and keep them in shape.
@@ -89,6 +89,13 @@ The agent's full page has a header with **Chat** and a **More** menu with **Paus
 - **Activities**: recent changes to the agent, with links to its traces and events.
 - **Advanced**: per-agent settings in groups: **Model and reasoning**, **Context and tools**, **Behavior**, **Memory and knowledge** and **Capabilities**. Settings the runtime doesn't report are shown but can't be changed. Sandbox, advisor and workspace-path settings are managed by the platform operator.
 
+## Proactive mode
+
+From Gateway v3.66.0, a workspace owner or admin can check what Proactive mode would let an agent do before turning it on. Proactive routes need the `proactive_agents` feature switch (`DEWEE_PROACTIVE_AGENTS_ENABLED=1`); with it off they answer 404.
+
+- **Preview**: the preview section of the agent's **Proactive** tab, `dewee agent proactive preview <agent>` or `GET /v1/agents/{id}/proactive/preview` lists the plan actions the agent may start on its own. Every other action, including an unknown one, waits for a person. It also shows when a listed action still waits, the daily spend caps (shown as not enforced yet), and the hours and reviews per day of each level. Tools, MCP servers, channels, knowledge and credentials are shown as not supported yet. The preview is read-only and works before and after the mode is enabled.
+- **All agents**: **Show all agents** on the Proactive tab, `dewee agent proactive list` or `GET /v1/proactive/agents` lists every agent in the workspace, page by page: state and level, who turned it on, the next and last review with its outcome, subgoals by status and the subgoal blocked the longest. Why a subgoal is blocked is not recorded yet.
+
 ## Pause or delete
 
 **Pause** stops the agent from answering new chats and channel messages. Its profile, instructions and grants are kept, and **Resume** turns it back on. **Delete** removes the agent and its configuration. Existing chats with it stop working, and channels bound to it stop replying. The workspace's default agent cannot be deleted.
@@ -96,9 +103,9 @@ The agent's full page has a header with **Chat** and a **More** menu with **Paus
 > [!WARNING]
 > Deleting an agent cannot be undone. Pause it instead if you may need it again.
 
-## Development preview — inspect the effective agent policy
+## Inspect the effective agent policy
 
-The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. With the `agent_policy_read` feature switch enabled, use **Agent Permissions** or `dewee agent policy <agent-id-or-key>` to inspect the effective configuration and tool policy. Reading or editing the separate credential-request policy also depends on the gateway’s `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED` and `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` settings and the caller’s role. If the console reports a disabled feature or insufficient permission, ask a workspace owner to check those conditions before trying again.
+The changes below are available from Gateway v3.66.0. With the `agent_policy_read` feature switch enabled, use **Agent Permissions** or `dewee agent policy <agent-id-or-key>` to inspect the effective configuration and tool policy. Reading or editing the separate credential-request policy also depends on the gateway’s `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED` and `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` settings and the caller’s role. If the console reports a disabled feature or insufficient permission, ask a workspace owner to check those conditions before trying again.
 
 ## Related
 

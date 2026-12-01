@@ -3,7 +3,7 @@ title: Licence activation
 description: How a Self-install, Dedicated or On-Premises runtime is bound to your workspace with its annual licence key, and what suspension, expiry and revocation do.
 section: runtime
 order: 3
-updated: 2026-09-25
+updated: 2026-12-01
 ---
 
 Dedicated and On-Premises runtimes carry an annual licence key; AaaS workspaces do not, because the subscription covers them. The key ties a runtime you operate to the workspace and order it belongs to. It is an entitlement record, not a security boundary: your data stays protected by the gateway token, API keys and roles described in [Security overview](/docs/security/overview).
@@ -67,6 +67,12 @@ The runtime checks in every five minutes with its activation ID and runtime cred
 
 > [!IMPORTANT]
 > Setting `DEWEE_LICENSE_REQUIRED=0` turns enforcement off for that deployment, as a rollback. It does not change the licence's status with us, and it cannot bring back a revoked or expired key.
+
+## Move a hosted subscription to a self-install licence
+
+From v3.66.0 we can move the remaining paid period of an annual hosted subscription to a self-install licence without a new charge. This is off by default and done by dewee staff on request; [contact us](/contact) to ask. The workspace needs renewal turned off, and the key goes to the workspace owner by email.
+
+The licence covers only the rest of the paid period and does not renew by itself. Activate it within 72 hours: in your self-install dewee, open the workspace's Channels page and choose **I have a key**, or run `dewee license activate --key-stdin`. If it is not activated in time, the key stops working and the hosted workspace stays as it is. Once the self-install runtime confirms activation, the hosted workspace drops to Free and keeps its data. While a transfer is in progress, **Billing** in the console shows where it is.
 
 ## Where the licence shows in the console
 
