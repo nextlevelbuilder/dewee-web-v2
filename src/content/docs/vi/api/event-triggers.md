@@ -2,7 +2,7 @@
 title: Kích hoạt agent bằng sự kiện
 description: Cho agent chạy khi GitHub gắn nhãn hoặc máy chủ MCP phát sự kiện. Kiểm tra quy tắc, theo dõi lần chạy qua trace và khôi phục kết nối khi gián đoạn.
 section: api
-order: 5
+order: 8
 updated: 2026-11-30
 ---
 

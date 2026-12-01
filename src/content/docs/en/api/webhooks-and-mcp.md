@@ -2,8 +2,8 @@
 title: Webhooks and MCP
 description: Let other systems trigger agents and send channel messages through signed webhooks, and connect Claude Code, Cursor, VS Code or Gemini CLI to dewee over MCP.
 section: api
-order: 3
-updated: 2026-11-30
+order: 4
+updated: 2026-12-01
 ---
 
 Two endpoints exist for other software to call dewee. **Webhooks** let a system you run, such as a CRM, a form or a monitoring tool, start an agent or post a message to a chat app. The **public MCP server** lets an AI coding assistant search a workspace's memory and skills and work with its workflows. Both are narrow on purpose: each accepts only its own kind of credential and exposes a fixed set of actions.
@@ -70,7 +70,7 @@ The gateway can act as an MCP server at `POST /mcp/server`, so an MCP client suc
 
 `/mcp/server` is the address every generated configuration uses. The older `/mcp` path still answers MCP clients, with a `Deprecation` header and a `Link` header that points to `/mcp/server`, and will be removed in a later release, so move existing clients to `/mcp/server`.
 
-To let a client manage a workspace as a signed-in user instead of acting as an agent, see [Workspace MCP](/docs/api/workspace-mcp).
+To let a client manage a workspace as a signed-in user instead of acting as an agent, see [Workspace MCP](/docs/api/workspace-mcp). [MCP in Dewee](/docs/api/mcp-overview) compares the two.
 
 Two switches decide whether a client can connect:
 

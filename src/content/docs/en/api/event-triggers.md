@@ -2,7 +2,7 @@
 title: Event triggers
 description: Start agent work from GitHub labels or an MCP server event, test the rule, follow its dispatch and trace, and recover a paused or interrupted subscription.
 section: api
-order: 5
+order: 8
 updated: 2026-11-30
 ---
 

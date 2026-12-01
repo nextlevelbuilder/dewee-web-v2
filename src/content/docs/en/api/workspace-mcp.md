@@ -2,13 +2,13 @@
 title: Workspace MCP
 description: Connect ChatGPT or Claude to your Dewee workspace, choose what the app can do, review requests in the approval inbox and disconnect apps when access should end.
 section: api
-order: 4
-updated: 2026-11-30
+order: 5
+updated: 2026-12-01
 ---
 
 Workspace MCP lets an AI app manage one workspace with **your** Dewee identity. To list your schedules or edit a workflow draft, use the **Workspace MCP** card. To call tools exported by one agent, use the separate [Agent MCP connection](/docs/api/webhooks-and-mcp). To give a Dewee agent tools from an external server, see <a id="1--4-managing-external-mcp-servers" href="/docs/console/tools-mcp-and-hooks">Tools, MCP and hooks</a>. <span id="3-internal-claude-cli-bridge">The internal bridge and platform administration service are outside the client setup.</span>
 
-Look up tool names, permissions and inputs in the [Workspace MCP read reference](/docs/api/workspace-mcp-reads).
+To choose between Workspace MCP and Agent MCP, see [MCP in Dewee](/docs/api/mcp-overview). Every tool and its access level is listed in the [tool catalog](/docs/api/workspace-mcp-tools). Look up inputs for common reads in the [Workspace MCP read reference](/docs/api/workspace-mcp-reads).
 
 ## Before you start
 
