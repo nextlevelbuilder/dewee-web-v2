@@ -14,7 +14,7 @@ dewee is a platform for running AI agents inside a company. In dewee, an agent i
 | Part | What it does |
 |---|---|
 | **Runtime gateway** | A single Go service that runs the agent loop, calls model providers, executes tools, stores memory in PostgreSQL and serves the HTTP and WebSocket API (port `18790` by default). |
-| **Console** | The web app at `app.dewee.sh` where your team manages agents, providers, channels, members and API keys, and reads traces, usage and activity. |
+| **Console** | The web app at `console.dewee.sh` where your team manages agents, providers, channels, members and API keys, and reads traces, usage and activity. |
 
 The runtime can live on our shared cloud, on a dedicated runtime on TOSE, or on your own hardware. [Choose a deployment](/docs/get-started/deployment-options) explains the trade-offs.
 

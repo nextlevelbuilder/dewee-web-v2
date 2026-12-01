@@ -28,7 +28,7 @@ export const TERMS: Bi<LegalDoc> = {
         title: "About these terms",
         short: "This is the agreement for using dewee. If you signed an order or contract with us, that document wins where the two differ.",
         body: [
-          "These terms are an agreement between you and NextLevelBuilder (“we”, “us”), the team that makes dewee. They cover the dewee.sh website, the hosted control plane at app.dewee.sh, the dewee runtime and its licence keys, and any On-Premises setup work we do for you.",
+          "These terms are an agreement between you and NextLevelBuilder (“we”, “us”), the team that makes dewee. They cover the dewee.sh website, the hosted control plane at console.dewee.sh, the dewee runtime and its licence keys, and any On-Premises setup work we do for you.",
           "If you sign an order form, quote or contract with us, it forms part of this agreement, and where it says something different from these terms, the signed document applies.",
           "If you accept these terms for a company or other organisation, you confirm that you are allowed to bind it, and “you” means that organisation. Our registered company details are available on request at " + mail + ".",
         ],
@@ -42,7 +42,7 @@ export const TERMS: Bi<LegalDoc> = {
           {
             defs: [
               ["Self-install", "You install the runtime and its dashboard on your own machine and set it up yourself. Installing is free; connecting chat channels needs a yearly licence key, activated in the dashboard."],
-              ["AaaS", "The runtime runs on shared servers that we operate, and your team uses the control plane at app.dewee.sh."],
+              ["AaaS", "The runtime runs on shared servers that we operate, and your team uses the control plane at console.dewee.sh."],
               ["Dedicated on TOSE.sh", "Your own isolated runtime on TOSE.sh, activated with a licence key and connected to your own control plane."],
               ["On-Premises", "The runtime and control plane run on your own VPS or Mac mini. We do the setup and build the custom workflows agreed in your quote."],
             ],

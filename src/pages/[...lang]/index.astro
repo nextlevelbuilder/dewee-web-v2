@@ -54,7 +54,7 @@ const plans = plansFor(locale).map((p) => ({
   highlight: p.highlight,
   priceUsd: p.priceUsd,
 }));
-// Vietnam is offered Self-install and On-Premises only (DESIGN.md pricing rule), while app.dewee.sh
+// Vietnam is offered Self-install and On-Premises only (DESIGN.md pricing rule), while console.dewee.sh
 // provisions a hosted workspace, so the VI "start" CTAs open the free self-install guide instead.
 const startHref = locale === "vi" ? href("/install") : SITE.appUrl;
 const jsonLd = [

@@ -1,6 +1,6 @@
 /**
  * Homepage "Getting started" copy: four ways in. Facts and their sources:
- * - SaaS: app.dewee.sh is the hosted control plane and AaaS runtimes run on shared servers we
+ * - SaaS: console.dewee.sh is the hosted control plane and AaaS runtimes run on shared servers we
  *   operate (src/content/legal/terms.ts, src/content/legal/privacy.ts "where-stored").
  * - Install: the command is SELF_INSTALL.commands.script (src/content/site.ts) and the agent
  *   prompt is installAgentPrompt() (src/content/install-agent-prompt.ts); this file never copies them.
@@ -45,12 +45,12 @@ export const GETTING_STARTED: Bi<GettingStartedCopy> = {
     saas: {
       title: "Try the SaaS",
       body: "The quickest way to look around: no install, nothing to run.",
-      steps: ["Open app.dewee.sh and create an account.", "Set up your workspace and your first agent."],
+      steps: ["Open console.dewee.sh and create an account.", "Set up your workspace and your first agent."],
       data: "Your data: workspace content (prompts, files, agent settings and conversations) is stored in the dewee cloud, on shared servers we operate. AI provider keys are stored encrypted.",
       legal: "By signing up you accept the {terms} and the {privacy}.",
       terms: "Terms of Service",
       privacy: "Privacy Policy",
-      cta: "Open app.dewee.sh",
+      cta: "Open console.dewee.sh",
     },
     install: {
       title: "Install on your own machine",
@@ -87,12 +87,12 @@ export const GETTING_STARTED: Bi<GettingStartedCopy> = {
     saas: {
       title: "Dùng thử bản SaaS",
       body: "Cách nhanh nhất để xem thử: không cần cài, không phải chạy gì.",
-      steps: ["Mở app.dewee.sh và tạo tài khoản.", "Thiết lập workspace và agent đầu tiên."],
+      steps: ["Mở console.dewee.sh và tạo tài khoản.", "Thiết lập workspace và agent đầu tiên."],
       data: "Dữ liệu của bạn: nội dung workspace (prompt, tệp, cấu hình agent và hội thoại) được lưu trên cloud của dewee, trên máy chủ dùng chung do chúng tôi vận hành. Key của nhà cung cấp AI được mã hoá.",
       legal: "Khi đăng ký, bạn đồng ý với {terms} và {privacy}.",
       terms: "Điều khoản dịch vụ",
       privacy: "Chính sách quyền riêng tư",
-      cta: "Mở app.dewee.sh",
+      cta: "Mở console.dewee.sh",
     },
     install: {
       title: "Cài trên máy của bạn",

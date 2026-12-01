@@ -8,7 +8,7 @@ export const SITE = {
   email: "hi@nextlevelbuilder.io",
   owner: "NextLevelBuilder.io",
   ownerUrl: "https://nextlevelbuilder.io",
-  appUrl: "https://app.dewee.sh",
+  appUrl: "https://console.dewee.sh",
   cdn: "https://cdn.dewee.sh",
   /** Google Tag Manager container; loaded on production only, behind Consent Mode (see GoogleTagManager.astro). */
   gtmId: "GTM-TQX8KNXV",

@@ -52,7 +52,7 @@ export const PRIVACY: Bi<LegalDoc> = {
                 ["Workspace content", "Prompts, files, agent settings and conversations, plus AI provider keys (stored encrypted)", "You and your team, inside dewee"],
                 ["Licence check-ins", "An activation ID, a runtime token and the time of each check-in; never the raw key and never your content", "Dedicated and On-Premises runtimes"],
                 ["Technical data", "IP address, browser type and request logs", "Your browser, via our hosting provider Cloudflare"],
-                ["App analytics", "Which setup milestones a new account reached, the sign-in method, the kind of first team action and a random anonymous ID", "The dewee app at app.dewee.sh; events are sent to PostHog only after you choose “Allow analytics”"],
+                ["App analytics", "Which setup milestones a new account reached, the sign-in method, the kind of first team action and a random anonymous ID", "The dewee app at console.dewee.sh; events are sent to PostHog only after you choose “Allow analytics”"],
               ],
             },
           },
@@ -105,7 +105,7 @@ export const PRIVACY: Bi<LegalDoc> = {
         title: "Analytics in the dewee app",
         short: "Only with your consent, the app sends anonymous setup milestones and claim outcomes. No email, names or content.",
         body: [
-          "The dewee app at app.dewee.sh asks once, with “Essential only” or “Allow analytics”, whether it may measure how new accounts get from signup to their first team action. It sends no analytics events to PostHog before you allow them. After consent, it can send four setup milestones: `activation_signed_up`, `activation_workspace_onboarded`, `activation_first_agent_response` and `activation_first_team_action`. A complimentary-access claim can also send `claim_succeeded` or `claim_failed` under the same consent rules.",
+          "The dewee app at console.dewee.sh asks once, with “Essential only” or “Allow analytics”, whether it may measure how new accounts get from signup to their first team action. It sends no analytics events to PostHog before you allow them. After consent, it can send four setup milestones: `activation_signed_up`, `activation_workspace_onboarded`, `activation_first_agent_response` and `activation_first_team_action`. A complimentary-access claim can also send `claim_succeeded` or `claim_failed` under the same consent rules.",
           "Before you answer, the app may hold the sign-in method and account creation time in a short-lived cookie and record workspace milestones on its server. If you allow analytics later, it may send the pending signup within one day and unsettled milestones from the previous 14 days for workspaces you own, using their original times. A milestone reached by a request that already carried a decline is not sent later. See our [Cookie Policy](/cookies#app) for the cookies.",
           { sub: "What the events carry" },
           {
@@ -123,7 +123,7 @@ export const PRIVACY: Bi<LegalDoc> = {
           { sub: "One ID for this website and the app" },
           "If you already accepted cookies on this website, choosing “Allow analytics” in the app reuses its PostHog ID when the website cookie contains a valid anonymous ID. Otherwise the app creates a new random ID. When reused, the ID links the two, never through your name or email.",
           { sub: "How to withdraw" },
-          "In the app, open “Account → Product analytics” and turn off “Share setup analytics”. The choice applies to this browser. You can also clear the `dewee_analytics` cookie for app.dewee.sh; the app then asks again, and you can choose “Essential only”. Our [Cookie Policy](/cookies#app) lists the cookies involved.",
+          "In the app, open “Account → Product analytics” and turn off “Share setup analytics”. The choice applies to this browser. You can also clear the `dewee_analytics` cookie for console.dewee.sh; the app then asks again, and you can choose “Essential only”. Our [Cookie Policy](/cookies#app) lists the cookies involved.",
         ],
       },
       {
@@ -252,7 +252,7 @@ export const PRIVACY: Bi<LegalDoc> = {
                 ["Thông tin khách hàng", "Email liên hệ, thành viên và vai trò, đơn hàng và chứng từ thanh toán", "Bạn cung cấp khi mua và sử dụng dewee"],
                 ["Kiểm tra license", "Mã kích hoạt, runtime token và thời điểm mỗi lần kiểm tra; không bao giờ có license key gốc hay nội dung của bạn", "Runtime On-Premises"],
                 ["Dữ liệu kỹ thuật", "Địa chỉ IP, loại trình duyệt và nhật ký truy cập", "Trình duyệt của bạn, qua nhà cung cấp hạ tầng Cloudflare"],
-                ["Phân tích trong ứng dụng", "Những mốc thiết lập mà tài khoản mới đã đạt, cách đăng nhập, loại thao tác nhóm đầu tiên và một mã ẩn danh ngẫu nhiên", "Ứng dụng dewee tại app.dewee.sh; sự kiện chỉ được gửi tới PostHog sau khi bạn chọn “Cho phép phân tích”"],
+                ["Phân tích trong ứng dụng", "Những mốc thiết lập mà tài khoản mới đã đạt, cách đăng nhập, loại thao tác nhóm đầu tiên và một mã ẩn danh ngẫu nhiên", "Ứng dụng dewee tại console.dewee.sh; sự kiện chỉ được gửi tới PostHog sau khi bạn chọn “Cho phép phân tích”"],
               ],
             },
           },
@@ -305,7 +305,7 @@ export const PRIVACY: Bi<LegalDoc> = {
         title: "Phân tích trong ứng dụng dewee",
         short: "Chỉ khi bạn đồng ý, ứng dụng mới gửi các mốc thiết lập và kết quả nhận quyền ẩn danh. Không email, tên hay nội dung.",
         body: [
-          "Ứng dụng dewee tại app.dewee.sh hỏi bạn một lần, với hai lựa chọn “Chỉ thiết yếu” hoặc “Cho phép phân tích”, xem có được đo lường cách tài khoản mới đi từ lúc đăng ký tới thao tác nhóm đầu tiên hay không. Ứng dụng không gửi sự kiện phân tích tới PostHog trước khi bạn cho phép. Sau khi đồng ý, ứng dụng có thể gửi bốn mốc thiết lập: `activation_signed_up`, `activation_workspace_onboarded`, `activation_first_agent_response` và `activation_first_team_action`. Việc nhận quyền sử dụng được tặng cũng có thể gửi `claim_succeeded` hoặc `claim_failed` theo cùng lựa chọn đồng ý.",
+          "Ứng dụng dewee tại console.dewee.sh hỏi bạn một lần, với hai lựa chọn “Chỉ thiết yếu” hoặc “Cho phép phân tích”, xem có được đo lường cách tài khoản mới đi từ lúc đăng ký tới thao tác nhóm đầu tiên hay không. Ứng dụng không gửi sự kiện phân tích tới PostHog trước khi bạn cho phép. Sau khi đồng ý, ứng dụng có thể gửi bốn mốc thiết lập: `activation_signed_up`, `activation_workspace_onboarded`, `activation_first_agent_response` và `activation_first_team_action`. Việc nhận quyền sử dụng được tặng cũng có thể gửi `claim_succeeded` hoặc `claim_failed` theo cùng lựa chọn đồng ý.",
           "Trước khi bạn trả lời, ứng dụng có thể giữ cách đăng nhập và thời điểm tạo tài khoản trong một cookie ngắn hạn và ghi nhận các mốc workspace trên máy chủ. Nếu sau đó bạn cho phép phân tích, ứng dụng có thể gửi lượt đăng ký đang chờ trong vòng một ngày và các mốc chưa xử lý trong 14 ngày trước đó của workspace bạn sở hữu, kèm thời điểm ban đầu. Mốc được ghi nhận bởi yêu cầu đã mang lựa chọn từ chối sẽ không được gửi về sau. Xem [Chính sách cookie](/vi/cookies#app) để biết các cookie liên quan.",
           { sub: "Sự kiện mang theo những gì" },
           {
@@ -323,7 +323,7 @@ export const PRIVACY: Bi<LegalDoc> = {
           { sub: "Một mã chung cho website và ứng dụng" },
           "Nếu bạn đã đồng ý cookie trên website này, khi bạn chọn “Cho phép phân tích” trong ứng dụng, ứng dụng dùng lại mã PostHog nếu cookie của website chứa một mã ẩn danh hợp lệ. Nếu không, ứng dụng tạo mã ngẫu nhiên mới. Khi được dùng lại, mã đó liên kết hai bên, không bao giờ thông qua họ tên hay email của bạn.",
           { sub: "Cách rút lại sự đồng ý" },
-          "Trong ứng dụng, mở “Tài khoản → Phân tích sản phẩm” và tắt “Chia sẻ phân tích thiết lập”. Lựa chọn áp dụng cho trình duyệt này. Bạn cũng có thể xoá cookie `dewee_analytics` của app.dewee.sh; ứng dụng sẽ hỏi lại và bạn có thể chọn “Chỉ thiết yếu”. [Chính sách cookie](/vi/cookies#app) liệt kê các cookie liên quan.",
+          "Trong ứng dụng, mở “Tài khoản → Phân tích sản phẩm” và tắt “Chia sẻ phân tích thiết lập”. Lựa chọn áp dụng cho trình duyệt này. Bạn cũng có thể xoá cookie `dewee_analytics` của console.dewee.sh; ứng dụng sẽ hỏi lại và bạn có thể chọn “Chỉ thiết yếu”. [Chính sách cookie](/vi/cookies#app) liệt kê các cookie liên quan.",
         ],
       },
       {

@@ -197,7 +197,7 @@ export const ARCHITECTURE_PAGE: Bi<{
       label: "Deployment topology: runtime gateway, API and WebSocket, Customer Control Plane",
       runtime: { title: "Runtime gateway", where: "where you deploy it", body: "Agents, channels, memory and tools, with PostgreSQL and pgvector next to it." },
       link: { title: "API · WebSocket", body: "Signed provisioning and runtime tokens" },
-      ccp: { title: "Customer Control Plane", where: "app.dewee.sh", body: "Tenants, agents, channels, workflows, usage and approvals, in English or Vietnamese." },
+      ccp: { title: "Customer Control Plane", where: "console.dewee.sh", body: "Tenants, agents, channels, workflows, usage and approvals, in English or Vietnamese." },
       guard: {
         title: "Licence guard",
         points: [
@@ -348,7 +348,7 @@ export const ARCHITECTURE_PAGE: Bi<{
       label: "Mô hình triển khai: gateway runtime, API và WebSocket, Customer Control Plane",
       runtime: { title: "Gateway runtime", where: "trên máy chủ của bạn", body: "Agent, kênh chat, bộ nhớ và tool, với PostgreSQL và pgvector đặt ngay cạnh." },
       link: { title: "API · WebSocket", body: "Provisioning có chữ ký và runtime token" },
-      ccp: { title: "Customer Control Plane", where: "app.dewee.sh", body: "Tenant, agent, kênh chat, workflow, usage và phê duyệt, bằng tiếng Việt hoặc tiếng Anh." },
+      ccp: { title: "Customer Control Plane", where: "console.dewee.sh", body: "Tenant, agent, kênh chat, workflow, usage và phê duyệt, bằng tiếng Việt hoặc tiếng Anh." },
       guard: {
         title: "Licence guard",
         points: [

@@ -354,7 +354,7 @@ Một thay đổi đang được review sẽ cho phép bật tắt các flag nà
 | `DEWEE_LICENSE_GATE` | `off` | `off`, `admission` hoặc `channels`. Gõ sai sẽ chặn khởi động. Bản tự cài đặt dùng `channels`. Khác với `DEWEE_LICENSE_MODE`. |
 | `DEWEE_LICENSE_REQUIRED` | tắt | Chế độ bắt buộc: runtime phải kích hoạt giấy phép với `DEWEE_LICENSE_SERVER` trước khi nhận việc. Cần `DEWEE_LICENSE_SERVER` và `DEWEE_LICENSE_RUNTIME_INSTANCE_ID` (1–128 ký tự gồm chữ, số, dấu chấm, gạch ngang hoặc gạch dưới). Đi cùng `DEWEE_LICENSE_GATE=admission`; không dùng chung được với `channels` hay `off`. Chặt chẽ: gõ sai sẽ chặn khởi động. |
 | `DEWEE_LICENSE_RUNTIME_INSTANCE_ID` | chưa đặt | Tên của runtime này với máy chủ giấy phép, ở chế độ bắt buộc. |
-| `DEWEE_LICENSE_SERVER` | `https://app.dewee.sh` khi dùng `channels` | Máy chủ cấp giấy phép. |
+| `DEWEE_LICENSE_SERVER` | `https://console.dewee.sh` khi dùng `channels` | Máy chủ cấp giấy phép. |
 | `DEWEE_LICENSE_STATE_FILE` | `<thư mục dữ liệu>/license/state.json` khi dùng `channels` | Nơi lưu trạng thái giấy phép. |
 | `DEWEE_LICENSE_KEY_FILE`, `DEWEE_LICENSE_KEY_FD` | chưa đặt | Đọc khoá giấy phép từ file hoặc file descriptor, cho bản cài không có console. Khoá là **bí mật**. |
 | `DEWEE_LICENSE_WORKSPACE_ID` | chưa đặt | Workspace của giấy phép một workspace. |
@@ -436,7 +436,7 @@ Bảng điều khiển tự lưu trữ (dashboard ở cổng `4321`) đọc các
 | `DEWEE_INVITE_EMAIL_PROVIDER` | `disabled` | `disabled` hoặc `resend`. `resend` cần thêm `RESEND_API_KEY` (**bí mật**), `DEWEE_INVITE_EMAIL_FROM` và `DEWEE_APP_PUBLIC_URL`. |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | chưa đặt | Đăng nhập bằng GitHub hoặc Google. Các secret là **bí mật**. |
 
-Dịch vụ hosted tại app.dewee.sh còn đọc thêm một số biến (thanh toán, phân tích, đăng nhập hosted). Bản tự lưu trữ không cần đến chúng.
+Dịch vụ hosted tại console.dewee.sh còn đọc thêm một số biến (thanh toán, phân tích, đăng nhập hosted). Bản tự lưu trữ không cần đến chúng.
 
 ## CLI `dewee`
 
