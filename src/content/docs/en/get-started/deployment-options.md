@@ -8,7 +8,7 @@ updated: 2026-09-25
 
 dewee is the same product in every deployment: the same console, the same agents, tools, memory and API. What changes is where the runtime gateway runs, who operates it, what you may install on it, and how it is licensed. This page lays the four options side by side so you can pick one before you start. In Vietnam, we offer Self-install and On-Premises.
 
-<span id="hosted-environments">For a hosted workspace, open the console at <a href="https://app.dewee.sh">app.dewee.sh</a>. Use the workspace’s assigned Gateway when connecting a client.</span>
+<span id="hosted-environments">For a hosted workspace, open the console at <a href="https://console.dewee.sh">console.dewee.sh</a>. Use the workspace’s assigned Gateway when connecting a client.</span>
 
 <span id="branch-bound-deploy-policy">To check which version your environment runs, compare its reported version with the <a href="/changelog">release history</a>. A beta build can expose features that are still unavailable on the stable channel.</span>
 
@@ -41,7 +41,7 @@ Choose Self-install when you want to try dewee on your own hardware today, or wh
 
 Your workspace runs on a hosted, multi-tenant runtime that we operate. Tenant isolation keeps your agents, sessions and memory apart from other customers (see [Multi-tenant isolation](/docs/concepts/multi-tenancy)).
 
-- **What you get:** the hosted runtime gateway, the console at `app.dewee.sh`, agent, channel and skill templates, and role-based access for your team.
+- **What you get:** the hosted runtime gateway, the console at `console.dewee.sh`, agent, channel and skill templates, and role-based access for your team.
 - **Billing:** one annual plan at $500 per year. There is no free trial; instead, the workspace owner can ask for a full refund within 14 days. A refund immediately turns off chat, API keys and provider setup for that workspace.
 - **Trade-offs:** the infrastructure is shared, and you cannot install your own runtime packages or CLIs; the runtime offers a curated set.
 

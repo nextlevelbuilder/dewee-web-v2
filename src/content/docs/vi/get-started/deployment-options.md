@@ -8,7 +8,7 @@ updated: 2026-09-25
 
 dewee là cùng một sản phẩm dù chạy ở đâu: cùng console, cùng agent, tool, bộ nhớ và API. Điều thay đổi là runtime gateway chạy ở đâu, ai vận hành nó, bạn được cài thêm gì lên đó và nó được cấp license ra sao. Tại Việt Nam, chúng tôi cung cấp dewee theo **hai hình thức: Tự cài đặt và On-Premises**. Cả hai đều chạy runtime trên hạ tầng của chính bạn; khác nhau ở chỗ ai cài đặt và chăm sóc nó.
 
-<span id="hosted-environments">Với workspace được lưu trữ, hãy mở console tại <a href="https://app.dewee.sh">app.dewee.sh</a>. Khi kết nối client, dùng Gateway được cấp cho workspace.</span>
+<span id="hosted-environments">Với workspace được lưu trữ, hãy mở console tại <a href="https://console.dewee.sh">console.dewee.sh</a>. Khi kết nối client, dùng Gateway được cấp cho workspace.</span>
 
 <span id="branch-bound-deploy-policy">Để kiểm tra phiên bản đang chạy, hãy đối chiếu phiên bản môi trường báo về với <a href="/vi/changelog">lịch sử phát hành</a>. Bản beta có thể có tính năng chưa được phát hành trên kênh ổn định.</span>
 

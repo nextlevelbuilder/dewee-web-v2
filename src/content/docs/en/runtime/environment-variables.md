@@ -354,7 +354,7 @@ A change in review will let you turn these flags on and off in Settings and with
 | `DEWEE_LICENSE_GATE` | `off` | `off`, `admission` or `channels`. A misspelt value stops startup. Self-install sets `channels`. Not the same as `DEWEE_LICENSE_MODE`. |
 | `DEWEE_LICENSE_REQUIRED` | off | Required mode: the runtime must activate a licence with `DEWEE_LICENSE_SERVER` before it admits work. Needs `DEWEE_LICENSE_SERVER` and `DEWEE_LICENSE_RUNTIME_INSTANCE_ID` (1–128 letters, digits, dots, dashes or underscores). Goes with `DEWEE_LICENSE_GATE=admission`; it cannot be combined with `channels` or `off`. Strict: a misspelt value stops startup. |
 | `DEWEE_LICENSE_RUNTIME_INSTANCE_ID` | unset | Name of this runtime for the licence server, in required mode. |
-| `DEWEE_LICENSE_SERVER` | `https://app.dewee.sh` with `channels` | Licence authority. |
+| `DEWEE_LICENSE_SERVER` | `https://console.dewee.sh` with `channels` | Licence authority. |
 | `DEWEE_LICENSE_STATE_FILE` | `<data dir>/license/state.json` with `channels` | Where licence state is kept. |
 | `DEWEE_LICENSE_KEY_FILE`, `DEWEE_LICENSE_KEY_FD` | unset | Read the licence key from a file or a file descriptor, for installs without a console. The key is **secret**. |
 | `DEWEE_LICENSE_WORKSPACE_ID` | unset | Workspace for a single-workspace licence. |
@@ -436,7 +436,7 @@ Read by the self-hosted control panel (the dashboard on port `4321`).
 | `DEWEE_INVITE_EMAIL_PROVIDER` | `disabled` | `disabled` or `resend`. `resend` also needs `RESEND_API_KEY` (**secret**), `DEWEE_INVITE_EMAIL_FROM` and `DEWEE_APP_PUBLIC_URL`. |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | unset | Sign in with GitHub or Google. The secrets are **secret**. |
 
-The hosted service at app.dewee.sh reads more variables (billing, analytics, hosted sign-in). Self-hosted installs do not need them.
+The hosted service at console.dewee.sh reads more variables (billing, analytics, hosted sign-in). Self-hosted installs do not need them.
 
 ## The `dewee` CLI
 

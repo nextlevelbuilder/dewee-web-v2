@@ -6,7 +6,7 @@
  * lifetime, and whether Cloudflare's bot cookies are switched on, are open questions (see report).
  * Google Tag Manager and PostHog load only after the visitor presses "Accept".
  * The "app" section covers the dewee app's own consent cookie `dewee_analytics` (set by
- * app.dewee.sh, not by this site), which can reuse the PostHog id from this site.
+ * console.dewee.sh, not by this site), which can reuse the PostHog id from this site.
  */
 import type { Bi } from "~/i18n/config";
 import type { LegalDoc } from "./types";
@@ -63,13 +63,13 @@ export const COOKIES: Bi<LegalDoc> = {
         title: "In the dewee app",
         short: "The app remembers your analytics choice and sends no analytics events to PostHog until you allow them.",
         body: [
-          "The dewee app at app.dewee.sh asks you once whether it may measure how new accounts get from signup to their first team action, with “Essential only” or “Allow analytics”. It sends no analytics events to PostHog until you allow them. Before you answer, it may hold a pending signup in a short-lived cookie and record setup milestones on its server; some can be sent later if you opt in. Our [Privacy Policy](/privacy#app-analytics) explains what is sent. Self-hosted installs of dewee never send these events.",
+          "The dewee app at console.dewee.sh asks you once whether it may measure how new accounts get from signup to their first team action, with “Essential only” or “Allow analytics”. It sends no analytics events to PostHog until you allow them. Before you answer, it may hold a pending signup in a short-lived cookie and record setup milestones on its server; some can be sent later if you opt in. Our [Privacy Policy](/privacy#app-analytics) explains what is sent. Self-hosted installs of dewee never send these events.",
           {
             table: {
               head: ["Name", "Type", "What it does", "How long"],
               rows: [
-                ["`dewee_analytics`", "Cookie, set by app.dewee.sh", "Remembers your answer: `granted.` followed by a random anonymous ID, or `denied`. Clear it and the app asks again", "About 6 months (182 days)"],
-                ["`dewee_pending_signup`", "Cookie, set by app.dewee.sh", "Before you answer, temporarily holds the sign-in method and account creation time so a signup can be sent if you later allow analytics. Cleared when you answer", "Up to 1 day"],
+                ["`dewee_analytics`", "Cookie, set by console.dewee.sh", "Remembers your answer: `granted.` followed by a random anonymous ID, or `denied`. Clear it and the app asks again", "About 6 months (182 days)"],
+                ["`dewee_pending_signup`", "Cookie, set by console.dewee.sh", "Before you answer, temporarily holds the sign-in method and account creation time so a signup can be sent if you later allow analytics. Cleared when you answer", "Up to 1 day"],
                 ["PostHog, `ph_<project key>_posthog`", "Cookie, set by this website", "If you accepted cookies here, the app may reuse a valid anonymous ID from this cookie when you choose “Allow analytics”; otherwise it creates a new one", "1 year"],
               ],
             },
@@ -97,7 +97,7 @@ export const COOKIES: Bi<LegalDoc> = {
         title: "Your choices",
         short: "Choose “Essential only” on the notice, or clear storage in your browser. The site still works.",
         body: [
-          "Essential items do not need your consent. Analytics cookies do, so they wait for your “Accept”. To change your answer, clear this site’s storage in your browser and the notice will ask again. In the dewee app, open “Account → Product analytics” and turn off “Share setup analytics”, or clear the `dewee_analytics` cookie for app.dewee.sh to make the notice appear again. You can also block cookies in your browser settings at any time.",
+          "Essential items do not need your consent. Analytics cookies do, so they wait for your “Accept”. To change your answer, clear this site’s storage in your browser and the notice will ask again. In the dewee app, open “Account → Product analytics” and turn off “Share setup analytics”, or clear the `dewee_analytics` cookie for console.dewee.sh to make the notice appear again. You can also block cookies in your browser settings at any time.",
           "If you do, the site keeps working, but it will forget your theme, show the cookie notice again and start a new chat conversation. Administrators need the session cookie to sign in.",
         ],
       },
@@ -159,13 +159,13 @@ export const COOKIES: Bi<LegalDoc> = {
         title: "Trong ứng dụng dewee",
         short: "Ứng dụng ghi nhớ lựa chọn phân tích và không gửi sự kiện phân tích tới PostHog cho tới khi bạn cho phép.",
         body: [
-          "Ứng dụng dewee tại app.dewee.sh hỏi bạn một lần xem có được đo lường cách tài khoản mới đi từ lúc đăng ký tới thao tác nhóm đầu tiên hay không, với hai lựa chọn “Chỉ thiết yếu” hoặc “Cho phép phân tích”. Ứng dụng không gửi sự kiện phân tích tới PostHog cho tới khi bạn cho phép. Trước khi bạn trả lời, ứng dụng có thể giữ thông tin đăng ký đang chờ trong cookie ngắn hạn và ghi nhận các mốc thiết lập trên máy chủ; một số mốc có thể được gửi nếu sau đó bạn đồng ý. [Chính sách quyền riêng tư](/vi/privacy#app-analytics) giải thích dữ liệu được gửi. Bản dewee tự cài đặt không bao giờ gửi các sự kiện này.",
+          "Ứng dụng dewee tại console.dewee.sh hỏi bạn một lần xem có được đo lường cách tài khoản mới đi từ lúc đăng ký tới thao tác nhóm đầu tiên hay không, với hai lựa chọn “Chỉ thiết yếu” hoặc “Cho phép phân tích”. Ứng dụng không gửi sự kiện phân tích tới PostHog cho tới khi bạn cho phép. Trước khi bạn trả lời, ứng dụng có thể giữ thông tin đăng ký đang chờ trong cookie ngắn hạn và ghi nhận các mốc thiết lập trên máy chủ; một số mốc có thể được gửi nếu sau đó bạn đồng ý. [Chính sách quyền riêng tư](/vi/privacy#app-analytics) giải thích dữ liệu được gửi. Bản dewee tự cài đặt không bao giờ gửi các sự kiện này.",
           {
             table: {
               head: ["Tên", "Loại", "Công dụng", "Thời hạn"],
               rows: [
-                ["`dewee_analytics`", "Cookie, do app.dewee.sh đặt", "Ghi nhớ lựa chọn của bạn: `granted.` kèm một mã ẩn danh ngẫu nhiên, hoặc `denied`. Xoá cookie này thì ứng dụng sẽ hỏi lại", "Khoảng 6 tháng (182 ngày)"],
-                ["`dewee_pending_signup`", "Cookie, do app.dewee.sh đặt", "Trước khi bạn trả lời, tạm giữ cách đăng nhập và thời điểm tạo tài khoản để gửi lượt đăng ký nếu sau đó bạn cho phép phân tích. Cookie được xóa khi bạn trả lời", "Tối đa 1 ngày"],
+                ["`dewee_analytics`", "Cookie, do console.dewee.sh đặt", "Ghi nhớ lựa chọn của bạn: `granted.` kèm một mã ẩn danh ngẫu nhiên, hoặc `denied`. Xoá cookie này thì ứng dụng sẽ hỏi lại", "Khoảng 6 tháng (182 ngày)"],
+                ["`dewee_pending_signup`", "Cookie, do console.dewee.sh đặt", "Trước khi bạn trả lời, tạm giữ cách đăng nhập và thời điểm tạo tài khoản để gửi lượt đăng ký nếu sau đó bạn cho phép phân tích. Cookie được xóa khi bạn trả lời", "Tối đa 1 ngày"],
                 ["PostHog, `ph_<project key>_posthog`", "Cookie, do website này đặt", "Nếu bạn đã đồng ý cookie ở đây, ứng dụng có thể dùng lại mã ẩn danh hợp lệ trong cookie khi bạn chọn “Cho phép phân tích”; nếu không, ứng dụng tạo mã mới", "1 năm"],
               ],
             },
@@ -193,7 +193,7 @@ export const COOKIES: Bi<LegalDoc> = {
         title: "Lựa chọn của bạn",
         short: "Chọn “Chỉ thiết yếu” trên thông báo, hoặc xoá dữ liệu trong trình duyệt. Website vẫn chạy bình thường.",
         body: [
-          "Các mục thiết yếu không cần bạn đồng ý. Cookie phân tích thì cần, nên chúng chờ bạn bấm “Đồng ý”. Muốn đổi lựa chọn, bạn xoá dữ liệu của website này trong trình duyệt, thông báo sẽ hỏi lại. Trong ứng dụng dewee, mở “Tài khoản → Phân tích sản phẩm” và tắt “Chia sẻ phân tích thiết lập”, hoặc xoá cookie `dewee_analytics` của app.dewee.sh để ứng dụng hỏi lại. Bạn cũng có thể chặn cookie trong phần cài đặt trình duyệt bất cứ lúc nào.",
+          "Các mục thiết yếu không cần bạn đồng ý. Cookie phân tích thì cần, nên chúng chờ bạn bấm “Đồng ý”. Muốn đổi lựa chọn, bạn xoá dữ liệu của website này trong trình duyệt, thông báo sẽ hỏi lại. Trong ứng dụng dewee, mở “Tài khoản → Phân tích sản phẩm” và tắt “Chia sẻ phân tích thiết lập”, hoặc xoá cookie `dewee_analytics` của console.dewee.sh để ứng dụng hỏi lại. Bạn cũng có thể chặn cookie trong phần cài đặt trình duyệt bất cứ lúc nào.",
           "Khi đó website vẫn hoạt động, nhưng sẽ quên giao diện bạn chọn, hiện lại thông báo cookie và bắt đầu một cuộc chat mới. Quản trị viên cần cookie phiên để đăng nhập.",
         ],
       },

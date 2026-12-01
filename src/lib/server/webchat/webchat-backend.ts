@@ -3,7 +3,7 @@
  *
  * It uses the CCP transport of the public webchat ingress (dewee docs/public-webchat-ingress-contract.md):
  * the browser only ever holds a short visitor token; this worker holds the integration secret and talks
- * to app.dewee.sh, which forwards to the runtime. The site never learns a runtime URL, tenant or agent id.
+ * to console.dewee.sh, which forwards to the runtime. The site never learns a runtime URL, tenant or agent id.
  * Without the integration settings the route answers 404 and the page renders no chat (fail closed).
  */
 import { createDeweeHandler, type DeweeHandler } from "dewee-webchat/server";

@@ -28,7 +28,7 @@ const img = { width: CCP_SHOT.width, height: CCP_SHOT.height, sizes, decoding: "
   <div class="shot__frame">
     <div class="shot__bar" aria-hidden="true">
       <span class="shot__dots"><i></i><i></i><i></i></span>
-      <span class="shot__url">app.dewee.sh{path ?? ""}</span>
+      <span class="shot__url">console.dewee.sh{path ?? ""}</span>
     </div>
     <div class="shot__img">
       <img class="shot__light" src={ccpShotSrc(id, "light")} srcset={srcset("light")} alt={title} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} {...img} />

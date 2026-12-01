@@ -19,7 +19,7 @@ Có hai cách để bắt đầu. Phần lớn đội ngũ đi theo **con đư�
 
 ### 1. Đăng nhập
 
-Mở `app.dewee.sh` và chọn **Tiếp tục với GitHub**, **Tiếp tục với Google**, hoặc nhập email để nhận đường link đăng nhập dùng một lần. Bạn không phải quản lý mật khẩu nào cả.
+Mở `console.dewee.sh` và chọn **Tiếp tục với GitHub**, **Tiếp tục với Google**, hoặc nhập email để nhận đường link đăng nhập dùng một lần. Bạn không phải quản lý mật khẩu nào cả.
 
 ::shot{id="sign-in"}
 
