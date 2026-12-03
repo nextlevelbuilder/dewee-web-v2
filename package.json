@@ -16,6 +16,7 @@
     "releases:check": "node scripts/check-stable-release.ts",
     "docs:cli": "node scripts/generate-cli-reference.ts",
     "docs:mcp": "node scripts/generate-workspace-mcp-reference.ts",
+    "docs:mcp-catalog": "node scripts/generate-workspace-mcp-catalog.ts",
     "docs:legacy": "node scripts/check-legacy-release.ts",
     "docs:health": "node scripts/docs-health.ts",
     "changelog:snapshot": "node scripts/snapshot-releases.ts",

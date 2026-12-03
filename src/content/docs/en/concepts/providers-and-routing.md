@@ -3,7 +3,7 @@ title: Providers, fallback and reasoning
 description: How dewee talks to 32 LLM provider types, handles failed calls, caps usage, caches prompts, routes adaptively and sets reasoning effort per agent.
 section: concepts
 order: 3
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 The agent loop never talks to a model vendor directly. It calls one provider interface, and an adapter translates each request into the vendor's wire format. This page covers the provider types, what happens when a call fails, spending caps and reasoning settings.
@@ -75,7 +75,7 @@ Prices come from the OpenRouter model catalog, and you can override them per ten
 
 ## Prompt caching and account pools
 
-dewee splits the system prompt into a stable part and a per-turn part. For Anthropic, the stable block is marked for caching, so later turns reuse it instead of paying for it again. Cache reads and writes are counted in usage and priced as their own units.
+dewee splits the system prompt into a stable part and a per-turn part. For Anthropic, the stable block is marked for caching, so later turns reuse it instead of paying for it again. From Gateway v3.66.0 the conversation history is cached too: each call of a tool loop, and the next message within the 5-minute cache lifetime, reads the earlier prompt from cache instead of paying full input price. Cache reads and writes are counted in usage and priced as their own units.
 
 A tenant can connect several ChatGPT subscription accounts, each as its own `chatgpt_oauth` provider. One of them can own a pool of the others:
 

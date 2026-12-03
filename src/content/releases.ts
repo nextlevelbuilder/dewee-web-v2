@@ -2,6 +2,7 @@
  * Selected stable dewee releases, EN + VI, newest first. The /features calendar and its caption
  * follow RELEASES[0], and secondary-pages-copy.test.ts checks that it matches FACTS.stableRelease.
  *
+ * v3.67.0 and v3.66.0: verified against the stable GitHub releases published 2026-12-01 and 2026-11-30.
  * v3.65.0: verified against the stable GitHub release published 2026-11-26. The changelog lists every release.
  * Earlier entries (verified 2026-10-29): GitHub release notes v3.28.0 → v3.41.0 and v3.43.0, and the
  * non-merge commits between v3.41.0 and v3.42.0 (that release's notes are only a promotion PR),
@@ -23,6 +24,30 @@ export type Release = {
 
 /** Stable release highlights since v3.28, newest first. */
 export const RELEASES: Release[] = [
+  {
+    version: "3.67.0",
+    date: "2026-12-01",
+    title: { en: "Session storage accepts unusual text", vi: "Lưu phiên chấp nhận văn bản bất thường" },
+    items: {
+      en: ["Session storage drops text characters that PostgreSQL cannot store instead of failing the write."],
+      vi: ["Lưu phiên bỏ qua các ký tự PostgreSQL không lưu được thay vì làm lỗi thao tác ghi."],
+    },
+  },
+  {
+    version: "3.66.0",
+    date: "2026-11-30",
+    title: { en: "Agents connect MCP servers from a chat", vi: "Agent kết nối máy chủ MCP ngay trong chat" },
+    items: {
+      en: [
+        "An agent can request a remote MCP server from a direct chat; another owner or admin approves it before it is installed.",
+        "With the MCP tool oversight switch on, an agent's \"always ask\" rules hold external MCP tool calls for a person's approval.",
+      ],
+      vi: [
+        "Agent có thể yêu cầu kết nối máy chủ MCP từ xa trong chat riêng; một chủ workspace hoặc quản trị viên khác duyệt trước khi cài.",
+        "Khi bật công tắc giám sát công cụ MCP, quy tắc \"luôn hỏi\" của agent giữ lệnh gọi công cụ MCP bên ngoài chờ người duyệt.",
+      ],
+    },
+  },
   {
     version: "3.65.0",
     date: "2026-11-26",

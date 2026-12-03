@@ -3,12 +3,12 @@ title: "Workspace MCP read reference"
 description: "Look up released Workspace MCP read tools, their permission scopes and input fields for product information, provider models, router status, traces and usage."
 section: api
 order: 6
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 [Connect Workspace MCP](/docs/api/workspace-mcp) and call `tools/list` for the available tools and complete schemas on your connection. Workspace permissions and server settings determine which calls can run.
 
-Source for the tools below: `v3.65.0`, commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`.
+Source for the tools below: `v3.67.0`, commit `028257a34034e5b6107b0e6e1e0a960e84a27609`.
 
 ## product_info
 

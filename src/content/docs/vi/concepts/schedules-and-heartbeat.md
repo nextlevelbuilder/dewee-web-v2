@@ -3,7 +3,7 @@ title: Lịch chạy và heartbeat
 description: Cách dewee chạy agent theo lịch, từ cron job có cơ chế thử lại và lịch sử chạy tới checklist heartbeat, cùng cách tin nhắn xếp hàng dùng chung bộ lập lịch.
 section: concepts
 order: 9
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Agent trong dewee không nhất thiết phải chờ có người nhắn tin. Một cron job chạy một lượt agent hoặc một workflow vào thời điểm định sẵn hoặc theo chu kỳ. Heartbeat đánh thức agent theo một khoảng thời gian cố định để nó tự rà soát checklist của mình. Cả hai đều đi qua cùng bộ lập lịch xếp hàng tin nhắn chat, nên việc chạy theo lịch không va chạm với các cuộc hội thoại đang diễn ra.
@@ -29,15 +29,15 @@ Payload quyết định lượt chạy làm gì. `agent_turn` gửi tin nhắn c
 | Tuỳ chọn | Tác dụng |
 |---|---|
 | `deliver`, `deliverChannel`, `deliverTo` | Gửi kết quả tới một kênh và cuộc chat. Nếu không đặt, kết quả chỉ nằm trong lịch sử chạy |
-| `stateless` | Chạy mà không giữ trạng thái session |
+| `stateless` | Giữ lại để tương thích. Từ Gateway v3.66.0, mỗi lượt chạy có session riêng nên không lượt nào thấy lịch sử của lượt trước |
 | `wakeHeartbeat` | Đánh thức heartbeat của agent khi job chạy xong |
 | `deleteAfterRun` | Xoá job sau khi đã chạy |
 
 Nếu câu trả lời của agent chứa từ `NO_REPLY`, lượt chạy đó sẽ không gửi kết quả đi.
 
-### Bản phát triển — nội dung gửi theo lịch
+### Nội dung gửi theo lịch
 
-Phần này cần bản Gateway chứa [thay đổi về gửi tin theo lịch](https://github.com/nextlevelbuilder/dewee/commit/35a30bce799b5bdc06a81c589b87edbbc3dc6f20). Tính năng chưa có trong v3.65.0 và v3.66.0-beta.1.
+Phần này có từ Gateway v3.66.0.
 
 Khi đặt lịch gửi vào chat, hãy giao cho agent đúng nội dung bạn muốn gửi. Agent có thể báo nội dung qua trường `content` của thao tác `report_outcome` trong công cụ `cron`. Tin nhắn đi qua các bước kiểm tra và định dạng như một câu trả lời thông thường. Khi chưa có nội dung được báo, hệ thống dùng câu trả lời cuối của agent. Nếu agent báo lại, bỏ qua trường `content` sẽ giữ nội dung trước đó, còn chuỗi rỗng sẽ xóa nội dung đã báo. Lượt chọn `NO_REPLY` sẽ không gửi văn bản hay tệp đính kèm. Kiểm tra lịch sử và chat đích trước khi dùng lịch mới để gửi thông báo thật.
 

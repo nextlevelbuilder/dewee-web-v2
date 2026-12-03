@@ -4,7 +4,7 @@ description: Turn built-in tools on or off for the workspace, connect MCP server
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Tools are how agents act: search the web, read files, call an API. dewee starts from default-deny, so an agent can only use a tool once you allow it. This page covers the three areas that decide what agents can call and what runs around those calls, plus the **Runtime packages** and **Voice** areas.
@@ -68,9 +68,9 @@ The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: 
 
 Revoke a grant from the **Access** tab. Turning a server off keeps it configured but unavailable to agents.
 
-### Development preview — connect from a chat
+### Connect from a chat
 
-This flow requires a Gateway build containing [the chat installation and readiness changes](https://github.com/nextlevelbuilder/dewee/commit/f384e3ce78b9bffbfd8dcb13cd5ec9cec35ed444). It is absent from v3.65.0 and v3.66.0-beta.1.
+This flow is available from Gateway v3.66.0. Earlier releases lack it.
 
 1. In a direct chat, send the agent a remote MCP endpoint URL and ask it to connect. Send a URL without credentials. The request defaults to a private connection. A separate authorized approver reviews the endpoint, scope and agent in the approval inbox. If the approver requests more information, reply in that case or give the agent the requested details.
 2. When the provider requires a key or OAuth, follow the secure form or provider sign-in from the card. A shared connection can require an admin to finish setup on the server’s page. Use direct chat for private setup. A linked sender can request a shared connection in a supported group. The platform’s master workspace does not offer personal credential handoff.
@@ -78,9 +78,19 @@ This flow requires a Gateway build containing [the chat installation and readine
 
 Owners and admins can enable **MCP Install Request** in built-in tools, ensure another workspace owner or admin can approve and check **Connect MCP servers from chat** on the agent overview. The read-only CLI check is `dewee agent credential-policy mcp-chat-readiness <agent>`. A person with owner or admin rights can change one listed switch with `dewee agent credential-policy mcp-chat-flag <agent> <flag> <on|off>`. Chat-specific policy can further limit what the agent can use on a particular turn.
 
-### Development preview — approve external MCP actions
+### Let an agent repair its MCP connections
 
-On a build containing [the oversight changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9), the `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) feature switch applies an agent’s **Human Oversight** rules to external MCP tools. It is off by default. Review existing broad rules before enabling it. If an action requires approval, review the exact action in the approval inbox before the agent proceeds. A changed action requires its own review. After an interrupted action with an unknown outcome, check the external service before attempting it again. This change is absent from v3.65.0 and v3.66.0-beta.1.
+From Gateway v3.66.0, a granted MCP server whose tools fail to load is named in the agent's prompt with the reason, such as an expired sign-in. Turn on the agent's `mcp_connection_tools` switch (off by default; only an owner or admin can set it, under **Connect MCP servers from chat** or with `dewee agent credential-policy mcp-chat-flag <agent> mcp_connection_tools on`) to give the agent the `mcp_connections` tool:
+
+- `status` lists each granted server with its state, the reason and the next step.
+- `check` tests one server again and reconnects it, so its tools return on the next message.
+- For an expired shared sign-in, the agent sends you the server's page, where only a workspace owner or admin can renew it. A per-user sign-in goes through `request_credentials`.
+
+The agent never receives a token or an authorization URL.
+
+### Approve external MCP actions
+
+From Gateway v3.66.0, the `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) feature switch applies an agent’s **Human Oversight** rules to external MCP tools. It is off by default. Review existing broad rules before enabling it. If an action requires approval, review the exact action in the approval inbox before the agent proceeds. A changed action requires its own review. After an interrupted action with an unknown outcome, check the external service before attempting it again.
 
 ## Hooks
 

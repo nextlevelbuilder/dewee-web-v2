@@ -3,7 +3,7 @@ title: Kênh chat
 description: "Các ứng dụng chat mà agent của dewee có mặt, từ Telegram, Slack tới Zalo, Pancake và Bitrix24: mỗi kênh hỗ trợ gì, ai được trò chuyện và mức độ hoàn thiện."
 section: integrations
 order: 1
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Channel kết nối agent với một ứng dụng chat, để mọi người trò chuyện với agent ngay nơi họ vẫn làm việc. Mỗi kết nối thuộc về một tenant và trỏ tới một agent, và một workspace có thể kết nối nhiều tài khoản của cùng một ứng dụng. Trang này là danh mục; cách kết nối từng bước nằm ở [Kênh, ghép nối và danh bạ](/docs/console/channels-and-contacts).
@@ -24,7 +24,7 @@ Channel kết nối agent với một ứng dụng chat, để mọi người tr
 | Pancake (pages.fm) | Webhook | Page trên Facebook, Zalo, Instagram và các nền tảng khác; trả lời inbox và bình luận |
 | Bitrix24 | Bot đăng ký trên portal của bạn | Nhiều bot có thể dùng chung một portal |
 
-Trong bản ổn định v3.65.0, bảng điều khiển hỗ trợ cấu hình Telegram, Discord, Slack, WhatsApp, ba loại Zalo, Feishu/Lark và Bitrix24. Với Facebook và Pancake, dùng dashboard tích hợp sẵn của Gateway hoặc API. Nếu cần kết nối hai kênh này trong workspace do Dewee vận hành, hãy [liên hệ với chúng tôi](/contact).
+Bảng điều khiển hỗ trợ cấu hình Telegram, Discord, Slack, WhatsApp, ba loại Zalo, Feishu/Lark và Bitrix24. Từ v3.66.0, bảng điều khiển còn thiết lập được Pancake và Facebook như hướng dẫn bên dưới. Trên các bản trước, dùng dashboard tích hợp sẵn của Gateway hoặc API cho hai kênh này.
 
 > [!WARNING]
 > Zalo Personal dùng một giao thức không chính thức, không phải API của Zalo. Zalo có thể khoá hoặc cấm tài khoản. Hãy dùng một tài khoản riêng cho việc này, đừng dùng tài khoản chính của ai.
@@ -32,9 +32,9 @@ Trong bản ổn định v3.65.0, bảng điều khiển hỗ trợ cấu hình 
 > [!NOTE]
 > Mức độ hoàn thiện khác nhau giữa các channel. Telegram đã được kiểm chứng trong môi trường thật với người dùng thật. Slack, Discord, WhatsApp, Feishu/Lark, Zalo OA và Zalo Personal đã được xây dựng nhưng chưa được kiểm thử đầu cuối trong môi trường thật. Hãy thử một channel với một nhóm nhỏ trước khi triển khai rộng.
 
-## Bản phát triển — thiết lập Pancake và Facebook trong bảng điều khiển
+## Thiết lập Pancake và Facebook trong bảng điều khiển
 
-Luồng này cần bảng điều khiển và bản Gateway chứa [thay đổi về thiết lập kênh](https://github.com/nextlevelbuilder/dewee/commit/e888c9a1fb82f6102f3d0b7e1c6c6219bf60a0ad). Luồng chưa có trong v3.65.0 và v3.66.0-beta.1.
+Luồng này có từ v3.66.0, bản phát hành gồm cả bảng điều khiển và Gateway.
 
 1. Với vai trò chủ workspace hoặc quản trị viên, mở **Kết nối → Kênh**. Chọn **Pancake** hoặc **Facebook** rồi nhập ID trang. Với Pancake, chọn nền tảng, nhập khóa API, token truy cập trang và khóa bí mật webhook. Với Facebook, nhập token truy cập Trang, khóa bí mật ứng dụng và token xác minh. Chọn cách trả lời hộp thư, bình luận hoặc gửi tin nhắn riêng đầu tiên tùy nhu cầu.
 2. Sao chép URL webhook trong bảng thiết lập sang Pancake hoặc Meta. Bạn vẫn có thể lưu kênh ở trạng thái tắt khi thiếu hoặc sai thông tin xác minh. Sửa thông tin đó trước khi bật kênh.

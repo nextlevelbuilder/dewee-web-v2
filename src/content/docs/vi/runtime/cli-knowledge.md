@@ -3,7 +3,7 @@ title: "Lệnh CLI cho bộ nhớ, kho tài liệu và tệp"
 description: "Tra cứu cú pháp và tùy chọn của Dewee CLI để tìm trong bộ nhớ của agent, đọc tài liệu trong kho, xem đồ thị tri thức và liệt kê các tệp trong workspace."
 section: runtime
 order: 7
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 Dùng `memory` cho bộ nhớ của agent, `vault` cho tài liệu và `kg` cho các thực thể trong đồ thị tri thức. Ví dụ dưới đây hiển thị các tùy chọn tìm kiếm bộ nhớ của bản CLI trên máy.
@@ -12,7 +12,7 @@ Dùng `memory` cho bộ nhớ của agent, `vault` cho tài liệu và `kg` cho 
 dewee memory search --help
 ```
 
-Nguồn cú pháp: danh mục lệnh của bản ổn định `v3.65.0`, commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`. Quyền truy cập và các tính năng đã bật trên gateway quyết định lệnh nào bạn có thể dùng.
+Nguồn cú pháp: danh mục lệnh của bản ổn định `v3.67.0`, commit `028257a34034e5b6107b0e6e1e0a960e84a27609`. Quyền truy cập và các tính năng đã bật trên gateway quyết định lệnh nào bạn có thể dùng.
 
 Xem cách kết nối và mã thoát trong [Hướng dẫn CLI](/vi/docs/runtime/cli). Thêm `--help` sau lệnh để xem ý nghĩa từng tùy chọn.
 

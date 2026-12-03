@@ -3,7 +3,7 @@ title: Kích hoạt license
 description: Cách runtime Tự cài đặt hoặc On-Premises được gắn vào workspace bằng license key hằng năm, và điều gì xảy ra khi license bị tạm ngưng, hết hạn hoặc thu hồi.
 section: runtime
 order: 3
-updated: 2026-09-25
+updated: 2026-12-01
 ---
 
 Tại Việt Nam, dewee được cung cấp theo hình thức Tự cài đặt và On-Premises, và mỗi runtime On-Premises đi kèm một license key hằng năm. Key gắn runtime mà bạn vận hành với đúng workspace và đơn hàng của nó. Key là bản ghi quyền sử dụng, không phải lớp bảo mật: dữ liệu của bạn vẫn được bảo vệ bởi gateway token, API key và vai trò, như mô tả trong [Tổng quan bảo mật](/docs/security/overview).
@@ -67,6 +67,12 @@ Runtime báo danh mỗi năm phút bằng ID kích hoạt và credential của n
 
 > [!IMPORTANT]
 > Đặt `DEWEE_LICENSE_REQUIRED=0` sẽ tắt việc kiểm tra cho triển khai đó, như một bước rollback. Nó không thay đổi trạng thái license phía chúng tôi, và không thể khôi phục một key đã bị thu hồi hoặc hết hạn.
+
+## <span id="move-a-hosted-subscription-to-a-self-install-licence">Chuyển gói hosted sang license Tự cài đặt</span>
+
+Từ v3.66.0, chúng tôi có thể chuyển phần thời gian đã thanh toán còn lại của gói hosted theo năm sang license Tự cài đặt mà không thu thêm phí. Tính năng này tắt theo mặc định và do đội ngũ dewee thực hiện theo yêu cầu; hãy [liên hệ chúng tôi](/vi/contact). Workspace cần tắt tự gia hạn, và key được gửi qua email cho chủ sở hữu workspace.
+
+License chỉ gồm phần thời gian đã thanh toán còn lại và không tự gia hạn. Hãy kích hoạt trong vòng 72 giờ: trong bản dewee tự cài đặt, mở trang Kênh của workspace và chọn **Tôi có key**, hoặc chạy `dewee license activate --key-stdin`. Nếu không kích hoạt kịp, key ngừng hoạt động và workspace hosted giữ nguyên. Khi runtime tự cài đặt xác nhận kích hoạt, workspace hosted chuyển về gói Free và giữ nguyên dữ liệu. Trong lúc chuyển, mục **Thanh toán** trong console hiển thị tiến trình.
 
 ## License hiển thị ở đâu trong console
 

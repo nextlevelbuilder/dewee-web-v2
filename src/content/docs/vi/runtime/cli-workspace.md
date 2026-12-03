@@ -3,7 +3,7 @@ title: "Tra cứu workspace bằng CLI"
 description: "Tra cứu các lệnh trong bản Dewee CLI đang dùng và xem cú pháp, tham số cùng tùy chọn để liệt kê agent, nhóm, phiên làm việc và kỹ năng trong workspace."
 section: runtime
 order: 5
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 Trước hết, hãy tra cứu danh mục lệnh ngay trên máy. Ví dụ dưới đây in thông tin về lệnh liệt kê phiên làm việc, gồm các tùy chọn mà bản CLI đang dùng hỗ trợ. Để đọc dữ liệu của workspace, bạn cần thông tin xác thực có quyền truy cập workspace đó.
@@ -12,7 +12,7 @@ Trước hết, hãy tra cứu danh mục lệnh ngay trên máy. Ví dụ dư�
 dewee meta commands --command "sessions list" -o json
 ```
 
-Nguồn cú pháp: danh mục lệnh của bản ổn định `v3.65.0`, commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`. Quyền truy cập và các tính năng đã bật trên gateway quyết định lệnh nào bạn có thể dùng.
+Nguồn cú pháp: danh mục lệnh của bản ổn định `v3.67.0`, commit `028257a34034e5b6107b0e6e1e0a960e84a27609`. Quyền truy cập và các tính năng đã bật trên gateway quyết định lệnh nào bạn có thể dùng.
 
 Xem cách kết nối và mã thoát trong [Hướng dẫn CLI](/vi/docs/runtime/cli). Thêm `--help` sau lệnh để xem ý nghĩa từng tùy chọn.
 

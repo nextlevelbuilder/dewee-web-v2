@@ -3,7 +3,7 @@ title: Provider, fallback và suy luận
 description: Cách dewee làm việc với 32 loại LLM provider, xử lý lệnh gọi lỗi, giới hạn chi phí, prompt caching, định tuyến thích ứng và mức suy luận của agent.
 section: concepts
 order: 3
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Vòng lặp agent không bao giờ gọi thẳng tới nhà cung cấp model. Nó gọi một giao diện provider duy nhất, và một adapter chuyển từng request sang định dạng riêng của nhà cung cấp. Trang này giải thích các loại provider, điều gì xảy ra khi lệnh gọi thất bại, giới hạn chi phí và các thiết lập suy luận.
@@ -75,7 +75,7 @@ Giá lấy từ danh mục model của OpenRouter, và bạn có thể ghi đè 
 
 ## Prompt caching và nhóm tài khoản
 
-dewee tách system prompt thành một phần ổn định và một phần thay đổi theo từng lượt. Với Anthropic, khối ổn định được đánh dấu để cache, nên các lượt sau dùng lại nó thay vì phải trả tiền lại từ đầu. Lượt đọc và ghi cache được tính vào mức sử dụng và có đơn giá riêng.
+dewee tách system prompt thành một phần ổn định và một phần thay đổi theo từng lượt. Với Anthropic, khối ổn định được đánh dấu để cache, nên các lượt sau dùng lại nó thay vì phải trả tiền lại từ đầu. Từ Gateway v3.66.0, lịch sử hội thoại cũng được cache: mỗi lần gọi trong vòng lặp tool, và tin nhắn tiếp theo trong thời gian sống 5 phút của cache, đọc phần prompt trước đó từ cache thay vì trả nguyên giá input. Lượt đọc và ghi cache được tính vào mức sử dụng và có đơn giá riêng.
 
 Một tenant có thể kết nối nhiều tài khoản gói ChatGPT, mỗi tài khoản là một provider `chatgpt_oauth` riêng. Một trong số đó có thể quản lý một nhóm gồm các tài khoản còn lại:
 
