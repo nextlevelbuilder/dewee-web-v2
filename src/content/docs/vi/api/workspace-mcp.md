@@ -3,7 +3,7 @@ title: Workspace MCP
 description: Kết nối ChatGPT hoặc Claude với workspace Dewee, chọn quyền cho ứng dụng, duyệt từng yêu cầu trong hộp thư và ngắt kết nối khi không còn cần truy cập.
 section: api
 order: 5
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 Workspace MCP cho phép ứng dụng AI quản lý một workspace **bằng danh tính Dewee của bạn**. Để xem lịch chạy hoặc sửa bản nháp workflow, hãy chọn thẻ **Workspace MCP**. Để gọi công cụ do một agent cung cấp, dùng [kết nối Agent MCP](/docs/api/webhooks-and-mcp). Để cấp cho agent Dewee công cụ từ máy chủ bên ngoài, xem <a id="1--4-managing-external-mcp-servers" href="/vi/docs/console/tools-mcp-and-hooks">Công cụ, MCP và hook</a>. <span id="3-internal-claude-cli-bridge">Khi cài đặt client, bạn không cần dùng cầu nối nội bộ hay dịch vụ quản trị nền tảng.</span>
@@ -59,6 +59,13 @@ Sau khi đăng nhập, gọi `tools/list` để lấy tên, chức năng và sch
 | Sửa bản nháp workflow | Đọc bản nháp hiện tại bằng `workflows_get`. Gọi `workflows_update` với `id`, bản `draft` đã sửa và toàn bộ giá trị `updated_at` trong `expected_version`. Nếu nhận `VERSION_CONFLICT`, tải lại và đối chiếu thay đổi trước khi gửi lại. Theo chính sách mặc định, cập nhật này cần phê duyệt. Lưu bản nháp và xuất bản là hai thao tác riêng. Xem [Workflow](/docs/concepts/workflows). |
 | Quản lý người được phép chỉnh sửa từ nhóm chat | `channels_writers_read` hỗ trợ `groups`, `list` và `test`. `channels_writers_write` hỗ trợ `add` và `remove`. Dùng `instance_id` và `group_id` trả về. Theo chính sách mặc định, cả hai công cụ đều yêu cầu phê duyệt. Xem [Kênh và danh bạ](/docs/console/channels-and-contacts). |
 | Quản lý trình duyệt kết nối | Xem danh sách, đổi tên trình duyệt của bạn, kiểm tra quyền còn hiệu lực hoặc yêu cầu thu hồi. Để chia sẻ tab với agent, dùng extension. Xem [Extension Chrome](/docs/integrations/chrome-extension). |
+
+Ở giai đoạn beta, từ Gateway v3.68.0-beta.4, hai công cụ cho agent thay đổi. [Danh mục công cụ](/docs/api/workspace-mcp-tools) theo bản phát hành ổn định nên chưa liệt kê các thay đổi này.
+
+- `agents_credential_policy_get` đọc chính sách yêu cầu thông tin xác thực của agent: đã đặt chính sách chưa, các mục tiêu, công cụ `request_credentials` có bật không và các công tắc MCP trong cuộc trò chuyện. Công cụ không bao giờ trả về giá trị thông tin xác thực. Người gọi phải là chủ sở hữu hoặc quản trị viên workspace, và lệnh gọi cần phê duyệt trừ khi bật thực thi trực tiếp.
+- `agents_update` nhận `human_handoff_config` để thay các tuyến Chuyển người phụ trách (Human Handoff) của agent. Cấu hình đang bật cần ít nhất một tuyến, và mỗi tuyến phải trỏ tới một cuộc trò chuyện mà agent đã tham gia trên một kênh đang bật của nó. Cấu hình đã tắt vẫn được chấp nhận kể cả khi các cuộc trò chuyện của nó không còn, nhưng các tuyến vẫn phải đúng định dạng. Không dùng chung được với `other_config`.
+
+Việc xem hay đổi Quyền dùng thông tin xác thực, cũng như việc đổi Yêu cầu thông tin xác thực, chính sách yêu cầu thông tin xác thực hay các công tắc MCP trong cuộc trò chuyện, không bao giờ có ở đây, vì chỉ người thật thao tác với tư cách chính mình mới được đổi. Xem [Những cài đặt chỉ người thật được đổi](/docs/console/agents#những-cài-đặt-chỉ-người-thật-được-đổi).
 
 ## Thay đổi một lịch chạy
 
