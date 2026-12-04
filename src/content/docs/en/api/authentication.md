@@ -3,7 +3,7 @@ title: Authentication
 description: "How to authenticate to the dewee API: creating API keys, choosing scopes, sending them over HTTP and WebSocket, and handling expiry and revocation."
 section: api
 order: 2
-updated: 2026-11-08
+updated: 2026-12-04
 ---
 
 Every call to the runtime, except the health checks, carries a credential. For scripts, integrations and the CLI that credential is an **API key**: bound to one tenant, limited by scopes, and revocable at any time. This page explains how to create one and how to send it.
@@ -44,6 +44,16 @@ Keys look like `goclaw_` followed by 32 hexadecimal characters. The runtime stor
 | `mcp.tools.read`, `mcp.tools.write` | The public MCP endpoint only | None outside `/mcp/server` |
 
 A key gets the highest role its scopes allow. Keys with only MCP scopes are refused everywhere except `POST /mcp/server`, and they must be tied to an owner, the person whose agent access they use.
+
+## Personal keys for the Runtime Gateway Dashboard
+
+A **personal API key** is bound to one person (`--owner-id`) and one tenant (`--tenant-id`). Some agent settings accept only a workspace owner or admin acting as themselves, so the shared gateway token cannot change them. In beta from Gateway v3.68.0-beta.4, the Runtime Gateway Dashboard offers **Sign in as yourself** on those settings: paste your personal key and the browser tab switches to it, or have a gateway owner create one for you there (admin scope, valid for 12 hours, shown once). Only a gateway owner can bind a key to a person; other callers are refused. From the CLI, the gateway owner runs:
+
+```bash
+dewee api-keys create --name "dashboard" --scopes operator.admin --tenant-id <tenant> --owner-id <user-id> --expires-in 86400
+```
+
+Use `operator.admin` to change Credential requests and the MCP chat switches. For Credential access alone, `operator.read` lets you view it and `operator.write` lets you change it. Give the key an expiry and revoke it when you no longer need it. Check what a key may change with `dewee auth settings-authority`; the refusal causes are explained in [Settings only a person can change](/docs/console/agents#settings-only-a-person-can-change).
 
 ## Send the key
 

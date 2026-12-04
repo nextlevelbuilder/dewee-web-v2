@@ -4,7 +4,7 @@ description: "Create and manage the agents in a workspace: their model, instruct
 section: console
 order: 3
 screens: [agents]
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 An agent is a configured assistant that runs on the workspace runtime. It has its own model, instructions and context files, and a set of skills and tools it is allowed to use. People reach it through Chat, connected channels, schedules, workflows or the API. The **Agents** page is where you create agents and keep them in shape.
@@ -77,7 +77,7 @@ The agent's full page has a header with **Chat** and a **More** menu with **Paus
 - **Overview**: identity, requests, error rate, health checks, pending optimization suggestions and recent sessions.
 - **Profile**: name, emoji, description, type, status, provider and model.
 - **Instructions**: read and edit the allowlisted context files, within a size limit per file.
-- **Permissions**: the people who share the agent in the runtime. New grants offer **Use**, to chat with it, and **Manage**, to also give or take away access. An existing **Edit** or **Admin** share is shown and can be changed but is not offered, because editing or deleting an agent here still needs a workspace admin. The runtime records every change; see [Access grants](/docs/security/access-grants).
+- **Permissions**: the people who share the agent in the runtime. New grants offer **Use**, to chat with it, and **Manage**, to also give or take away access. An existing **Edit** or **Admin** share is shown and can be changed but is not offered, because editing or deleting an agent here still needs a workspace admin. The runtime records every change; see [Access grants](/docs/security/access-grants). Workspace owners and admins also find **Credential requests** and **Connect MCP servers from chat** here; see [settings only a person can change](#settings-only-a-person-can-change).
 - **Skills**: grant skills to the agent, each pinned to a version, or revoke them.
 - **MCP**: grant MCP servers whose tools the agent can call, or revoke them.
 - **Hooks**: add, enable or delete hooks that run on the agent's events.
@@ -106,6 +106,43 @@ From Gateway v3.66.0, a workspace owner or admin can check what Proactive mode w
 ## Inspect the effective agent policy
 
 The changes below are available from Gateway v3.66.0. With the `agent_policy_read` feature switch enabled, use **Agent Permissions** or `dewee agent policy <agent-id-or-key>` to inspect the effective configuration and tool policy. Reading or editing the separate credential-request policy also depends on the gateway’s `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED` and `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` settings and the caller’s role. If the console reports a disabled feature or insufficient permission, ask a workspace owner to check those conditions before trying again.
+
+## Settings only a person can change
+
+This behaviour is in beta from Gateway v3.68.0-beta.4.
+
+Three agent settings decide which credentials an agent may ask people for or use: **Credential requests**, **Connect MCP servers from chat** (the switches **Ask people for their own key**, **Ask people to sign in** and **Explain and reconnect servers**) and **Credential access**. Only a workspace owner or admin acting as themselves can change them. An agent, an AI client or a credential shared by several people cannot, even with approval, because none of them proves which person made the change.
+
+| Setting | Who may change it |
+|---|---|
+| **Credential requests** and the MCP chat switches | A workspace owner or admin with a credential that has the admin scope (`operator.admin`), such as their own personal API key. The gateway token counts only when it is sent with your own user ID and no agent holds that token. |
+| **Credential access** | A workspace owner or admin using their own personal API key. A key with `operator.read` can view it; changing it needs `operator.write` or `operator.admin`. The gateway token and agent keys are refused. |
+
+**In the console**, the agent's **Permissions** tab shows **Credential requests** and **Connect MCP servers from chat** to workspace owners and admins. Each capability shows whether it is ready and, if not, why, with a link to the page that fixes it. The gateway's credential policy switches (see the section above) still decide whether these sections can be read or changed.
+
+**In the Runtime Gateway Dashboard**, signing in with the shared gateway token acts as the built-in `system` user, which is not a person. The three settings then show read-only with the reason. Select **Sign in as yourself** to switch the browser tab to your own personal API key: paste the key, and the dashboard accepts it only if the gateway confirms that key may change that setting. A gateway owner can instead create a key for a workspace owner or admin chosen from the list. The key has the admin scope, expires after 12 hours and is shown only once; hand it to that person if it is not you. **Switch back** returns the tab to the earlier sign-in. See [personal keys](/docs/api/authentication#personal-keys-for-the-runtime-gateway-dashboard).
+
+Workspace owners and admins signed in with their own key see every agent in their workspace in the dashboard, not only the agents they own or share. This widens reading only; editing still needs the same rights as before.
+
+### Human Handoff needs a joined conversation
+
+**Human Handoff** can be turned on only when at least one route has a label and a conversation the agent has already joined on one of its enabled channels. To make one available, add the agent to a direct chat or group on a channel such as Telegram or Discord and send it one message there; that conversation then appears as a route destination. The dashboard explains this and links to **Channels**. Turning Human Handoff off always works, even with old routes.
+
+### Check what your credential may change
+
+`dewee auth settings-authority` (add `-o json` for scripts) or `GET /v1/auth/settings-authority` tells you which user and kind of credential you are signed in with, and for `policy_switches` (Credential requests and the MCP chat switches) and `credential_access` whether you may change them and, if not, the cause. Asking changes nothing, and every change is checked again when you save it.
+
+| Cause | What it means | What to do |
+|---|---|---|
+| `system_actor` | You are signed in as the built-in `system` user, for example with the shared gateway token and no user ID, or with a key that belongs to `system`. | Sign in with your own personal API key. |
+| `personal_key_required` | The setting accepts only a person's own API key. The shared gateway token and dashboard session keys are refused. | Sign in with your own personal API key. |
+| `admin_scope_required` | Your credential's scopes stop short of admin, even if your account is an owner or admin. | Use a key with the `operator.admin` scope. |
+| `not_tenant_admin` | Your account is not an owner or admin of this workspace. | Ask a workspace owner to change your role, or ask an owner or admin to make the change. |
+| `api_key_agent_held` | The API key you used belongs to an agent, or comes from one, so it cannot prove a person is acting. | Sign in with a personal key that no agent holds. |
+| `feature_disabled` | The gateway has the feature behind this setting turned off. | Ask the operator to turn on the credential policy feature switches. |
+| `unavailable` | The gateway did not start the service this setting needs. | Ask the operator to check the gateway. |
+
+You may also see `gateway_token_agent_held` (the gateway token you used is also stored in an agent's CLI credentials) or `credential_unverified` (the gateway could not verify your sign-in just now; try again).
 
 ## Related
 

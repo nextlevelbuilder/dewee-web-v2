@@ -3,7 +3,7 @@ title: CLI reference
 description: "The dewee command line: global flags, how it finds the gateway and your key, output formats, and every command group for agents, skills, workflows and more."
 section: runtime
 order: 2
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 The same `dewee` binary that runs the gateway is also its command-line client. Most commands talk to a running gateway over HTTP or WebSocket, locally or remotely, so an operator can script almost everything the console does. A few maintenance commands work on the database directly and are meant for the host.
@@ -104,7 +104,7 @@ dewee mcp list --json
 | <code id="dewee-workspace-setup">dewee workspace-setup</code> | `next` takes the next turn of the console's guided workspace setup; `--replace-key`, optionally with `--step <id>`, asks for a new key for a stored provider. See [The Overview page](/docs/console/overview#the-overview-page) |
 | <code id="dewee-doctor">dewee doctor</code> | Prints the version, config path and database status |
 | <code id="dewee-config">dewee config</code> | `show` (secrets redacted), `path`, `validate` |
-| <code id="dewee-auth">dewee auth</code> | `status` and `logout` for a ChatGPT account connected through the gateway |
+| <code id="dewee-auth">dewee auth</code> | `status` and `logout` for a ChatGPT account connected through the gateway. `settings-authority` (beta from v3.68.0-beta.4; `-o json` for scripts) shows whether your current credential may change the person-only agent settings and, if not, the cause. It calls `GET /v1/auth/settings-authority` and changes nothing; see [Settings only a person can change](/docs/console/agents#settings-only-a-person-can-change) |
 
 ## Agents and conversations
 

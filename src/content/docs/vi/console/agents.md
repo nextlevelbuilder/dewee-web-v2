@@ -4,7 +4,7 @@ description: "Tạo và quản lý các agent trong workspace: mô hình, chỉ 
 section: console
 order: 3
 screens: [agents]
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 Agent là một trợ lý đã được cấu hình và chạy trên runtime của workspace. Mỗi agent có mô hình riêng, chỉ dẫn và tệp ngữ cảnh riêng, cùng một bộ skill và công cụ mà nó được phép dùng. Mọi người làm việc với agent qua Trò chuyện, các kênh đã kết nối, lịch chạy, workflow hoặc API. Trang **Agent** là nơi bạn tạo agent và giữ cho chúng hoạt động đúng ý.
@@ -77,7 +77,7 @@ Trang đầy đủ của agent có phần đầu với **Trò chuyện** và men
 - **Tổng quan**: danh tính, số yêu cầu, tỷ lệ lỗi, kiểm tra tình trạng, các đề xuất tối ưu hoá đang chờ và các phiên gần đây.
 - **Hồ sơ**: tên, emoji, mô tả, loại, trạng thái, nhà cung cấp và mô hình.
 - **Chỉ dẫn**: đọc và sửa các tệp ngữ cảnh trong danh sách cho phép, trong giới hạn dung lượng của từng tệp.
-- **Phân quyền**: những người được chia sẻ agent trong runtime. Quyền cấp mới gồm **Dùng**, để trò chuyện với agent, và **Quản lý**, để còn cấp hoặc thu hồi quyền truy cập. Quyền **Chỉnh sửa** hoặc **Quản trị** đã có vẫn hiện và đổi được, nhưng không được đề xuất khi cấp mới, vì sửa hoặc xoá agent ở đây vẫn cần quản trị viên workspace. Runtime ghi lại mọi thay đổi; xem [Cấp quyền theo tài nguyên](/docs/security/access-grants).
+- **Phân quyền**: những người được chia sẻ agent trong runtime. Quyền cấp mới gồm **Dùng**, để trò chuyện với agent, và **Quản lý**, để còn cấp hoặc thu hồi quyền truy cập. Quyền **Chỉnh sửa** hoặc **Quản trị** đã có vẫn hiện và đổi được, nhưng không được đề xuất khi cấp mới, vì sửa hoặc xoá agent ở đây vẫn cần quản trị viên workspace. Runtime ghi lại mọi thay đổi; xem [Cấp quyền theo tài nguyên](/docs/security/access-grants). Chủ sở hữu và quản trị viên workspace cũng tìm thấy **Yêu cầu thông tin xác thực** và **Kết nối máy chủ MCP từ cuộc trò chuyện** tại đây; xem [những cài đặt chỉ người thật được đổi](#những-cài-đặt-chỉ-người-thật-được-đổi).
 - **Kỹ năng**: cấp skill cho agent, mỗi skill cố định theo một phiên bản, hoặc thu hồi.
 - **MCP**: cấp máy chủ MCP mà agent được gọi công cụ, hoặc thu hồi.
 - **Hook**: thêm, bật hoặc xoá các hook chạy theo sự kiện của agent.
@@ -106,6 +106,43 @@ Từ Gateway v3.66.0, chủ workspace hoặc quản trị viên có thể xem tr
 ## Xem chính sách đang áp dụng cho agent
 
 Các thay đổi dưới đây có từ Gateway v3.66.0. Khi bật công tắc `agent_policy_read`, mở phần quyền của agent hoặc dùng `dewee agent policy <agent-id-or-key>` để xem cấu hình và chính sách công cụ đang áp dụng. Quyền đọc hoặc sửa chính sách yêu cầu thông tin xác thực còn phụ thuộc vào các cấu hình Gateway `GOCLAW_CREDENTIAL_POLICY_READ_ENABLED`, `GOCLAW_CREDENTIAL_POLICY_WRITE_ENABLED` và vai trò của người thao tác. Nếu bảng điều khiển báo tính năng đang tắt hoặc thiếu quyền, hãy nhờ chủ workspace kiểm tra các điều kiện đó trước khi thử lại.
+
+## Những cài đặt chỉ người thật được đổi
+
+Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.4.
+
+Ba cài đặt của agent quyết định agent được xin hoặc được dùng thông tin xác thực nào: **Yêu cầu thông tin xác thực**, **Kết nối máy chủ MCP từ cuộc trò chuyện** (gồm các công tắc **Xin khóa riêng của từng người**, **Mời từng người đăng nhập** và **Giải thích và kết nối lại máy chủ**) và **Quyền dùng thông tin xác thực**. Chỉ chủ sở hữu hoặc quản trị viên workspace, khi thao tác với tư cách chính mình, mới đổi được các cài đặt này. Agent, ứng dụng AI hay một thông tin xác thực mà nhiều người dùng chung đều không đổi được, kể cả khi đã được phê duyệt, vì không cái nào chứng minh được ai là người thực hiện.
+
+| Cài đặt | Ai được đổi |
+|---|---|
+| **Yêu cầu thông tin xác thực** và các công tắc MCP trong cuộc trò chuyện | Chủ sở hữu hoặc quản trị viên workspace, dùng thông tin xác thực có scope admin (`operator.admin`), chẳng hạn API key cá nhân của chính họ. Gateway token chỉ được chấp nhận khi gửi kèm user ID của chính bạn và không agent nào đang giữ token đó. |
+| **Quyền dùng thông tin xác thực** | Chủ sở hữu hoặc quản trị viên workspace, dùng API key cá nhân của chính mình. Key có `operator.read` xem được; muốn đổi cần `operator.write` hoặc `operator.admin`. Gateway token và key của agent đều bị từ chối. |
+
+**Trong console**, tab **Phân quyền** của agent hiển thị **Yêu cầu thông tin xác thực** và **Kết nối máy chủ MCP từ cuộc trò chuyện** cho chủ sở hữu và quản trị viên workspace. Mỗi khả năng cho biết đã sẵn sàng chưa, nếu chưa thì vì sao, kèm liên kết tới trang để khắc phục. Việc xem hay đổi các phần này vẫn phụ thuộc vào các công tắc chính sách thông tin xác thực của gateway (xem mục ngay trên).
+
+**Trong Runtime Gateway Dashboard**, đăng nhập bằng gateway token dùng chung nghĩa là thao tác dưới tên người dùng có sẵn `system`, không phải một người thật. Khi đó ba cài đặt trên chỉ hiển thị để xem, kèm lý do. Chọn **Đăng nhập bằng chính bạn** để chuyển thẻ trình duyệt sang API key cá nhân của bạn: dán key vào, dashboard chỉ nhận key khi gateway xác nhận key đó được đổi cài đặt này. Chủ sở hữu gateway cũng có thể tạo key cho một chủ sở hữu hoặc quản trị viên workspace chọn từ danh sách. Key này có scope admin, hết hạn sau 12 giờ và chỉ hiện một lần; nếu không phải key của bạn, hãy chuyển cho đúng người. **Quay lại đăng nhập cũ** đưa thẻ về lần đăng nhập trước đó. Xem [key cá nhân](/docs/api/authentication#key-cá-nhân-để-đăng-nhập-runtime-gateway-dashboard).
+
+Chủ sở hữu và quản trị viên workspace đăng nhập bằng key của chính mình sẽ thấy mọi agent trong workspace trên dashboard, không chỉ agent họ sở hữu hoặc được chia sẻ. Thay đổi này chỉ mở rộng quyền xem; muốn sửa vẫn cần đúng các quyền như trước.
+
+### Chuyển người phụ trách cần một cuộc trò chuyện agent đã tham gia
+
+Chỉ bật được **Chuyển người phụ trách** (Human Handoff) khi có ít nhất một tuyến có nhãn và trỏ tới một cuộc trò chuyện mà agent đã tham gia trên một kênh đang bật của nó. Để có cuộc trò chuyện như vậy, hãy thêm agent vào một cuộc trò chuyện riêng hoặc một nhóm trên kênh như Telegram hay Discord rồi gửi cho agent một tin nhắn ở đó; cuộc trò chuyện ấy sẽ xuất hiện làm điểm đến của tuyến. Dashboard có giải thích điều này và liên kết tới **Kênh**. Tắt Chuyển người phụ trách thì luôn làm được, kể cả khi còn tuyến cũ.
+
+### Kiểm tra thông tin xác thực của bạn được đổi gì
+
+`dewee auth settings-authority` (thêm `-o json` khi viết script) hoặc `GET /v1/auth/settings-authority` cho biết bạn đang đăng nhập bằng user nào và loại thông tin xác thực nào, và với `policy_switches` (Yêu cầu thông tin xác thực cùng các công tắc MCP trong cuộc trò chuyện) và `credential_access`, bạn có được đổi không, nếu không thì vì sao. Việc hỏi này không thay đổi gì, và mỗi thay đổi vẫn được kiểm tra lại khi bạn lưu.
+
+| Nguyên nhân | Ý nghĩa | Cách xử lý |
+|---|---|---|
+| `system_actor` | Bạn đang đăng nhập dưới tên người dùng có sẵn `system`, chẳng hạn bằng gateway token dùng chung mà không kèm user ID, hoặc bằng key thuộc về `system`. | Đăng nhập bằng API key cá nhân của bạn. |
+| `personal_key_required` | Cài đặt này chỉ nhận API key của chính một người. Gateway token dùng chung và key phiên của dashboard đều bị từ chối. | Đăng nhập bằng API key cá nhân của bạn. |
+| `admin_scope_required` | Scope của thông tin xác thực chưa tới mức admin, dù tài khoản của bạn là chủ sở hữu hay quản trị viên. | Dùng key có scope `operator.admin`. |
+| `not_tenant_admin` | Tài khoản của bạn không phải chủ sở hữu hoặc quản trị viên của workspace này. | Nhờ chủ sở hữu workspace đổi vai trò cho bạn, hoặc nhờ một chủ sở hữu hay quản trị viên thực hiện thay đổi. |
+| `api_key_agent_held` | API key bạn dùng thuộc về một agent, hoặc được tạo ra từ agent, nên không chứng minh được có người thật đang thao tác. | Đăng nhập bằng key cá nhân mà không agent nào giữ. |
+| `feature_disabled` | Gateway đang tắt tính năng đứng sau cài đặt này. | Nhờ người vận hành bật các công tắc chính sách thông tin xác thực. |
+| `unavailable` | Gateway chưa khởi động dịch vụ mà cài đặt này cần. | Nhờ người vận hành kiểm tra gateway. |
+
+Bạn cũng có thể gặp `gateway_token_agent_held` (gateway token bạn dùng cũng đang nằm trong thông tin xác thực CLI của một agent) hoặc `credential_unverified` (gateway chưa xác minh được lần đăng nhập của bạn lúc này; hãy thử lại).
 
 ## Liên quan
 
