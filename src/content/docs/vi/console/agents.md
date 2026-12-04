@@ -120,27 +120,30 @@ Ba cài đặt của agent quyết định agent được xin hoặc được d�
 
 **Trong console**, tab **Phân quyền** của agent hiển thị **Yêu cầu thông tin xác thực** và **Kết nối máy chủ MCP từ cuộc trò chuyện** cho chủ sở hữu và quản trị viên workspace. Mỗi khả năng cho biết đã sẵn sàng chưa, nếu chưa thì vì sao, kèm liên kết tới trang để khắc phục. Việc xem hay đổi các phần này vẫn phụ thuộc vào các công tắc chính sách thông tin xác thực của gateway (xem mục ngay trên).
 
-**Trong Runtime Gateway Dashboard**, đăng nhập bằng gateway token dùng chung nghĩa là thao tác dưới tên người dùng có sẵn `system`, không phải một người thật. Khi đó ba cài đặt trên chỉ hiển thị để xem, kèm lý do. Chọn **Đăng nhập bằng chính bạn** để chuyển thẻ trình duyệt sang API key cá nhân của bạn: dán key vào, dashboard chỉ nhận key khi gateway xác nhận key đó được đổi cài đặt này. Chủ sở hữu gateway cũng có thể tạo key cho một chủ sở hữu hoặc quản trị viên workspace chọn từ danh sách. Key này có scope admin, hết hạn sau 12 giờ và chỉ hiện một lần; nếu không phải key của bạn, hãy chuyển cho đúng người. **Quay lại đăng nhập cũ** đưa thẻ về lần đăng nhập trước đó. Xem [key cá nhân](/docs/api/authentication#key-cá-nhân-để-đăng-nhập-runtime-gateway-dashboard).
+**Trong Runtime Gateway Dashboard**, đăng nhập bằng gateway token dùng chung nghĩa là thao tác dưới tên người dùng có sẵn `system`, không phải một người thật. Khi đó **Yêu cầu thông tin xác thực** và các công tắc MCP trong cuộc trò chuyện chỉ hiển thị để xem, còn **Quyền dùng thông tin xác thực** chỉ hiện tiêu đề và mô tả, không hiện giá trị hiện tại; phần nào cũng kèm lý do. Chọn **Đăng nhập bằng chính bạn** để chuyển thẻ trình duyệt sang API key cá nhân của bạn: dán key vào, dashboard chỉ nhận key khi gateway xác nhận key đó được đổi cài đặt này. Chủ sở hữu gateway cũng có thể tạo key cho một chủ sở hữu hoặc quản trị viên workspace chọn từ danh sách. Key này có scope admin, hết hạn sau 12 giờ và chỉ hiện một lần; nếu không phải key của bạn, hãy chuyển cho đúng người. **Quay lại đăng nhập cũ** đưa thẻ về lần đăng nhập trước đó. Xem [key cá nhân](/docs/api/authentication#key-cá-nhân-để-đăng-nhập-runtime-gateway-dashboard).
 
 Chủ sở hữu và quản trị viên workspace đăng nhập bằng key của chính mình sẽ thấy mọi agent trong workspace trên dashboard, không chỉ agent họ sở hữu hoặc được chia sẻ. Thay đổi này chỉ mở rộng quyền xem; muốn sửa vẫn cần đúng các quyền như trước.
 
 ### Chuyển người phụ trách cần một cuộc trò chuyện agent đã tham gia
 
-Chỉ bật được **Chuyển người phụ trách** (Human Handoff) khi có ít nhất một tuyến có nhãn và trỏ tới một cuộc trò chuyện mà agent đã tham gia trên một kênh đang bật của nó. Để có cuộc trò chuyện như vậy, hãy thêm agent vào một cuộc trò chuyện riêng hoặc một nhóm trên kênh như Telegram hay Discord rồi gửi cho agent một tin nhắn ở đó; cuộc trò chuyện ấy sẽ xuất hiện làm điểm đến của tuyến. Dashboard có giải thích điều này và liên kết tới **Kênh**. Tắt Chuyển người phụ trách thì luôn làm được, kể cả khi còn tuyến cũ.
+Chỉ bật được **Chuyển người phụ trách** (Human Handoff) khi có ít nhất một tuyến, và mọi tuyến đều có nhãn và trỏ tới một cuộc trò chuyện mà agent đã tham gia trên một kênh đang bật của nó. Chỉ cần một tuyến trỏ tới cuộc trò chuyện không còn nữa là không bật được. Để có cuộc trò chuyện như vậy, hãy thêm agent vào một cuộc trò chuyện riêng hoặc một nhóm trên kênh như Telegram hay Discord rồi gửi cho agent một tin nhắn ở đó; cuộc trò chuyện ấy sẽ xuất hiện làm điểm đến của tuyến. Dashboard có giải thích điều này và liên kết tới **Kênh**. Vẫn tắt được Chuyển người phụ trách kể cả khi cuộc trò chuyện của một tuyến không còn nữa.
 
 ### Kiểm tra thông tin xác thực của bạn được đổi gì
 
 `dewee auth settings-authority` (thêm `-o json` khi viết script) hoặc `GET /v1/auth/settings-authority` cho biết bạn đang đăng nhập bằng user nào và loại thông tin xác thực nào, và với `policy_switches` (Yêu cầu thông tin xác thực cùng các công tắc MCP trong cuộc trò chuyện) và `credential_access`, bạn có được đổi không, nếu không thì vì sao. Việc hỏi này không thay đổi gì, và mỗi thay đổi vẫn được kiểm tra lại khi bạn lưu.
 
-| Nguyên nhân | Ý nghĩa | Cách xử lý |
-|---|---|---|
-| `system_actor` | Bạn đang đăng nhập dưới tên người dùng có sẵn `system`, chẳng hạn bằng gateway token dùng chung mà không kèm user ID, hoặc bằng key thuộc về `system`. | Đăng nhập bằng API key cá nhân của bạn. |
-| `personal_key_required` | Cài đặt này chỉ nhận API key của chính một người. Gateway token dùng chung và key phiên của dashboard đều bị từ chối. | Đăng nhập bằng API key cá nhân của bạn. |
-| `admin_scope_required` | Scope của thông tin xác thực chưa tới mức admin, dù tài khoản của bạn là chủ sở hữu hay quản trị viên. | Dùng key có scope `operator.admin`. |
-| `not_tenant_admin` | Tài khoản của bạn không phải chủ sở hữu hoặc quản trị viên của workspace này. | Nhờ chủ sở hữu workspace đổi vai trò cho bạn, hoặc nhờ một chủ sở hữu hay quản trị viên thực hiện thay đổi. |
-| `api_key_agent_held` | API key bạn dùng thuộc về một agent, hoặc được tạo ra từ agent, nên không chứng minh được có người thật đang thao tác. | Đăng nhập bằng key cá nhân mà không agent nào giữ. |
-| `feature_disabled` | Gateway đang tắt tính năng đứng sau cài đặt này. | Nhờ người vận hành bật các công tắc chính sách thông tin xác thực. |
-| `unavailable` | Gateway chưa khởi động dịch vụ mà cài đặt này cần. | Nhờ người vận hành kiểm tra gateway. |
+| Nguyên nhân | Ý nghĩa và cách xử lý |
+|---|---|
+| `system_actor` | Bạn đang đăng nhập dưới tên người dùng có sẵn `system`, chẳng hạn bằng gateway token dùng chung mà không kèm user ID, hoặc bằng key thuộc về `system`. Đăng nhập bằng API key cá nhân của bạn. |
+| `personal_key_required` | Cài đặt này chỉ nhận API key của chính một người, hoặc phiên đăng nhập danh tính ở nơi gateway chấp nhận. Gateway token dùng chung và key phiên của dashboard đều bị từ chối. Đăng nhập bằng API key cá nhân của bạn. |
+| `admin_scope_required` | Scope của thông tin xác thực chưa tới mức admin, dù tài khoản của bạn là chủ sở hữu hay quản trị viên. Dùng key có scope `operator.admin`. |
+| `not_tenant_admin` | Tài khoản của bạn không phải chủ sở hữu hoặc quản trị viên của workspace này. Nhờ chủ sở hữu workspace đổi vai trò cho bạn, hoặc nhờ một chủ sở hữu hay quản trị viên thực hiện thay đổi. |
+| `api_key_agent_held` | API key bạn dùng thuộc về một agent, hoặc được tạo ra từ agent, nên không chứng minh được có người thật đang thao tác. Đăng nhập bằng key cá nhân mà không agent nào giữ. |
+| `api_key_lineage_invalid` | Gateway không xác minh được các key đã dùng để tạo ra API key của bạn, chẳng hạn vì một trong số đó không còn tồn tại. Thử lại cũng không được. Nhờ chủ sở hữu gateway tạo cho bạn một API key cá nhân mới. |
+| `no_user` | Lần đăng nhập của bạn không mang danh tính người dùng. Đăng nhập bằng thông tin xác thực gắn với user của bạn, chẳng hạn API key cá nhân. |
+| `customer_session` | Lần đăng nhập đến từ phiên của ứng dụng khách hàng, có thể do hệ thống tự động điều khiển. Đăng nhập bằng API key cá nhân của bạn. |
+| `feature_disabled` | Gateway đang tắt tính năng đứng sau cài đặt này. Nhờ người vận hành bật các công tắc chính sách thông tin xác thực. |
+| `unavailable` | Gateway chưa khởi động dịch vụ mà cài đặt này cần. Nhờ người vận hành kiểm tra gateway. |
 
 Bạn cũng có thể gặp `gateway_token_agent_held` (gateway token bạn dùng cũng đang nằm trong thông tin xác thực CLI của một agent) hoặc `credential_unverified` (gateway chưa xác minh được lần đăng nhập của bạn lúc này; hãy thử lại).
 

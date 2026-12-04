@@ -50,7 +50,7 @@ A key gets the highest role its scopes allow. Keys with only MCP scopes are refu
 A **personal API key** is bound to one person (`--owner-id`) and one tenant (`--tenant-id`). Some agent settings accept only a workspace owner or admin acting as themselves, so the shared gateway token cannot change them. In beta from Gateway v3.68.0-beta.4, the Runtime Gateway Dashboard offers **Sign in as yourself** on those settings: paste your personal key and the browser tab switches to it, or have a gateway owner create one for you there (admin scope, valid for 12 hours, shown once). Only a gateway owner can bind a key to a person; other callers are refused. From the CLI, the gateway owner runs:
 
 ```bash
-dewee api-keys create --name "dashboard" --scopes operator.admin --tenant-id <tenant> --owner-id <user-id> --expires-in 86400
+dewee api-keys create --name "dashboard" --scopes operator.admin --tenant-id <tenant> --owner-id <user-id> --expires-in 43200
 ```
 
 Use `operator.admin` to change Credential requests and the MCP chat switches. For Credential access alone, `operator.read` lets you view it and `operator.write` lets you change it. Give the key an expiry and revoke it when you no longer need it. Check what a key may change with `dewee auth settings-authority`; the refusal causes are explained in [Settings only a person can change](/docs/console/agents#settings-only-a-person-can-change).

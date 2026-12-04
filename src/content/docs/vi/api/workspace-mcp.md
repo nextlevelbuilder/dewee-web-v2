@@ -63,9 +63,9 @@ Sau khi đăng nhập, gọi `tools/list` để lấy tên, chức năng và sch
 Ở giai đoạn beta, từ Gateway v3.68.0-beta.4, hai công cụ cho agent thay đổi. [Danh mục công cụ](/docs/api/workspace-mcp-tools) theo bản phát hành ổn định nên chưa liệt kê các thay đổi này.
 
 - `agents_credential_policy_get` đọc chính sách yêu cầu thông tin xác thực của agent: đã đặt chính sách chưa, các mục tiêu, công cụ `request_credentials` có bật không và các công tắc MCP trong cuộc trò chuyện. Công cụ không bao giờ trả về giá trị thông tin xác thực. Người gọi phải là chủ sở hữu hoặc quản trị viên workspace, và lệnh gọi cần phê duyệt trừ khi bật thực thi trực tiếp.
-- `agents_update` nhận `human_handoff_config` để thay các tuyến Chuyển người phụ trách (Human Handoff) của agent. Cấu hình đang bật cần ít nhất một tuyến, và mỗi tuyến phải trỏ tới một cuộc trò chuyện mà agent đã tham gia trên một kênh đang bật của nó. Cấu hình đã tắt luôn được chấp nhận. Không dùng chung được với `other_config`.
+- `agents_update` nhận `human_handoff_config` để thay các tuyến Chuyển người phụ trách (Human Handoff) của agent. Cấu hình đang bật cần ít nhất một tuyến, và mỗi tuyến phải trỏ tới một cuộc trò chuyện mà agent đã tham gia trên một kênh đang bật của nó. Cấu hình đã tắt vẫn được chấp nhận kể cả khi các cuộc trò chuyện của nó không còn, nhưng các tuyến vẫn phải đúng định dạng. Không dùng chung được với `other_config`.
 
-Việc đổi Yêu cầu thông tin xác thực, chính sách yêu cầu thông tin xác thực, các công tắc MCP trong cuộc trò chuyện hay Quyền dùng thông tin xác thực không bao giờ có ở đây, vì chỉ người thật thao tác với tư cách chính mình mới được đổi. Xem [Những cài đặt chỉ người thật được đổi](/docs/console/agents#những-cài-đặt-chỉ-người-thật-được-đổi).
+Việc xem hay đổi Quyền dùng thông tin xác thực, cũng như việc đổi Yêu cầu thông tin xác thực, chính sách yêu cầu thông tin xác thực hay các công tắc MCP trong cuộc trò chuyện, không bao giờ có ở đây, vì chỉ người thật thao tác với tư cách chính mình mới được đổi. Xem [Những cài đặt chỉ người thật được đổi](/docs/console/agents#những-cài-đặt-chỉ-người-thật-được-đổi).
 
 ## Thay đổi một lịch chạy
 

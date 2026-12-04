@@ -63,9 +63,9 @@ After sign-in, request `tools/list`. Each tool reports its name, purpose and inp
 In beta from Gateway v3.68.0-beta.4, two agent tools change. The [tool catalog](/docs/api/workspace-mcp-tools) follows the stable release, so it does not list them yet.
 
 - `agents_credential_policy_get` reads an agent's credential request policy: whether one is set, its targets, whether the `request_credentials` tool is on and the MCP chat switches. It never returns a credential value. The caller must be a workspace owner or admin, and the call asks for approval unless direct execution is on.
-- `agents_update` accepts `human_handoff_config` to replace the agent's Human Handoff routes. An enabled config needs at least one route, and each route must point to a conversation the agent has already joined on one of its enabled channels. A disabled config is always accepted. It cannot be combined with `other_config`.
+- `agents_update` accepts `human_handoff_config` to replace the agent's Human Handoff routes. An enabled config needs at least one route, and each route must point to a conversation the agent has already joined on one of its enabled channels. A disabled config is accepted even if its conversations are gone, but its routes must still be well formed. It cannot be combined with `other_config`.
 
-Changing Credential requests, the credential request policy, the MCP chat switches or Credential access is never offered here, because only a person acting as themselves may change them. See [Settings only a person can change](/docs/console/agents#settings-only-a-person-can-change).
+Reading or changing Credential access, and changing Credential requests, the credential request policy or the MCP chat switches, are never offered here, because only a person acting as themselves may change them. See [Settings only a person can change](/docs/console/agents#settings-only-a-person-can-change).
 
 ## Change a schedule
 

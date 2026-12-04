@@ -120,27 +120,30 @@ Three agent settings decide which credentials an agent may ask people for or use
 
 **In the console**, the agent's **Permissions** tab shows **Credential requests** and **Connect MCP servers from chat** to workspace owners and admins. Each capability shows whether it is ready and, if not, why, with a link to the page that fixes it. The gateway's credential policy switches (see the section above) still decide whether these sections can be read or changed.
 
-**In the Runtime Gateway Dashboard**, signing in with the shared gateway token acts as the built-in `system` user, which is not a person. The three settings then show read-only with the reason. Select **Sign in as yourself** to switch the browser tab to your own personal API key: paste the key, and the dashboard accepts it only if the gateway confirms that key may change that setting. A gateway owner can instead create a key for a workspace owner or admin chosen from the list. The key has the admin scope, expires after 12 hours and is shown only once; hand it to that person if it is not you. **Switch back** returns the tab to the earlier sign-in. See [personal keys](/docs/api/authentication#personal-keys-for-the-runtime-gateway-dashboard).
+**In the Runtime Gateway Dashboard**, signing in with the shared gateway token acts as the built-in `system` user, which is not a person. **Credential requests** and the MCP chat switches then show read-only, and **Credential access** shows only its title and description, without its current values; each shows the reason. Select **Sign in as yourself** to switch the browser tab to your own personal API key: paste the key, and the dashboard accepts it only if the gateway confirms that key may change that setting. A gateway owner can instead create a key for a workspace owner or admin chosen from the list. The key has the admin scope, expires after 12 hours and is shown only once; hand it to that person if it is not you. **Switch back** returns the tab to the earlier sign-in. See [personal keys](/docs/api/authentication#personal-keys-for-the-runtime-gateway-dashboard).
 
 Workspace owners and admins signed in with their own key see every agent in their workspace in the dashboard, not only the agents they own or share. This widens reading only; editing still needs the same rights as before.
 
 ### Human Handoff needs a joined conversation
 
-**Human Handoff** can be turned on only when at least one route has a label and a conversation the agent has already joined on one of its enabled channels. To make one available, add the agent to a direct chat or group on a channel such as Telegram or Discord and send it one message there; that conversation then appears as a route destination. The dashboard explains this and links to **Channels**. Turning Human Handoff off always works, even with old routes.
+**Human Handoff** can be turned on only when it has at least one route, and every route has a label and a conversation the agent has already joined on one of its enabled channels. One route whose conversation is gone blocks turning it on. To make one available, add the agent to a direct chat or group on a channel such as Telegram or Discord and send it one message there; that conversation then appears as a route destination. The dashboard explains this and links to **Channels**. Turning Human Handoff off works even when a route's conversation is gone.
 
 ### Check what your credential may change
 
 `dewee auth settings-authority` (add `-o json` for scripts) or `GET /v1/auth/settings-authority` tells you which user and kind of credential you are signed in with, and for `policy_switches` (Credential requests and the MCP chat switches) and `credential_access` whether you may change them and, if not, the cause. Asking changes nothing, and every change is checked again when you save it.
 
-| Cause | What it means | What to do |
-|---|---|---|
-| `system_actor` | You are signed in as the built-in `system` user, for example with the shared gateway token and no user ID, or with a key that belongs to `system`. | Sign in with your own personal API key. |
-| `personal_key_required` | The setting accepts only a person's own API key. The shared gateway token and dashboard session keys are refused. | Sign in with your own personal API key. |
-| `admin_scope_required` | Your credential's scopes stop short of admin, even if your account is an owner or admin. | Use a key with the `operator.admin` scope. |
-| `not_tenant_admin` | Your account is not an owner or admin of this workspace. | Ask a workspace owner to change your role, or ask an owner or admin to make the change. |
-| `api_key_agent_held` | The API key you used belongs to an agent, or comes from one, so it cannot prove a person is acting. | Sign in with a personal key that no agent holds. |
-| `feature_disabled` | The gateway has the feature behind this setting turned off. | Ask the operator to turn on the credential policy feature switches. |
-| `unavailable` | The gateway did not start the service this setting needs. | Ask the operator to check the gateway. |
+| Cause | What it means and what to do |
+|---|---|
+| `system_actor` | You are signed in as the built-in `system` user, for example with the shared gateway token and no user ID, or with a key that belongs to `system`. Sign in with your own personal API key. |
+| `personal_key_required` | The setting accepts only a person's own API key, or a signed-in identity session where the gateway accepts one. The shared gateway token and dashboard session keys are refused. Sign in with your own personal API key. |
+| `admin_scope_required` | Your credential's scopes stop short of admin, even if your account is an owner or admin. Use a key with the `operator.admin` scope. |
+| `not_tenant_admin` | Your account is not an owner or admin of this workspace. Ask a workspace owner to change your role, or ask an owner or admin to make the change. |
+| `api_key_agent_held` | The API key you used belongs to an agent, or comes from one, so it cannot prove a person is acting. Sign in with a personal key that no agent holds. |
+| `api_key_lineage_invalid` | The gateway cannot verify the keys your API key was created from, for example because one of them no longer exists. Retrying cannot succeed. Have a gateway owner create a new personal API key for you. |
+| `no_user` | Your sign-in carries no user identity. Sign in with a credential tied to your user, such as your personal API key. |
+| `customer_session` | Your sign-in comes from a customer app session, which an automated backend may drive. Sign in with your own personal API key. |
+| `feature_disabled` | The gateway has the feature behind this setting turned off. Ask the operator to turn on the credential policy feature switches. |
+| `unavailable` | The gateway did not start the service this setting needs. Ask the operator to check the gateway. |
 
 You may also see `gateway_token_agent_held` (the gateway token you used is also stored in an agent's CLI credentials) or `credential_unverified` (the gateway could not verify your sign-in just now; try again).
 
