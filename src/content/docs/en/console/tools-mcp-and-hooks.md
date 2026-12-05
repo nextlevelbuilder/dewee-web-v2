@@ -75,7 +75,7 @@ From Gateway v3.66.0, the `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLE
 
 ## Connect MCP servers from chat
 
-From Gateway v3.66.0, a person can ask an agent in a conversation to connect a remote MCP server. Nothing is installed until a workspace owner or admin approves the exact request, and keys are never typed into the chat. Every part of this is off by default; an owner or admin turns on what the workspace needs, as described in [Set it up](#set-it-up).
+From Gateway v3.66.0, a person can ask an agent in a conversation to connect a remote MCP server. Nothing is installed until an authorized approver approves the exact request, and keys are never typed into the chat. Every part of this is off by default; an owner or admin turns on what the workspace needs, as described in [Set it up](#set-it-up).
 
 ### Ask an agent to connect a server
 
@@ -121,7 +121,7 @@ Owners and admins turn on each piece separately:
 | Step | Where | Notes |
 |---|---|---|
 | Turn on **MCP Install Request** | **Built-in tools** | Lets agents open install requests. It is independent of the Human Interaction tool, so it does not turn on consultations, other approvals or takeovers. An agent's tool settings can still block it. Turning it off is the rollback; open requests stay decidable in the approval inbox. |
-| Approvers | Workspace membership | Install requests are decided by the workspace's owners and admins, not by Human Oversight managers. Without one, the agent says nobody can approve and requests nothing. The gateway setting [`DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED`](/docs/runtime/environment-variables) also lets members with `integrations.manage` decide shared installs; an owner or admin then grants them. |
+| Approvers | Workspace membership | Install requests are decided by the workspace's owners and admins, not by Human Oversight managers. Without one, the agent says nobody can approve and requests nothing. The gateway setting [`DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED`](/docs/runtime/environment-variables) also lets members with `integrations.manage` decide requests for remote servers, but not for servers that run a local command. Such a server is then installed but not granted until an owner or admin grants it. An owner or admin can decide their own request; a member deciding under `integrations.manage` never can. |
 | **Credential requests** | The agent's **Credential requests** section | Lets the agent use the Credential Request tool, which must also be on in **Built-in tools**. Both personal switches below need it. |
 | **Ask people for their own key** (`mcp_user_credential_requests`) | **Connect MCP servers from chat** | After a personal server is connected, the agent can ask the person for their own key through a secure form. |
 | **Ask people to sign in** (`mcp_user_oauth_requests`) | **Connect MCP servers from chat** | The agent can send the person a secure link to sign in to their own account. Needs **Ask people for their own key**. |
@@ -165,7 +165,7 @@ The agent never receives a token or an authorization URL.
 
 ### Find a connected server's tools
 
-When an agent has more than 40 MCP tools, it finds them with `mcp_tool_search` instead of seeing them all at once. A search matches what the tool does, its exact name with or without the server's prefix, and the server's name in any spelling (`AnyMD`, `anymd` and `any-md` all match). It covers the tools granted to the agent and to you, including your own personal servers' tools in that run. A tool that is not granted is never listed or counted, so "not installed" and "not granted to you" look the same.
+When an agent has more than 40 shared MCP tools (per-user servers' tools do not count), the first 40 stay available directly and the agent finds the rest with `mcp_tool_search`. A search matches what the tool does, its exact name with or without the server's prefix, and the server's name in any spelling (`AnyMD`, `anymd` and `any-md` all match). It covers the tools granted to the agent and to you, including your own personal servers' tools in that run. A tool that is not granted is never listed or counted, so "not installed" and "not granted to you" look the same.
 
 Each answer lists up to 5 tools, or 10 when it lists one server; an agent can ask for up to 50. The answer also gives the `total` that matched and whether it was `truncated`. To see every tool of one server, ask the agent to list that server: a long list comes in pages, and each page gives the `next_offset` for the next one, so a server with 120 tools takes three pages of 50. If a result was cut off, narrow the request or ask for the next page rather than repeating the same search.
 

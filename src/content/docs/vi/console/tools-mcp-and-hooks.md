@@ -11,14 +11,14 @@ Tool là cách agent hành động: tìm kiếm trên web, đọc file, gọi m�
 
 ## Ai được dùng
 
-| Khu vực | Khoá quyền |
+| Khu vực | Khóa quyền |
 |---|---|
 | Công cụ tích hợp | `settings.manage` |
 | Giọng nói (TTS & STT) | `tts.manage` |
 | Máy chủ MCP, Hook | `integrations.manage` |
 | Gói runtime | `packages.install` |
 
-Chủ workspace và vai trò Admin có sẵn giữ tất cả các khoá này. Cài đặt giọng nói thành văn bản chỉ dành cho quản trị viên workspace. Xem [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys).
+Chủ workspace và vai trò Admin có sẵn giữ tất cả các khóa này. Cài đặt giọng nói thành văn bản chỉ dành cho quản trị viên workspace. Xem [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys).
 
 ## Tool tích hợp
 
@@ -75,11 +75,11 @@ Từ Gateway v3.66.0, công tắc `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGH
 
 ## Kết nối máy chủ MCP từ cuộc trò chuyện
 
-Từ Gateway v3.66.0, bạn có thể nhờ agent kết nối một máy chủ MCP từ xa ngay trong cuộc trò chuyện. Không có gì được cài cho tới khi chủ workspace hoặc quản trị viên phê duyệt đúng yêu cầu đó, và khóa không bao giờ được gõ vào chat. Mọi phần của luồng này mặc định đều tắt; chủ workspace hoặc quản trị viên bật những gì workspace cần, theo mục [Thiết lập](#thiết-lập).
+Từ Gateway v3.66.0, bạn có thể nhờ agent kết nối một máy chủ MCP từ xa ngay trong cuộc trò chuyện. Không có gì được cài cho tới khi một người có quyền phê duyệt duyệt đúng yêu cầu đó, và khóa không bao giờ được gõ vào chat. Mọi phần của luồng này mặc định đều tắt; chủ workspace hoặc quản trị viên bật những gì workspace cần, theo mục [Thiết lập](#thiết-lập).
 
 ### Nhờ agent kết nối một máy chủ
 
-1. Trong chat riêng với agent, chẳng hạn trên Telegram, Discord hay ứng dụng Dewee, gửi URL endpoint của máy chủ và nhờ agent kết nối. Đừng để khóa trong URL: URL chứa tên người dùng, mật khẩu hoặc tham số truy vấn trông giống bí mật sẽ bị từ chối. Từ kênh chat chỉ yêu cầu được máy chủ từ xa; máy chủ chạy lệnh cục bộ (stdio) chỉ yêu cầu được từ ứng dụng Dewee.
+1. Trong chat riêng với agent, chẳng hạn trên Telegram, Discord hay ứng dụng Dewee, gửi URL endpoint của máy chủ và nhờ agent kết nối. Đừng để khóa trong URL: URL chứa tên người dùng, mật khẩu hoặc tham số truy vấn trông giống bí mật sẽ bị từ chối. Từ các kênh chat, bạn chỉ yêu cầu được máy chủ từ xa; máy chủ chạy lệnh cục bộ (stdio) chỉ yêu cầu được từ ứng dụng Dewee.
 2. Trước tiên agent kiểm tra xem bạn đã dùng được máy chủ nào có endpoint đó chưa. Nếu có, agent báo lại thay vì yêu cầu lần nữa (xem [Khi bạn đã có máy chủ đó](#khi-bạn-đã-có-máy-chủ-đó)). Nếu chưa, agent mở một yêu cầu cài đặt và báo rằng yêu cầu đang chờ phê duyệt. Hỏi lại cùng máy chủ đó sẽ gộp vào yêu cầu đang mở.
 3. Chủ workspace hoặc quản trị viên xem endpoint, phạm vi và agent trong hộp thư phê duyệt. Nếu họ cần thêm thông tin, agent chuyển câu hỏi tới bạn: trả lời trong hộp thư phê duyệt, hoặc hỏi lại agent kèm đủ chi tiết.
 4. Sau khi được duyệt, dewee cài máy chủ, cấp quyền cho agent và kiểm tra endpoint, kể cả việc endpoint có cần thông tin xác thực hay không. Agent tiếp tục ngay trong cuộc trò chuyện đó với kết quả.
@@ -87,7 +87,7 @@ Từ Gateway v3.66.0, bạn có thể nhờ agent kết nối một máy chủ M
 
 Mặc định kết nối là cá nhân: của riêng bạn, dùng thông tin xác thực của chính bạn. Chỉ yêu cầu kết nối dùng chung khi cả workspace cần dùng. Máy chủ dùng chung cần khóa hoặc đăng nhập cho cả workspace sẽ do chủ workspace hoặc quản trị viên hoàn tất ở trang của máy chủ, không bao giờ qua chat.
 
-Nếu bạn không đặt tên, yêu cầu được đặt tên theo host của endpoint kèm một mã ngắn, và người duyệt thấy đúng tên cuối cùng đó. Nếu tên đã có người dùng, agent sẽ hỏi bạn tên khác. Khi bạn nhờ agent thứ hai kết nối một máy chủ cá nhân bạn đã kết nối từ chat và chưa thay đổi, yêu cầu vẫn qua bước phê duyệt, và người duyệt thấy rằng yêu cầu dùng lại máy chủ của bạn. Khi được duyệt, máy chủ đó cùng khóa bạn đã lưu được cấp cho agent kia; không tạo bản sao.
+Nếu bạn không đặt tên, yêu cầu được đặt tên theo host của endpoint kèm một mã ngắn, và người duyệt thấy đúng tên cuối cùng đó. Nếu tên đã được dùng, agent sẽ hỏi bạn tên khác. Khi bạn nhờ agent thứ hai kết nối một máy chủ cá nhân bạn đã kết nối từ chat và chưa thay đổi, yêu cầu vẫn qua bước phê duyệt, và người duyệt thấy rằng yêu cầu dùng lại máy chủ của bạn. Khi được duyệt, máy chủ đó cùng khóa bạn đã lưu được cấp cho agent kia; không tạo bản sao.
 
 | Agent báo | Việc cần làm |
 |---|---|
@@ -96,7 +96,7 @@ Nếu bạn không đặt tên, yêu cầu được đặt tên theo host của 
 | Endpoint không phản hồi như một máy chủ MCP | Kiểm tra URL và nhờ chủ workspace hoặc quản trị viên thử kết nối máy chủ. |
 | Đã cài nhưng chưa cấp quyền cho agent | Chủ workspace hoặc quản trị viên cấp quyền ở trang máy chủ. Không có gì được cấp tự động. |
 | Đang chờ quản trị viên hoàn tất khóa hoặc đăng nhập dùng chung | Chủ workspace hoặc quản trị viên hoàn tất ở trang máy chủ. |
-| Tên đã có người dùng | Hỏi lại với tên khác. |
+| Tên đã được dùng | Hỏi lại với tên khác. |
 | Bạn cần liên kết tài khoản | Liên kết tài khoản chat với người dùng workspace của bạn, rồi hỏi lại từ chat riêng. |
 | Không ai phê duyệt được, hoặc tính năng đang tắt | Nhờ chủ workspace hoặc quản trị viên xem [mức sẵn sàng](#kiểm-tra-mức-sẵn-sàng-của-agent). Chưa có yêu cầu nào được gửi. |
 
@@ -121,7 +121,7 @@ Chủ workspace và quản trị viên bật từng phần riêng:
 | Bước | Ở đâu | Ghi chú |
 |---|---|---|
 | Bật **MCP Install Request** | **Tool tích hợp** | Cho agent mở yêu cầu cài đặt. Công cụ này độc lập với công cụ Human Interaction, nên không bật theo việc hỏi ý kiến, các loại phê duyệt khác hay việc tiếp quản. Cài đặt công cụ của agent vẫn có thể chặn nó. Tắt công cụ này là cách quay lui; các yêu cầu đang mở vẫn duyệt được trong hộp thư phê duyệt. |
-| Người duyệt | Thành viên workspace | Yêu cầu cài đặt do chủ workspace và quản trị viên quyết định, không phải người quản lý Human Oversight. Nếu không có ai, agent báo rằng không ai duyệt được và không gửi yêu cầu. Thiết lập gateway [`DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED`](/docs/runtime/environment-variables) còn cho thành viên có `integrations.manage` quyết định yêu cầu cài dùng chung; sau đó chủ workspace hoặc quản trị viên cấp quyền. |
+| Người duyệt | Thành viên workspace | Yêu cầu cài đặt do chủ workspace và quản trị viên quyết định, không phải người quản lý Human Oversight. Nếu không có ai, agent báo rằng không ai duyệt được và không gửi yêu cầu. Thiết lập gateway [`DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED`](/docs/runtime/environment-variables) còn cho thành viên có `integrations.manage` quyết định yêu cầu cho máy chủ từ xa, nhưng không cho máy chủ chạy lệnh cục bộ. Khi đó máy chủ được cài nhưng chưa được cấp quyền cho tới khi chủ workspace hoặc quản trị viên cấp. Chủ workspace hoặc quản trị viên có thể tự duyệt yêu cầu của chính mình; thành viên duyệt bằng quyền `integrations.manage` thì không bao giờ được tự duyệt. |
 | **Yêu cầu thông tin xác thực** | Mục **Yêu cầu thông tin xác thực** của agent | Cho agent dùng công cụ Credential Request, công cụ này cũng phải bật trong **Tool tích hợp**. Cả hai công tắc cá nhân bên dưới đều cần nó. |
 | **Xin khóa riêng của từng người** (`mcp_user_credential_requests`) | **Kết nối máy chủ MCP từ cuộc trò chuyện** | Sau khi máy chủ cá nhân được kết nối, agent có thể xin khóa riêng của người dùng qua biểu mẫu bảo mật. |
 | **Mời từng người đăng nhập** (`mcp_user_oauth_requests`) | **Kết nối máy chủ MCP từ cuộc trò chuyện** | Agent có thể gửi cho người dùng liên kết bảo mật để đăng nhập tài khoản của họ. Cần bật **Xin khóa riêng của từng người**. |
@@ -165,7 +165,7 @@ Agent không bao giờ nhận token hay URL xác thực.
 
 ### Tìm công cụ của máy chủ đã kết nối
 
-Khi agent có hơn 40 công cụ MCP, agent tìm chúng bằng `mcp_tool_search` thay vì thấy tất cả cùng lúc. Việc tìm khớp theo việc công cụ làm, tên chính xác của công cụ có hoặc không có tiền tố của máy chủ, và tên máy chủ viết theo bất kỳ kiểu nào (`AnyMD`, `anymd` và `any-md` đều khớp). Phạm vi tìm gồm các công cụ đã cấp cho agent và cho bạn, kể cả công cụ từ máy chủ cá nhân của bạn trong lượt đó. Công cụ chưa được cấp không bao giờ được liệt kê hay đếm, nên "chưa cài" và "bạn chưa được cấp quyền" trông như nhau.
+Khi agent có hơn 40 công cụ MCP dùng chung (không tính công cụ của máy chủ theo từng người), 40 công cụ đầu vẫn dùng được trực tiếp và agent tìm các công cụ còn lại bằng `mcp_tool_search`. Việc tìm khớp theo việc công cụ làm, tên chính xác của công cụ có hoặc không có tiền tố của máy chủ, và tên máy chủ viết theo bất kỳ kiểu nào (`AnyMD`, `anymd` và `any-md` đều khớp). Phạm vi tìm gồm các công cụ đã cấp cho agent và cho bạn, kể cả công cụ từ máy chủ cá nhân của bạn trong lượt đó. Công cụ chưa được cấp không bao giờ được liệt kê hay đếm, nên "chưa cài" và "bạn chưa được cấp quyền" trông như nhau.
 
 Mỗi kết quả liệt kê tối đa 5 công cụ, hoặc 10 khi liệt kê một máy chủ; agent có thể xin tới 50. Kết quả cũng cho biết `total` khớp được và có bị cắt bớt (`truncated`) không. Để xem mọi công cụ của một máy chủ, nhờ agent liệt kê máy chủ đó: danh sách dài được chia trang, mỗi trang cho `next_offset` của trang kế tiếp, nên một máy chủ có 120 công cụ cần ba trang 50 công cụ. Nếu kết quả bị cắt bớt, hãy thu hẹp yêu cầu hoặc xin trang kế tiếp thay vì lặp lại cùng một lần tìm.
 
@@ -222,7 +222,7 @@ Với agent có quyền truy cập package bị giới hạn, lệnh quá lớn 
 
 ## Giọng nói (TTS & STT)
 
-Trang **Giọng nói (TTS & STT)** quyết định cách agent nói và nghe trên các kênh thoại, gồm hai tab. Ở tab **Văn bản thành giọng nói**, bạn chọn nhà cung cấp đang dùng (OpenAI, ElevenLabs, Edge, MiniMax hoặc Gemini), **Tự động đọc** (**Tắt**, **Khi người dùng gửi tin nhắn thoại** hoặc **Luôn luôn**), **Số ký tự tối đa** và **Thời gian chờ**, rồi đặt khoá, giọng và mô hình cho từng nhà cung cấp. Thẻ **Thử giọng** kiểm tra kết nối và tạo bản nghe thử với cài đặt đã lưu. Tab **Giọng nói thành văn bản** chỉ dành cho quản trị viên workspace: chọn nhà cung cấp chính và nhà cung cấp dự phòng (Soniox hoặc ElevenLabs), rồi đặt khoá, mô hình và gợi ý ngôn ngữ cho từng nhà cung cấp. Một thanh **Lưu** lưu thay đổi của cả hai tab. API key được lưu mã hoá, không thể xem lại mà chỉ có thể thay thế.
+Trang **Giọng nói (TTS & STT)** quyết định cách agent nói và nghe trên các kênh thoại, gồm hai tab. Ở tab **Văn bản thành giọng nói**, bạn chọn nhà cung cấp đang dùng (OpenAI, ElevenLabs, Edge, MiniMax hoặc Gemini), **Tự động đọc** (**Tắt**, **Khi người dùng gửi tin nhắn thoại** hoặc **Luôn luôn**), **Số ký tự tối đa** và **Thời gian chờ**, rồi đặt khóa, giọng và mô hình cho từng nhà cung cấp. Thẻ **Thử giọng** kiểm tra kết nối và tạo bản nghe thử với cài đặt đã lưu. Tab **Giọng nói thành văn bản** chỉ dành cho quản trị viên workspace: chọn nhà cung cấp chính và nhà cung cấp dự phòng (Soniox hoặc ElevenLabs), rồi đặt khóa, mô hình và gợi ý ngôn ngữ cho từng nhà cung cấp. Một thanh **Lưu** lưu thay đổi của cả hai tab. API key được lưu mã hoá, không thể xem lại mà chỉ có thể thay thế.
 
 Với package dùng chung trên máy chạy runtime, người vận hành nền tảng có thể xem `dewee packages list`, cài nguồn đã duyệt qua `dewee packages install <source:name>`, kiểm tra bằng `dewee packages verify <source:name>` và xem `dewee packages logs <install-run-id>`. Các tiền tố nguồn gồm `github:`, `apk:`, `pip:` và `npm:`, tùy runtime và phiên bản. `dewee packages remove <source:name>` tác động tới bản cài chung. Trong workspace khách hàng, chọn **Yêu cầu package** và ghi loại, phiên bản, lý do. Việc cài dependency chung của skill cũng cần quyền trên tenant nền tảng.
 
