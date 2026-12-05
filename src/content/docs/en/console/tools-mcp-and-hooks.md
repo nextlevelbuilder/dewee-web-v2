@@ -4,7 +4,7 @@ description: Turn built-in tools on or off for the workspace, connect MCP server
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 Tools are how agents act: search the web, read files, call an API. dewee starts from default-deny, so an agent can only use a tool once you allow it. This page covers the three areas that decide what agents can call and what runs around those calls, plus the **Runtime packages** and **Voice** areas.
@@ -57,6 +57,7 @@ Servers marked **Built-in** or **Instance-wide** are managed outside the workspa
 
 The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: select **Authorize** and finish signing in with the provider. Saved values for headers and secret variables are masked.
 
+
 ### Server tabs
 
 - **Overview**: status, connection details and authentication. Select **Test connection** to check the saved configuration and discover the server's tools. A banner tells you when the server is disabled, the last test failed or OAuth authorization expired, with **Reauthorize** for the last case.
@@ -68,29 +69,107 @@ The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: 
 
 Revoke a grant from the **Access** tab. Turning a server off keeps it configured but unavailable to agents.
 
-### Connect from a chat
+### Approve external MCP actions
 
-This flow is available from Gateway v3.66.0. Earlier releases lack it.
+From Gateway v3.66.0, the `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) feature switch applies an agent’s **Human Oversight** rules to external MCP tools. It is off by default. Review existing broad rules before enabling it. If an action requires approval, review the exact action in the approval inbox before the agent proceeds. A changed action requires its own review. After an interrupted action with an unknown outcome, check the external service before attempting it again.
 
-1. In a direct chat, send the agent a remote MCP endpoint URL and ask it to connect. Send a URL without credentials. The request defaults to a private connection. A separate authorized approver reviews the endpoint, scope and agent in the approval inbox. If the approver requests more information, reply in that case or give the agent the requested details.
-2. When the provider requires a key or OAuth, follow the secure form or provider sign-in from the card. A shared connection can require an admin to finish setup on the server’s page. Use direct chat for private setup. A linked sender can request a shared connection in a supported group. The platform’s master workspace does not offer personal credential handoff.
-3. Check the reported state. If a server already exists and is ready, start a fresh turn yourself and ask for its tools. If it needs a credential or sign-in, finish that step. For an unreachable server, check the URL and ask an admin to test it. If it was installed without a grant, an owner or admin grants access from the server page. If tool search says results are truncated, narrow the query or ask the agent for the next page from that server.
+## Connect MCP servers from chat
 
-Owners and admins can enable **MCP Install Request** in built-in tools, ensure another workspace owner or admin can approve and check **Connect MCP servers from chat** on the agent overview. The read-only CLI check is `dewee agent credential-policy mcp-chat-readiness <agent>`. A person with owner or admin rights can change one listed switch with `dewee agent credential-policy mcp-chat-flag <agent> <flag> <on|off>`. Chat-specific policy can further limit what the agent can use on a particular turn.
+From Gateway v3.66.0, a person can ask an agent in a conversation to connect a remote MCP server. Nothing is installed until a workspace owner or admin approves the exact request, and keys are never typed into the chat. Every part of this is off by default; an owner or admin turns on what the workspace needs, as described in [Set it up](#set-it-up).
+
+### Ask an agent to connect a server
+
+1. In a direct chat with the agent, for example on Telegram, Discord or the Dewee app, send the server's endpoint URL and ask the agent to connect it. Leave keys out of the URL: a URL that carries a user name, a password or a secret-looking query value is refused. Chat channels can request remote servers only; a server that runs a local command (stdio) can be requested only from the Dewee app.
+2. The agent first checks whether you can already use a server with that endpoint. If you can, it tells you so instead of asking again (see [When you already have the server](#when-you-already-have-the-server)). Otherwise it opens one install request and tells you it is waiting for approval. Asking again for the same server joins the open request.
+3. A workspace owner or admin reviews the endpoint, the scope and the agent in the approval inbox. If they ask for more information, the agent passes the question on: answer it in the approval inbox, or ask again with the details included.
+4. After approval, dewee installs the server, grants it to the agent and tests the endpoint, including whether it needs a credential. The agent then continues in the same conversation with the result.
+5. If the server needs your own key or sign-in, the agent sends you a card. Open it to enter the key on a secure page, or to sign in with the provider when the server supports OAuth. When you finish, the agent picks up your original task with the server's tools.
+
+A connection is private by default: it is yours, with your own credentials. Ask for a shared connection only when the whole workspace should use it. A shared server that needs a workspace-wide key or sign-in is finished by an owner or admin on the server's page, never in chat.
+
+If you don't name the server, the request is named after the endpoint's host plus a short code, and the approver sees that final name. If the name is already taken, the agent asks you for another one. When you ask a second agent for a private server you already connected from chat and have not changed since, the request still goes to approval, and the approver sees that it reuses your server. Once approved, your server and the key you stored for it are granted to that agent; no copy is created.
+
+| The agent reports | What to do |
+|---|---|
+| Connected and ready | Carry on; the agent uses the server's tools. |
+| It needs your key or sign-in | Open the card and finish the step. |
+| The endpoint did not answer as an MCP server | Check the URL, and ask an owner or admin to test the server. |
+| Installed, but not granted to the agent | An owner or admin grants it on the server's page. Nothing is granted automatically. |
+| Waiting for an admin to finish a shared key or sign-in | An owner or admin completes it on the server's page. |
+| The name is taken | Ask again with a different name. |
+| You need to link your account | Link your chat account to your workspace user, then ask from your direct chat. |
+| Nobody can approve, or the feature is off | Ask an owner or admin to check the [readiness view](#check-an-agents-readiness). Nothing was requested. |
+
+### When you already have the server
+
+When you ask for a server you can already use, the agent says so and reports whether its tools work right now: ready, it needs your key, it needs a sign-in, the connection failed, or not known yet. In each case the agent does not request the server again.
+
+"Not known yet" usually means the agent is in a run it resumed by itself, for example right after an approval, and such a run carries none of your credentials. Send a new message yourself and ask for what you need: a turn you start offers the tools your own key or sign-in unlocks.
+
+When a connection failed, an agent with **Explain and reconnect servers** turned on can tell you why and reconnect it (see [Let an agent repair its MCP connections](#let-an-agent-repair-its-mcp-connections)). Otherwise, ask an owner or admin to test the server on its page.
+
+### Groups, the master workspace and other limits
+
+- **Group chats.** A member whose chat account is linked to a workspace user can request a shared server in a group. A private request in a group is refused, and the agent asks you to make it in your direct chat. The agent never asks for a key or a sign-in in a group: it reports whether you, the sender, have connected your own credential and sends you to your direct chat with the agent to do it. For a sender who is not linked, the state is unknown.
+- **Master workspace.** On the stable release, the platform's master workspace does not offer personal keys or sign-in, and the readiness view says so. In beta from Gateway v3.68.0-beta.5, a verified member of the master workspace (member role or higher; viewers are refused) can connect their own key or sign-in for a private or per-user server there. It runs as an ordinary workspace member, never with platform-operator scope, and only an MCP credential can be requested. Master workspace membership therefore decides who can keep a personal MCP credential there: review it after upgrading, and remove members or set them to viewer if they should not connect personal accounts.
+- **Who never gets the tool.** Website chat visitors and subagents are never offered the install request. Scheduled jobs, heartbeats and other runs the gateway starts by itself cannot open one, because nobody asked in that run.
+
+### Set it up
+
+Owners and admins turn on each piece separately:
+
+| Step | Where | Notes |
+|---|---|---|
+| Turn on **MCP Install Request** | **Built-in tools** | Lets agents open install requests. It is independent of the Human Interaction tool, so it does not turn on consultations, other approvals or takeovers. An agent's tool settings can still block it. Turning it off is the rollback; open requests stay decidable in the approval inbox. |
+| Approvers | Workspace membership | Install requests are decided by the workspace's owners and admins, not by Human Oversight managers. Without one, the agent says nobody can approve and requests nothing. The gateway setting [`DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED`](/docs/runtime/environment-variables) also lets members with `integrations.manage` decide shared installs; an owner or admin then grants them. |
+| **Credential requests** | The agent's **Credential requests** section | Lets the agent use the Credential Request tool, which must also be on in **Built-in tools**. Both personal switches below need it. |
+| **Ask people for their own key** (`mcp_user_credential_requests`) | **Connect MCP servers from chat** | After a personal server is connected, the agent can ask the person for their own key through a secure form. |
+| **Ask people to sign in** (`mcp_user_oauth_requests`) | **Connect MCP servers from chat** | The agent can send the person a secure link to sign in to their own account. Needs **Ask people for their own key**. |
+| **Explain and reconnect servers** (`mcp_connection_tools`) | **Connect MCP servers from chat** | Gives the agent the `mcp_connections` tool, which must also be on in **Built-in tools** as MCP Connections. |
+
+**Credential requests** and **Connect MCP servers from chat** are on the agent's **Overview** in the Runtime Gateway Dashboard. In the console they are on the agent's **Permissions** tab, in beta from Gateway v3.68.0-beta.4. Only a workspace owner or admin acting as themselves can change them; see [Settings only a person can change](/docs/console/agents#settings-only-a-person-can-change). From the CLI:
+
+```bash
+dewee agent credential-policy request-credentials <agent> on
+dewee agent credential-policy mcp-chat-flag <agent> mcp_user_credential_requests on
+dewee agent credential-policy mcp-chat-flag <agent> mcp_user_oauth_requests on
+dewee agent credential-policy mcp-chat-flag <agent> mcp_connection_tools on
+```
+
+These commands are the only way to set the switches from the CLI: a generic `dewee agent update --other-config-file`, an agent create or import, or a version restore keeps the stored values. Turning a switch off applies to running conversations at once and cancels the agent's open cards that it no longer allows.
+
+If the agent has a credential request policy (`dewee agent credential-policy get <agent>`), every key or sign-in card is held to it. A policy that names specific MCP servers refuses a server connected from chat until an owner or admin adds it with `dewee agent credential-policy set`.
+
+### Check an agent's readiness
+
+The **Connect MCP servers from chat** section shows a **Readiness** checklist: each capability is **Ready** or **Not available yet**, with the reasons that block it. The same read-only view is available to workspace owners and admins with `dewee agent credential-policy mcp-chat-readiness <agent>` (add `-o json` for scripts) and through the Workspace MCP tool `agents_mcp_chat_readiness`. It changes nothing.
+
+| Capability | Dashboard label | Blocked by |
+|---|---|---|
+| `install_request` | Ask to connect a new MCP server | `mcp_install_disabled`, `mcp_install_denied_by_tool_policy`, `no_approver` |
+| `personal_key` | Ask people for their own key | `request_credentials_disabled`, `request_credentials_denied_by_tool_policy`, `credential_requests_off`, `mcp_user_credential_requests_off`, `agent_inactive`, a `credential_request_policy_*` code, and on the stable release `master_workspace_personal_credentials_unavailable` |
+| `personal_sign_in` | Ask people to sign in to their own account | The `personal_key` reasons and `mcp_user_oauth_requests_off` |
+| `connection_diagnostics` | Explain and reconnect a server that stopped working | `mcp_connection_tools_off`, `mcp_connections_disabled`, `mcp_connections_denied_by_tool_policy` |
+
+`unmet_dependencies` lists a switch that is on while a switch it needs is off; it has no effect until the other one is on. The view reads tool settings for the agent's own provider. A group chat's tool allow list or a cluster profile can still narrow a single run further, and every switch is checked again whenever the agent acts.
 
 ### Let an agent repair its MCP connections
 
-From Gateway v3.66.0, a granted MCP server whose tools fail to load is named in the agent's prompt with the reason, such as an expired sign-in. Turn on the agent's `mcp_connection_tools` switch (off by default; only an owner or admin can set it, under **Connect MCP servers from chat** or with `dewee agent credential-policy mcp-chat-flag <agent> mcp_connection_tools on`) to give the agent the `mcp_connections` tool:
+From Gateway v3.66.0, a granted MCP server whose tools fail to load is named in the agent's prompt with the reason, such as an expired sign-in. Turn on the agent's **Explain and reconnect servers** switch (`mcp_connection_tools`, off by default; see [Set it up](#set-it-up)) to give the agent the `mcp_connections` tool:
 
-- `status` lists each granted server with its state, the reason and the next step.
+- `status` lists each granted server with its state, the reason and the next step. A per-user server shows your own state, such as whether you have stored a key; in a group it shows the sending member's state, with the step to connect in a direct chat.
 - `check` tests one server again and reconnects it, so its tools return on the next message.
 - For an expired shared sign-in, the agent sends you the server's page, where only a workspace owner or admin can renew it. A per-user sign-in goes through `request_credentials`.
 
 The agent never receives a token or an authorization URL.
 
-### Approve external MCP actions
+### Find a connected server's tools
 
-From Gateway v3.66.0, the `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) feature switch applies an agent’s **Human Oversight** rules to external MCP tools. It is off by default. Review existing broad rules before enabling it. If an action requires approval, review the exact action in the approval inbox before the agent proceeds. A changed action requires its own review. After an interrupted action with an unknown outcome, check the external service before attempting it again.
+When an agent has more than 40 MCP tools, it finds them with `mcp_tool_search` instead of seeing them all at once. A search matches what the tool does, its exact name with or without the server's prefix, and the server's name in any spelling (`AnyMD`, `anymd` and `any-md` all match). It covers the tools granted to the agent and to you, including your own personal servers' tools in that run. A tool that is not granted is never listed or counted, so "not installed" and "not granted to you" look the same.
+
+Each answer lists up to 5 tools, or 10 when it lists one server; an agent can ask for up to 50. The answer also gives the `total` that matched and whether it was `truncated`. To see every tool of one server, ask the agent to list that server: a long list comes in pages, and each page gives the `next_offset` for the next one, so a server with 120 tools takes three pages of 50. If a result was cut off, narrow the request or ask for the next page rather than repeating the same search.
+
+A search that finds nothing says why: the named server is granted but failed to load (with the reason), the server is connected but has no matching tool, or nothing matched at all. In the last case the agent lists the servers it can use. If it has **MCP Install Request**, it can offer to connect a new server; if not, it says an owner or admin can turn that tool on or add the server.
 
 ## Hooks
 
