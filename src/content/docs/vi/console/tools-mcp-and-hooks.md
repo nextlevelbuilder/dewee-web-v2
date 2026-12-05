@@ -4,21 +4,21 @@ description: Bật hoặc tắt tool tích hợp cho workspace, kết nối MCP 
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 Tool là cách agent hành động: tìm kiếm trên web, đọc file, gọi một API. dewee mặc định từ chối mọi thứ, nên agent chỉ dùng được một tool sau khi bạn cho phép. Trang này nói về ba khu vực quyết định agent được gọi những gì và điều gì chạy quanh các lần gọi đó, cùng hai khu vực **Gói runtime** và **Giọng nói**.
 
 ## Ai được dùng
 
-| Khu vực | Khoá quyền |
+| Khu vực | Khóa quyền |
 |---|---|
 | Công cụ tích hợp | `settings.manage` |
 | Giọng nói (TTS & STT) | `tts.manage` |
 | Máy chủ MCP, Hook | `integrations.manage` |
 | Gói runtime | `packages.install` |
 
-Chủ workspace và vai trò Admin có sẵn giữ tất cả các khoá này. Cài đặt giọng nói thành văn bản chỉ dành cho quản trị viên workspace. Xem [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys).
+Chủ workspace và vai trò Admin có sẵn giữ tất cả các khóa này. Cài đặt giọng nói thành văn bản chỉ dành cho quản trị viên workspace. Xem [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys).
 
 ## Tool tích hợp
 
@@ -57,6 +57,7 @@ Server gắn nhãn **Tích hợp sẵn** hoặc **Toàn hệ thống** được 
 
 Trang của server sẽ mở ra. Nếu server dùng OAuth, trang mở ở tab **Thông tin xác thực**: chọn **Xác thực** và hoàn tất đăng nhập với nhà cung cấp. Giá trị header và biến bí mật được che sau khi lưu.
 
+
 ### Các tab của server
 
 - **Tổng quan**: trạng thái, thông tin kết nối và cách xác thực. Chọn **Kiểm tra kết nối** để kiểm tra cấu hình đã lưu và tìm các tool của server. Một banner báo khi server đang tắt, lần kiểm tra gần nhất thất bại hoặc uỷ quyền OAuth đã hết hạn; trường hợp cuối có nút **Uỷ quyền lại**.
@@ -68,29 +69,107 @@ Trang của server sẽ mở ra. Nếu server dùng OAuth, trang mở ở tab **
 
 Bạn thu hồi quyền trong tab **Quyền truy cập**. Tắt một server sẽ giữ nguyên cấu hình nhưng agent không dùng được nữa.
 
-### Kết nối MCP từ chat
+### Phê duyệt thao tác trên MCP bên ngoài
 
-Luồng này có từ Gateway v3.66.0. Các bản trước chưa có.
+Từ Gateway v3.66.0, công tắc `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) áp dụng quy tắc giám sát của agent cho công cụ MCP bên ngoài. Công tắc mặc định tắt. Hãy xem lại các quy tắc có phạm vi rộng trước khi bật. Khi một thao tác cần phê duyệt, kiểm tra đúng nội dung thao tác trong hộp thư phê duyệt trước khi agent tiếp tục. Thao tác đã thay đổi cần được duyệt riêng. Nếu thao tác bị gián đoạn và chưa rõ kết quả, hãy kiểm tra dịch vụ bên ngoài trước khi thử lại.
 
-1. Trong chat riêng, gửi URL máy chủ MCP từ xa và nhờ agent kết nối. Dùng URL không chứa thông tin xác thực. Mặc định đây là kết nối cá nhân. Một người khác có quyền phê duyệt sẽ xem địa chỉ, phạm vi và agent trong hộp thư phê duyệt. Nếu họ cần thêm thông tin, hãy trả lời trong yêu cầu hoặc gửi chi tiết được hỏi cho agent.
-2. Khi nhà cung cấp yêu cầu khóa hoặc OAuth, mở biểu mẫu bảo mật hoặc trang đăng nhập của nhà cung cấp từ thẻ. Kết nối dùng chung có thể cần quản trị viên hoàn tất từ trang máy chủ. Thiết lập cá nhân thực hiện trong chat riêng. Người gửi đã liên kết tài khoản có thể yêu cầu kết nối dùng chung trong nhóm được hỗ trợ. Workspace quản trị cấp nền tảng không hỗ trợ bàn giao thông tin xác thực cá nhân.
-3. Xem trạng thái kết nối. Nếu máy chủ đã có và sẵn sàng, tự gửi một tin nhắn mới và yêu cầu agent dùng công cụ của máy chủ đó. Nếu thiếu khóa hoặc đăng nhập, hãy hoàn tất bước được yêu cầu. Nếu không liên lạc được với máy chủ, kiểm tra URL và nhờ quản trị viên thử kết nối. Nếu đã cài nhưng chưa có quyền dùng, chủ workspace hoặc quản trị viên cấp quyền ở trang máy chủ. Nếu kết quả tìm công cụ bị cắt bớt, thu hẹp từ khóa hoặc nhờ agent xem trang kế tiếp của máy chủ đó.
+## Kết nối máy chủ MCP từ cuộc trò chuyện
 
-Chủ workspace và quản trị viên có thể bật **MCP Install Request** trong danh sách công cụ tích hợp, đảm bảo có một chủ workspace hoặc quản trị viên khác có thể phê duyệt rồi xem mục kết nối MCP từ chat trong tổng quan agent. Lệnh chỉ đọc là `dewee agent credential-policy mcp-chat-readiness <agent>`. Chủ workspace hoặc quản trị viên có thể dùng `dewee agent credential-policy mcp-chat-flag <agent> <flag> <on|off>` để đổi từng công tắc được liệt kê. Chính sách của từng cuộc trò chuyện có thể tiếp tục giới hạn các công cụ trong một lượt.
+Từ Gateway v3.66.0, bạn có thể nhờ agent kết nối một máy chủ MCP từ xa ngay trong cuộc trò chuyện. Không có gì được cài cho tới khi một người có quyền phê duyệt chấp thuận đúng yêu cầu đó, và khóa không bao giờ được gõ vào chat. Mọi phần của luồng này mặc định đều tắt; chủ workspace hoặc quản trị viên bật những gì workspace cần, theo mục [Thiết lập](#thiết-lập).
+
+### Nhờ agent kết nối một máy chủ
+
+1. Trong chat riêng với agent, chẳng hạn trên Telegram, Discord hay ứng dụng Dewee, gửi URL endpoint của máy chủ và nhờ agent kết nối. Đừng để khóa trong URL: URL chứa tên người dùng, mật khẩu hoặc tham số truy vấn trông giống bí mật sẽ bị từ chối. Từ các kênh chat, bạn chỉ yêu cầu được máy chủ từ xa; máy chủ chạy lệnh cục bộ (stdio) chỉ yêu cầu được từ ứng dụng Dewee.
+2. Trước tiên agent kiểm tra xem bạn đã dùng được máy chủ nào có endpoint đó chưa. Nếu có, agent báo lại thay vì yêu cầu lần nữa (xem [Khi bạn đã có máy chủ đó](#khi-bạn-đã-có-máy-chủ-đó)). Nếu chưa, agent mở một yêu cầu cài đặt và báo rằng yêu cầu đang chờ phê duyệt. Hỏi lại cùng máy chủ đó sẽ gộp vào yêu cầu đang mở.
+3. Chủ workspace hoặc quản trị viên xem endpoint, phạm vi và agent trong hộp thư phê duyệt. Nếu họ cần thêm thông tin, agent chuyển câu hỏi tới bạn: trả lời trong hộp thư phê duyệt, hoặc hỏi lại agent kèm đủ chi tiết.
+4. Sau khi được duyệt, dewee cài máy chủ, cấp quyền cho agent và kiểm tra endpoint, kể cả việc endpoint có cần thông tin xác thực hay không. Agent tiếp tục ngay trong cuộc trò chuyện đó với kết quả.
+5. Nếu máy chủ cần khóa hoặc đăng nhập của riêng bạn, agent gửi cho bạn một thẻ. Mở thẻ để nhập khóa trên trang bảo mật, hoặc đăng nhập với nhà cung cấp khi máy chủ hỗ trợ OAuth. Xong bước đó, agent làm tiếp việc ban đầu với các công cụ của máy chủ.
+
+Mặc định kết nối là cá nhân: của riêng bạn, dùng thông tin xác thực của chính bạn. Chỉ yêu cầu kết nối dùng chung khi cả workspace cần dùng. Máy chủ dùng chung cần khóa hoặc đăng nhập cho cả workspace sẽ do chủ workspace hoặc quản trị viên hoàn tất ở trang của máy chủ, không bao giờ qua chat.
+
+Nếu bạn không đặt tên, yêu cầu được đặt tên theo host của endpoint kèm một mã ngắn, và người duyệt thấy đúng tên cuối cùng đó. Nếu tên đã được dùng, agent sẽ hỏi bạn tên khác. Khi bạn nhờ agent thứ hai kết nối một máy chủ cá nhân bạn đã kết nối từ chat và chưa thay đổi, yêu cầu vẫn qua bước phê duyệt, và người duyệt thấy rằng yêu cầu dùng lại máy chủ của bạn. Khi được duyệt, máy chủ đó cùng khóa bạn đã lưu được cấp cho agent kia; không tạo bản sao.
+
+| Agent báo | Việc cần làm |
+|---|---|
+| Đã kết nối và sẵn sàng | Tiếp tục; agent dùng công cụ của máy chủ. |
+| Cần khóa hoặc đăng nhập của bạn | Mở thẻ và hoàn tất bước đó. |
+| Endpoint không phản hồi như một máy chủ MCP | Kiểm tra URL và nhờ chủ workspace hoặc quản trị viên thử kết nối máy chủ. |
+| Đã cài nhưng chưa cấp quyền cho agent | Chủ workspace hoặc quản trị viên cấp quyền ở trang máy chủ. Không có gì được cấp tự động. |
+| Đang chờ quản trị viên hoàn tất khóa hoặc đăng nhập dùng chung | Chủ workspace hoặc quản trị viên hoàn tất ở trang máy chủ. |
+| Tên đã được dùng | Hỏi lại với tên khác. |
+| Bạn cần liên kết tài khoản | Liên kết tài khoản chat với người dùng workspace của bạn, rồi hỏi lại từ chat riêng. |
+| Không ai phê duyệt được, hoặc tính năng đang tắt | Nhờ chủ workspace hoặc quản trị viên xem [mức sẵn sàng](#kiểm-tra-mức-sẵn-sàng-của-agent). Chưa có yêu cầu nào được gửi. |
+
+### Khi bạn đã có máy chủ đó
+
+Khi bạn hỏi về một máy chủ mình đã dùng được, agent báo lại và cho biết công cụ của máy chủ có dùng được ngay không: sẵn sàng, cần khóa của bạn, cần đăng nhập, kết nối lỗi, hoặc chưa rõ. Trường hợp nào agent cũng không yêu cầu cài lại máy chủ đó.
+
+"Chưa rõ" thường có nghĩa là agent đang ở một lượt tự tiếp tục, chẳng hạn ngay sau khi yêu cầu được duyệt, và lượt đó không mang thông tin xác thực nào của bạn. Hãy tự gửi một tin nhắn mới và nói điều bạn cần: lượt do chính bạn bắt đầu sẽ có những công cụ mà khóa hoặc đăng nhập của bạn mở ra.
+
+Khi kết nối lỗi, agent đã bật **Giải thích và kết nối lại máy chủ** có thể cho bạn biết lý do và kết nối lại (xem [Để agent tự sửa kết nối MCP](#để-agent-tự-sửa-kết-nối-mcp)). Nếu không, nhờ chủ workspace hoặc quản trị viên kiểm tra máy chủ ở trang của nó.
+
+### Nhóm chat, workspace quản trị và các giới hạn khác
+
+- **Nhóm chat.** Thành viên đã liên kết tài khoản chat với một người dùng workspace có thể yêu cầu máy chủ dùng chung trong nhóm. Yêu cầu cá nhân trong nhóm bị từ chối, và agent nhờ bạn gửi yêu cầu trong chat riêng. Agent không bao giờ xin khóa hay đăng nhập trong nhóm: agent cho biết chính bạn, người gửi, đã kết nối thông tin xác thực của mình chưa, và mời bạn làm việc đó trong chat riêng với agent. Với người gửi chưa liên kết, trạng thái là chưa rõ.
+- **Workspace quản trị của nền tảng (master workspace).** Ở bản stable, workspace này không cho dùng khóa hay đăng nhập cá nhân, và phần mức sẵn sàng ghi rõ điều đó. Ở bản beta từ Gateway v3.68.0-beta.5, thành viên đã xác minh của master workspace (vai trò thành viên trở lên; người chỉ xem bị từ chối) có thể kết nối khóa hoặc đăng nhập của riêng mình cho máy chủ cá nhân hoặc máy chủ theo từng người ở đó. Việc này chạy với quyền của một thành viên workspace bình thường, không bao giờ với quyền người vận hành nền tảng, và chỉ được xin thông tin xác thực MCP. Vì vậy danh sách thành viên của master workspace quyết định ai được giữ thông tin xác thực MCP cá nhân ở đó: hãy rà lại sau khi nâng cấp, và gỡ hoặc chuyển sang người chỉ xem những ai không nên kết nối tài khoản cá nhân.
+- **Ai không bao giờ có công cụ này.** Khách truy cập chat trên website và subagent không bao giờ được dùng yêu cầu cài đặt. Lịch chạy, heartbeat và các lượt chạy khác do gateway tự bắt đầu không mở được yêu cầu, vì trong lượt đó không có ai hỏi.
+
+### Thiết lập
+
+Chủ workspace và quản trị viên bật từng phần riêng:
+
+| Bước | Ở đâu | Ghi chú |
+|---|---|---|
+| Bật **MCP Install Request** | **Tool tích hợp** | Cho agent mở yêu cầu cài đặt. Công cụ này độc lập với công cụ Human Interaction, nên không bật theo việc hỏi ý kiến, các loại phê duyệt khác hay việc tiếp quản. Cài đặt công cụ của agent vẫn có thể chặn nó. Tắt công cụ này là cách quay lui; các yêu cầu đang mở vẫn duyệt được trong hộp thư phê duyệt. |
+| Người duyệt | Thành viên workspace | Yêu cầu cài đặt do chủ workspace và quản trị viên quyết định, không phải người quản lý Human Oversight. Nếu không có ai, agent báo rằng không ai duyệt được và không gửi yêu cầu. Thiết lập gateway [`DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED`](/docs/runtime/environment-variables) còn cho thành viên có `integrations.manage` quyết định yêu cầu cho máy chủ từ xa, nhưng không cho máy chủ chạy lệnh cục bộ. Khi đó máy chủ được cài nhưng chưa được cấp quyền cho tới khi chủ workspace hoặc quản trị viên cấp. Chủ workspace hoặc quản trị viên có thể tự duyệt yêu cầu của chính mình; thành viên duyệt bằng quyền `integrations.manage` thì không bao giờ được tự duyệt. |
+| **Yêu cầu thông tin xác thực** | Mục **Yêu cầu thông tin xác thực** của agent | Cho agent dùng công cụ Credential Request, công cụ này cũng phải bật trong **Tool tích hợp**. Cả hai công tắc cá nhân bên dưới đều cần nó. |
+| **Xin khóa riêng của từng người** (`mcp_user_credential_requests`) | **Kết nối máy chủ MCP từ cuộc trò chuyện** | Sau khi máy chủ cá nhân được kết nối, agent có thể xin khóa riêng của người dùng qua biểu mẫu bảo mật. |
+| **Mời từng người đăng nhập** (`mcp_user_oauth_requests`) | **Kết nối máy chủ MCP từ cuộc trò chuyện** | Agent có thể gửi cho người dùng liên kết bảo mật để đăng nhập tài khoản của họ. Cần bật **Xin khóa riêng của từng người**. |
+| **Giải thích và kết nối lại máy chủ** (`mcp_connection_tools`) | **Kết nối máy chủ MCP từ cuộc trò chuyện** | Cho agent công cụ `mcp_connections`, công cụ này cũng phải bật trong **Tool tích hợp** với tên MCP Connections. |
+
+**Yêu cầu thông tin xác thực** và **Kết nối máy chủ MCP từ cuộc trò chuyện** nằm ở trang **Tổng quan** của agent trong Runtime Gateway Dashboard. Trong console, chúng nằm ở tab **Phân quyền** của agent, ở bản beta từ Gateway v3.68.0-beta.4. Chỉ chủ workspace hoặc quản trị viên, khi thao tác với tư cách chính mình, mới đổi được; xem [Những cài đặt chỉ người thật được đổi](/docs/console/agents#những-cài-đặt-chỉ-người-thật-được-đổi). Từ CLI:
+
+```bash
+dewee agent credential-policy request-credentials <agent> on
+dewee agent credential-policy mcp-chat-flag <agent> mcp_user_credential_requests on
+dewee agent credential-policy mcp-chat-flag <agent> mcp_user_oauth_requests on
+dewee agent credential-policy mcp-chat-flag <agent> mcp_connection_tools on
+```
+
+Trên CLI, chỉ các lệnh này đặt được các công tắc: `dewee agent update --other-config-file`, việc tạo hay nhập agent, hoặc khôi phục phiên bản đều giữ nguyên giá trị đã lưu. Tắt một công tắc có hiệu lực ngay với các cuộc trò chuyện đang chạy và huỷ những thẻ đang mở của agent mà công tắc không còn cho phép.
+
+Nếu agent có chính sách yêu cầu thông tin xác thực (`dewee agent credential-policy get <agent>`), mọi thẻ xin khóa hay đăng nhập đều phải theo chính sách đó. Chính sách chỉ nêu tên một số máy chủ MCP sẽ từ chối máy chủ kết nối từ chat cho tới khi chủ workspace hoặc quản trị viên thêm nó bằng `dewee agent credential-policy set`.
+
+### Kiểm tra mức sẵn sàng của agent
+
+Mục **Kết nối máy chủ MCP từ cuộc trò chuyện** có danh sách **Mức sẵn sàng**: mỗi khả năng ở trạng thái **Sẵn sàng** hoặc **Chưa dùng được**, kèm lý do đang chặn. Chủ workspace và quản trị viên xem cùng nội dung này, chỉ đọc, bằng `dewee agent credential-policy mcp-chat-readiness <agent>` (thêm `-o json` khi dùng trong script) và qua công cụ Workspace MCP `agents_mcp_chat_readiness`. Việc xem không thay đổi gì.
+
+| Khả năng | Nhãn trên dashboard | Bị chặn bởi |
+|---|---|---|
+| `install_request` | Đề nghị kết nối một máy chủ MCP mới | `mcp_install_disabled`, `mcp_install_denied_by_tool_policy`, `no_approver` |
+| `personal_key` | Xin khóa riêng của từng người | `request_credentials_disabled`, `request_credentials_denied_by_tool_policy`, `credential_requests_off`, `mcp_user_credential_requests_off`, `agent_inactive`, một mã `credential_request_policy_*`, và ở bản stable thêm `master_workspace_personal_credentials_unavailable` |
+| `personal_sign_in` | Mời từng người đăng nhập tài khoản của họ | Các lý do của `personal_key` và `mcp_user_oauth_requests_off` |
+| `connection_diagnostics` | Giải thích và kết nối lại máy chủ bị lỗi | `mcp_connection_tools_off`, `mcp_connections_disabled`, `mcp_connections_denied_by_tool_policy` |
+
+`unmet_dependencies` liệt kê công tắc đang bật trong khi công tắc mà nó cần lại đang tắt; công tắc đó chưa có tác dụng cho tới khi công tắc kia được bật. Phần này đọc cài đặt công cụ theo provider của chính agent. Danh sách công cụ được phép của một nhóm chat hoặc cluster profile vẫn có thể thu hẹp thêm một lượt chạy cụ thể, và mọi công tắc được kiểm tra lại mỗi lần agent thực hiện.
 
 ### Để agent tự sửa kết nối MCP
 
-Từ Gateway v3.66.0, MCP server đã cấp mà tool không tải được sẽ được nêu tên trong prompt của agent kèm lý do, ví dụ phiên đăng nhập đã hết hạn. Bật công tắc `mcp_connection_tools` của agent (mặc định tắt; chỉ chủ workspace hoặc quản trị viên được đặt, trong mục kết nối MCP từ chat hoặc bằng `dewee agent credential-policy mcp-chat-flag <agent> mcp_connection_tools on`) để agent có công cụ `mcp_connections`:
+Từ Gateway v3.66.0, MCP server đã cấp mà tool không tải được sẽ được nêu tên trong prompt của agent kèm lý do, ví dụ phiên đăng nhập đã hết hạn. Bật công tắc **Giải thích và kết nối lại máy chủ** của agent (`mcp_connection_tools`, mặc định tắt; xem [Thiết lập](#thiết-lập)) để agent có công cụ `mcp_connections`:
 
-- `status` liệt kê từng server đã cấp với trạng thái, lý do và bước tiếp theo.
+- `status` liệt kê từng server đã cấp với trạng thái, lý do và bước tiếp theo. Server theo từng người hiện trạng thái của chính bạn, chẳng hạn bạn đã lưu khóa chưa; trong nhóm chat, nó hiện trạng thái của thành viên đang gửi, kèm bước kết nối trong chat riêng.
 - `check` kiểm tra lại một server và kết nối lại, để tool của nó quay lại ở tin nhắn kế tiếp.
 - Với phiên đăng nhập dùng chung đã hết hạn, agent gửi bạn trang của server, nơi chỉ chủ workspace hoặc quản trị viên gia hạn được. Đăng nhập riêng từng người đi qua `request_credentials`.
 
 Agent không bao giờ nhận token hay URL xác thực.
 
-### Phê duyệt thao tác trên MCP bên ngoài
+### Tìm công cụ của máy chủ đã kết nối
 
-Từ Gateway v3.66.0, công tắc `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) áp dụng quy tắc giám sát của agent cho công cụ MCP bên ngoài. Công tắc mặc định tắt. Hãy xem lại các quy tắc có phạm vi rộng trước khi bật. Khi một thao tác cần phê duyệt, kiểm tra đúng nội dung thao tác trong hộp thư phê duyệt trước khi agent tiếp tục. Thao tác đã thay đổi cần được duyệt riêng. Nếu thao tác bị gián đoạn và chưa rõ kết quả, hãy kiểm tra dịch vụ bên ngoài trước khi thử lại.
+Khi agent có hơn 40 công cụ MCP dùng chung (không tính công cụ của máy chủ theo từng người), 40 công cụ đầu vẫn dùng được trực tiếp và agent tìm các công cụ còn lại bằng `mcp_tool_search`. Việc tìm khớp theo việc công cụ làm, tên chính xác của công cụ có hoặc không có tiền tố của máy chủ, và tên máy chủ viết theo bất kỳ kiểu nào (`AnyMD`, `anymd` và `any-md` đều khớp). Phạm vi tìm gồm các công cụ đã cấp cho agent và cho bạn, kể cả công cụ từ máy chủ cá nhân của bạn trong lượt đó. Công cụ chưa được cấp không bao giờ được liệt kê hay đếm, nên "chưa cài" và "bạn chưa được cấp quyền" trông như nhau.
+
+Mỗi kết quả liệt kê tối đa 5 công cụ, hoặc 10 khi liệt kê một máy chủ; agent có thể xin tới 50. Kết quả cũng cho biết `total` khớp được và có bị cắt bớt (`truncated`) không. Để xem mọi công cụ của một máy chủ, nhờ agent liệt kê máy chủ đó: danh sách dài được chia trang, mỗi trang cho `next_offset` của trang kế tiếp, nên một máy chủ có 120 công cụ cần ba trang 50 công cụ. Nếu kết quả bị cắt bớt, hãy thu hẹp yêu cầu hoặc xin trang kế tiếp thay vì lặp lại cùng một lần tìm.
+
+Lần tìm không thấy gì sẽ nêu lý do: máy chủ được nêu tên đã được cấp nhưng không tải được (kèm lý do), máy chủ đã kết nối nhưng không có công cụ khớp, hoặc không có gì khớp. Ở trường hợp cuối, agent liệt kê các máy chủ nó dùng được. Nếu agent có **MCP Install Request**, nó có thể đề nghị kết nối máy chủ mới; nếu không, nó cho biết chủ workspace hoặc quản trị viên có thể bật công cụ đó hoặc thêm máy chủ.
 
 ## Hook
 
@@ -143,7 +222,7 @@ Với agent có quyền truy cập package bị giới hạn, lệnh quá lớn 
 
 ## Giọng nói (TTS & STT)
 
-Trang **Giọng nói (TTS & STT)** quyết định cách agent nói và nghe trên các kênh thoại, gồm hai tab. Ở tab **Văn bản thành giọng nói**, bạn chọn nhà cung cấp đang dùng (OpenAI, ElevenLabs, Edge, MiniMax hoặc Gemini), **Tự động đọc** (**Tắt**, **Khi người dùng gửi tin nhắn thoại** hoặc **Luôn luôn**), **Số ký tự tối đa** và **Thời gian chờ**, rồi đặt khoá, giọng và mô hình cho từng nhà cung cấp. Thẻ **Thử giọng** kiểm tra kết nối và tạo bản nghe thử với cài đặt đã lưu. Tab **Giọng nói thành văn bản** chỉ dành cho quản trị viên workspace: chọn nhà cung cấp chính và nhà cung cấp dự phòng (Soniox hoặc ElevenLabs), rồi đặt khoá, mô hình và gợi ý ngôn ngữ cho từng nhà cung cấp. Một thanh **Lưu** lưu thay đổi của cả hai tab. API key được lưu mã hoá, không thể xem lại mà chỉ có thể thay thế.
+Trang **Giọng nói (TTS & STT)** quyết định cách agent nói và nghe trên các kênh thoại, gồm hai tab. Ở tab **Văn bản thành giọng nói**, bạn chọn nhà cung cấp đang dùng (OpenAI, ElevenLabs, Edge, MiniMax hoặc Gemini), **Tự động đọc** (**Tắt**, **Khi người dùng gửi tin nhắn thoại** hoặc **Luôn luôn**), **Số ký tự tối đa** và **Thời gian chờ**, rồi đặt khóa, giọng và mô hình cho từng nhà cung cấp. Thẻ **Thử giọng** kiểm tra kết nối và tạo bản nghe thử với cài đặt đã lưu. Tab **Giọng nói thành văn bản** chỉ dành cho quản trị viên workspace: chọn nhà cung cấp chính và nhà cung cấp dự phòng (Soniox hoặc ElevenLabs), rồi đặt khóa, mô hình và gợi ý ngôn ngữ cho từng nhà cung cấp. Một thanh **Lưu** lưu thay đổi của cả hai tab. API key được lưu mã hoá, không thể xem lại mà chỉ có thể thay thế.
 
 Với package dùng chung trên máy chạy runtime, người vận hành nền tảng có thể xem `dewee packages list`, cài nguồn đã duyệt qua `dewee packages install <source:name>`, kiểm tra bằng `dewee packages verify <source:name>` và xem `dewee packages logs <install-run-id>`. Các tiền tố nguồn gồm `github:`, `apk:`, `pip:` và `npm:`, tùy runtime và phiên bản. `dewee packages remove <source:name>` tác động tới bản cài chung. Trong workspace khách hàng, chọn **Yêu cầu package** và ghi loại, phiên bản, lý do. Việc cài dependency chung của skill cũng cần quyền trên tenant nền tảng.
 
