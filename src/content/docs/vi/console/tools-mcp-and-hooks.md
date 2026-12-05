@@ -75,7 +75,7 @@ Từ Gateway v3.66.0, công tắc `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGH
 
 ## Kết nối máy chủ MCP từ cuộc trò chuyện
 
-Từ Gateway v3.66.0, bạn có thể nhờ agent kết nối một máy chủ MCP từ xa ngay trong cuộc trò chuyện. Không có gì được cài cho tới khi một người có quyền phê duyệt duyệt đúng yêu cầu đó, và khóa không bao giờ được gõ vào chat. Mọi phần của luồng này mặc định đều tắt; chủ workspace hoặc quản trị viên bật những gì workspace cần, theo mục [Thiết lập](#thiết-lập).
+Từ Gateway v3.66.0, bạn có thể nhờ agent kết nối một máy chủ MCP từ xa ngay trong cuộc trò chuyện. Không có gì được cài cho tới khi một người có quyền phê duyệt chấp thuận đúng yêu cầu đó, và khóa không bao giờ được gõ vào chat. Mọi phần của luồng này mặc định đều tắt; chủ workspace hoặc quản trị viên bật những gì workspace cần, theo mục [Thiết lập](#thiết-lập).
 
 ### Nhờ agent kết nối một máy chủ
 
