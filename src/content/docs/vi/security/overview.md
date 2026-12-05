@@ -3,7 +3,7 @@ title: Tổng quan bảo mật
 description: Những gì dewee khoá sẵn theo mặc định, những năng lực của agent còn mở cho tới khi bạn siết lại, và năm lớp kiểm tra giữa một tin nhắn với hệ thống của bạn.
 section: security
 order: 1
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 Trang này viết cho người phải ký duyệt việc dùng dewee: cái gì được bảo vệ ngay từ đầu, cái gì bạn cần tự cấu hình, và mỗi lớp kiểm tra nằm ở đâu. Nội dung mô tả đúng những gì runtime đang làm, kể cả các mặc định còn thoáng. Bản tóm tắt ở mức sản phẩm có tại trang [Bảo mật](/security).
@@ -84,6 +84,22 @@ Trên gateway dùng chung, bật Docker sandbox và đặt `deny`. Chính sách 
 Trên máy chủ Linux có giới hạn kernel, lệnh của tenant làm việc được trong vùng dữ liệu và workspace của chính tenant, gồm thư mục nhóm và tệp tải lên. Runtime dùng chung và các skill dùng chung được cấp quyền chỉ có thể đọc. Với người gọi giới hạn theo tenant trong workspace chính, gateway còn bảo vệ `skills/` và `.agents/skills/`. Người gọi không thể liệt kê, tạo hoặc đổi tên mục trực tiếp dưới gốc workspace hay `.agents/`, nhưng vẫn dùng được các thư mục con đã được phép. Kernel giới hạn truy cập bộ nhớ, biến môi trường và tệp đang mở của tiến trình khác qua `/proc`. Giới hạn hệ thống tệp không cách ly tín hiệu tiến trình hoặc toàn bộ siêu dữ liệu.
 
 Nếu gateway ghi `security.exec_fs_confinement_unavailable`, lệnh chạy trên máy chủ mất quyền truy cập thư mục dữ liệu của tenant. Dùng Docker nếu lệnh cần đọc thư mục này. Các mẫu lệnh shell bị cấm và kiểm tra đường dẫn dữ liệu cũng áp dụng cho subagent và worker gốc. Thời gian chờ mặc định của lệnh là 60 giây. Xem [Công cụ và quyền](/vi/docs/concepts/tools-and-permissions) để cấu hình.
+
+### Lượt chạy Claude CLI và MCP server stdio
+
+Sắp có ở bản beta Gateway tiếp theo.
+
+Trên bản Standard chạy Linux có Landlock ABI 3 trở lên, mỗi lượt chạy Claude CLI có sandbox riêng, và mỗi MCP server stdio do gateway khởi động cũng vậy. Các lượt chạy dùng chung một tài khoản trên máy chủ, nên nếu không có lớp này, mã trong một lượt, như hook hay MCP server stdio, có thể chạm tới một lượt khác đang chạy cùng lúc. Giờ đây một lượt chạy không đọc được thư mục dữ liệu của gateway (`GOCLAW_DATA_DIR`) hay file cấu hình, cũng không đọc được cấu hình MCP, biến môi trường, bộ nhớ hay transcript của lượt khác đang chạy. Lượt chạy không sửa được file của lượt khác, script hook, bản cài CLI, hay bất cứ thứ gì trong thư mục home và `~/.claude`, những nơi nó chỉ được đọc. Chỉ `~/.claude.json` và thông tin xác thực Claude của người vận hành vẫn ghi được từ mọi lượt, vì CLI cần chúng.
+
+Những gì người vận hành sẽ thấy:
+
+- **Bộ nhớ đệm gói theo từng phiên.** Mỗi phiên Claude CLI có thư mục cache, cấu hình và file tạm riêng trong `cli-turn-env` thuộc thư mục dữ liệu, nên `npx`, `uvx` và `pip` không còn dùng chung cache giữa các phiên. Phiên mới sẽ tải lại các gói mà MCP server stdio của nó dùng; việc này có thể lâu tới mức một server chậm vượt quá thời gian chờ kết nối của CLI, và cache của mỗi phiên như vậy có thể lên tới 100 MB hoặc hơn. Thư mục của một phiên bị xoá khi phiên được đặt lại hoặc bị xoá, và gateway xoá các thư mục không lượt nào dùng trong 7 ngày, lúc khởi động rồi mỗi giờ một lần.
+- **MCP server trên máy chủ.** Mọi lượt chạy có sandbox, và mọi lượt của workspace không phải master workspace, đều khởi động CLI với `--strict-mcp-config`. Vì vậy, trên máy chủ có sandbox, lượt chạy của master workspace không còn nạp các MCP server ghi trong `~/.claude.json` của người dùng trên máy chủ.
+- **MCP server stdio sẽ lỗi.** MCP server stdio, dù do lượt chạy hay gateway khởi động, giờ sẽ lỗi nếu đọc thư mục dữ liệu, ghi vào thư mục home, hoặc cài vào các thư mục gói runtime dùng chung. Hãy cài các gói đó qua [Gói runtime](/docs/console/tools-mcp-and-hooks#gói-runtime).
+- **Server stdio do gateway khởi động.** Server stdio do gateway khởi động chỉ ghi được trong thư mục của workspace sở hữu nó, nơi các thư mục skill chỉ được đọc, và giữ cache cùng file tạm trong một thư mục riêng dưới `mcp-stdio-state` thuộc thư mục dữ liệu. Lần khởi động đầu tiên sau khi nâng cấp sẽ tải lại gói của nó. `XDG_CONFIG_HOME` và `XDG_CACHE_HOME` của server trỏ vào thư mục riêng đó, nên server không còn thấy cài đặt và thông tin xác thực của công cụ trong `~/.config` (ví dụ `gh` hay `gcloud`) và nội dung đã cài dưới `~/.cache` (ví dụ trình duyệt của Playwright). Muốn dùng chúng, hãy đặt biến đó, hoặc biến riêng của công cụ, trong biến môi trường của server.
+- **Script hook** chuyển từ thư mục tạm của hệ thống sang `cli-hooks` trong thư mục dữ liệu.
+
+Giới hạn: Landlock không cách ly tín hiệu, abstract socket hay TCP, nên một lượt chạy vẫn gửi được tín hiệu tới tiến trình của lượt khác hoặc kết nối tới cổng mà lượt khác đang nghe. Agent ACP và các lệnh terminal của chúng không có sandbox. Ở nơi không có Landlock ABI 3, lượt chạy và server stdio chạy không có sandbox như trước, và gateway ghi `security.claude_cli_turn_unconfined` và `security.mcp_stdio_unconfined` một lần; ở đó, mã trong một lượt vẫn đọc được cấu hình MCP của lượt khác đang chạy cùng lúc. Bản Lite cũng không dùng sandbox cho chúng. Server stdio do gateway khởi động mà không thuộc workspace nào và không đến từ file cấu hình sẽ bị từ chối và ghi log `security.mcp_stdio_owner_unknown`.
 
 ## Credential mà agent sử dụng
 

@@ -4,7 +4,7 @@ description: Connect the LLM providers your agents run on, verify credentials be
 section: console
 order: 5
 screens: [providers]
-updated: 2026-10-14
+updated: 2026-12-05
 ---
 
 A provider is the LLM service your agents call, such as Anthropic, OpenAI, Google Vertex AI or an OpenAI-compatible gateway. The **Providers & models** page is where you connect providers to the workspace, check their credentials and choose which model each one uses by default. You need at least one connected provider before you can create agents or start a chat.
@@ -44,6 +44,8 @@ The callback value is cleared once it is used, and it is never shown in the time
 ### Providers that need host setup
 
 Claude CLI, Ollama and ACP cannot be connected by pasting a key, because something must already exist on the runtime host: the Claude CLI, a reachable Ollama instance or an ACP proxy endpoint. On Dedicated and On-Premises, their catalog card is marked **Host setup**, and the form lists the **Prerequisites** and the steps **Performed on the runtime host** by an operator. On Shared AaaS they are marked **Unavailable**, because workspaces share a runtime host.
+
+Coming in the next Gateway beta: on Linux hosts with Landlock, each Claude CLI turn runs in a sandbox of its own, and turns no longer load the host user's own MCP servers. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers).
 
 ## Manage a provider
 
