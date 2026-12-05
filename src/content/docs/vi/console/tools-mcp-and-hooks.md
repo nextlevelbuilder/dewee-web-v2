@@ -57,7 +57,6 @@ Server gắn nhãn **Tích hợp sẵn** hoặc **Toàn hệ thống** được 
 
 Trang của server sẽ mở ra. Nếu server dùng OAuth, trang mở ở tab **Thông tin xác thực**: chọn **Xác thực** và hoàn tất đăng nhập với nhà cung cấp. Giá trị header và biến bí mật được che sau khi lưu.
 
-Sắp có ở bản beta Gateway tiếp theo: trên máy chủ Linux có Landlock, mỗi server stdio chạy trong sandbox riêng và không còn đọc được thư mục dữ liệu của gateway hay ghi vào thư mục home. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio) để biết những gì thay đổi.
 
 ### Các tab của server
 

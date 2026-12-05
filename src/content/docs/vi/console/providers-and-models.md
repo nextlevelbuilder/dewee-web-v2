@@ -4,7 +4,7 @@ description: Kết nối nhà cung cấp LLM cho agent, kiểm tra thông tin x�
 section: console
 order: 5
 screens: [providers]
-updated: 2026-12-05
+updated: 2026-10-14
 ---
 
 Nhà cung cấp (provider) là dịch vụ LLM mà agent của bạn gọi tới, ví dụ Anthropic, OpenAI, Google Vertex AI hoặc một gateway tương thích OpenAI. Trang **Nhà cung cấp & mô hình** là nơi bạn kết nối nhà cung cấp với workspace, kiểm tra thông tin xác thực và chọn mô hình mặc định cho từng nhà cung cấp. Bạn cần có ít nhất một nhà cung cấp đã kết nối trước khi tạo agent hay bắt đầu chat.
@@ -44,8 +44,6 @@ Giá trị callback bị xoá ngay sau khi dùng, và không bao giờ xuất hi
 ### Nhà cung cấp cần thiết lập trên máy chủ
 
 Claude CLI, Ollama và ACP không kết nối được bằng cách dán key, vì cần có sẵn một thành phần trên máy chủ runtime: Claude CLI, một Ollama truy cập được hoặc một endpoint ACP proxy. Trên Dedicated và On-Premises, thẻ của chúng trong danh mục được đánh dấu **Cần cài trên máy chủ**, và biểu mẫu liệt kê **Điều kiện tiên quyết** cùng các bước **Thực hiện trên host runtime** mà người vận hành cần làm. Trên Shared AaaS, chúng được đánh dấu **Không khả dụng** vì các workspace dùng chung máy chủ runtime.
-
-Sắp có ở bản beta Gateway tiếp theo: trên máy chủ Linux có Landlock, mỗi lượt chạy Claude CLI chạy trong sandbox riêng, và các lượt chạy không còn nạp MCP server riêng của người dùng trên máy chủ. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio).
 
 ## Quản lý một nhà cung cấp
 
