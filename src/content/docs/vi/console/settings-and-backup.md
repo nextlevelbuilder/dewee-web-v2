@@ -4,7 +4,7 @@ description: Thay đổi cài đặt workspace với một thanh lưu chung, xem
 section: console
 order: 13
 screens: [settings, backup]
-updated: 2026-11-30
+updated: 2026-12-06
 ---
 
 **Cài đặt** chứa các tuỳ chọn áp dụng cho toàn workspace, từ tên và múi giờ mặc định tới những cài đặt mà runtime cho phép bạn thay đổi. **Sao lưu** cho biết dữ liệu của bạn được bảo vệ thế nào theo hình thức triển khai, và cách yêu cầu xuất hay khôi phục dữ liệu. Trên Dedicated và On-Premises, chủ workspace còn có thêm vài trang để quản lý runtime do chính họ vận hành.
@@ -47,7 +47,7 @@ Thay đổi ở mọi mục được gom vào một thanh lưu ở cuối trang.
 
 Chủ workspace hoặc admin có thể đổi **Tên workspace** rồi chọn **Lưu** ngay cạnh đó. Bên dưới là **Slug**.
 
-Thẻ **Workspace** hiển thị **Workspace ID**, **Phiên bản ứng dụng** (**Hosted (SaaS)** hoặc **Tự triển khai**), **Tenant runtime** kèm nút **Sao chép tham chiếu**, và **Trạng thái onboarding**. **Quyền truy cập** cho biết **Vai trò của bạn** và số thành viên của workspace, còn **Liên quan** liên kết tới Thành viên, Vai trò, API key và Thanh toán.
+Thẻ **Workspace** hiển thị **Workspace ID**, **Phiên bản ứng dụng** (**Hosted (SaaS)** hoặc **Tự triển khai**), **Tenant runtime** kèm nút **Sao chép tham chiếu**, và **Trạng thái onboarding**. **Quyền truy cập** cho biết **Vai trò của bạn** và số thành viên của workspace, còn **Liên quan** liên kết tới Thành viên, Vai trò, API key và Thanh toán (License với bản Tự cài đặt).
 
 ### Ngôn ngữ và khu vực
 

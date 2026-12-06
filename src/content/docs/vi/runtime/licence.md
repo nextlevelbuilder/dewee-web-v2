@@ -3,7 +3,7 @@ title: Kích hoạt license
 description: Cách runtime Tự cài đặt hoặc On-Premises được gắn vào workspace bằng license key hằng năm, và điều gì xảy ra khi license bị tạm ngưng, hết hạn hoặc thu hồi.
 section: runtime
 order: 3
-updated: 2026-12-01
+updated: 2026-12-06
 ---
 
 Tại Việt Nam, dewee được cung cấp theo hình thức Tự cài đặt và On-Premises, và mỗi runtime On-Premises đi kèm một license key hằng năm. Key gắn runtime mà bạn vận hành với đúng workspace và đơn hàng của nó. Key là bản ghi quyền sử dụng, không phải lớp bảo mật: dữ liệu của bạn vẫn được bảo vệ bởi gateway token, API key và vai trò, như mô tả trong [Tổng quan bảo mật](/docs/security/overview).
@@ -74,6 +74,19 @@ Từ v3.66.0, chúng tôi có thể chuyển phần thời gian đã thanh toán
 
 License chỉ gồm phần thời gian đã thanh toán còn lại và không tự gia hạn. Hãy kích hoạt trong vòng 72 giờ: trong bản dewee tự cài đặt, mở trang Kênh của workspace và chọn **Tôi có key**, hoặc chạy `dewee license activate --key-stdin`. Nếu không kích hoạt kịp, key ngừng hoạt động và workspace hosted giữ nguyên. Khi runtime tự cài đặt xác nhận kích hoạt, workspace hosted chuyển về gói Free và giữ nguyên dữ liệu. Trong lúc chuyển, mục **Thanh toán** trong console hiển thị tiến trình.
 
+## <span id="the-licence-page-on-a-self-install">Trang License trên bản Tự cài đặt</span>
+
+Với bản Tự cài đặt, license của workspace nằm ở **Quản trị › License** trong console; không có trang Thanh toán. Trang này cho biết trạng thái, ngày license được trả tiền tới, thời gian ân hạn nếu có, lần gần nhất runtime kiểm tra với dịch vụ license và lỗi license gần nhất bằng lời dễ hiểu. Mọi thành viên đều xem được. Chỉ chủ workspace hoặc admin mới dán được key, và workspace đã có license đang hoạt động sẽ hiện trạng thái thay cho ô nhập key. Trang Kênh cũng có liên kết tới đây.
+
+### <span id="move-a-self-install-licence-to-another-server">Chuyển license Tự cài đặt sang máy chủ khác</span>
+
+Mỗi license dành cho một workspace trên một máy chủ. Để chuyển nó:
+
+1. Trên máy chủ cũ, mở **Quản trị › License**, chọn **Huỷ kích hoạt license** và gõ tên workspace để xác nhận. Các kênh nhắn tin của workspace đó tạm dừng ngay; agent, nhà cung cấp, lịch sử trò chuyện và dữ liệu khác vẫn giữ nguyên.
+2. Trên máy chủ mới, mở **Quản trị › License** và dán cùng key đó. Seat đã được giải phóng khi bạn huỷ kích hoạt, nên key kích hoạt được ngay.
+
+Nếu máy chủ cũ không còn và bạn chưa kịp huỷ kích hoạt, key sẽ tự được giải phóng khi máy chủ đó đã ngoại tuyến hết thời gian gia hạn ngoại tuyến của license, mặc định 7 ngày. [Liên hệ chúng tôi](/contact) nếu bạn cần sớm hơn. Trước lúc đó, kích hoạt trên máy chủ mới sẽ báo key vẫn đang hoạt động trên một máy chủ khác.
+
 ## License hiển thị ở đâu trong console
 
-**Gắn giấy phép**, nằm dưới **Thanh toán**, cho biết workspace đã gắn license hay chưa, trạng thái onboarding và runtime tenant đã kết nối chưa. Kết nối và công suất của runtime hiện ở [Tình trạng runtime](/docs/console/monitoring). Để gia hạn, thêm runtime hoặc đổi ID instance, hãy dùng [Hỗ trợ và thanh toán](/docs/console/support-and-billing) hoặc [liên hệ chúng tôi](/contact).
+Với bản Tự cài đặt, dùng **Quản trị › License** như mô tả ở trên. Với Dedicated và On-Premises, **Gắn giấy phép**, nằm dưới **Thanh toán**, cho biết workspace đã gắn license hay chưa, trạng thái onboarding và runtime tenant đã kết nối chưa. Kết nối và công suất của runtime hiện ở [Tình trạng runtime](/docs/console/monitoring). Để gia hạn, thêm runtime hoặc đổi ID instance, hãy dùng [Hỗ trợ và thanh toán](/docs/console/support-and-billing) hoặc [liên hệ chúng tôi](/contact).
