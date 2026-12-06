@@ -3,7 +3,7 @@ title: Licence activation
 description: How a Self-install, Dedicated or On-Premises runtime is bound to your workspace with its annual licence key, and what suspension, expiry and revocation do.
 section: runtime
 order: 3
-updated: 2026-12-01
+updated: 2026-12-06
 ---
 
 Dedicated and On-Premises runtimes carry an annual licence key; AaaS workspaces do not, because the subscription covers them. The key ties a runtime you operate to the workspace and order it belongs to. It is an entitlement record, not a security boundary: your data stays protected by the gateway token, API keys and roles described in [Security overview](/docs/security/overview).
@@ -74,6 +74,19 @@ From v3.66.0 we can move the remaining paid period of an annual hosted subscript
 
 The licence covers only the rest of the paid period and does not renew by itself. Activate it within 72 hours: in your self-install dewee, open the workspace's Channels page and choose **I have a key**, or run `dewee license activate --key-stdin`. If it is not activated in time, the key stops working and the hosted workspace stays as it is. Once the self-install runtime confirms activation, the hosted workspace drops to Free and keeps its data. While a transfer is in progress, **Billing** in the console shows where it is.
 
+## The Licence page on a self-install
+
+On a self-install, **Admin › Licence** in the console is where a workspace's licence lives; there is no Billing page. It shows the status, the date the licence is paid through, any grace period, when the runtime last checked with the licensing service and the last licence error in plain words. Every member can see it. Only the workspace owner or an admin can paste a key, and a workspace that already holds an active licence shows its status instead of the key field. The Channels page links here too.
+
+### Move a self-install licence to another server
+
+One licence covers one workspace on one server. To move it:
+
+1. On the old server, open **Admin › Licence**, select **Deactivate licence** and type the workspace name to confirm. Messaging channels in that workspace pause straight away; agents, providers, chat history and other data stay.
+2. On the new server, open **Admin › Licence** and paste the same key. The seat was freed when you deactivated, so it activates at once.
+
+If the old server is gone and you could not deactivate it, the key frees itself once that server has been offline for the licence's offline grace period, 7 days by default. [Contact us](/contact) if you need it sooner. Until then, activating on the new server answers that the key is still active on another server.
+
 ## Where the licence shows in the console
 
-**License binding**, under **Billing**, shows whether a licence is bound to the workspace, the onboarding status and whether the runtime tenant is connected. The runtime's connection and capacity appear on [Runtime health](/docs/console/monitoring). For renewals, extra runtimes or a changed instance ID, use [Support and billing](/docs/console/support-and-billing) or [contact us](/contact).
+On a self-install, use **Admin › Licence**, described above. On Dedicated and On-Premises, **License binding**, under **Billing**, shows whether a licence is bound to the workspace, the onboarding status and whether the runtime tenant is connected. The runtime's connection and capacity appear on [Runtime health](/docs/console/monitoring). For renewals, extra runtimes or a changed instance ID, use [Support and billing](/docs/console/support-and-billing) or [contact us](/contact).

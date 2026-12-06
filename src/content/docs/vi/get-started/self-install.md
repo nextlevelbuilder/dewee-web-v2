@@ -3,7 +3,7 @@ title: Tự cài đặt dewee
 description: Cài dewee trên máy của bạn bằng một script, dưới dạng binary độc lập hoặc Docker, rồi thiết lập trong dashboard cục bộ và thêm license để kết nối kênh.
 section: get-started
 order: 4
-updated: 2026-11-29
+updated: 2026-12-06
 ---
 
 Tự cài đặt (Self-install) đưa dewee lên máy tính hoặc máy chủ do bạn quản lý, và bạn tự thiết lập mọi thứ. Việc cài đặt và dùng agent, provider, skill đều miễn phí. Bạn chỉ cần license khi muốn kết nối kênh. [Trang cài đặt](/install) gom đủ các lệnh bên dưới vào một chỗ.
@@ -61,7 +61,7 @@ Lần mở đầu tiên sẽ dẫn bạn qua các bước onboarding:
 
 ## Thêm license để kết nối kênh
 
-Agent, provider và skill dùng được mà không cần license. Để kết nối các kênh như Zalo, Telegram, Discord hay Slack, bạn cần license key của dewee cho workspace đó, giá $500/năm; mỗi workspace cần một license riêng. Khi có key, bạn dán nó vào dashboard để kích hoạt, sau đó có thể kết nối kênh. [Kích hoạt license](/docs/runtime/licence) giải thích key dùng để làm gì.
+Agent, provider và skill dùng được mà không cần license. Để kết nối các kênh như Zalo, Telegram, Discord hay Slack, bạn cần license key của dewee cho workspace đó, giá $500/năm; mỗi workspace cần một license riêng. Khi có key, chủ workspace hoặc admin dán nó vào **Quản trị › License** trong dashboard để kích hoạt, sau đó có thể kết nối kênh. Muốn chuyển license sang máy chủ khác về sau, hãy huỷ kích hoạt ở máy chủ cũ trước; xem [Chuyển license Tự cài đặt sang máy chủ khác](/docs/runtime/licence#move-a-self-install-licence-to-another-server). [Kích hoạt license](/docs/runtime/licence) giải thích key dùng để làm gì.
 
 ## Đặt sau reverse proxy
 
