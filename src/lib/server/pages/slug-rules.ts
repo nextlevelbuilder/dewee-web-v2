@@ -6,7 +6,7 @@
 export const RESERVED_TOP_LEVEL: ReadonlySet<string> = new Set([
   // marketing and docs
   "features", "architecture", "security", "integrations", "changelog", "roadmap", "use-cases", "pricing",
-  "story", "about", "partners", "contact", "developers", "docs", "blog", "search",
+  "story", "about", "partners", "referral", "contributors", "r", "contact", "developers", "docs", "blog", "search",
   // legal
   "terms", "policy", "privacy", "cookies", "gdpr", "legal",
   // platform and machine routes
