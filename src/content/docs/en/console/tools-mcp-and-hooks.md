@@ -57,6 +57,7 @@ Servers marked **Built-in** or **Instance-wide** are managed outside the workspa
 
 The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: select **Authorize** and finish signing in with the provider. Saved values for headers and secret variables are masked.
 
+In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO: on Linux hosts with Landlock, a stdio server runs in a sandbox of its own and can no longer read the gateway's data folder or write in the home folder. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers) for what changes.
 
 ### Server tabs
 

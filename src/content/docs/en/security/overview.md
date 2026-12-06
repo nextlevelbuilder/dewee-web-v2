@@ -3,7 +3,7 @@ title: Security overview
 description: What dewee locks down by default, which agent capabilities stay open until you tighten them, and the five layers of checks between a message and your systems.
 section: security
 order: 1
-updated: 2026-12-01
+updated: 2026-12-05
 ---
 
 This page is written for the person who has to sign off on dewee: what is protected out of the box, what you are expected to configure, and where each check lives. It describes what the runtime does today, including the defaults that are permissive. The product-level summary is on the [Security](/security) page.
@@ -84,6 +84,22 @@ For shared gateways, enable the Docker sandbox and set `deny`. This also refuses
 On a confined Linux host, tenant commands can work in their own tenant data and workspaces, including team folders and uploads. The shared runtime and permitted shared skills are read-only. For a tenant-scoped caller in the main workspace, the gateway also protects `skills/` and `.agents/skills/`. The caller cannot list, create or rename entries directly in the workspace root or `.agents/`. Existing permitted subfolders remain usable. The kernel restricts access to other processes' memory, environment and open files under `/proc`. Filesystem confinement does not isolate process signals or all metadata.
 
 If the gateway reports `security.exec_fs_confinement_unavailable`, tenant commands on the host lose access to their tenant data folder. Use Docker when they need to read it. Shell deny patterns and data-directory path checks apply to subagents and native workers as well. The default command timeout is 60 seconds. See [Tools and permissions](/docs/concepts/tools-and-permissions) for the command controls.
+
+### Claude CLI turns and stdio MCP servers
+
+In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO.
+
+On the Standard edition on Linux with Landlock ABI 3 or later, each Claude CLI turn runs in a sandbox of its own, and so does each stdio MCP server the gateway starts. Turns run on the same host account, so without this, code in one turn, such as a hook or a stdio MCP server, could reach another turn that runs at the same time. Now a turn cannot read the gateway's data folder (`GOCLAW_DATA_DIR`) or configuration file, or another running turn's MCP configuration, environment, memory or transcripts. It cannot change another turn's files, the hook scripts, the CLI installation, or anything in the home folder and `~/.claude`, which it can only read. Only `~/.claude.json` and the operator's Claude credential stay writable by every turn, because the CLI needs them.
+
+What operators notice:
+
+- **Package caches per session.** Each Claude CLI session gets its own cache, configuration and temporary folders under `cli-turn-env` in the data folder, so `npx`, `uvx` and `pip` no longer share a cache between sessions. A new session downloads the packages its stdio MCP servers use again, which can take long enough for a slow server to miss the CLI's connection timeout, and each such session's cache can reach 100 MB or more. A session's folder is removed when the session is reset or deleted, and the gateway removes folders no turn has used for 7 days, at start and then hourly.
+- **Host MCP servers.** On every host, with or without Landlock, turns of a workspace other than the master workspace start the CLI with `--strict-mcp-config`, so they no longer load the MCP servers listed in the host user's `~/.claude.json`. Every confined turn does the same, so on a confined host master-workspace turns stop loading them too. Only an unconfined master-workspace turn keeps them.
+- **stdio MCP servers that fail.** A stdio MCP server, whether a turn or the gateway starts it, now fails if it reads the data folder, writes in the home folder, or installs into the shared runtime package folders. Install those through [Runtime packages](/docs/console/tools-mcp-and-hooks#runtime-packages).
+- **Gateway-started stdio servers.** A stdio server of a workspace other than the master workspace writes only in its own workspace's folder and cannot reach other workspaces. A stdio server of the master workspace, or one from the configuration file, can write in the agents' workspace but can only read the other workspaces' folders. In either case the skill folders in its own folder are read-only. Each server keeps its cache and temporary files in a private folder under `mcp-stdio-state` in the data folder. Its first start after the upgrade downloads its package again. Its `XDG_CONFIG_HOME` and `XDG_CACHE_HOME` point at that private folder, so tool settings and credentials in `~/.config` (for example `gh` or `gcloud`) and content installed under `~/.cache` (for example Playwright browsers) are no longer visible to it. To use them, set that variable, or the tool's own variable, in the server's environment variables.
+- **Hook scripts** move from the system temporary folder to `cli-hooks` in the data folder.
+
+Limits: Landlock does not isolate signals, abstract sockets or TCP, so a turn can still signal another turn's processes or connect to a port another turn listens on. Folders outside the confined areas, such as `/tmp` outside the turn's own temporary folder and `/dev/shm`, stay shared between turns, and so do Unix sockets in them. ACP agents and their terminal commands are not confined. Where Landlock ABI 3 is unavailable, turns and stdio servers run unconfined, apart from `--strict-mcp-config` for turns of workspaces other than the master workspace, and the gateway logs `security.claude_cli_turn_unconfined` and `security.mcp_stdio_unconfined` once; there, code in one turn can still read the MCP configuration of another turn running at the same time. The Lite edition does not confine them either. A gateway-started stdio server that belongs to no workspace and does not come from the configuration file is refused and logged as `security.mcp_stdio_owner_unknown`.
 
 ## Credentials your agents use
 
