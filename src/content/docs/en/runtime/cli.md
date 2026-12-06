@@ -3,7 +3,7 @@ title: CLI reference
 description: "The dewee command line: global flags, how it finds the gateway and your key, output formats, and every command group for agents, skills, workflows and more."
 section: runtime
 order: 2
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 The same `dewee` binary that runs the gateway is also its command-line client. Most commands talk to a running gateway over HTTP or WebSocket, locally or remotely, so an operator can script almost everything the console does. A few maintenance commands work on the database directly and are meant for the host.
@@ -134,7 +134,7 @@ dewee agent chat --name support-bot --message "Summarise today's open tickets"
 |---|---|
 | <code id="dewee-providers">dewee providers</code> | `list`, `add`, `update`, `delete`, `verify`; `access` for grants and the open/restricted mode |
 | <code id="dewee-skills">dewee skills</code> | `list`, `show`, `upload`, `export`, `promote`, `metrics`, `activity`; plus `access`, `grant`, `revoke`, `deps`, `evolve` and `suggestions` |
-| <code id="dewee-mcp">dewee mcp</code> | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` for a client that signs in with Dewee instead of a key); `access`, `grant`, `revoke`; `oauth` for servers that sign in with OAuth; `authorizations` (`list`, `revoke`) for OAuth grants to Agent MCP and Workspace MCP, see [Webhooks and MCP](/docs/api/webhooks-and-mcp#review-and-revoke-connected-apps) |
+| <code id="dewee-mcp">dewee mcp</code> | `list`, `get`, `tools`, `test`, `reload`, `connect-config` (`--auth oauth` for a client that signs in with Dewee instead of a key); `access`, `grant`, `revoke`; `oauth` for servers that sign in with OAuth; `authorizations` (`list`, `revoke`) for OAuth grants to Agent MCP and Workspace MCP, see [Webhooks and MCP](/docs/api/webhooks-and-mcp#review-and-revoke-connected-apps). In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO: with `mcp_reported_tools` on, `tools <server>` prints the tool list the gateway last saw, without connecting (`-o text\|json\|yaml\|raw`; see [where the tool list comes from](/docs/console/tools-mcp-and-hooks#where-the-tool-list-comes-from)), and `--probe` connects to the server and lists its tools live. With the flag on, `-o json` (or `--json`) prints `{server_id, reported: true, source, reported_at, tool_count, truncated, tools: [{name, description}]}`, or `{server_id, reported: false, reason}` with `not_tested` or `user_credentials`; scripts that expect the older `{"tools": [...]}` should use `--probe --json`. With the flag off, or on an older gateway, `tools` lists live as before and says so on stderr in text output. With `mcp_shared_oauth_confirm` on, `oauth confirm <server>` and `oauth cancel <server>` (asks first; `--force` without a terminal) settle a waiting [server-wide sign-in](/docs/console/tools-mcp-and-hooks#confirm-a-server-wide-sign-in) |
 | <code id="dewee-packages">dewee packages</code> | `list`, `get`, `runtimes`, `install`, `remove`, `verify`, `logs`; `approvals` to approve or deny install requests; `access` for grants and the open/restricted mode |
 | <code id="dewee-hooks">dewee hooks</code> | `access` only: which agents a hook runs for and who may change it |
 | <code id="dewee-channels">dewee channels</code> | `list`, `add`, `delete` |

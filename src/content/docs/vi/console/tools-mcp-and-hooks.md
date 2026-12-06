@@ -4,7 +4,7 @@ description: Bật hoặc tắt tool tích hợp cho workspace, kết nối MCP 
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 Tool là cách agent hành động: tìm kiếm trên web, đọc file, gọi một API. dewee mặc định từ chối mọi thứ, nên agent chỉ dùng được một tool sau khi bạn cho phép. Trang này nói về ba khu vực quyết định agent được gọi những gì và điều gì chạy quanh các lần gọi đó, cùng hai khu vực **Gói runtime** và **Giọng nói**.
@@ -69,6 +69,31 @@ Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA
 - **Hoạt động**: các thay đổi về cấu hình, quyền truy cập và thông tin xác thực của server.
 
 Bạn thu hồi quyền trong tab **Quyền truy cập**. Tắt một server sẽ giữ nguyên cấu hình nhưng agent không dùng được nữa.
+
+### Nguồn của danh sách công cụ
+
+Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO, sau feature flag `mcp_reported_tools` (mặc định tắt; xem [feature flag](/docs/runtime/environment-variables#mcp-server)).
+
+Khi bật flag, tab **Công cụ** và hộp thoại công cụ trên dashboard của gateway không còn kết nối tới server mỗi lần mở. Chúng hiện danh sách công cụ gateway thấy gần nhất, kèm thời điểm: lấy từ kết nối dùng chung đang chạy của runtime nếu có (nguồn `runtime`), nếu không thì từ lần kiểm tra kết nối thành công gần nhất của server (nguồn `last_test`). **Kiểm tra kết nối** và **Liệt kê từ máy chủ** vẫn kết nối tới server.
+
+- Server chưa từng được kiểm tra, hoặc đã thay đổi sau lần kiểm tra thành công gần nhất, chưa có danh sách (`not_tested`). Mọi thay đổi của server, kể cả thông tin xác thực OAuth mới, đều xoá danh sách đã ghi. Để ghi danh sách mới, chạy **Kiểm tra kết nối** trên server đã lưu, hoặc `dewee mcp test <server>` (`dewee mcp oauth test <server>` với server OAuth).
+- Server dùng thông tin xác thực riêng của từng người không có một danh sách chung và không bao giờ được ghi lại (`user_credentials`).
+- Mô tả là nội dung do server viết, cắt ở 1.024 ký tự, đã gỡ thông tin xác thực và thay liên kết bằng `[link]`. Giữ tối đa 500 công cụ, và danh sách không bao giờ chứa URL, header hay thông tin xác thực của server.
+
+`dewee mcp tools <server>` (xem [tham chiếu CLI](/docs/runtime/cli#dewee-mcp)) và công cụ Workspace MCP `mcp_server_tools` đọc cùng danh sách này; công cụ Workspace MCP trả về `FEATURE_DISABLED` khi flag tắt. Khi flag tắt, mọi nơi liệt kê công cụ trực tiếp như trước.
+
+### Xác nhận đăng nhập dùng chung cho cả server
+
+Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO, sau feature flag `mcp_shared_oauth_confirm` (mặc định tắt).
+
+Đăng nhập OAuth dùng chung cho cả server, bắt đầu từ dashboard, CLI hoặc API, kết thúc trong trình duyệt, và gateway không biết ai đang cầm trình duyệt đó. Khi bật flag, lượt đăng nhập được giữ lại thay vì lưu ngay, nên một liên kết uỷ quyền bị chuyển tiếp không còn kết nối được tài khoản của người khác cho cả workspace:
+
+- Chỉ thông tin xác thực chứng minh được bạn là ai mới bắt đầu được lượt đăng nhập: API key cá nhân của chính bạn, hoặc phiên đăng nhập ứng dụng Dewee của bạn. Lượt bắt đầu bằng gateway token dùng chung hoặc thông tin xác thực chỉ tự khai user bị từ chối với `oauth_confirm_identity_required`. Người bắt đầu không phải chủ workspace hoặc quản trị viên bị từ chối với `oauth_confirm_role_required`.
+- Sau bước đăng nhập ở nhà cung cấp, trang cho biết tài khoản nào đã đăng nhập và chưa có gì được kết nối. Server giữ nguyên thông tin xác thực và trạng thái hiện tại, và hiện lượt đăng nhập đang chờ bên cạnh: tài khoản, phạm vi quyền, người bắt đầu và thời điểm hết hạn. Tài khoản được đánh dấu chưa xác minh, trừ khi nhà cung cấp đã xác minh địa chỉ email.
+- Chỉ người đã bắt đầu, khi vẫn là chủ workspace hoặc quản trị viên, mới xác nhận được: **Xác nhận đăng nhập** trong bảng OAuth, hoặc `dewee mcp oauth confirm <server>`. **Hủy đăng nhập** hoặc `dewee mcp oauth cancel <server>` sẽ bỏ lượt đó; CLI hỏi lại trước, và cần `--force` khi không có terminal.
+- Lượt đăng nhập đang chờ bị bỏ sau 10 phút, khi huỷ, khi có lượt đăng nhập mới, khi ngắt kết nối, khi endpoint của server đổi, hoặc khi xác nhận thất bại. Khi đó token của nó được thu hồi ở nhà cung cấp nếu nhà cung cấp hỗ trợ.
+
+Đăng nhập cá nhân và đăng nhập gia hạn từ chat không bị ảnh hưởng. Khi bật flag này hoặc `mcp_shared_oauth_handoff`, việc bắt đầu một lượt đăng nhập mới cho cả server cũng huỷ lượt cũ: hoàn tất liên kết cũ sẽ nhận `oauth_flow_superseded`.
 
 ### Phê duyệt thao tác trên MCP bên ngoài
 
@@ -160,9 +185,22 @@ Từ Gateway v3.66.0, MCP server đã cấp mà tool không tải được sẽ 
 
 - `status` liệt kê từng server đã cấp với trạng thái, lý do và bước tiếp theo. Server theo từng người hiện trạng thái của chính bạn, chẳng hạn bạn đã lưu khóa chưa; trong nhóm chat, nó hiện trạng thái của thành viên đang gửi, kèm bước kết nối trong chat riêng.
 - `check` kiểm tra lại một server và kết nối lại, để tool của nó quay lại ở tin nhắn kế tiếp.
-- Với phiên đăng nhập dùng chung đã hết hạn, agent gửi bạn trang của server, nơi chỉ chủ workspace hoặc quản trị viên gia hạn được. Đăng nhập riêng từng người đi qua `request_credentials`.
+- Với phiên đăng nhập dùng chung đã hết hạn, agent gửi bạn trang của server, nơi chỉ chủ workspace hoặc quản trị viên gia hạn được, hoặc nhờ chủ workspace hoặc quản trị viên gia hạn ngay từ chat khi tính năng đó được bật (xem [Gia hạn đăng nhập dùng chung từ chat](#gia-hạn-đăng-nhập-dùng-chung-từ-chat)). Đăng nhập riêng từng người đi qua `request_credentials`.
 
 Agent không bao giờ nhận token hay URL xác thực.
+
+### Gia hạn đăng nhập dùng chung từ chat
+
+Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO, sau feature flag `mcp_shared_oauth_handoff` (mặc định tắt).
+
+Khi bật flag, agent đã bật **Yêu cầu thông tin xác thực** có thể nhờ chủ workspace hoặc quản trị viên gia hạn phiên đăng nhập dùng chung đã hết hạn của một máy chủ MCP, thay vì chỉ gửi trang của máy chủ:
+
+- Agent chỉ gửi thẻ cho người đang là chủ workspace hoặc quản trị viên ngay lúc đó và đã liên kết tài khoản chat với tài khoản Dewee. Agent không bao giờ gửi thẻ cho máy chủ theo từng người, hay cho máy chủ mà nó không truy cập được. Trong nhóm chat, thẻ được gửi vào chat riêng của người đó.
+- Việc đăng nhập chỉ hoàn tất trong phiên Dewee đã đăng nhập của chính người đó. Người khác mở liên kết bị chuyển tiếp sẽ bị từ chối, và không có gì được lưu.
+- Vai trò chủ workspace hoặc quản trị viên, thẻ, các công tắc của agent và flag được kiểm tra lại khi bắt đầu đăng nhập, trước khi lưu, và sau khi máy chủ liệt kê công cụ bằng phiên đăng nhập mới.
+- Khi thành công, cuộc trò chuyện tiếp tục với các công cụ của máy chủ.
+
+Tắt flag sẽ từ chối các thẻ đang mở ở lần kiểm tra kế tiếp; thông tin xác thực đã lưu vẫn giữ nguyên.
 
 ### Tìm công cụ của máy chủ đã kết nối
 

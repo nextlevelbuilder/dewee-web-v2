@@ -3,7 +3,7 @@ title: Environment variables
 description: Every environment variable the dewee installer, gateway and control panel read, with defaults, what each one does, what it needs and which ones are secrets.
 section: runtime
 order: 4
-updated: 2026-11-30
+updated: 2026-12-06
 ---
 
 This page lists the environment variables dewee reads, grouped by the part that reads them. For the steps to install and run, start with [Install and run the gateway](/docs/runtime/install-and-run) or [Self-install](/docs/get-started/self-install).
@@ -261,6 +261,18 @@ The agent MCP endpoint at `/mcp/server`. Read [Webhooks and MCP](/docs/api/webho
 | `GOCLAW_MCP_EVENTS_CLIENT_ENABLED` | off | Receive [events from a workspace MCP server](/docs/api/event-triggers) and use a matching rule to start an agent. |
 | `GOCLAW_MCP_EVENTS_SERVER_ENABLED` | off | MCP clients can subscribe to a workspace's events. Needs the workspace endpoint below. |
 | `DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED` | off | Members with the `integrations.manage` permission can decide requests to install remote MCP servers. Exactly `true`. |
+
+### MCP servers
+
+In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO. Unlike most flags on this page, these are read on each request, so a change applies without a restart. Each flag is on only for exactly `1`. A kill switch turns its flag off for any value other than empty, `0` or `false`.
+
+| Variable | What it does |
+|---|---|
+| `DEWEE_MCP_REPORTED_TOOLS_ENABLED` (`mcp_reported_tools`) | Shows a server's tool list from its live connection or its last successful test, without connecting, and records that list on each successful test. See [where the tool list comes from](/docs/console/tools-mcp-and-hooks#where-the-tool-list-comes-from). Lists recorded while it was on stay stored until the server next changes. |
+| `DEWEE_MCP_SHARED_OAUTH_HANDOFF_ENABLED` (`mcp_shared_oauth_handoff`), kill `DEWEE_MCP_SHARED_OAUTH_HANDOFF_KILL` | Lets an agent ask a workspace owner or admin to renew a shared MCP server's expired sign-in from chat. See [Renew a shared sign-in from chat](/docs/console/tools-mcp-and-hooks#renew-a-shared-sign-in-from-chat). |
+| `DEWEE_MCP_SHARED_OAUTH_CONFIRM_ENABLED` (`mcp_shared_oauth_confirm`), kill `DEWEE_MCP_SHARED_OAUTH_CONFIRM_KILL` | Holds a server-wide MCP sign-in for up to 10 minutes until the person who started it confirms it. Starts are refused with `oauth_confirm_identity_required` or `oauth_confirm_role_required` when the starter cannot be confirmed. See [Confirm a server-wide sign-in](/docs/console/tools-mcp-and-hooks#confirm-a-server-wide-sign-in). |
+
+With `mcp_shared_oauth_handoff` or `mcp_shared_oauth_confirm` on, starting a new server-wide sign-in cancels the older one.
 
 ### MCP workspace endpoint
 

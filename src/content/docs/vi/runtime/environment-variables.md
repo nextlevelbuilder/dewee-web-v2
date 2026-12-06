@@ -3,7 +3,7 @@ title: Biến môi trường
 description: Toàn bộ biến môi trường mà trình cài đặt, gateway và bảng điều khiển dewee đọc, kèm giá trị mặc định, tác dụng, điều kiện đi kèm và biến nào cần giữ bí mật.
 section: runtime
 order: 4
-updated: 2026-11-30
+updated: 2026-12-06
 ---
 
 Trang này liệt kê các biến môi trường dewee đọc, chia theo thành phần đọc chúng. Nếu bạn cần các bước cài đặt, hãy bắt đầu từ [Cài đặt và chạy gateway](/docs/runtime/install-and-run) hoặc [Tự cài đặt](/docs/get-started/self-install).
@@ -261,6 +261,18 @@ Endpoint MCP của agent tại `/mcp/server`. Đọc [Webhook và MCP](/docs/api
 | `GOCLAW_MCP_EVENTS_CLIENT_ENABLED` | tắt | Nhận [sự kiện từ máy chủ MCP của workspace](/vi/docs/api/event-triggers) và khởi chạy agent khi khớp quy tắc. |
 | `GOCLAW_MCP_EVENTS_SERVER_ENABLED` | tắt | MCP client đăng ký nhận sự kiện của workspace. Cần endpoint workspace bên dưới. |
 | `DEWEE_MCP_INSTALL_MANAGE_GRANT_ENABLED` | tắt | Thành viên có quyền `integrations.manage` được duyệt yêu cầu cài MCP server từ xa. Đúng `true`. |
+
+### MCP server
+
+Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO. Khác với phần lớn flag trên trang này, các flag dưới đây được đọc ở mỗi yêu cầu, nên thay đổi có hiệu lực mà không cần khởi động lại. Mỗi flag chỉ bật khi giá trị đúng bằng `1`. Kill switch tắt flag của nó với mọi giá trị khác rỗng, `0` hoặc `false`.
+
+| Biến | Tác dụng |
+|---|---|
+| `DEWEE_MCP_REPORTED_TOOLS_ENABLED` (`mcp_reported_tools`) | Hiện danh sách công cụ của server từ kết nối đang chạy hoặc lần kiểm tra thành công gần nhất mà không kết nối, và ghi lại danh sách đó sau mỗi lần kiểm tra thành công. Xem [nguồn của danh sách công cụ](/docs/console/tools-mcp-and-hooks#nguồn-của-danh-sách-công-cụ). Danh sách ghi trong lúc flag bật được giữ tới lần server thay đổi kế tiếp. |
+| `DEWEE_MCP_SHARED_OAUTH_HANDOFF_ENABLED` (`mcp_shared_oauth_handoff`), kill `DEWEE_MCP_SHARED_OAUTH_HANDOFF_KILL` | Cho agent nhờ chủ workspace hoặc quản trị viên gia hạn từ chat phiên đăng nhập dùng chung đã hết hạn của một máy chủ MCP. Xem [Gia hạn đăng nhập dùng chung từ chat](/docs/console/tools-mcp-and-hooks#gia-hạn-đăng-nhập-dùng-chung-từ-chat). |
+| `DEWEE_MCP_SHARED_OAUTH_CONFIRM_ENABLED` (`mcp_shared_oauth_confirm`), kill `DEWEE_MCP_SHARED_OAUTH_CONFIRM_KILL` | Giữ lượt đăng nhập MCP dùng chung cho cả server tối đa 10 phút cho tới khi người bắt đầu xác nhận. Lượt bắt đầu bị từ chối với `oauth_confirm_identity_required` hoặc `oauth_confirm_role_required` khi không xác nhận được người bắt đầu. Xem [Xác nhận đăng nhập dùng chung cho cả server](/docs/console/tools-mcp-and-hooks#xác-nhận-đăng-nhập-dùng-chung-cho-cả-server). |
+
+Khi bật `mcp_shared_oauth_handoff` hoặc `mcp_shared_oauth_confirm`, việc bắt đầu một lượt đăng nhập mới cho cả server sẽ huỷ lượt cũ.
 
 ### Endpoint MCP workspace
 
