@@ -3,12 +3,12 @@ title: "Danh mục công cụ đọc của Workspace MCP"
 description: "Tra cứu các công cụ đọc của Workspace MCP theo bản phát hành Dewee, gồm quyền cần có và tham số để xem mô hình, trạng thái router, trace và mức sử dụng."
 section: api
 order: 6
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 [Kết nối Workspace MCP](/vi/docs/api/workspace-mcp) và gọi `tools/list` để lấy danh mục cùng schema đầy đủ cho kết nối hiện tại. Quyền của workspace và cấu hình trên máy chủ quyết định thao tác nào thực hiện được.
 
-Nguồn cho các công cụ dưới đây: `v3.65.0`, commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`.
+Nguồn cho các công cụ dưới đây: `v3.67.0`, commit `028257a34034e5b6107b0e6e1e0a960e84a27609`.
 
 ## product_info
 

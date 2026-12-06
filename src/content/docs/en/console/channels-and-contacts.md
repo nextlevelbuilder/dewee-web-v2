@@ -4,7 +4,7 @@ description: Connect messaging platforms to your agents, decide who may talk to 
 section: console
 order: 9
 screens: [channels, connectivity, contacts, pending-messages]
-updated: 2026-11-30
+updated: 2026-12-06
 ---
 
 Channels put your agents where your customers and colleagues already talk: Telegram, Zalo, Slack and other messaging apps. This page covers four areas in the **Connect** group of the menu: **Channels**, where you connect platforms, **Pairing inbox**, where you approve new senders, **Contacts**, where you see who has written in, and **Pending messages**, where queued messages wait.
@@ -19,7 +19,7 @@ Channels put your agents where your customers and colleagues already talk: Teleg
 Changing the pairing policy also needs the workspace owner or an admin. See [Members, roles and API keys](/docs/console/members-roles-and-api-keys).
 
 > [!NOTE]
-> On AaaS, channels need the Annual plan. Without it the page shows **Messaging Channels are locked**; ask the workspace owner to subscribe in [Support and billing](/docs/console/support-and-billing). On Self-install, connecting channels needs a licence key that the owner activates in the console; see [Install dewee yourself](/docs/get-started/self-install).
+> On AaaS, channels need the Annual plan. Without it the page shows **Messaging Channels are locked**; ask the workspace owner to subscribe in [Support and billing](/docs/console/support-and-billing). On Self-install, connecting channels needs a licence key that the owner or an admin activates in **Admin › Licence**; see [Install dewee yourself](/docs/get-started/self-install).
 
 ## Channels
 

@@ -3,7 +3,7 @@ title: Xác thực
 description: "Cách xác thực với API của dewee: tạo API key, chọn scope phù hợp, gửi key qua HTTP và WebSocket, và xử lý khi key hết hạn, bị thu hồi hoặc tenant thay đổi."
 section: api
 order: 2
-updated: 2026-11-08
+updated: 2026-12-04
 ---
 
 Mọi lời gọi tới runtime, trừ các endpoint kiểm tra sức khoẻ, đều mang theo credential. Với script, tích hợp và CLI, credential đó là **API key**: gắn với một tenant, bị giới hạn bởi scope, và thu hồi được bất cứ lúc nào. Trang này giải thích cách tạo và cách gửi key.
@@ -44,6 +44,16 @@ Key có dạng `goclaw_` theo sau là 32 ký tự hexa. Runtime chỉ lưu hash 
 | `mcp.tools.read`, `mcp.tools.write` | Chỉ endpoint MCP công khai | Không có vai trò nào ngoài `/mcp/server` |
 
 Key nhận vai trò cao nhất mà các scope của nó cho phép. Key chỉ có scope MCP bị từ chối ở mọi nơi trừ `POST /mcp/server`, và phải gắn với một owner, là người có quyền truy cập agent mà key sẽ dùng.
+
+## Key cá nhân để đăng nhập Runtime Gateway Dashboard
+
+**API key cá nhân** gắn với một người (`--owner-id`) và một tenant (`--tenant-id`). Một số cài đặt của agent chỉ nhận chủ sở hữu hoặc quản trị viên workspace thao tác với tư cách chính mình, nên gateway token dùng chung không đổi được. Ở giai đoạn beta, từ Gateway v3.68.0-beta.4, Runtime Gateway Dashboard có nút **Đăng nhập bằng chính bạn** trên các cài đặt đó: dán key cá nhân vào để thẻ trình duyệt chuyển sang dùng key ấy, hoặc nhờ chủ sở hữu gateway tạo key cho bạn ngay tại đó (scope admin, hiệu lực 12 giờ, chỉ hiện một lần). Chỉ chủ sở hữu gateway mới gắn được key với một người; người khác sẽ bị từ chối. Bằng CLI, chủ sở hữu gateway chạy:
+
+```bash
+dewee api-keys create --name "dashboard" --scopes operator.admin --tenant-id <tenant> --owner-id <user-id> --expires-in 43200
+```
+
+Dùng `operator.admin` để đổi Yêu cầu thông tin xác thực và các công tắc MCP trong cuộc trò chuyện. Nếu chỉ cần Quyền dùng thông tin xác thực, `operator.read` cho phép xem và `operator.write` cho phép đổi. Hãy đặt thời hạn cho key và thu hồi khi không còn cần. Kiểm tra một key được đổi những gì bằng `dewee auth settings-authority`; ý nghĩa từng nguyên nhân từ chối có trong [Những cài đặt chỉ người thật được đổi](/docs/console/agents#những-cài-đặt-chỉ-người-thật-được-đổi).
 
 ## Gửi key
 

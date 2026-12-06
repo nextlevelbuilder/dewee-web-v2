@@ -1,0 +1,24 @@
+---
+/** A titled, ticked list under a program section: Advocates payout timing, Builders activity floor. */
+import Icon from "~/components/ui/Icon.astro";
+
+interface Props {
+  title: string;
+  items: string[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<div class="plist">
+  <p class="plist__title">{title}</p>
+  <ul role="list">{items.map((item) => <li><Icon name="check" size={18} class="plist__tick" />{item}</li>)}</ul>
+</div>
+
+<style>
+  .plist { display: grid; gap: var(--space-3); padding-block-start: var(--space-4); border-block-start: 1px dashed var(--rule-strong); }
+  .plist__title { font-family: var(--font-mono-stack); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+  .plist ul { display: grid; gap: var(--space-2); color: var(--ink-2); }
+  .plist li { display: grid; grid-template-columns: var(--space-5) minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+  .plist :global(.plist__tick) { margin-block-start: var(--space-1); color: var(--accent-ink); }
+</style>

@@ -4,7 +4,7 @@ description: Change workspace settings with one save bar, see how backups work i
 section: console
 order: 13
 screens: [settings, backup]
-updated: 2026-11-30
+updated: 2026-12-06
 ---
 
 **Settings** holds the options that apply to the whole workspace, from its name and default time zone to the settings your runtime lets you change. **Backup** shows how your data is protected in your deployment mode and how to ask for an export or a restore. On Dedicated and On-Premises, the workspace owner also gets a few pages for the runtime they run themselves.
@@ -47,7 +47,7 @@ Changes across all sections collect in one save bar at the bottom. It shows **Un
 
 **Workspace name** can be changed by the workspace owner or an admin, who select **Save** next to it. Below it you see the **Slug**.
 
-The **Workspace** card shows the **Workspace ID**, the **App edition** (**Hosted (SaaS)** or **Self-hosted**), the **Runtime tenant** with a **Copy reference** button, and the **Onboarding status**. **Access** shows **Your role** and how many members the workspace has, and **Related** links to Members, Roles, API keys and Billing.
+The **Workspace** card shows the **Workspace ID**, the **App edition** (**Hosted (SaaS)** or **Self-hosted**), the **Runtime tenant** with a **Copy reference** button, and the **Onboarding status**. **Access** shows **Your role** and how many members the workspace has, and **Related** links to Members, Roles, API keys and Billing (Licence on a self-install).
 
 ### Localization
 

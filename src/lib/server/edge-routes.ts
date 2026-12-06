@@ -3,6 +3,7 @@
  *  - www.dewee.sh → dewee.sh (301, path and query kept)
  *  - docs.dewee.sh/* → the canonical page on dewee.sh/docs (query kept), see legacy-docs-redirect
  *  - brand links (/discord, /facebook, /x, /github) → 302 to the social profile
+ *  - /r/<code>, /vi/r/<code> → the hosted referral link, see referral-link-redirect
  *  - /api/dewee/* → the website chat widget backend (CCP webchat ingress), see webchat/webchat-backend
  *  - /api/chat/lead → a lead the visitor confirmed in the chat, see webchat/webchat-lead
  *  - /ingest/* → PostHog (first-party analytics proxy), see posthog-proxy
@@ -11,7 +12,7 @@
  *  - /oauth/token → MCP OAuth token endpoint, see auth/oauth-token-route
  *  - /_seo/* (build manifest for the discovery routes) → 404
  */
-import { BRAND_REDIRECTS } from "../../content/site";
+import { BRAND_REDIRECTS, SITE } from "../../content/site";
 import { withSecurityHeaders } from "./response-headers";
 import { WEBCHAT_PREFIX, webchatRoute } from "./webchat/webchat-backend";
 import { handleChatLead } from "./webchat/webchat-lead";
@@ -19,6 +20,7 @@ import { markdownTwin } from "./markdown-twin";
 import { POSTHOG_PROXY_PREFIX, proxyPosthog } from "./posthog-proxy";
 import { handleOAuthToken, OAUTH_TOKEN_PATH } from "./auth/oauth-token-route";
 import { isLegacyDocsHost, legacyDocsRedirect } from "./legacy-docs-redirect";
+import { referralLinkRedirect } from "./referral-link-redirect";
 
 type Render = (req: Request) => Promise<Response>;
 
@@ -36,6 +38,9 @@ export async function handleEdge(request: Request, env: Env, ctx: ExecutionConte
   if (brand) {
     return withSecurityHeaders(new Response(null, { status: 302, headers: { location: brand, "cache-control": "public, max-age=3600" } }), env);
   }
+
+  const referral = referralLinkRedirect(url, env.ENVIRONMENT === "production" ? SITE.appUrl : null);
+  if (referral) return withSecurityHeaders(referral, env);
 
   // Build artefacts the discovery routes read through the ASSETS binding; not public URLs.
   if (url.pathname.startsWith("/_seo/")) {

@@ -3,7 +3,7 @@ title: Install dewee yourself
 description: Install dewee on your machine with one script, as a standalone binary or with Docker, then set it up in the local dashboard and add a licence for channels.
 section: get-started
 order: 4
-updated: 2026-11-29
+updated: 2026-12-06
 ---
 
 Self-install puts dewee on a computer or server you control, and you do the setup yourself. Installing it and using agents, providers and skills is free. You need a licence only when you want to connect channels. The public [install page](/install) has the same commands in one place.
@@ -61,7 +61,7 @@ The first visit walks you through onboarding:
 
 ## Add a licence to connect channels
 
-Agents, providers and skills work without a licence. To connect channels such as Zalo, Telegram, Discord or Slack, you need a dewee licence key for that workspace, which costs $500 per year; each workspace needs its own. Once you have the key, paste it into the dashboard to activate it; channels then become available to connect. [Licence activation](/docs/runtime/licence) explains what the key does.
+Agents, providers and skills work without a licence. To connect channels such as Zalo, Telegram, Discord or Slack, you need a dewee licence key for that workspace, which costs $500 per year; each workspace needs its own. Once you have the key, the owner or an admin pastes it into **Admin › Licence** in the dashboard to activate it; channels then become available to connect. To move the licence to another server later, deactivate it there first; see [Move a self-install licence to another server](/docs/runtime/licence#move-a-self-install-licence-to-another-server). [Licence activation](/docs/runtime/licence) explains what the key does.
 
 ## Behind a reverse proxy
 

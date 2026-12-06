@@ -4,7 +4,7 @@ description: Kết nối nền tảng nhắn tin với agent, quyết định ai
 section: console
 order: 9
 screens: [channels, connectivity, contacts, pending-messages]
-updated: 2026-11-30
+updated: 2026-12-06
 ---
 
 Kênh đưa agent tới đúng nơi khách hàng và đồng nghiệp của bạn đang trò chuyện: Telegram, Zalo, Slack và các ứng dụng nhắn tin khác. Trang này nói về bốn khu vực trong nhóm **Kết nối** của menu: **Kênh**, nơi bạn kết nối nền tảng, **Hộp ghép nối**, nơi bạn phê duyệt người gửi mới, **Danh bạ**, nơi bạn xem ai đã nhắn tới, và **Tin nhắn đang chờ**, nơi các tin nhắn đang xếp hàng.
@@ -19,7 +19,7 @@ Kênh đưa agent tới đúng nơi khách hàng và đồng nghiệp của bạ
 Để thay đổi chính sách ghép nối, bạn còn cần là chủ workspace hoặc admin. Xem [Thành viên, vai trò và API key](/docs/console/members-roles-and-api-keys).
 
 > [!NOTE]
-> Trên bản AaaS, kênh cần gói Annual. Nếu chưa có, trang hiển thị **Kênh nhắn tin đang bị khoá**; hãy nhờ chủ workspace đăng ký trong [Hỗ trợ và thanh toán](/docs/console/support-and-billing). Với Tự cài đặt, để kết nối kênh bạn cần license key do chủ workspace kích hoạt trong console; xem [Tự cài đặt dewee](/docs/get-started/self-install).
+> Trên bản AaaS, kênh cần gói Annual. Nếu chưa có, trang hiển thị **Kênh nhắn tin đang bị khoá**; hãy nhờ chủ workspace đăng ký trong [Hỗ trợ và thanh toán](/docs/console/support-and-billing). Với Tự cài đặt, để kết nối kênh bạn cần license key do chủ workspace hoặc admin kích hoạt trong **Quản trị › License**; xem [Tự cài đặt dewee](/docs/get-started/self-install).
 
 ## Kênh
 

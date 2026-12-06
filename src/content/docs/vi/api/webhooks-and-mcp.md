@@ -2,8 +2,8 @@
 title: Webhook và MCP
 description: Cho hệ thống khác kích hoạt agent và gửi tin nhắn qua channel bằng webhook có chữ ký, và kết nối Claude Code, Cursor, VS Code hay Gemini CLI tới dewee qua MCP.
 section: api
-order: 3
-updated: 2026-11-30
+order: 4
+updated: 2026-12-01
 ---
 
 Có hai endpoint dành riêng cho phần mềm khác gọi vào dewee. **Webhook** cho một hệ thống bạn đang chạy, như CRM, biểu mẫu hay công cụ giám sát, khởi động agent hoặc đăng tin nhắn lên ứng dụng chat. **MCP server công khai** cho trợ lý lập trình AI tìm trong bộ nhớ và skill của workspace và làm việc với workflow của nó. Cả hai đều cố ý hẹp: mỗi endpoint chỉ nhận đúng loại credential của mình và chỉ mở một tập thao tác cố định.
@@ -70,7 +70,7 @@ Gateway có thể đóng vai MCP server tại `POST /mcp/server`, để một cl
 
 `/mcp/server` là địa chỉ mà mọi cấu hình được sinh ra đều dùng. Đường dẫn cũ `/mcp` vẫn trả lời client MCP, kèm header `Deprecation` và header `Link` trỏ sang `/mcp/server`, và sẽ bị gỡ trong một bản phát hành sau, nên hãy chuyển các client hiện có sang `/mcp/server`.
 
-Để client quản lý workspace dưới danh nghĩa người dùng đã đăng nhập thay vì đóng vai một agent, xem [Workspace MCP](/docs/api/workspace-mcp).
+Để client quản lý workspace dưới danh nghĩa người dùng đã đăng nhập thay vì đóng vai một agent, xem [Workspace MCP](/docs/api/workspace-mcp). [MCP trong Dewee](/vi/docs/api/mcp-overview) so sánh hai loại này.
 
 Hai công tắc quyết định client có kết nối được hay không:
 

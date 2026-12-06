@@ -3,7 +3,7 @@ title: Memory and knowledge vault
 description: How dewee agents remember across sessions, how memory is searched and consolidated, and how the knowledge vault and graph organise what agents know.
 section: concepts
 order: 6
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 A dewee agent remembers in layers: the conversation in front of it, summaries of past sessions, and a knowledge graph of the people and things it has learned about. The knowledge vault sits on top, linking documents together and searching every layer at once. All of it is scoped to the tenant and the agent, and usually to the user as well.
@@ -50,6 +50,10 @@ When a run completes, background workers turn it into long-term memory. Consolid
 Set `DEWEE_EPISODIC_SCREEN=1` to screen **new** episode summaries during consolidation. Eligible summaries use one background model call. Flagged episodes stay out of recall, existing episodes are untouched and a failed model call lets normal consolidation continue. Screening is off by default.
 
 With learned facts active, ask “What have you learned?” in a direct conversation. The agent's `memory_fact` tool can `list` facts you may see. Groups receive only eligible shared facts. If private facts were omitted or the list was truncated, the tool marks the result partial. Listing is unavailable in customer conversations.
+
+### Fact corrections
+
+From Gateway v3.66.0, set an agent's `memory_config.facts.corrections` to record who replaced which fact value, why and from when. It is off by default. List the records with `dewee memory facts corrections --agent <agent>` or `GET /v1/agents/{id}/memory/facts/corrections`; the workspace MCP op `memory_fact_corrections` lists a user's own. While it is on, an operator who accepts a disputed value that replaces the current one is recorded, so that accept needs a credential bound to a person; a gateway token without a user gets 403. The `memory_fact` tool can also take an `evidence` handle from `vault_search`. Such a fact is shown by `memory_search` and the fact list only to runs that may read the cited document, and is never injected automatically.
 
 ## Group chats and passive channel memory
 
@@ -112,13 +116,13 @@ With `vault.evidence_handles` or `GOCLAW_VAULT_EVIDENCE_HANDLES=true` enabled at
 
 Each open rechecks access. A current accessible passage is `resolved` (200), a malformed handle is `invalid` (400), an unreadable or missing document is `not_found` (404), and changed evidence is `stale` (409). Search again for a current citation. The HTTP endpoint requires runtime operator access. Private citations are opened in the owner's eligible conversation.
 
-#### Preview in v3.66.0-beta.1 — open a citation in chat
+#### Open a citation in chat
 
-When evidence handles are enabled, a workspace member with Vault read access can select **Source** on a citation in chat. In the customer console, you can also open **Knowledge Base → Open a citation** and paste the handle. Access is checked every time. If the citation is stale, ask the agent to find the source again. If it is unavailable, check the Vault permission and feature setting. A passage withheld by the console stays hidden. This preview is included in [v3.66.0-beta.1](https://github.com/nextlevelbuilder/dewee/releases/tag/v3.66.0-beta.1). Use the CLI/API above on stable v3.65.0.
+When evidence handles are enabled, a workspace member with Vault read access can select **Source** on a citation in chat. In the customer console, you can also open **Knowledge Base → Open a citation** and paste the handle. Access is checked every time. If the citation is stale, ask the agent to find the source again. If it is unavailable, check the Vault permission and feature setting. A passage withheld by the console stays hidden. Available from v3.66.0. On earlier releases, use the CLI/API above.
 
-### Development preview — choose the audience for a new document
+### Choose the audience for a new document
 
-The changes below require a build containing [the workspace policy changes](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). They are absent from v3.65.0 and v3.66.0-beta.1. When creating or importing a Vault document, choose who can read it. Pick an agent for **Personal**, a team for **Team**, or **Shared** for the workspace. For a document imported earlier with too broad an audience, an admin can inspect candidates with `dewee vault import-review list` and check `dewee vault import-review reclassify --help` for the required options, then run `reclassify` for one document at a time. Check the document and its intended readers, supply a reason and confirm before applying the change. The review only shows documents the caller is authorized to see.
+The changes below are available from Gateway v3.66.0. When creating or importing a Vault document, choose who can read it. Pick an agent for **Personal**, a team for **Team**, or **Shared** for the workspace. For a document imported earlier with too broad an audience, an admin can inspect candidates with `dewee vault import-review list` and check `dewee vault import-review reclassify --help` for the required options, then run `reclassify` for one document at a time. Check the document and its intended readers, supply a reason and confirm before applying the change. The review only shows documents the caller is authorized to see.
 
 ## <span id="knowledge-graph">The knowledge graph</span>
 

@@ -3,7 +3,7 @@ title: The agent loop
 description: How one message becomes a reply in dewee, from the think, act and observe cycle and its limits to prompt modes, context files and post-run cleanup.
 section: concepts
 order: 1
-updated: 2026-09-25
+updated: 2026-12-01
 ---
 
 Every agent run in dewee follows the same loop. The runtime builds a prompt, asks the model what to do, runs the tools the model asks for, feeds the results back, and repeats until the model gives a final answer or a limit stops it. This page explains each stage, the defaults that bound it, and the controls you have while a run is in progress.
@@ -70,7 +70,7 @@ Use predefined agents for support desks and shared assistants; use open agents w
 ## Keeping the context in budget
 
 - **Tool-result pruning** (opt-in, `contextPruning.mode: "cache-ttl"`). Past 25% of the context, old tool results are trimmed to their start and end; past 50%, large ones are replaced with a placeholder. System messages, the first user message and the last three assistant replies are never pruned.
-- **Mid-loop compaction.** The runtime reserves 20,000 tokens and compacts when history passes 85% of the remaining budget. The model writes a summary within 30 seconds; if it cannot, a deterministic fallback keeps the existing summary, complete tool call groups and the newest messages.
+- **Mid-loop compaction.** The runtime reserves 20,000 tokens and, unless `compaction.maxHistoryShare` is set, compacts when history passes 85% of the remaining budget or half the context window, whichever comes first (100,000 tokens on a 200,000-token window). From Gateway v3.66.0 history is measured in the provider's real tokens: the local count is scaled by the ratio the provider reported for the session, starting at 1.4 for Claude models. The model writes a summary within 30 seconds; if it cannot, a deterministic fallback keeps the existing summary, complete tool call groups and the newest messages.
 - **Post-run summary.** After a run, a session with more than 50 messages or more than 75% of the context in use is summarised in the background. The last four messages are kept as they are.
 - **Memory flush.** Before that summary, the agent gets one short turn (at most 5 iterations, 90 seconds) to save durable notes to `memory/YYYY-MM-DD.md`. It is configured under `compaction.memory_flush`. That turn can use only the tools the run itself was allowed, so a channel or group tool list limits it too, and a run from a public website chat skips it. See [Memory and knowledge vault](/docs/concepts/memory-and-knowledge).
 

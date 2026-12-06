@@ -3,7 +3,7 @@ title: Bộ nhớ và kho tri thức
 description: Cách agent trong dewee ghi nhớ qua nhiều session, cách bộ nhớ được tìm kiếm và hợp nhất, và cách kho tri thức cùng knowledge graph sắp xếp những gì agent biết.
 section: concepts
 order: 6
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Agent trong dewee ghi nhớ theo nhiều lớp: cuộc hội thoại đang diễn ra, bản tóm tắt các session trước, và một knowledge graph về những người và sự vật mà agent đã biết. Kho tri thức nằm phía trên, liên kết các tài liệu với nhau và tìm kiếm trên mọi lớp cùng lúc. Tất cả đều gói gọn trong tenant và agent, và thường là theo từng người dùng.
@@ -50,6 +50,10 @@ Khi một lượt chạy kết thúc, các worker chạy nền biến nó thành
 Đặt `DEWEE_EPISODIC_SCREEN=1` để kiểm tra bản tóm tắt episode **mới** khi hợp nhất. Mỗi bản đủ điều kiện cần một lần gọi mô hình chạy nền. Episode bị gắn cờ sẽ bị loại khỏi kết quả truy xuất. Các episode cũ không được xét lại. Nếu lần gọi mô hình thất bại, quy trình hợp nhất vẫn tiếp tục như bình thường. Mặc định tính năng này tắt.
 
 Khi tính năng ghi nhớ dữ kiện đã bật ở chế độ active, hãy hỏi “Bạn đã học được những gì?” trong cuộc trò chuyện trực tiếp. Công cụ `memory_fact` có thao tác `list` để liệt kê những dữ kiện bạn được xem. Nhóm chỉ nhận các dữ kiện chung mà nhóm có quyền đọc. Nếu dữ kiện riêng tư bị ẩn hoặc danh sách bị cắt bớt, công cụ báo kết quả chưa đầy đủ. Thao tác liệt kê không khả dụng trong hội thoại với khách hàng.
+
+### Sửa dữ kiện
+
+Từ Gateway v3.66.0, đặt `memory_config.facts.corrections` cho agent để ghi lại ai đã thay giá trị nào của dữ kiện, vì sao và từ khi nào. Mặc định tính năng này tắt. Xem các bản ghi bằng `dewee memory facts corrections --agent <agent>` hoặc `GET /v1/agents/{id}/memory/facts/corrections`; thao tác MCP workspace `memory_fact_corrections` liệt kê các bản ghi của chính người dùng. Khi bật, người vận hành chấp nhận một giá trị đang tranh chấp để thay giá trị hiện tại sẽ được ghi tên, nên thao tác đó cần thông tin xác thực gắn với một người; gateway token không gắn người dùng nhận 403. Công cụ `memory_fact` cũng nhận một mã `evidence` từ `vault_search`. Dữ kiện như vậy chỉ hiện trong `memory_search` và danh sách dữ kiện cho những lượt chạy được đọc tài liệu được trích dẫn, và không bao giờ được tự động chèn vào prompt.
 
 ## Nhóm chat và bộ nhớ kênh thụ động
 
@@ -112,13 +116,13 @@ Khi bật `vault.evidence_handles` hoặc `GOCLAW_VAULT_EVIDENCE_HANDLES=true` v
 
 Quyền truy cập được kiểm tra lại mỗi lần mở. Đoạn hiện hành mà bạn được đọc trả về `resolved` (200), mã sai định dạng trả về `invalid` (400), tài liệu không tồn tại hoặc bạn không có quyền xem trả về `not_found` (404), và trích dẫn đã thay đổi trả về `stale` (409). Hãy tìm lại để lấy trích dẫn mới. Endpoint HTTP yêu cầu quyền vận hành runtime. Trích dẫn riêng tư được mở trong cuộc trò chuyện của chủ sở hữu khi đáp ứng điều kiện truy cập.
 
-#### Bản thử nghiệm v3.66.0-beta.1 — mở trích dẫn trong chat
+#### Mở trích dẫn trong chat
 
-Khi Gateway bật mã trích dẫn, thành viên có quyền đọc kho tri thức có thể chọn **Nguồn** trên trích dẫn trong chat. Trong bảng điều khiển khách hàng, bạn cũng có thể mở **Kho tri thức → Mở trích dẫn** rồi dán mã. Quyền được kiểm tra mỗi lần mở. Nếu trích dẫn đã cũ, hãy nhờ agent tìm lại nguồn. Nếu không mở được, kiểm tra quyền đọc và cấu hình tính năng. Đoạn bị bảng điều khiển ẩn sẽ không hiển thị. Giao diện này có trong [v3.66.0-beta.1](https://github.com/nextlevelbuilder/dewee/releases/tag/v3.66.0-beta.1). Trên bản ổn định v3.65.0, dùng CLI/API ở trên.
+Khi Gateway bật mã trích dẫn, thành viên có quyền đọc kho tri thức có thể chọn **Nguồn** trên trích dẫn trong chat. Trong bảng điều khiển khách hàng, bạn cũng có thể mở **Kho tri thức → Mở trích dẫn** rồi dán mã. Quyền được kiểm tra mỗi lần mở. Nếu trích dẫn đã cũ, hãy nhờ agent tìm lại nguồn. Nếu không mở được, kiểm tra quyền đọc và cấu hình tính năng. Đoạn bị bảng điều khiển ẩn sẽ không hiển thị. Có từ v3.66.0. Trên các bản trước, dùng CLI/API ở trên.
 
-### Bản phát triển — chọn người đọc khi tạo tài liệu
+### Chọn người đọc khi tạo tài liệu
 
-Phần dưới đây cần bản chứa [thay đổi về chính sách workspace](https://github.com/nextlevelbuilder/dewee/commit/0d479031fde67ce5cf3e6b924980f386c12858c9). Các thay đổi chưa có trong v3.65.0 và v3.66.0-beta.1. Khi tạo hoặc nhập tài liệu vào kho tri thức, chọn người có thể đọc. Chọn agent cho phạm vi **Cá nhân**, nhóm cho **Nhóm**, hoặc **Chia sẻ** cho workspace. Với tài liệu từng được nhập và chia sẻ quá rộng, quản trị viên có thể dùng `dewee vault import-review list` để xem danh sách và `dewee vault import-review reclassify --help` để xem tham số bắt buộc rồi chạy `reclassify` cho từng tài liệu. Kiểm tra tài liệu và người cần đọc, ghi lý do rồi xác nhận thay đổi. Danh sách chỉ gồm các tài liệu mà người thao tác có quyền xem.
+Các thay đổi dưới đây có từ Gateway v3.66.0. Khi tạo hoặc nhập tài liệu vào kho tri thức, chọn người có thể đọc. Chọn agent cho phạm vi **Cá nhân**, nhóm cho **Nhóm**, hoặc **Chia sẻ** cho workspace. Với tài liệu từng được nhập và chia sẻ quá rộng, quản trị viên có thể dùng `dewee vault import-review list` để xem danh sách và `dewee vault import-review reclassify --help` để xem tham số bắt buộc rồi chạy `reclassify` cho từng tài liệu. Kiểm tra tài liệu và người cần đọc, ghi lý do rồi xác nhận thay đổi. Danh sách chỉ gồm các tài liệu mà người thao tác có quyền xem.
 
 ## Knowledge graph
 

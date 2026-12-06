@@ -3,7 +3,7 @@ title: "CLI commands for workflows and schedules"
 description: "Look up Dewee CLI syntax and flags for listing workflows, checking a workflow file, inspecting schedules and reading the execution history of a scheduled job."
 section: runtime
 order: 6
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 List a page of schedules to find a job, then use its ID or name with `cron runs` to inspect its history. To check a workflow definition before applying it, use `workflows validate`.
@@ -12,7 +12,7 @@ List a page of schedules to find a job, then use its ID or name with `cron runs`
 dewee cron list --limit 10 --json
 ```
 
-Syntax source: the stable `v3.65.0` command manifest at commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`. Gateway permissions and enabled features determine which commands you can use.
+Syntax source: the stable `v3.67.0` command manifest at commit `028257a34034e5b6107b0e6e1e0a960e84a27609`. Gateway permissions and enabled features determine which commands you can use.
 
 See the [CLI guide](/docs/runtime/cli) for connection options and exit codes. Append `--help` to any command for individual flag descriptions.
 

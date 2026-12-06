@@ -3,7 +3,7 @@ title: "CLI commands for workspace discovery"
 description: "Find the commands available in your installed Dewee CLI and look up the released syntax, arguments and flags for listing agents, teams, sessions and skills."
 section: runtime
 order: 5
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 Start with the local command manifest. The example prints the entry for listing sessions, including the flags your installed CLI accepts. To inspect live workspace data, use a credential with access to that workspace.
@@ -12,7 +12,7 @@ Start with the local command manifest. The example prints the entry for listing 
 dewee meta commands --command "sessions list" -o json
 ```
 
-Syntax source: the stable `v3.65.0` command manifest at commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`. Gateway permissions and enabled features determine which commands you can use.
+Syntax source: the stable `v3.67.0` command manifest at commit `028257a34034e5b6107b0e6e1e0a960e84a27609`. Gateway permissions and enabled features determine which commands you can use.
 
 See the [CLI guide](/docs/runtime/cli) for connection options and exit codes. Append `--help` to any command for individual flag descriptions.
 

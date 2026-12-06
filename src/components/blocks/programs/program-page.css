@@ -1,0 +1,9 @@
+/* Layout shared by the two program pages (/referral and /contributors); every class is prog- prefixed. */
+.prog-stack { display: grid; gap: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); }
+.prog-stack--tight { gap: var(--space-6); }
+.prog-split, .prog-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+.prog-notice { padding: var(--space-3) var(--space-4); border-radius: var(--radius-2); background: var(--warning-soft); color: var(--ink); }
+.prog-notice[hidden] { display: none; }
+@media (max-width: 960px) {
+  .prog-split, .prog-faq { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,121 @@
+---
+/**
+ * The reward split calculator shared by /referral and /contributors: pick a list price and a tier, slide
+ * how much of the tier's cap goes to the buyer as a discount, and read the discount, the member's
+ * commission and what the buyer pays. Both amounts come from the same pre-tax list price, as the hosted
+ * checkout prices them (`illustrateSplit`). It is an illustration, never a quote, and the block says so.
+ * Without JavaScript it shows the default split for the first tier with its controls disabled, so nothing
+ * looks interactive that is not; the page's example table covers the rest. A tier's `label` replaces the
+ * default "Name · cap%" option text, for example to say that a product cap lowers the effective rate.
+ */
+import { illustrateSplit, PROGRAM_RULES } from "~/content/programs";
+import type { Locale } from "~/i18n/config";
+import type { SplitCalculatorCopy } from "./split-calculator-types";
+
+interface Props {
+  id: string;
+  locale: Locale;
+  tiers: { name: string; capPct: number; label?: string }[];
+  listUsd: number;
+  copy: SplitCalculatorCopy;
+}
+
+const { id, locale, tiers, listUsd, copy } = Astro.props;
+const first = tiers[0];
+const start = illustrateSplit(listUsd, first.capPct, Math.floor((first.capPct * PROGRAM_RULES.defaultBuyerSharePct) / 100));
+const money = new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US", { style: "currency", currency: "USD" });
+const summary = (buyer: number, member: number, cap: number) =>
+  copy.summary.replace("{buyer}", String(buyer)).replace("{member}", String(member)).replace("{cap}", String(cap));
+---
+
+<div class="split" role="group" data-split-calc data-locale={locale} data-summary={copy.summary} aria-label={copy.label} data-reveal>
+  <div class="split__inputs">
+    <div class="split__field">
+      <label for={`${id}-price`}>{copy.price}</label>
+      <input id={`${id}-price`} name="price" type="number" inputmode="decimal" min="1" max="1000000" step="1" value={listUsd} disabled data-split-price />
+    </div>
+    <div class="split__field">
+      <label for={`${id}-tier`}>{copy.tier}</label>
+      <select id={`${id}-tier`} name="tier" disabled data-split-tier>
+        {tiers.map((t, i) => <option value={t.capPct} selected={i === 0}>{t.label ?? `${t.name} · ${t.capPct}%`}</option>)}
+      </select>
+    </div>
+    <div class="split__field split__field--wide">
+      <label for={`${id}-share`}>{copy.buyerShare} <b aria-hidden="true" data-split-share-value>{`${start.buyerPct}%`}</b></label>
+      <input id={`${id}-share`} name="share" type="range" min="0" max={first.capPct} step={PROGRAM_RULES.splitStepPct} value={start.buyerPct} aria-valuetext={summary(start.buyerPct, start.memberPct, start.capPct)} disabled data-split-share />
+    </div>
+  </div>
+
+  <dl class="split__result">
+    <div class="split__cell">
+      <dt>{copy.buyerGets}</dt>
+      <dd data-split-buyer>{money.format(start.buyerUsd)}</dd>
+    </div>
+    <div class="split__cell">
+      <dt>{copy.memberGets}</dt>
+      <dd data-split-member>{money.format(start.memberUsd)}</dd>
+    </div>
+    <div class="split__cell split__cell--total">
+      <dt>{copy.buyerPays}</dt>
+      <dd data-split-pays>{money.format(start.buyerPaysUsd)}</dd>
+    </div>
+  </dl>
+  <p class="split__summary" aria-live="polite" data-split-summary>{summary(start.buyerPct, start.memberPct, start.capPct)}</p>
+  <p class="split__note">{copy.note}</p>
+</div>
+
+<script>
+  import { illustrateSplit } from "~/content/programs";
+
+  for (const form of document.querySelectorAll<HTMLElement>("[data-split-calc]")) {
+    // Worker types shadow some DOM types (AGENTS.md), so look elements up untyped and cast once.
+    const q = <T,>(sel: string) => form.querySelector(sel) as unknown as T;
+    const price = q<HTMLInputElement>("[data-split-price]");
+    const tier = q<HTMLSelectElement>("[data-split-tier]");
+    const share = q<HTMLInputElement>("[data-split-share]");
+    const money = new Intl.NumberFormat(form.dataset.locale === "vi" ? "vi-VN" : "en-US", { style: "currency", currency: "USD" });
+    const template = form.dataset.summary ?? "";
+    const update = () => {
+      const cap = Number(tier.value);
+      share.max = String(cap);
+      if (Number(share.value) > cap) share.value = String(cap);
+      const s = illustrateSplit(Number(price.value), cap, Number(share.value));
+      q<HTMLElement>("[data-split-share-value]").textContent = `${s.buyerPct}%`;
+      q<HTMLElement>("[data-split-buyer]").textContent = money.format(s.buyerUsd);
+      q<HTMLElement>("[data-split-member]").textContent = money.format(s.memberUsd);
+      q<HTMLElement>("[data-split-pays]").textContent = money.format(s.buyerPaysUsd);
+      const sentence = template
+        .replace("{buyer}", String(s.buyerPct)).replace("{member}", String(s.memberPct)).replace("{cap}", String(s.capPct));
+      q<HTMLElement>("[data-split-summary]").textContent = sentence;
+      share.setAttribute("aria-valuetext", sentence);
+    };
+    for (const control of [price, tier, share]) control.disabled = false;
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+  }
+</script>
+
+<style>
+  .split {
+    display: grid; gap: var(--space-5);
+    background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-3); box-shadow: var(--shadow-2);
+    padding: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+  }
+  .split__inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .split__field { display: grid; gap: var(--space-2); }
+  .split__field--wide { grid-column: 1 / -1; }
+  .split__field label { color: var(--ink-2); font-size: var(--step--1); }
+  .split__field label b { color: var(--accent-ink); font-family: var(--font-mono-stack); font-weight: 500; }
+  .split__field input[type="range"] { inline-size: 100%; min-block-size: 44px; accent-color: var(--accent); }
+  .split__result { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+  .split__cell { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); border-radius: var(--radius-2); background: var(--paper-2); }
+  .split__cell--total { background: var(--accent-soft); }
+  .split__cell dt { font-family: var(--font-mono-stack); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+  .split__cell--total dt { color: var(--ink-2); }
+  .split__cell dd { margin: 0; font-family: var(--font-display-stack); font-size: var(--step-2); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .split__summary { color: var(--ink-2); }
+  .split__note { font-size: var(--step--2); color: var(--ink-3); font-style: italic; }
+  @media (max-width: 560px) {
+    .split__inputs, .split__result { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

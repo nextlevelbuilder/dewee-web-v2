@@ -3,7 +3,7 @@ title: "CLI commands for memory, vault and files"
 description: "Look up Dewee CLI syntax and flags for searching agent memory, reading vault documents, exploring the knowledge graph and listing files in your workspace."
 section: runtime
 order: 7
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 Use `memory` for an agent’s stored memories, `vault` for documents and `kg` for entities in the knowledge graph. The example shows the memory search options on your machine.
@@ -12,7 +12,7 @@ Use `memory` for an agent’s stored memories, `vault` for documents and `kg` fo
 dewee memory search --help
 ```
 
-Syntax source: the stable `v3.65.0` command manifest at commit `6082fd662660bbb50f6a534768b2d3b05cc5baf4`. Gateway permissions and enabled features determine which commands you can use.
+Syntax source: the stable `v3.67.0` command manifest at commit `028257a34034e5b6107b0e6e1e0a960e84a27609`. Gateway permissions and enabled features determine which commands you can use.
 
 See the [CLI guide](/docs/runtime/cli) for connection options and exit codes. Append `--help` to any command for individual flag descriptions.
 
