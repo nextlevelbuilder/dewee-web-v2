@@ -1,0 +1,127 @@
+---
+/**
+ * /contributors: Dewee Builders. Copy in src/content/pages/contributors.ts, shared program copy in
+ * programs-shared.ts. Explains the program and hands off to the docs; applying, the trial, repository access,
+ * points and the personal licence live in the hosted account, so while the pilot is closed no call to
+ * action starts an application. Locked tiers stay visible and say so.
+ */
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { langPaths, localePath, pick, type Locale } from "~/i18n/config";
+import { CONTRIBUTORS } from "~/content/pages/contributors";
+import { EXAMPLE_LIST_USD, PROGRAMS_SHARED } from "~/content/pages/programs-shared";
+import { BUILDERS_TIERS, PROGRAM_OPEN, PROGRAM_RULES } from "~/content/programs";
+import { faqJsonLd } from "~/lib/json-ld";
+import PageHero from "~/components/blocks/PageHero.astro";
+import SectionHead from "~/components/blocks/SectionHead.astro";
+import FeatureGrid from "~/components/blocks/FeatureGrid.astro";
+import Steps from "~/components/blocks/Steps.astro";
+import Faq from "~/components/blocks/Faq.astro";
+import CtaBand from "~/components/blocks/CtaBand.astro";
+import RuledTable from "~/components/blocks/company/RuledTable.astro";
+import SplitCalculator from "~/components/blocks/programs/SplitCalculator.astro";
+import ProgramStatus from "~/components/blocks/programs/ProgramStatus.astro";
+import ProgramList from "~/components/blocks/programs/ProgramList.astro";
+import "~/components/blocks/programs/program-page.css";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pick(CONTRIBUTORS, locale);
+const shared = pick(PROGRAMS_SHARED, locale);
+const href = (p: string) => localePath(locale, p);
+const guide = href("/docs/resources/dewee-builders");
+// A product's own cap applies when it is lower, so the calculator uses the rate a tier pays today.
+const productCap = PROGRAM_RULES.advocatesProductCapPct;
+const tiers = BUILDERS_TIERS.filter((tier) => tier.enabled).map((tier) =>
+  tier.capPct > productCap
+    ? { name: tier.name, capPct: productCap, label: t.calculatorCappedOption.replace("{name}", tier.name).replace("{cap}", String(tier.capPct)).replace("{rate}", String(productCap)) }
+    : { name: tier.name, capPct: tier.capPct },
+);
+const open = PROGRAM_OPEN.builders;
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale={locale}
+  path="/contributors"
+  noindex={!open}
+  jsonLd={[faqJsonLd(t.faq.items)]}
+  breadcrumbs={[{ name: t.meta.crumb, path: "/contributors" }]}
+>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    lede={t.hero.lede}
+    note={t.hero.note}
+    actions={[
+      { label: t.hero.primary, href: guide },
+      { label: t.hero.secondary, href: "#compare", variant: "ghost" },
+    ]}
+    mascot={{ mood: "focused", accessory: "glasses" }}
+  />
+
+  <section class="section" id="fit">
+    <div class="container prog-stack">
+      <ProgramStatus open={open} label={open ? shared.status.open : shared.status.closed} detail={t.statusDetail} />
+      <SectionHead eyebrow={t.fit.eyebrow} title={t.fit.title} lede={t.fit.lede} />
+      <FeatureGrid items={t.fit.items} columns={3} />
+    </div>
+  </section>
+
+  <section class="section band" id="joining">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={t.join.eyebrow} title={t.join.title} />
+      <Steps items={t.join.items} label={t.join.label} />
+    </div>
+  </section>
+
+  <section class="section" id="tiers">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={t.tiers.eyebrow} title={t.tiers.title} lede={t.tiers.lede} />
+      <RuledTable head={t.tiers.head} rows={t.tiers.rows} note={t.tiers.note} highlight={1} />
+      <ProgramList title={t.active.title} items={t.active.items} />
+    </div>
+  </section>
+
+  <section class="section band" id="benefits">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={t.benefits.eyebrow} title={t.benefits.title} />
+      <FeatureGrid items={t.benefits.items} columns={3} />
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="container prog-split">
+      <SectionHead eyebrow={t.calculator.eyebrow} title={t.calculator.title} lede={t.calculator.lede} />
+      <div class="prog-stack prog-stack--tight">
+        <SplitCalculator id="builders-split" locale={locale} tiers={tiers} listUsd={EXAMPLE_LIST_USD} copy={shared.calculator} />
+        <RuledTable caption={shared.examples.caption} head={shared.examples.head} rows={shared.examples.rows} note={shared.examples.note} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="compare">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={shared.compare.eyebrow} title={shared.compare.title} lede={shared.compare.lede} />
+      <RuledTable head={shared.compare.head} rows={shared.compare.rows} highlight={2} />
+    </div>
+  </section>
+
+  <section class="section section--tight" id="faq">
+    <div class="container prog-faq">
+      <SectionHead eyebrow={t.faq.eyebrow} title={t.faq.title} />
+      <Faq items={t.faq.items} />
+    </div>
+  </section>
+
+  <CtaBand
+    title={t.cta.title}
+    body={t.cta.body}
+    primary={{ label: t.cta.primary, href: guide }}
+    secondary={{ label: t.cta.secondary, href: href("/contact") }}
+    note={t.cta.note}
+  />
+</BaseLayout>
+

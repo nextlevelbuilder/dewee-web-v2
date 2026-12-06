@@ -17,7 +17,7 @@ const RULES: Array<[RegExp, SectionId]> = [
   [/^\/changelog(\/|$)/, "changelog"],
   [/^\/(pricing|install)(\/|$)/, "pricing"],
   [/^\/(terms|policy|privacy|cookies|gdpr)(\/|$)/, "legal"],
-  [/^\/(story|about|partners|contact)(\/|$)/, "company"],
+  [/^\/(story|about|partners|referral|contributors|contact)(\/|$)/, "company"],
   [/^\/blog(\/|$)/, "blog"],
   [/^\/(developers|api-docs)(\/|$)/, "developers"],
   [/^\/p\//, "pages"],

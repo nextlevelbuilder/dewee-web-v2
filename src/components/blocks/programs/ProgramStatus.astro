@@ -1,0 +1,21 @@
+---
+/**
+ * Whether a reward program takes new members, as a dot and a word (never colour alone), with one line on
+ * what that means. Shown right under the hero so nobody reads the page as an open offer when it is not.
+ */
+interface Props {
+  open: boolean;
+  label: string;
+  detail: string;
+}
+const { open, label, detail } = Astro.props;
+---
+
+<p class="pstatus" data-reveal>
+  <span class:list={["chip", open ? "chip--success" : "chip--warning"]}><span class="dot" aria-hidden="true"></span>{label}</span>
+  <span class="pstatus__detail">{detail}</span>
+</p>
+
+<style>
+  .pstatus { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); color: var(--ink-2); font-size: var(--step--1); }
+</style>

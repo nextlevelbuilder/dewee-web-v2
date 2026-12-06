@@ -1,0 +1,133 @@
+---
+/**
+ * /referral: Dewee Advocates. Copy in src/content/pages/referral.ts, shared program copy in
+ * programs-shared.ts. Explains the program and hands off to the docs; enrolment, links and payouts live in
+ * the hosted account, so while the program is closed no call to action starts one.
+ */
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { langPaths, localePath, pick, type Locale } from "~/i18n/config";
+import { REFERRAL } from "~/content/pages/referral";
+import { EXAMPLE_LIST_USD, PROGRAMS_SHARED } from "~/content/pages/programs-shared";
+import { ADVOCATES_TIERS, PROGRAM_OPEN } from "~/content/programs";
+import { faqJsonLd } from "~/lib/json-ld";
+import { inlineMarkup } from "~/lib/inline-markup";
+import PageHero from "~/components/blocks/PageHero.astro";
+import SectionHead from "~/components/blocks/SectionHead.astro";
+import FeatureGrid from "~/components/blocks/FeatureGrid.astro";
+import Steps from "~/components/blocks/Steps.astro";
+import Faq from "~/components/blocks/Faq.astro";
+import CtaBand from "~/components/blocks/CtaBand.astro";
+import RuledTable from "~/components/blocks/company/RuledTable.astro";
+import SplitCalculator from "~/components/blocks/programs/SplitCalculator.astro";
+import ProgramStatus from "~/components/blocks/programs/ProgramStatus.astro";
+import ProgramList from "~/components/blocks/programs/ProgramList.astro";
+import "~/components/blocks/programs/program-page.css";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pick(REFERRAL, locale);
+const shared = pick(PROGRAMS_SHARED, locale);
+const href = (p: string) => localePath(locale, p);
+const guide = href("/docs/resources/dewee-advocates");
+const tiers = ADVOCATES_TIERS.filter((tier) => tier.enabled).map((tier) => ({ name: tier.name, capPct: tier.capPct }));
+const open = PROGRAM_OPEN.advocates;
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale={locale}
+  path="/referral"
+  noindex={!open}
+  jsonLd={[faqJsonLd(t.faq.items)]}
+  breadcrumbs={[{ name: t.meta.crumb, path: "/referral" }]}
+>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    lede={t.hero.lede}
+    note={t.hero.note}
+    actions={[
+      { label: t.hero.primary, href: guide },
+      { label: t.hero.secondary, href: "#calculator", variant: "ghost" },
+    ]}
+    mascot={{ mood: "love", accessory: "none" }}
+  />
+
+  <section class="section" id="how-it-works">
+    <div class="container prog-stack">
+      <ProgramStatus open={open} label={open ? shared.status.open : shared.status.closed} detail={t.statusDetail} />
+      <p class="prog-notice" role="status" hidden data-link-notice="invalid" set:html={inlineMarkup(t.invalidLink)} />
+      <p class="prog-notice" role="status" hidden data-link-notice="unavailable" set:html={inlineMarkup(t.unavailableLink)} />
+      <SectionHead eyebrow={t.how.eyebrow} title={t.how.title} />
+      <Steps items={t.how.items} label={t.how.label} />
+    </div>
+  </section>
+
+  <section class="section band" id="calculator">
+    <div class="container prog-split">
+      <SectionHead eyebrow={t.calculator.eyebrow} title={t.calculator.title} lede={t.calculator.lede} />
+      <div class="prog-stack prog-stack--tight">
+        <SplitCalculator id="advocates-split" locale={locale} tiers={tiers} listUsd={EXAMPLE_LIST_USD} copy={shared.calculator} />
+        <RuledTable caption={shared.examples.caption} head={shared.examples.head} rows={shared.examples.rows} note={shared.examples.note} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tiers">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={t.tiers.eyebrow} title={t.tiers.title} lede={t.tiers.lede} />
+      <RuledTable head={t.tiers.head} rows={t.tiers.rows} note={t.tiers.note} highlight={1} />
+    </div>
+  </section>
+
+  <section class="section band" id="rewards">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={t.rewards.eyebrow} title={t.rewards.title} />
+      <FeatureGrid items={t.rewards.items} columns={2} />
+      <ProgramList title={t.payouts.title} items={t.payouts.items} />
+    </div>
+  </section>
+
+  <section class="section" id="sharing">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={t.sharing.eyebrow} title={t.sharing.title} lede={t.sharing.lede} />
+      <FeatureGrid items={t.sharing.items} columns={3} />
+      <RuledTable caption={t.sharing.links.caption} head={t.sharing.links.head} rows={t.sharing.links.rows} />
+    </div>
+  </section>
+
+  <section class="section band" id="compare">
+    <div class="container prog-stack">
+      <SectionHead eyebrow={shared.compare.eyebrow} title={shared.compare.title} lede={shared.compare.lede} />
+      <RuledTable head={shared.compare.head} rows={shared.compare.rows} highlight={1} />
+    </div>
+  </section>
+
+  <section class="section section--tight" id="faq">
+    <div class="container prog-faq">
+      <SectionHead eyebrow={t.faq.eyebrow} title={t.faq.title} />
+      <Faq items={t.faq.items} />
+    </div>
+  </section>
+
+  <CtaBand
+    title={t.cta.title}
+    body={t.cta.body}
+    primary={{ label: t.cta.primary, href: guide }}
+    secondary={{ label: t.cta.secondary, href: href("/contact") }}
+    note={t.cta.note}
+  />
+</BaseLayout>
+
+<script>
+  // /r/<code> lands here with ?link=invalid (a code that cannot exist) or ?link=unavailable (links do not
+  // work on this deployment); say so instead of failing silently.
+  const reason = new URLSearchParams(location.search).get("link");
+  for (const notice of document.querySelectorAll<HTMLElement>("[data-link-notice]")) {
+    if (notice.dataset.linkNotice === reason) notice.hidden = false;
+  }
+</script>
+

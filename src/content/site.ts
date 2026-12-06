@@ -134,6 +134,8 @@ export const FOOTER_COLUMNS: NavGroup[] = [
       { href: "/story", label: { en: "Our story", vi: "Câu chuyện" } },
       { href: "/about", label: { en: "About & founders", vi: "Về chúng tôi" } },
       { href: "/partners", label: { en: "Partners", vi: "Đối tác" } },
+      { href: "/referral", label: { en: "Advocates", vi: "Advocates" } },
+      { href: "/contributors", label: { en: "Builders", vi: "Builders" } },
       { href: "/contact", label: { en: "Contact", vi: "Liên hệ" } },
     ],
   },
