@@ -15,7 +15,8 @@ describe("referral link redirect", () => {
   });
 
   it("forgives case and separators, and works under /vi", () => {
-    expect(go("/vi/r/abcd-2345-wxyz")!.headers.get("location")).toBe("https://app.dewee.sh/r/ABCD2345WXYZ");
+    expect(go("/vi/r/abcd-2345-wxyz")!.headers.get("location")).toBe("https://app.dewee.sh/r/ABCD2345WXYZ?lang=vi");
+    expect(go("/vi/r/ABCD2345WXYZ?to=license")!.headers.get("location")).toBe("https://app.dewee.sh/r/ABCD2345WXYZ?to=license&lang=vi");
     expect(go("/r/abcd%202345%20wxyz/")!.headers.get("location")).toBe("https://app.dewee.sh/r/ABCD2345WXYZ");
   });
 

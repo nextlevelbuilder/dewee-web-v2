@@ -7,7 +7,8 @@
  * live and, when it is not, still lands on the link's destination (pricing by default) without a
  * discount; the hosted checkout always shows the real price before anyone pays. The
  * optional destination is passed on only from the hosted allowlist; anything else is dropped, so the
- * address can never become an open redirect. A code that cannot exist lands on the program page, in the
+ * address can never become an open redirect. `/vi/r/` adds `lang=vi`, so pricing opens in Vietnamese.
+ * A code that cannot exist lands on the program page, in the
  * visitor's language, with a notice. Outside production (`appUrl` null) no visitor is forwarded to the
  * production app: every link lands on the program page with a notice that links do not work there.
  * Nothing is cached or indexed, and no referrer leaves the site.
@@ -41,6 +42,7 @@ export function referralLinkRedirect(url: URL, appUrl: string | null): Response 
     const target = new URL(`/r/${code}`, appUrl);
     const to = url.searchParams.get("to");
     if (to && DESTINATIONS.has(to)) target.searchParams.set("to", to);
+    if (locale === "vi") target.searchParams.set("lang", "vi");
     location = target.toString();
   } else {
     location = programPage("invalid");
