@@ -496,15 +496,27 @@ random_hex() {
   fi
 }
 
+# Homebrew formula the installer uses. Homebrew's pgvector is only built for
+# postgresql@18 and newer, so an older formula gets a pgvector it cannot load.
+BREW_PG_FORMULA="postgresql@18"
+# Older formula still probed so an existing install keeps being found.
+BREW_PG_LEGACY_FORMULA="postgresql@17"
+BREW_PG_DIRS=()
+BREW_PG_DIRS_RESOLVED=0
+
 # PSQL holds the admin command that reaches the local server.
 find_admin_psql() {
   PSQL=()
-  local dir brew_bin=""
-  # Homebrew's postgresql@17 is keg-only, so its psql is not on PATH.
-  if command -v brew >/dev/null 2>&1; then
-    brew_bin="$(brew --prefix postgresql@17 2>/dev/null)/bin" || brew_bin=""
+  local dir formula prefix
+  # Homebrew's versioned postgresql formulae are keg-only, so psql is not on PATH.
+  # Resolved once: brew is slow and this runs in the post-install wait loop.
+  if [ "$BREW_PG_DIRS_RESOLVED" != 1 ] && command -v brew >/dev/null 2>&1; then
+    for formula in "$BREW_PG_FORMULA" "$BREW_PG_LEGACY_FORMULA"; do
+      prefix="$(brew --prefix "$formula" 2>/dev/null)" && [ -n "$prefix" ] && BREW_PG_DIRS+=("$prefix/bin")
+    done
+    BREW_PG_DIRS_RESOLVED=1
   fi
-  for dir in "" "$brew_bin"; do
+  for dir in "" ${BREW_PG_DIRS[@]+"${BREW_PG_DIRS[@]}"}; do
     [ "$dir" = "/bin" ] && continue
     if [ -z "$dir" ]; then
       command -v psql >/dev/null 2>&1 || continue
@@ -545,9 +557,14 @@ postgres_unavailable() {
 install_postgres() {
   if [ "$OS" = darwin ]; then
     command -v brew >/dev/null 2>&1 || postgres_unavailable "Homebrew is needed to install PostgreSQL"
-    info "Installing PostgreSQL 17 and pgvector with Homebrew"
-    brew install postgresql@17 pgvector || postgres_unavailable "brew install failed"
-    brew services start postgresql@17 || postgres_unavailable "could not start PostgreSQL"
+    if brew list --versions "$BREW_PG_LEGACY_FORMULA" >/dev/null 2>&1; then
+      warn "$BREW_PG_LEGACY_FORMULA is installed; Homebrew's pgvector no longer supports it."
+      say "Stop it first (brew services stop $BREW_PG_LEGACY_FORMULA) so $BREW_PG_FORMULA can use port 5432," >&2
+      say "and move existing data with pg_dump/pg_upgrade if you need it." >&2
+    fi
+    info "Installing $BREW_PG_FORMULA and pgvector with Homebrew"
+    brew install "$BREW_PG_FORMULA" pgvector || postgres_unavailable "brew install failed"
+    brew services start "$BREW_PG_FORMULA" || postgres_unavailable "could not start PostgreSQL"
   else
     command -v apt-get >/dev/null 2>&1 || postgres_unavailable "automatic install supports apt-based Linux only"
     say "sudo is needed to install PostgreSQL and pgvector with apt."
@@ -604,7 +621,7 @@ setup_postgres() {
     # --yes alone never installs it.
     if [ "$OPT_INSTALL_PG" = 1 ] || { [ "$OPT_YES" != 1 ] && confirm "Install PostgreSQL and pgvector now (uses $([ "$OS" = darwin ] && echo brew || echo 'sudo apt-get'))?"; }; then
       install_postgres
-      has_pgvector || postgres_unavailable "the pgvector extension is not available on the local server"
+      has_pgvector || postgres_unavailable "the pgvector extension is not available on the local server$([ "$OS" = darwin ] && brew list --versions "$BREW_PG_LEGACY_FORMULA" >/dev/null 2>&1 && echo " (is $BREW_PG_LEGACY_FORMULA still running on port 5432? stop it and re-run)")"
     elif find_admin_psql; then
       postgres_unavailable "the local PostgreSQL server has no pgvector extension"
     else
