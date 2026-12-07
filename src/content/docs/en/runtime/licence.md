@@ -70,9 +70,13 @@ The runtime checks in every five minutes with its activation ID and runtime cred
 
 ## Move a hosted subscription to a self-install licence
 
-From v3.66.0 we can move the remaining paid period of an annual hosted subscription to a self-install licence without a new charge. This is off by default and done by dewee staff on request; [contact us](/contact) to ask. The workspace needs renewal turned off, and the key goes to the workspace owner by email.
+The owner of a hosted workspace on an annual plan can move the remaining paid period to a self-install licence, with no new charge. On app.dewee.sh, open **Account › Manage licences** (`/account/licenses`). Every licence your account owns is labelled **Self-hosted** (a key for your own server) or **AaaS (hosted)** (a workspace plan on app.dewee.sh).
 
-The licence covers only the rest of the paid period and does not renew by itself. Activate it within 72 hours: in your self-install dewee, open the workspace's Channels page and choose **I have a key**, or run `dewee license activate --key-stdin`. If it is not activated in time, the key stops working and the hosted workspace stays as it is. Once the self-install runtime confirms activation, the hosted workspace drops to Free and keeps its data. While a transfer is in progress, **Billing** in the console shows where it is.
+1. Turn renewal off first: open the workspace's **Billing**, choose **Update in secure portal** and cancel renewal there, so the moved period is never charged twice. Until then the plan says why it cannot move.
+2. On the plan's card, choose **Move to Self-hosted** and confirm.
+3. Copy the key. It is shown once and emailed to your verified account email.
+
+The licence covers only the rest of the paid period and does not renew by itself. Activate it within 72 hours: in your self-install dewee, open **Admin › Licence** and paste the key, or run `dewee license activate --key-stdin`. If it is not activated in time, the key stops working and the hosted workspace stays as it is. Once the self-install runtime confirms activation, the hosted workspace drops to Free and keeps its data. While a move is in progress, the plan's card and **Billing** show where it is. A complimentary hosted plan cannot be moved from the page; [contact us](/contact).
 
 ## The Licence page on a self-install
 
@@ -85,7 +89,7 @@ One licence covers one workspace on one server. To move it:
 1. On the old server, open **Admin › Licence**, select **Deactivate licence** and type the workspace name to confirm. Messaging channels in that workspace pause straight away; agents, providers, chat history and other data stay.
 2. On the new server, open **Admin › Licence** and paste the same key. The seat was freed when you deactivated, so it activates at once.
 
-If the old server is gone and you could not deactivate it, the key frees itself once that server has been offline for the licence's offline grace period, 7 days by default. [Contact us](/contact) if you need it sooner. Until then, activating on the new server answers that the key is still active on another server.
+If the old server is gone and you could not deactivate it, sign in to app.dewee.sh with the email the key was bought or claimed with and open **Account › Manage licences**. Once the old server has not checked in for two hours, choose **Free this seat** next to it, then paste the key on the new server. Otherwise the key frees itself once that server has been offline for the licence's offline grace period, 7 days by default. Until the seat is free, activating on the new server answers that the key is still active on another server.
 
 ## Where the licence shows in the console
 
