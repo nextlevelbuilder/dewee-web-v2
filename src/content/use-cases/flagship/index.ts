@@ -13,6 +13,7 @@ import type { ChannelId } from "../types";
 import type { FlagshipScenario } from "./types";
 import { SOFTWARE_FACTORY } from "./software-factory";
 import { CREATOR_STUDIO } from "./creator-studio";
+import { SOCIAL_AGENCY } from "./social-agency";
 
 export type { Availability, FlagshipScenario, MockupTab, SimScenario, SimStep, SimSurface, TelemetryScenario } from "./types";
 export { FLAGSHIP_UI } from "./ui";
@@ -55,6 +56,18 @@ export const FLAGSHIPS: Flagship[] = [
     audience: { en: "Creators, influencers, KOLs and KOCs", vi: "Creator, influencer, KOL và KOC" },
     channels: ["discord"],
     scenario: CREATOR_STUDIO,
+  },
+  {
+    slug: "social-agency",
+    icon: "megaphone",
+    title: { en: "Social Media Agency", vi: "Agency mạng xã hội" },
+    summary: {
+      en: "One agent team plans, drafts, replies and reports for every client, each in a workspace of its own, and nothing is published without a sign-off.",
+      vi: "Một đội agent lên lịch, soạn bài, trả lời và báo cáo cho từng khách hàng, mỗi khách một workspace riêng, và không bài nào được đăng khi chưa chốt.",
+    },
+    audience: { en: "Creative, digital marketing and social agencies", vi: "Agency sáng tạo, digital marketing và mạng xã hội" },
+    channels: ["telegram", "discord", "pancake"],
+    scenario: SOCIAL_AGENCY,
   },
 ];
 
