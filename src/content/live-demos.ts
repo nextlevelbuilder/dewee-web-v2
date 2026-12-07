@@ -86,19 +86,17 @@ export const LIVE_DEMO_UI: Bi<{
   },
 };
 
-/** Homepage section that lets a visitor pick one of the demos. */
-export const HOME_LIVE_DEMOS: Bi<{ eyebrow: string; title: string; lede: string; pick: string; read: string }> = {
+/** Homepage block (inside the use-cases band) that lets a visitor pick one of the demo jobs. */
+export const HOME_LIVE_DEMOS: Bi<{ title: string; lede: string; pick: string; read: string }> = {
   en: {
-    eyebrow: "See it in a chat",
-    title: "Two jobs, *as they look* in the chat.",
-    lede: "Pick a job and read how the conversation goes. Where a sandbox agent is switched on, you can take over the keyboard and try it yourself.",
+    title: "Read the chat *behind* a job.",
+    lede: "Pick a job to see a sample of how the conversation goes.",
     pick: "Choose a job",
     read: "Read the full case",
   },
   vi: {
-    eyebrow: "Xem trong khung trò chuyện",
-    title: "Hai công việc, *đúng như* trong khung chat.",
-    lede: "Chọn một việc và đọc xem cuộc trò chuyện diễn ra thế nào. Ở nơi agent sandbox đã được bật, bạn có thể tự gõ để dùng thử.",
+    title: "Đọc cuộc trò chuyện *phía sau* một công việc.",
+    lede: "Chọn một việc để xem mẫu cuộc trò chuyện diễn ra thế nào.",
     pick: "Chọn một công việc",
     read: "Đọc toàn bộ ứng dụng",
   },

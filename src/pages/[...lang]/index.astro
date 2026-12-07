@@ -100,13 +100,12 @@ const shotSizes = "(min-width: 1200px) 34rem, (min-width: 901px) 45vw, 94vw";
       <SectionHead eyebrow={t.useCases.eyebrow} title={t.useCases.title} lede={t.useCases.lede} />
       <FlagshipStrip items={flagships} label={strip.label} tag={strip.tag} readLabel={strip.read} />
       <TocIndex items={homeUseCases.map((u) => ({ title: pick(u.title, locale), meta: pick(u.team, locale), href: href(`/use-cases/${u.slug}`), icon: u.icon }))} />
+      <HomeLiveDemos locale={locale} />
       <div class="home-foot" data-reveal>
         <a class="btn btn--ink" href={href("/use-cases")}>{t.useCases.cta}<Icon name="arrow-right" class="arrow" /></a>
       </div>
     </div>
   </section>
-
-  <HomeLiveDemos locale={locale} />
 
   <section class="section" id="console">
     <div class="container home-stack">
