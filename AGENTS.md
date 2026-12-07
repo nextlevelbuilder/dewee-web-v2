@@ -58,6 +58,10 @@ blocks. Everything else is code. `/developers` is the public guide.
   `DOCS_GITHUB_APP_INSTALLATION_ID`, `DOCS_GITHUB_APP_PRIVATE_KEY`; Contents and Pull requests
   read/write on this repo only) or a fine-grained `DOCS_GITHUB_TOKEN`. Without them the docs
   tools answer 503. `DOCS_GITHUB_REPO` / `DOCS_GITHUB_BASE` are plain vars in `wrangler.jsonc`.
+- **Live demos** (`src/content/live-demos.ts`, `LiveDemo.astro`) swap a use case's sample chat for
+  an inline sandbox conversation on `/` and `/use-cases/<slug>`. A demo appears only when
+  `/api/dewee/config` lists its agent key, so it is switched on by adding that agent to the
+  "Website chat" integration, not by a deploy. Never point a demo at the advisor agent.
 - To operate content (not code) with an AI agent, use `docs/skills/dewee-web-content/SKILL.md`.
 - Local run: `pnpm build && pnpm exec wrangler d1 migrations apply DB --local && pnpm exec wrangler dev --port 4389 --var ENVIRONMENT:development`.
   Outside production the sign-in code is logged to the console when `RESEND_API_KEY` is unset.
