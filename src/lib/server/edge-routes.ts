@@ -3,7 +3,8 @@
  *  - www.dewee.sh → dewee.sh (301, path and query kept)
  *  - docs.dewee.sh/* → the canonical page on dewee.sh/docs (query kept), see legacy-docs-redirect
  *  - brand links (/discord, /facebook, /x, /github) → 302 to the social profile
- *  - /r/<code>, /vi/r/<code> → the hosted referral link, see referral-link-redirect
+ *  - /r/<code>, /vi/r/<code> → the hosted referral link, see referral-link-redirect; a blueprint slug
+ *    (/r/<slug>) is not a referral code and goes on to its remix page, see blueprint-share
  *  - /api/dewee/* → the website chat widget backend (CCP webchat ingress), see webchat/webchat-backend
  *  - /api/chat/lead → a lead the visitor confirmed in the chat, see webchat/webchat-lead
  *  - /ingest/* → PostHog (first-party analytics proxy), see posthog-proxy
@@ -21,6 +22,7 @@ import { POSTHOG_PROXY_PREFIX, proxyPosthog } from "./posthog-proxy";
 import { handleOAuthToken, OAUTH_TOKEN_PATH } from "./auth/oauth-token-route";
 import { isLegacyDocsHost, legacyDocsRedirect } from "./legacy-docs-redirect";
 import { referralLinkRedirect } from "./referral-link-redirect";
+import { blueprintRoute } from "./blueprint-share";
 
 type Render = (req: Request) => Promise<Response>;
 
@@ -39,7 +41,7 @@ export async function handleEdge(request: Request, env: Env, ctx: ExecutionConte
     return withSecurityHeaders(new Response(null, { status: 302, headers: { location: brand, "cache-control": "public, max-age=3600" } }), env);
   }
 
-  const referral = referralLinkRedirect(url, env.ENVIRONMENT === "production" ? SITE.appUrl : null);
+  const referral = blueprintRoute(url.pathname) ? null : referralLinkRedirect(url, env.ENVIRONMENT === "production" ? SITE.appUrl : null);
   if (referral) return withSecurityHeaders(referral, env);
 
   // Build artefacts the discovery routes read through the ASSETS binding; not public URLs.

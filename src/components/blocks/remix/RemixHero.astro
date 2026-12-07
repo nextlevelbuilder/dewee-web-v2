@@ -1,0 +1,84 @@
+---
+/**
+ * Intro of a shared blueprint: its title and description, who shared it, and the one-click copy. Unlike
+ * PageHero, the title and description are creator-written, so they render as plain text (no inline markup,
+ * no links). The `aside` slot holds the workflow preview on wide screens.
+ */
+import Icon from "~/components/ui/Icon.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  /** "Shared by" + the creator's handle; omitted for an unattributed share. */
+  creator?: { label: string; handle: string };
+  /** Small facts under the attribution: when it was updated, the language it was written in. */
+  facts?: string[];
+  tags?: string[];
+  primary: { label: string; href: string; external?: boolean };
+  secondary?: { label: string; href: string; external?: boolean };
+  /** One line under the buttons: what copying costs and what it never includes. */
+  fine: string;
+  /** Shown instead of nothing when the primary action is not the copy (remix is not open). */
+  notice?: string;
+}
+const { eyebrow, title, description, creator, facts = [], tags = [], primary, secondary, fine, notice } = Astro.props;
+const hasAside = Astro.slots.has("aside");
+const blank = (external?: boolean) => (external ? { target: "_blank", rel: "noopener" } : {});
+---
+
+<section class:list={["rxh", { "rxh--aside": hasAside }]}>
+  <div class="rxh__bg drum-sun" aria-hidden="true"></div>
+  <div class="container rxh__grid">
+    <div class="rxh__copy">
+      <p class="eyebrow" data-reveal>{eyebrow}</p>
+      <h1 class="rxh__title" data-reveal>{title}</h1>
+      <p class="lede" data-reveal>{description}</p>
+      {(creator || facts.length > 0) && (
+        <p class="rxh__meta" data-reveal>
+          {creator && <span class="chip chip--accent"><Icon name="badge-check" size={14} />{creator.label} @{creator.handle}</span>}
+          {facts.map((fact) => <span class="rxh__fact">{fact}</span>)}
+        </p>
+      )}
+      {tags.length > 0 && (
+        <ul class="rxh__tags" role="list" data-reveal>{tags.map((tag) => <li class="chip">{tag}</li>)}</ul>
+      )}
+      {notice && <p class="rxh__notice" role="status" data-reveal><Icon name="info" size={18} />{notice}</p>}
+      <div class="rxh__actions" data-reveal>
+        <a class="btn btn--primary btn--lg" href={primary.href} {...blank(primary.external)}>{primary.label}<Icon name={primary.external ? "arrow-up-right" : "arrow-right"} class="arrow" /></a>
+        {secondary && <a class="btn btn--ghost btn--lg" href={secondary.href} {...blank(secondary.external)}>{secondary.label}{secondary.external && <Icon name="arrow-up-right" class="arrow" />}</a>}
+      </div>
+      <p class="rxh__fine" data-reveal>{fine}</p>
+    </div>
+    {hasAside && <div class="rxh__aside" data-reveal><slot name="aside" /></div>}
+  </div>
+</section>
+
+<style>
+  .rxh { position: relative; isolation: isolate; padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--section-y); overflow: clip; }
+  .rxh__bg { position: absolute; inset: 0; z-index: -1; }
+  .rxh__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+  .rxh--aside .rxh__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .rxh__copy { display: grid; justify-items: start; gap: var(--space-5); min-inline-size: 0; }
+  .rxh__title { max-inline-size: 20ch; font-size: var(--step-5); text-wrap: balance; overflow-wrap: anywhere; }
+  .rxh__copy .lede { overflow-wrap: anywhere; }
+  .rxh__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--step--1); color: var(--ink-3); }
+  .rxh__fact + .rxh__fact::before { content: "·"; margin-inline-end: var(--space-3); }
+  .rxh__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .rxh__notice {
+    display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-2); background: var(--warning-soft); color: var(--ink); font-size: var(--step--1);
+  }
+  .rxh__notice :global(svg) { flex: none; margin-block-start: 0.15em; }
+  .rxh__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); max-inline-size: 100%; }
+  .rxh__actions .btn { white-space: normal; text-align: start; }
+  .rxh__fine { max-inline-size: var(--measure-narrow); font-size: var(--step--1); color: var(--ink-3); }
+  .rxh__aside { min-inline-size: 0; }
+  @media (max-width: 900px) {
+    .rxh--aside .rxh__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .rxh__actions { inline-size: 100%; }
+    .rxh__actions .btn { flex: 1 1 100%; min-inline-size: 0; justify-content: center; text-align: center; }
+  }
+</style>

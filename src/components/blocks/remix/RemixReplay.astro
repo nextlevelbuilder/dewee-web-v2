@@ -1,0 +1,64 @@
+---
+/**
+ * A redacted run of a shared blueprint, as a quiet transcript: who spoke (a person, an agent, a tool call, an
+ * approval) and what was said. The lines were redacted by the hosted app before they were shared and are
+ * rendered as plain text; the caption says it is a replay, not a live conversation.
+ */
+import Icon from "~/components/ui/Icon.astro";
+import type { IconName } from "~/components/ui/icon-paths";
+import type { ReplayRole } from "~/lib/server/blueprint-share-parse";
+
+interface Props {
+  /** Header of the card, e.g. "Redacted replay". */
+  room: string;
+  /** Accessible name for the whole replay. */
+  label: string;
+  caption: string;
+  lines: { role: ReplayRole; name: string; text: string }[];
+  roles: Record<ReplayRole, string>;
+}
+const { room, label, caption, lines, roles } = Astro.props;
+const ICON: Record<ReplayRole, IconName> = { user: "user", agent: "bot", tool: "wrench", approval: "user-check" };
+---
+
+<figure class="rxr" aria-label={label}>
+  <div class="rxr__card" data-reveal>
+    <p class="rxr__head"><Icon name="history" size={16} />{room}</p>
+    <ol class="rxr__list" role="list">
+      {lines.map((line) => (
+        <li class:list={["rxr__line", `rxr__line--${line.role}`]}>
+          <span class="rxr__avatar" aria-hidden="true"><Icon name={ICON[line.role]} size={16} /></span>
+          <div class="rxr__body">
+            <p class="rxr__meta">{line.name && <b>{line.name}</b>}<span>{roles[line.role]}</span></p>
+            <p class="rxr__text">{line.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption class="rxr__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .rxr { display: grid; gap: var(--space-3); margin: 0; }
+  .rxr__card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-4); box-shadow: var(--shadow-2); overflow: hidden; }
+  .rxr__head {
+    display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4);
+    border-block-end: 1px solid var(--rule); background: var(--paper-2); font-weight: 600; font-size: var(--step--1); color: var(--ink-2);
+  }
+  .rxr__list { display: grid; gap: var(--space-4); padding: var(--space-5) var(--space-4); }
+  .rxr__line { display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+  .rxr__avatar { display: grid; place-items: center; inline-size: var(--space-6); block-size: var(--space-6); border-radius: 50%; background: var(--paper-3); color: var(--ink-2); }
+  .rxr__line--agent .rxr__avatar { background: var(--accent-soft); color: var(--accent-ink); }
+  .rxr__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); font-size: var(--step--2); color: var(--ink-3); }
+  .rxr__meta b { font-size: var(--step--1); color: var(--ink); }
+  .rxr__line--agent .rxr__meta b { color: var(--accent-ink); }
+  .rxr__text { font-size: var(--step--1); line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
+  .rxr__line--agent .rxr__text {
+    margin-block-start: var(--space-1); padding: var(--space-2) var(--space-3);
+    background: var(--accent-soft); border-radius: var(--radius-1) var(--radius-3) var(--radius-3) var(--radius-3); color: var(--ink);
+  }
+  .rxr__line--tool .rxr__text { font-family: var(--font-mono-stack); font-size: var(--step--2); }
+  .rxr__line--approval .rxr__text { padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--warning); }
+  .rxr__caption { font-size: var(--step--2); color: var(--ink-3); text-align: center; }
+</style>

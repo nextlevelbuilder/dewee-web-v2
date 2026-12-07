@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "as_of": "2026-12-07T02:00:00Z",
+  "blueprint": {
+    "schema": "dewee.blueprint.v1",
+    "slug": "outlier-radar",
+    "title": "Outlier Radar for a YouTube channel",
+    "description": "A lead agent watches competitor channels every morning, flags videos that outperform their channel average, and asks a person which ideas to turn into briefs.",
+    "creator_handle": "fixture-creator",
+    "tags": ["youtube", "research", "creator"],
+    "included_families": ["agents", "teams", "workflows", "skills"],
+    "required_packages": ["yt-dlp", "ffmpeg"],
+    "required_mcp_servers": ["zernio"],
+    "required_devbox_tools": ["multix-cli"]
+  },
+  "share": {
+    "locale": "en",
+    "updated_at": "2026-12-05T09:30:00Z",
+    "og_image_url": "https://cdn.dewee.sh/blueprints/outlier-radar/card.png",
+    "workflow": {
+      "steps": [
+        { "kind": "trigger", "label": "Every day at 07:00" },
+        { "kind": "agent", "label": "Radar agent collects yesterday's uploads" },
+        { "kind": "tool", "label": "Compare views with each channel's average" },
+        { "kind": "approval", "label": "A person picks the ideas worth a brief" },
+        { "kind": "output", "label": "Briefs land on the team board" }
+      ]
+    },
+    "replay": {
+      "redacted": true,
+      "lines": [
+        { "role": "agent", "name": "Radar", "text": "3 videos beat their channel average by more than 4x yesterday. Shall I draft briefs for any of them?" },
+        { "role": "tool", "name": "channel_stats", "text": "compared 42 uploads across 6 channels" },
+        { "role": "user", "name": "[redacted]", "text": "Draft the first two." },
+        { "role": "approval", "name": "[redacted]", "text": "Approved: 2 briefs" }
+      ]
+    }
+  },
+  "capabilities": { "remix": true, "try_it": false },
+  "handoff": {
+    "remix_url": "https://app.dewee.sh/blueprints/remix/outlier-radar",
+    "try_it_url": null
+  }
+}

@@ -20,7 +20,7 @@ const RULES: Array<[RegExp, SectionId]> = [
   [/^\/(story|about|partners|referral|contributors|contact)(\/|$)/, "company"],
   [/^\/blog(\/|$)/, "blog"],
   [/^\/(developers|api-docs)(\/|$)/, "developers"],
-  [/^\/p\//, "pages"],
+  [/^\/(p|r)\//, "pages"],
 ];
 
 export function sectionOf(path: string): SectionId {

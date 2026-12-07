@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "as_of": "2026-12-07T02:00:00Z",
+  "blueprints": [
+    {
+      "slug": "outlier-radar",
+      "title": "Outlier Radar for a YouTube channel",
+      "description": "A lead agent watches competitor channels every morning and asks a person which ideas to turn into briefs.",
+      "updated_at": "2026-12-05T09:30:00Z"
+    },
+    {
+      "slug": "team-coworker",
+      "title": "Team coworker in a group chat",
+      "description": "An agent that answers from the team's own documents and hands off when it is not sure.",
+      "updated_at": "2026-12-01T04:00:00Z"
+    }
+  ]
+}

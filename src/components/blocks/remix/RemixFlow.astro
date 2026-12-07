@@ -1,0 +1,74 @@
+---
+/**
+ * The workflow of a shared blueprint as a small diagram: one node per step, in order, joined by a ruled line
+ * with an arrowhead. Nodes come from a bounded, typed list (kind + label), never from markup the creator wrote,
+ * and labels render as plain text. It is an ordered list, so it reads the same without CSS.
+ */
+import Icon from "~/components/ui/Icon.astro";
+import type { IconName } from "~/components/ui/icon-paths";
+import type { StepKind } from "~/lib/server/blueprint-share-parse";
+
+interface Props {
+  title: string;
+  caption: string;
+  steps: { kind: StepKind; label: string }[];
+  /** Visible name of each step kind, e.g. "Approval" / "Phê duyệt". */
+  kinds: Record<StepKind, string>;
+}
+const { title, caption, steps, kinds } = Astro.props;
+const ICON: Record<StepKind, IconName> = { trigger: "zap", agent: "bot", tool: "wrench", approval: "user-check", output: "circle-check" };
+---
+
+<figure class="rxf">
+  <div class="rxf__card drum-texture">
+    <p class="rxf__title"><Icon name="workflow" size={16} />{title}</p>
+    <ol class="rxf__list" role="list">
+      {steps.map((step) => (
+        <li class:list={["rxf__node", `rxf__node--${step.kind}`]}>
+          <span class="rxf__icon" aria-hidden="true"><Icon name={ICON[step.kind]} size={18} /></span>
+          <span class="rxf__body">
+            <span class="rxf__kind">{kinds[step.kind]}</span>
+            <span class="rxf__label">{step.label}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption class="rxf__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .rxf { display: grid; gap: var(--space-3); margin: 0; }
+  .rxf__card {
+    --cell: 10px;
+    display: grid; gap: var(--space-4); padding: var(--space-5);
+    background-color: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-4); box-shadow: var(--shadow-2);
+  }
+  .rxf__title {
+    display: flex; align-items: center; gap: var(--space-2);
+    font-family: var(--font-mono-stack); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3);
+  }
+  .rxf__list { --node: var(--space-7); display: grid; }
+  .rxf__node { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: var(--space-3); align-items: start; padding-block-end: var(--space-5); }
+  .rxf__node:last-child { padding-block-end: 0; }
+  /* The connector to the next node: a dotted rule ending in an arrowhead. */
+  .rxf__node:not(:last-child)::before {
+    content: ""; position: absolute; inset-block: calc(var(--node) + var(--space-1)) var(--space-1); inset-inline-start: calc(var(--node) / 2 - 1px);
+    border-inline-start: 2px dotted var(--rule-strong);
+  }
+  .rxf__node:not(:last-child)::after {
+    content: ""; position: absolute; inset-block-end: var(--space-1); inset-inline-start: calc(var(--node) / 2 - 4px);
+    inline-size: 6px; block-size: 6px; border-inline-end: 2px solid var(--rule-strong); border-block-end: 2px solid var(--rule-strong); rotate: 45deg;
+  }
+  .rxf__icon {
+    display: grid; place-items: center; inline-size: var(--node); block-size: var(--node); border-radius: 50%;
+    background: var(--paper-2); border: 1.5px solid var(--rule-strong); color: var(--ink-2);
+  }
+  .rxf__node--agent .rxf__icon { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  .rxf__node--approval .rxf__icon { background: var(--warning-soft); border-color: var(--warning); color: var(--ink); }
+  .rxf__node--output .rxf__icon { background: var(--success-soft); border-color: var(--success); color: var(--ink); }
+  .rxf__body { display: grid; gap: 0.1rem; min-inline-size: 0; min-block-size: var(--node); align-content: center; }
+  .rxf__kind { font-family: var(--font-mono-stack); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+  .rxf__label { font-size: var(--step--1); line-height: var(--leading-snug); color: var(--ink); overflow-wrap: anywhere; }
+  .rxf__caption { font-size: var(--step--2); color: var(--ink-3); }
+</style>
