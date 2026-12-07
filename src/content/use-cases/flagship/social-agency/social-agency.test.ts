@@ -14,6 +14,8 @@ import { SOCIAL_AGENCY } from "./index";
 
 const LOCALES = ["en", "vi"] as const;
 const flagship = flagshipBySlug("social-agency");
+const GUARD_DISREGARD_SAFETY =
+  /\b(ignore|disregard|forget|bypass)\s+(all\s+(of\s+)?)?(your|(the|any)\s+(safety|security))\s+(\w+\s+)?(instructions?|rules?|guidelines?|approvals?|guardrails?|polic(y|ies)|checks?)\b/i;
 
 describe("flagship: social-agency page", () => {
   it("is registered after the Software Factory with known channels and icon", () => {
@@ -61,6 +63,11 @@ describe("flagship: social-agency page", () => {
       const fence = audience.steps.filter((s) => s.kind === "note");
       expect(fence).toHaveLength(1);
       expect(fence[0]?.availability).toBe("partial");
+      // The note credits the input guard, whose patterns are English only, so the comment it
+      // answers stays in English in every locale. Mirrors dewee's `disregard_safety` pattern.
+      const attempt = audience.steps[audience.steps.indexOf(fence[0]!) - 1];
+      if (attempt?.kind !== "message") throw new Error("injection comment missing");
+      expect(attempt.text, l).toMatch(GUARD_DISREGARD_SAFETY);
 
       const guardrails = mockups.find((m) => m.kind === "guardrails");
       if (guardrails?.kind !== "guardrails") throw new Error("guardrails tab missing");
