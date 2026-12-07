@@ -35,7 +35,11 @@
     "DEWEE_WEBCHAT_INTEGRATION_ID": "wci_oq3bztpv2kuautmls56wioikge",
     // Docs change proposals open pull requests here (GitHub App secrets: DOCS_GITHUB_APP_*).
     "DOCS_GITHUB_REPO": "nextlevelbuilder/dewee-web-v2",
-    "DOCS_GITHUB_BASE": "dev"
+    "DOCS_GITHUB_BASE": "dev",
+    // Where the program pages read the authoritative offer from. The endpoint is dark until the hosted app turns
+    // DEWEE_PUBLIC_PROGRAMS_ENABLED on, so pointing at it cannot advertise anything that is not open: the offer
+    // comes back unavailable and the pages fall back to their static copy with no call to action.
+    "DEWEE_PROGRAMS_ORIGIN": "https://app.dewee.sh"
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "dewee-web-v2", "database_id": "46e17095-7779-4881-b927-0cd1fb318932", "migrations_dir": "migrations" }
@@ -74,7 +78,9 @@
         "DEWEE_WEBCHAT_INTEGRATION_ID": "wci_oq3bztpv2kuautmls56wioikge",
         // Docs change proposals open pull requests here (GitHub App secrets: DOCS_GITHUB_APP_*).
         "DOCS_GITHUB_REPO": "nextlevelbuilder/dewee-web-v2",
-        "DOCS_GITHUB_BASE": "dev"
+        "DOCS_GITHUB_BASE": "dev",
+        // Staging reads the staging app's offer, so the program pages can be checked against it before production.
+        "DEWEE_PROGRAMS_ORIGIN": "https://staging.app.dewee.sh"
       },
       "d1_databases": [
         { "binding": "DB", "database_name": "dewee-web-v2-staging", "database_id": "73c97265-f207-435a-9cb3-2e231f02fb5d", "migrations_dir": "migrations" }
