@@ -23,6 +23,12 @@ export const prerender = true;
 export const getStaticPaths = () => langPaths();
 
 const { locale } = Astro.props as { locale: Locale };
+/**
+ * The retired docs page "Real-World Use Cases" redirects here, and its only bookmark was its own
+ * title. This page is that list now, so the bookmark lands on the live cards instead of an
+ * archive notice.
+ */
+const LEGACY_TITLE_ID = "real-world-use-cases";
 const t = pick(USE_CASES_PAGE, locale);
 const ui = pick(USE_CASE_DETAIL_UI, locale);
 const href = (p: string) => localePath(locale, p);
@@ -61,7 +67,7 @@ const rows = USE_CASE_TIMETABLE.map((period) => ({
   path="/use-cases"
   breadcrumbs={[{ name: ui.crumb, path: "/use-cases" }]}
 >
-  <LegacySectionArchive path="/use-cases" locale={locale} />
+  <LegacySectionArchive path="/use-cases" locale={locale} existingIds={[LEGACY_TITLE_ID]} />
   <PageHero eyebrow={t.hero.eyebrow} title={t.hero.title} lede={t.hero.lede} note={t.hero.note} mascot={{ mood: "wink" }} />
 
   <section class="section section--tight band uc-index" aria-labelledby="uc-flagship">
@@ -71,7 +77,7 @@ const rows = USE_CASE_TIMETABLE.map((period) => ({
     </div>
   </section>
 
-  <section class="section uc-index" aria-labelledby="uc-browse">
+  <section class="section uc-index" id={LEGACY_TITLE_ID} aria-labelledby="uc-browse">
     <div class="container uc-index__stack">
       <SectionHead eyebrow={t.grid.eyebrow} title={t.grid.title} id="uc-browse" />
       <UseCaseGrid

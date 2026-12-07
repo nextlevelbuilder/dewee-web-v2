@@ -22,6 +22,16 @@ describe("released section bookmarks", () => {
     expect(new Set(options?.map(option => option.page)).size).toBe(2);
   });
 
+  it("names the page and its section, and a section that is the page's own title only once", () => {
+    const gallery = archivedSections("/use-cases");
+    expect(gallery.get("customer-control-plane-ccp")?.[0].label).toBe("Screenshots & Visual Gallery · Customer Control Plane (CCP)");
+    expect(gallery.get("screenshots--visual-gallery")?.[0].label).toBe("Screenshots & Visual Gallery");
+    expect(gallery.get("real-world-use-cases")?.[0].label).toBe("Real-World Use Cases");
+    // The use-cases page carries this bookmark itself, so it asks for no notice.
+    expect(archivedSections("/use-cases", ["real-world-use-cases"]).has("real-world-use-cases")).toBe(false);
+    for (const links of [...gallery.values()]) for (const link of links) expect(link.label).not.toMatch(/^(.+) · $/);
+  });
+
   it("prefers the current article or the displayed release on either locale", () => {
     expect(archivedSections("/docs/api/event-triggers", ["security"]).has("security")).toBe(false);
     expect(archivedSections("/changelog").get("v3.33.0")?.[0].heading).toBe("v3.33.0 — September 24, 2026");

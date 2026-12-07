@@ -1,12 +1,13 @@
 /**
  * Content integrity for the flagship showcase pages: routing, EN/VI parity step by step, SEO
  * lengths, DESIGN.md voice, and the honesty rules (illustrative labels, availability tags, no
- * figures, no link into a route that means something else).
+ * figures, a Blueprint link only into the remix route, no English left in the Vietnamese rooms).
  */
 import { describe, expect, it } from "vitest";
 import { CHANNEL_MARKS, USE_CASES } from "../index";
 import { ICONS } from "~/components/ui/icon-paths";
 import { sectionOf } from "~/lib/server/seo/page-sections";
+import { blueprintRoute } from "~/lib/server/blueprint-share";
 import { markdownTwinPath, pathForHtmlFile } from "~/lib/server/seo/seo-paths";
 import { FLAGSHIPS, FLAGSHIP_STRIP, FLAGSHIP_UI, flagshipBySlug } from "./index";
 import { flagshipCards } from "./cards";
@@ -157,14 +158,33 @@ for (const f of FLAGSHIPS) {
       expect(s.telemetry.loop.nodes.some((n) => n.availability === "in-development")).toBe(true);
     });
 
-    it("never links a Blueprint into /r/, which is the referral redirect", () => {
+    it("links a Blueprint card only to the remix page of a blueprint slug, in the page's own language", () => {
+      // /r/<slug> is the remix page of a shared Blueprint, and /r/<code> is still a referral link.
+      // A card may point at the first and never at the second. It carries a link only once the
+      // hosted app lists that Blueprint; until then it says so in `pending`.
       for (const l of LOCALES) {
         for (const m of f.scenario[l].mockups) {
           if (m.kind !== "blueprint") continue;
           expect(m.pending.trim().length).toBeGreaterThan(0);
-          if (m.clone) expect(m.clone.href).not.toMatch(/^\/(vi\/)?r\//);
+          if (!m.clone) continue;
+          expect(m.clone.label.trim().length, m.id).toBeGreaterThan(0);
+          expect(blueprintRoute(m.clone.href), m.clone.href).toEqual({ locale: l, slug: expect.any(String), twin: false });
         }
       }
+      const slugs = LOCALES.map((l) => f.scenario[l].mockups.flatMap((m) => (m.kind === "blueprint" && m.clone ? [blueprintRoute(m.clone.href)?.slug] : [])));
+      expect(slugs[1]).toEqual(slugs[0]);
+    });
+
+    it("leaves no English interface label in the Vietnamese simulator", () => {
+      const sim = f.scenario.vi.sim.surfaces;
+      const labels = sim.flatMap((s) => [
+        s.room,
+        s.persona.value,
+        ...s.ceiling.allowed,
+        ...s.ceiling.blocked,
+        ...s.steps.flatMap((st) => (st.kind === "message" ? [st.role ?? ""] : st.kind === "tool" ? [st.title, st.status.label] : st.kind === "approval" ? [st.needs] : [])),
+      ]);
+      for (const label of labels) expect(label, label).not.toMatch(/human handoff|account manager|agency ops|dev team|^creator$|, creator$/i);
     });
 
     it("keeps the trace inside the run and prints categories, not figures, in the outcomes table", () => {

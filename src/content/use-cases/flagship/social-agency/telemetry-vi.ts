@@ -7,7 +7,7 @@ import type { TelemetryScenario } from "../types";
 export const TELEMETRY_VI: TelemetryScenario = {
   trace: {
     title: "Một lịch nội dung, từ brief tới bài đã đăng",
-    body: "Mỗi bước của lịch nội dung tháng đều để lại một span, nên account manager thấy được ai soạn, ai duyệt và bài nào đã lên, không cần kéo ngược cả đoạn chat.",
+    body: "Mỗi bước của lịch nội dung tháng đều để lại một span, nên quản lý khách hàng thấy được ai soạn, ai duyệt và bài nào đã lên, không cần kéo ngược cả đoạn chat.",
     label: "Trace minh hoạ của một lần chạy, vẽ thành thác các span",
     spans: [
       { name: "Run", detail: "Planner agent nhận brief", depth: 0, start: 0, width: 100, availability: "available" },
@@ -42,10 +42,10 @@ export const TELEMETRY_VI: TelemetryScenario = {
     columns: { deliverable: "Sản phẩm bàn giao", cadence: "Tần suất", checkpoint: "Con người tham gia", kpi: "Nhóm chỉ số bạn theo dõi" },
     rows: [
       { deliverable: "Lịch nội dung kèm caption và các phương án hình", cadence: "Hằng tháng, chỉnh hằng tuần", checkpoint: "Khách hàng chốt trước khi lên lịch", kpi: "Số bài bàn giao so với kế hoạch" },
-      { deliverable: "Bài đăng chỉnh theo từng nền tảng, vào hàng chờ của công cụ lên lịch", cadence: "Theo từng bài đã duyệt", checkpoint: "Account manager kiểm tra ngẫu nhiên hàng chờ", kpi: "Độ đều đặn khi đăng bài" },
+      { deliverable: "Bài đăng chỉnh theo từng nền tảng, vào hàng chờ của công cụ lên lịch", cadence: "Theo từng bài đã duyệt", checkpoint: "Quản lý khách hàng kiểm tra ngẫu nhiên hàng chờ", kpi: "Độ đều đặn khi đăng bài" },
       { deliverable: "Trả lời bình luận và câu hỏi trong hộp thư", cadence: "Khi có tin nhắn đến", checkpoint: "Câu trả lời lấy từ kiến thức khách hàng đã duyệt", kpi: "Thời gian phản hồi đầu tiên" },
-      { deliverable: "Ca chuyển cho người thật kèm mạch hội thoại và bản tóm tắt", cadence: "Khi phát sinh", checkpoint: "Account manager chịu trách nhiệm mọi ca nhạy cảm", kpi: "Thời gian xử lý xong" },
-      { deliverable: "Báo cáo hiệu quả cho từng khách hàng", cadence: "Hằng tuần", checkpoint: "Account manager đọc trước khi gửi khách", kpi: "Lượt tiếp cận và tỷ lệ tương tác" },
+      { deliverable: "Ca chuyển cho người thật kèm mạch hội thoại và bản tóm tắt", cadence: "Khi phát sinh", checkpoint: "Quản lý khách hàng chịu trách nhiệm mọi ca nhạy cảm", kpi: "Thời gian xử lý xong" },
+      { deliverable: "Báo cáo hiệu quả cho từng khách hàng", cadence: "Hằng tuần", checkpoint: "Quản lý khách hàng đọc trước khi gửi khách", kpi: "Lượt tiếp cận và tỷ lệ tương tác" },
       { deliverable: "Một workspace cho mỗi khách hàng mới", cadence: "Khi ký khách hàng mới", checkpoint: "Chủ agency duyệt từng workspace", kpi: "Thời gian từ lúc ký tới lịch nội dung đầu tiên" },
     ],
     note: "Đây là nhóm chỉ số, không phải lời hứa. Con số của bạn tuỳ vào khách hàng, khán giả của họ và mức độ bạn giao việc cho agent.",

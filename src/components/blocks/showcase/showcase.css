@@ -21,7 +21,19 @@
 .sc-tabs {
   display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); overflow-x: auto;
   border-block-end: 1px solid var(--rule); background: var(--paper-2); scrollbar-width: thin;
+  --fade: var(--space-6); scroll-padding-inline: var(--fade);
 }
+/*
+ * Tabs that do not fit scroll sideways. The island marks each edge that still hides some
+ * (tabs-scroll.ts) and that edge fades out as the hint. A mask reads only the alpha of its
+ * colour, so the ink token stands for "opaque".
+ */
+.sc-tabs[data-more-start], .sc-tabs[data-more-end] {
+  --mask: linear-gradient(to right, transparent, var(--ink) var(--fade-start, 0%), var(--ink) calc(100% - var(--fade-end, 0%)), transparent);
+  -webkit-mask-image: var(--mask); mask-image: var(--mask);
+}
+.sc-tabs[data-more-start] { --fade-start: var(--fade); }
+.sc-tabs[data-more-end] { --fade-end: var(--fade); }
 .sc-tab {
   display: inline-flex; align-items: center; gap: var(--space-2); flex: none;
   min-block-size: 2.75rem; padding: var(--space-2) var(--space-4);

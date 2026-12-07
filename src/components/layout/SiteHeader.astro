@@ -17,7 +17,7 @@ const isActive = (href: string) => path === href || (href !== "/" && path.starts
 
 <header class="site-header" data-header>
   <div class="container container--wide site-header__bar">
-    <a class="brand" href={localePath(locale, "/")} aria-label="dewee — home">
+    <a class="brand" href={localePath(locale, "/")} aria-label={t(locale, "brandHome")}>
       <DeweeMascot size={40} motion="still" class="brand__mascot" />
       <Wordmark class="brand__word" />
     </a>

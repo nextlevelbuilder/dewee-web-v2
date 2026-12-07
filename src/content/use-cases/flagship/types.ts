@@ -68,9 +68,12 @@ export type BlueprintTab = {
   body: string;
   includesLabel: string;
   includes: string[];
-  /** Shown instead of a link while the remix page does not exist. */
+  /** Shown instead of a link while no shared Blueprint is published for this setup. */
   pending: string;
-  /** Set only once a real remix page is live; the card renders no link without it. */
+  /**
+   * The remix page of this Blueprint, `/r/<slug>` (`/vi/r/<slug>` in Vietnamese). Set it only for a slug the
+   * hosted app lists; never an invented one. The card renders no link without it.
+   */
   clone?: { label: string; href: string };
   tryIt?: { label: string };
 };

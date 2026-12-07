@@ -89,7 +89,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     cta: {
       title: "Muốn có đội này cho khách hàng *của bạn*?",
-      body: "Hãy cho chúng tôi biết account manager của bạn làm việc trong nhóm chat nào và bạn đang chăm những trang nào. Chúng tôi cùng bạn thiết lập agent, giới hạn và các bước chốt, lần lượt từng khách hàng.",
+      body: "Hãy cho chúng tôi biết các quản lý khách hàng của bạn làm việc trong nhóm chat nào và bạn đang chăm những trang nào. Chúng tôi cùng bạn thiết lập agent, giới hạn và các bước chốt, lần lượt từng khách hàng.",
       primary: "Trao đổi với đội ngũ",
       secondary: "Hỏi dewee trước",
       note: "khách của bạn vẫn là của bạn",
