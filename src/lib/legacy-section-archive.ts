@@ -7,6 +7,8 @@ const pages: Record<string, { title: string; headings: Record<string, string> }>
 export interface ArchiveLink {
   page: string;
   heading: string;
+  /** Link text: the page and its section, or the title once when the section is the page's own title. */
+  label: string;
   href: string;
 }
 
@@ -19,7 +21,7 @@ export function archivedSections(path: string, existingIds: Iterable<string> = [
     for (const [id, heading] of Object.entries(page.headings)) {
       if (existing.has(id)) continue;
       const links = byId.get(id) ?? [];
-      links.push({ page: page.title, heading, href: deployment + route.from.replace(/\/$/, "") + "/#" + encodeURIComponent(id) });
+      links.push({ page: page.title, heading, label: heading === page.title ? heading : page.title + " · " + heading, href: deployment + route.from.replace(/\/$/, "") + "/#" + encodeURIComponent(id) });
       byId.set(id, links);
     }
   }

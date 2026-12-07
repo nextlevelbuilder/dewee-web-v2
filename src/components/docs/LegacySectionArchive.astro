@@ -16,7 +16,7 @@ const copy = locale === "vi"
 {Array.from(sections, ([id, links]) => (
   <aside id={id} class="archive-notice" tabindex="-1" data-md-skip aria-label={copy.label}>
     <p>{links.length === 1 ? copy.one : copy.many}</p>
-    <ul>{links.map(link => <li><a lang="en" hreflang="en" href={link.href}>{link.page} · {link.heading}</a></li>)}</ul>
+    <ul>{links.map(link => <li><a lang="en" hreflang="en" href={link.href}>{link.label}</a></li>)}</ul>
   </aside>
 ))}
 <style>
