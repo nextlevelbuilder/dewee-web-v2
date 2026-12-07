@@ -8,15 +8,11 @@
  */
 import { mount, type PageAction } from "dewee-webchat";
 import type { WebchatStrings } from "~/content/webchat";
+import { WEBCHAT_ENDPOINT, webchatConfig } from "~/lib/webchat-config";
+import { ACCENT, AVATAR, followSiteTheme, siteTheme, track } from "./webchat-shared";
 
 type Chat = ReturnType<typeof mount>;
 type LeadArgs = { email: string; name?: string; phone?: string; company?: string; useCase?: string; teamSize?: string; plan?: string; consent: boolean };
-
-const ACCENT = "#5446e8"; // --brand-iris; the widget's shadow DOM cannot read our tokens.
-/** PostHog is loaded only after cookie consent rules allow it; absent means no tracking. */
-const track = (event: string, props?: Record<string, unknown>) =>
-  (window as unknown as { posthog?: { capture(e: string, p?: Record<string, unknown>): void } }).posthog?.capture(event, props);
-const siteTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 let conversationId: string | undefined;
 
@@ -65,13 +61,10 @@ async function init() {
   const locale = host.dataset.locale === "vi" ? "vi" : "en";
   const strings = JSON.parse(host.dataset.strings ?? "{}") as WebchatStrings;
 
-  try {
-    const res = await fetch("/api/dewee/config", { headers: { accept: "application/json" } });
-    if (!res.ok) return;
-  } catch { return; }
+  if (!(await webchatConfig())) return;
 
   const chat = mount({
-    endpoint: "/api/dewee",
+    endpoint: WEBCHAT_ENDPOINT,
     locale,
     theme: siteTheme(),
     accentColor: ACCENT,
@@ -81,9 +74,11 @@ async function init() {
     intro: strings.intro,
     placeholder: strings.placeholder,
     suggestions: strings.suggestions,
-    avatar: "/brand/dewee-icon-144.png",
+    avatar: AVATAR,
     launcherAvatar: true,
     showReasoning: false,
+    // The advisor stays the advisor: sandbox agents on the same backend are reached from their own demos.
+    allowAgentSwitch: false,
     actions: [leadAction(locale, strings.leadAction)],
   });
   chat.dataset.chat = "";
@@ -94,8 +89,7 @@ async function init() {
 
   chat.addEventListener("dewee:open", () => track("chat_opened"));
 
-  new MutationObserver(() => chat.configure({ theme: siteTheme() }))
-    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  followSiteTheme(chat);
 
   document.addEventListener("click", (e) => {
     const trigger = (e.target as HTMLElement).closest<HTMLElement>("[data-open-chat]");

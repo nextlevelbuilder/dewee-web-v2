@@ -1,0 +1,63 @@
+---
+/**
+ * Wraps a use case's sample chat (the slot) and, when the chat backend offers that case's sandbox
+ * agent, adds a "try it live" switch that swaps the sample for a real inline conversation.
+ *
+ * The slot is the whole story without JavaScript, when the case has no demo, and when the backend
+ * does not list the agent: the switch and the stage stay `hidden`, which also keeps them out of
+ * the page's Markdown twin. Nothing about the widget loads until the visitor asks for it
+ * (live-demo-client.ts). Copy lives in src/content/live-demos.ts.
+ */
+import { pick, type Locale } from "~/i18n/config";
+import { LIVE_DEMO_UI, liveDemoBySlug, liveDemoStrings } from "~/content/live-demos";
+import Icon from "~/components/ui/Icon.astro";
+
+interface Props { locale: Locale; slug: string }
+const { locale, slug } = Astro.props;
+const demo = liveDemoBySlug(slug);
+const ui = pick(LIVE_DEMO_UI, locale);
+---
+
+{demo ? (
+  <div class="ld" data-live-demo={demo.slug} data-locale={locale} data-strings={JSON.stringify(liveDemoStrings(demo, locale))}>
+    <div data-ld-sample><slot /></div>
+    <div class="ld__bar" data-ld-bar hidden>
+      <p class="ld__hint">{ui.hint}</p>
+      <button type="button" class="btn btn--ink" data-ld-start><Icon name="message-circle" /><span data-ld-start-label>{ui.start}</span></button>
+      <p class="ld__status" role="status" data-ld-status></p>
+    </div>
+    <div class="ld__live" data-ld-live hidden>
+      <div class="ld__stage" data-ld-stage></div>
+      <p class="ld__caption">{ui.caption}</p>
+      <button type="button" class="btn btn--ghost ld__back" data-ld-back><Icon name="arrow-left" />{ui.back}</button>
+    </div>
+  </div>
+) : <slot />}
+
+<script>import "./live-demo-client";</script>
+
+<style>
+  .ld { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .ld__bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-4); border: 1px dashed var(--rule-strong); border-radius: var(--radius-3);
+  }
+  .ld__hint { flex: 1 1 14rem; font-size: var(--step--1); color: var(--ink-2); }
+  .ld__status { flex: 1 1 100%; font-size: var(--step--2); color: var(--ink-3); }
+  .ld__status:empty { display: none; }
+  .ld__live { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); justify-items: center; }
+  /* The stage keeps one size from the moment it appears, so the widget loading into it moves nothing. */
+  .ld__stage {
+    inline-size: 100%; block-size: clamp(26rem, 70svh, 38rem);
+    border: 1px solid var(--rule); border-radius: var(--radius-4); box-shadow: var(--shadow-3);
+    background: var(--surface); overflow: hidden;
+  }
+  .ld__caption { font-size: var(--step--2); color: var(--ink-3); text-align: center; max-inline-size: 60ch; }
+  /* `hidden` must win over the display values above. */
+  .ld [hidden] { display: none; }
+
+  @media (max-width: 560px) {
+    .ld__bar .btn { flex: 1 1 100%; min-block-size: 2.75rem; }
+    .ld__back { min-block-size: 2.75rem; }
+  }
+</style>
