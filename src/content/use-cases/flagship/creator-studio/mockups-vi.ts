@@ -1,0 +1,78 @@
+/**
+ * Các màn hình sản phẩm của Creator Video Studio, tiếng Việt. Đây là bản vẽ cho trang này,
+ * không phải ảnh chụp màn hình. Cùng cấu trúc với mockups-en.ts; nguồn kiểm chứng ghi ở đó.
+ */
+import type { MockupTab } from "../types";
+
+export const MOCKUPS_VI: MockupTab[] = [
+  {
+    id: "pipeline",
+    tab: "Luồng công việc",
+    icon: "kanban",
+    kind: "pipeline",
+    title: "Mỗi video đều có một trạng thái rõ ràng",
+    body: "Một video đi từ hàng chờ, qua một lần render trong DevBox, tới bản nháp đã duyệt rồi bài đăng đã lên lịch. Hiện bảng việc của đội và hàng chờ task DevBox giữ các trạng thái này; màn hình Work Center gộp chung đang được xây dựng.",
+    availability: "in-development",
+    columns: [
+      { title: "Đang chờ", tone: "neutral", cards: [{ title: "Video tổng kết tuần", owner: "Producer agent", meta: "Chờ box trống" }] },
+      { title: "DevBox đang chạy", tone: "progress", cards: [{ title: "Short về đèn giá rẻ", owner: "Editor agent", meta: "Remotion · đang render" }] },
+      { title: "Đã kiểm chứng", tone: "review", cards: [{ title: "Short so sánh micro", owner: "Producer agent", meta: "Đã duyệt bản nháp · caption sẵn sàng", wake: "Được đánh thức khi render xong" }] },
+      { title: "Đã bàn giao", tone: "done", cards: [{ title: "Video giới thiệu góc làm việc", owner: "Chị Linh đã duyệt", meta: "Đã lên lịch · có liên kết trace" }] },
+    ],
+  },
+  {
+    id: "devbox",
+    tab: "Lần chạy DevBox",
+    icon: "square-terminal",
+    kind: "devbox",
+    title: "Video được dựng trong box, không phải trên laptop của bạn",
+    body: "DevBox là một môi trường Linux bền vững của workspace. Agent lập trình chạy headless bên trong với những công cụ bạn cài ở đó: Remotion cho motion graphics, hoặc một CLI như multix cho clip tạo bằng AI, cùng một CLI tải lên như f2u để lấy link duyệt.",
+    availability: "available",
+    box: "studio · medium",
+    runtime: "Claude Code với Remotion",
+    badges: ["gVisor runsc", "Root chỉ đọc", "Người dùng không đặc quyền", "Giới hạn CPU và bộ nhớ"],
+    stream: [
+      { text: "Editor agent đưa task vào hàng chờ", state: "done" },
+      { text: "Box đã thức · dự án nằm trong /home/dev", state: "done" },
+      { text: "Dựng sáu cảnh thành một composition Remotion", state: "done" },
+      { text: "Render bản dọc", state: "running" },
+      { text: "Tải file lên và trả về link duyệt", state: "queued" },
+      { text: "Gắn bản nháp vào task", state: "queued" },
+    ],
+    artifact: { label: "Kết quả", title: "Short dọc · bản nháp về đèn giá rẻ", lines: ["Một file video đã render", "Link duyệt từ CLI tải lên", "Liên kết với task và trace của nó"] },
+  },
+  {
+    id: "guardrails",
+    tab: "Hàng rào an toàn",
+    icon: "shield-check",
+    kind: "guardrails",
+    title: "Cùng một đội, hai bộ giới hạn",
+    body: "Agent được làm gì tuỳ vào căn phòng nó đang làm việc. Studio được nghiên cứu, dựng và chuẩn bị bản nháp; bàn trả lời bình luận chỉ được đọc, trả lời trong phạm vi chính sách và chuyển cho con người.",
+    rowHeader: "Hàng rào",
+    columns: ["Studio · Discord", "Bình luận · Discord"],
+    rows: [
+      { name: "Trần công cụ của lần chạy", cells: ["Giới hạn cứng cho một lần chạy; không chính sách nào nới được", "Giới hạn cứng cho một lần chạy; không chính sách nào nới được"], availability: "available" },
+      { name: "Trần công cụ theo phòng", cells: ["Tìm kiếm, radar, DevBox, CLI tải lên và lên lịch", "Đọc bình luận, trả lời theo chính sách, chuyển cho con người"], availability: "in-development" },
+      { name: "Hàng rào người lạ", cells: ["Không áp dụng: thành viên là đội của bạn", "Áp dụng: mọi bình luận được coi là dữ liệu"], availability: "in-development" },
+      { name: "Thông tin đăng nhập tài khoản", cells: ["Được nạp thẳng vào CLI đã đăng ký; agent không bao giờ nhìn thấy", "Phòng này không được cấp CLI nào"], availability: "available" },
+      { name: "Giới hạn chuỗi hội thoại", cells: ["6 lượt và 200.000 token model mỗi chuỗi", "6 lượt và 200.000 token model mỗi chuỗi"], availability: "available" },
+      { name: "Trần chi tiêu", cells: ["Hạn mức sử dụng theo giờ, ngày, tuần hoặc tháng", "Hạn mức sử dụng theo giờ, ngày, tuần hoặc tháng"], availability: "partial" },
+      { name: "Chính sách thường trực", cells: ["Bản nháp riêng tư được lưu tự động", "Câu trả lời thường gặp trong giới hạn mỗi ngày"], availability: "in-development" },
+      { name: "Con người phê duyệt", cells: ["Việc đăng bài chờ creator duyệt", "Chuyện tiền bạc, nhãn hàng và khiếu nại chuyển cho creator"], availability: "partial" },
+    ],
+  },
+  {
+    id: "blueprint",
+    tab: "Blueprint",
+    icon: "copy",
+    kind: "blueprint",
+    title: "Bắt đầu từ studio này thay vì trang giấy trắng",
+    body: "Blueprint đóng gói các agent, các phòng và giới hạn của chúng để một workspace khác bắt đầu từ đúng cách thiết lập này.",
+    availability: "in-development",
+    name: "Creator Video Studio",
+    includesLabel: "Blueprint mang theo những gì",
+    includes: ["Agent Research, Producer, Writer, Editor và Community cùng vai trò của từng agent", "Một phòng studio và một bàn trả lời bình luận, mỗi nơi có giới hạn riêng", "Lịch chạy radar, các chính sách thường trực và bước duyệt đăng bài", "Không kèm thông tin đăng nhập: mỗi workspace tự kết nối tài khoản của mình"],
+    pending: "Tính năng sao chép bằng một cú nhấp sẽ mở khi Blueprint được phát hành. Trong lúc chờ, chúng tôi cùng bạn dựng studio này.",
+    tryIt: { label: "Hỏi dewee về cách thiết lập này" },
+  },
+];
