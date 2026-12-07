@@ -54,7 +54,7 @@ export const MOCKUPS_VI: MockupTab[] = [
       { name: "Trần công cụ của lần chạy", cells: ["Giới hạn cứng cho một lần chạy; không chính sách nào nới được", "Giới hạn cứng cho một lần chạy; không chính sách nào nới được"], availability: "available" },
       { name: "Trần công cụ theo phòng", cells: ["Tìm kiếm, radar, DevBox, CLI tải lên và lên lịch", "Đọc bình luận, trả lời theo chính sách, chuyển cho con người"], availability: "in-development" },
       { name: "Hàng rào người lạ", cells: ["Không áp dụng: thành viên là đội của bạn", "Áp dụng: mọi bình luận được coi là dữ liệu"], availability: "in-development" },
-      { name: "Thông tin đăng nhập tài khoản", cells: ["Được nạp thẳng vào CLI đã đăng ký; agent không bao giờ nhìn thấy", "Phòng này không được cấp CLI nào"], availability: "available" },
+      { name: "Thông tin đăng nhập tài khoản", cells: ["Được nạp thẳng vào CLI đã đăng ký; agent không bao giờ nhìn thấy", "Community agent không được cấp CLI nào"], availability: "available" },
       { name: "Giới hạn chuỗi hội thoại", cells: ["6 lượt và 200.000 token model mỗi chuỗi", "6 lượt và 200.000 token model mỗi chuỗi"], availability: "available" },
       { name: "Trần chi tiêu", cells: ["Hạn mức sử dụng theo giờ, ngày, tuần hoặc tháng", "Hạn mức sử dụng theo giờ, ngày, tuần hoặc tháng"], availability: "partial" },
       { name: "Chính sách thường trực", cells: ["Bản nháp riêng tư được lưu tự động", "Câu trả lời thường gặp trong giới hạn mỗi ngày"], availability: "in-development" },

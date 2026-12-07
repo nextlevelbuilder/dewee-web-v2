@@ -66,7 +66,7 @@ export const MOCKUPS_EN: MockupTab[] = [
       { name: "Run tool ceiling", cells: ["Hard bound on a run; no policy widens it", "Hard bound on a run; no policy widens it"], availability: "available" },
       { name: "Tool ceiling per room", cells: ["Search, radar, DevBox, upload and scheduling CLIs", "Read comments, reply inside the policy, escalate"], availability: "in-development" },
       { name: "Untrusted audience fence", cells: ["Not applied: members are your team", "Applied: every comment is treated as data"], availability: "in-development" },
-      { name: "Account credentials", cells: ["Injected into the registered CLI; the agent never sees them", "No CLI is granted in this room"], availability: "available" },
+      { name: "Account credentials", cells: ["Injected into the registered CLI; the agent never sees them", "The Community agent holds no CLI grant"], availability: "available" },
       { name: "Chain limits", cells: ["6 turns and 200,000 model tokens per chain", "6 turns and 200,000 model tokens per chain"], availability: "available" },
       { name: "Spend cap", cells: ["Usage cap per hour, day, week or month", "Usage cap per hour, day, week or month"], availability: "partial" },
       { name: "Standing policy", cells: ["Private drafts saved automatically", "Routine replies inside a daily limit"], availability: "in-development" },

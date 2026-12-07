@@ -9,7 +9,8 @@
  *   the upload CLI are tools the workspace installs in its own box, not dewee features;
  * - a registered CLI gets its key injected by the gateway, so the agent never sees it
  *   (credentialed CLI mode, docs/03-tools-system.md). Zernio is the creator's own account;
- * - event triggers ship with GitHub as the only source (docs/event-triggers.md), so runs started
+ * - event triggers ship with GitHub as the only source (docs/event-triggers.md) and the generic
+ *   signed webhook source is an open issue (#3844), so runs started
  *   by a comment webhook are tagged in development;
  * - standing policies (#3845), completion wake-up (#3847) and per-room tool ceilings with the
  *   untrusted-audience fence (#3842) are open issues, so they carry the in-development tag.
