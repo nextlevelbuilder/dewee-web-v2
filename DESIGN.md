@@ -56,6 +56,8 @@ in the loop; end sections with a next step.
 **Pricing rule:** the VI locale shows **Self-install and On-Premises** (`plansFor("vi")`) and never names AaaS or TOSE.
 EN shows Self-install, AaaS (AI as a Service), Dedicated (TOSE) and On-Premises. Prices live only in
 `src/content/plans.ts`.
+The "start" calls to action open the hosted Free plan in both languages (`CLOUD_FREE` in `src/content/plans.ts`);
+VI copy may say the workspace is free and state its limits, and still never names a hosted paid plan.
 
 ## 4. Tokens
 

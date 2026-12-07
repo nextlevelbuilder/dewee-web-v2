@@ -66,6 +66,11 @@ interface Env {
    * program pages render their static copy and offer no call to action.
    */
   DEWEE_PROGRAMS_ORIGIN?: string;
+  /**
+   * Origin of the hosted app that serves `GET /api/public/blueprints/<slug>`, e.g. `https://app.dewee.sh`. Unset means
+   * no remix page renders and `/r/<slug>` behaves as an unknown referral link.
+   */
+  DEWEE_BLUEPRINTS_ORIGIN?: string;
 }
 
 /** Types `env` from "cloudflare:workers" with the same bindings. */

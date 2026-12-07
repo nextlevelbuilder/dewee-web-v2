@@ -39,9 +39,10 @@ export function ogDefaultPath(locale: Locale): string {
 
 /**
  * Server-rendered sections whose card is rendered at build time from fixed copy
- * (scripts/postbuild-markdown-and-og.ts). Pages inside a section (a blog post) share its card.
+ * (scripts/postbuild-markdown-and-og.ts). Pages inside a section (a blog post, a blueprint remix
+ * page without its own image) share its card.
  */
-export const SSR_CARD_ROUTES = ["/changelog", "/blog"] as const;
+export const SSR_CARD_ROUTES = ["/changelog", "/blog", "/r"] as const;
 export type SsrCardRoute = (typeof SSR_CARD_ROUTES)[number];
 
 /** Card for a server-rendered page without its own image: its section's card, else the locale default. */

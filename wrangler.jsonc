@@ -80,7 +80,10 @@
         "DOCS_GITHUB_REPO": "nextlevelbuilder/dewee-web-v2",
         "DOCS_GITHUB_BASE": "dev",
         // Staging reads the staging app's offer, so the program pages can be checked against it before production.
-        "DEWEE_PROGRAMS_ORIGIN": "https://staging.app.dewee.sh"
+        "DEWEE_PROGRAMS_ORIGIN": "https://staging.app.dewee.sh",
+        // Where /r/<slug> reads a shared blueprint from. Staging only until the hosted app serves
+        // GET /api/public/blueprints/<slug>; without it (production) /r/<slug> stays an unknown referral link.
+        "DEWEE_BLUEPRINTS_ORIGIN": "https://staging.app.dewee.sh"
       },
       "d1_databases": [
         { "binding": "DB", "database_name": "dewee-web-v2-staging", "database_id": "73c97265-f207-435a-9cb3-2e231f02fb5d", "migrations_dir": "migrations" }

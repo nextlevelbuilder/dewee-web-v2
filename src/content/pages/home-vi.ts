@@ -1,9 +1,11 @@
 /**
  * Homepage copy, Vietnamese. Same promise as home-en.ts, written for Vietnamese readers rather
  * than translated. Counts and versions come from src/content/facts.ts (Vietnamese number format
- * via the `…Vi` variants). Deployment copy names Self-install and On-Premises only (DESIGN.md §3).
+ * via the `…Vi` variants). Deployment copy names Self-install and On-Premises only (DESIGN.md §3);
+ * the start calls to action open the hosted Free plan, without naming a hosted paid plan.
  */
 import { FACTS } from "~/content/facts";
+import { CLOUD_FREE } from "~/content/plans";
 import type { HomeCopy } from "./home-types";
 
 export const HOME_VI: HomeCopy = {
@@ -17,7 +19,7 @@ export const HOME_VI: HomeCopy = {
     title: "Đội ngũ của bạn vừa có thêm *đồng đội*.",
     lede:
       "Đưa con người và AI agent vào cùng một workspace. Giao việc, phối hợp giữa các agent, phê duyệt hành động quan trọng và vận hành ngay trên những công cụ đội ngũ đang sử dụng.",
-    primary: "Cài dewee miễn phí",
+    primary: "Tạo workspace miễn phí",
     secondary: "Xem cách hoạt động",
     microcopy: "Con người và AI agent. Cùng làm việc như một đội.",
     note: "lịch nhắc thứ Năm cũng đặt sẵn rồi",
@@ -125,8 +127,8 @@ export const HOME_VI: HomeCopy = {
   },
   cta: {
     title: "Đưa agent *vào làm việc*.",
-    body: "Tự cài dewee và giao cho agent đầu tiên một việc thật, hoặc kể chúng tôi nghe những việc đội ngũ bạn muốn bớt đi. Tin nhắn nào cũng được trả lời.",
-    primary: "Cài dewee miễn phí",
+    body: `Bắt đầu với gói miễn phí (${CLOUD_FREE.limits.agents} agent, ${CLOUD_FREE.limits.members} thành viên, ${CLOUD_FREE.limits.messagesPerMonth} tin nhắn mỗi tháng, chưa gồm kênh chat) và giao cho agent đầu tiên một việc thật. Bạn cũng có thể tự cài dewee lên máy của mình, hoặc kể chúng tôi nghe những việc đội ngũ muốn bớt đi. Tin nhắn nào cũng được trả lời.`,
+    primary: "Tạo workspace miễn phí",
     secondary: "Trò chuyện với chúng tôi",
     note: "Đội ngũ của bạn. Agent của bạn. Quy tắc của bạn.",
   },

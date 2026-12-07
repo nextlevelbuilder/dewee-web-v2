@@ -14,7 +14,7 @@ import { FLAGSHIP_STRIP } from "~/content/use-cases/flagship";
 import { flagshipCards } from "~/content/use-cases/flagship/cards";
 import { CHANNELS, PROVIDERS } from "~/content/integrations";
 import { ccpShotProps } from "~/content/ccp-screens";
-import { plansFor } from "~/content/plans";
+import { CLOUD_FREE, plansFor } from "~/content/plans";
 import { faqJsonLd, productJsonLd } from "~/lib/json-ld";
 import Icon from "~/components/ui/Icon.astro";
 import type { IconName } from "~/components/ui/icon-paths";
@@ -60,9 +60,8 @@ const plans = plansFor(locale).map((p) => ({
   highlight: p.highlight,
   priceUsd: p.priceUsd,
 }));
-// Vietnam is offered Self-install and On-Premises only (DESIGN.md pricing rule), while app.dewee.sh
-// provisions a hosted workspace, so the VI "start" CTAs open the free self-install guide instead.
-const startHref = locale === "vi" ? href("/install") : SITE.appUrl;
+// Both languages start on the hosted Free plan; the plan cards below keep the per-market list (plansFor).
+const startHref = CLOUD_FREE.href;
 const jsonLd = [
   productJsonLd({ description: t.meta.description, url: `${SITE.url}${href("/")}`, offers: plans.map((p) => ({ name: p.name, price: String(p.priceUsd) })) }),
   faqJsonLd(t.faq.items),
