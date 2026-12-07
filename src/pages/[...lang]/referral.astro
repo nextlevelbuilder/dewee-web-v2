@@ -1,14 +1,20 @@
 ---
 /**
  * /referral: Dewee Advocates. Copy in src/content/pages/referral.ts, shared program copy in
- * programs-shared.ts. Explains the program and hands off to the docs; enrolment, links and payouts live in
- * the hosted account, so while the program is closed no call to action starts one.
+ * programs-shared.ts. Explains the program and hands off to the hosted account, which owns enrolment, links,
+ * balances and payouts.
+ *
+ * Server-rendered so the status, the call to action and the numbers come from the hosted offer rather than from a
+ * copy of it: `loadProgramOffer` reads `GET /api/public/programs` and fails closed, so this page only offers to
+ * start a sign-up when the hosted route that would receive it is actually open.
  */
+import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import { langPaths, localePath, pick, type Locale } from "~/i18n/config";
+import { localePath, pick, type Locale } from "~/i18n/config";
 import { REFERRAL } from "~/content/pages/referral";
 import { EXAMPLE_LIST_USD, PROGRAMS_SHARED } from "~/content/pages/programs-shared";
-import { ADVOCATES_TIERS, PROGRAM_OPEN } from "~/content/programs";
+import { ADVOCATES_TIERS } from "~/content/programs";
+import { canEnroll, loadProgramOffer, offerTiers } from "~/lib/server/program-offer";
 import { faqJsonLd } from "~/lib/json-ld";
 import { inlineMarkup } from "~/lib/inline-markup";
 import PageHero from "~/components/blocks/PageHero.astro";
@@ -23,16 +29,35 @@ import ProgramStatus from "~/components/blocks/programs/ProgramStatus.astro";
 import ProgramList from "~/components/blocks/programs/ProgramList.astro";
 import "~/components/blocks/programs/program-page.css";
 
-export const prerender = true;
-export const getStaticPaths = () => langPaths();
+export const prerender = false;
 
-const { locale } = Astro.props as { locale: Locale };
+const lang = Astro.params.lang;
+if (lang !== undefined && lang !== "vi") {
+  // A null body lets Astro render the site's 404 page.
+  return new Response(null, { status: 404 });
+}
+
+const locale: Locale = lang === "vi" ? "vi" : "en";
 const t = pick(REFERRAL, locale);
 const shared = pick(PROGRAMS_SHARED, locale);
 const href = (p: string) => localePath(locale, p);
 const guide = href("/docs/resources/dewee-advocates");
-const tiers = ADVOCATES_TIERS.filter((tier) => tier.enabled).map((tier) => ({ name: tier.name, capPct: tier.capPct }));
-const open = PROGRAM_OPEN.advocates;
+
+const offer = await loadProgramOffer(env);
+const open = canEnroll(offer.advocates);
+// Only an absolute URL on the configured app origin is ever linked; the offer never carries a request-derived host.
+const enrollUrl = open ? offer.advocates.handoff?.url ?? null : null;
+// The "can I join now?" answer must agree with the status above, so it follows the same flag.
+const faqItems = open ? t.faq.items.map((item, index) => (index === 0 ? t.faqJoinOpen : item)) : t.faq.items;
+
+// The tiers the hosted offer publishes, else the static copy. Names are ours; caps and which tiers are open are not.
+const published = offerTiers(offer.advocates);
+const tiers = published
+  ? published.filter((tier) => !tier.locked && tier.capBps !== null).map((tier) => {
+      const known = ADVOCATES_TIERS.find((entry) => entry.key === tier.key);
+      return { name: known?.name ?? tier.key, capPct: Math.round((tier.capBps ?? 0) / 100) };
+    })
+  : ADVOCATES_TIERS.filter((tier) => tier.enabled).map((tier) => ({ name: tier.name, capPct: tier.capPct }));
 ---
 
 <BaseLayout
@@ -41,16 +66,17 @@ const open = PROGRAM_OPEN.advocates;
   locale={locale}
   path="/referral"
   noindex={!open}
-  jsonLd={[faqJsonLd(t.faq.items)]}
+  jsonLd={[faqJsonLd(faqItems)]}
   breadcrumbs={[{ name: t.meta.crumb, path: "/referral" }]}
 >
   <PageHero
     eyebrow={t.hero.eyebrow}
     title={t.hero.title}
     lede={t.hero.lede}
-    note={t.hero.note}
+    note={open ? t.hero.openNote : t.hero.note}
     actions={[
-      { label: t.hero.primary, href: guide },
+      // The sign-up action appears only while the hosted enrolment route is open; otherwise the guide.
+      enrollUrl ? { label: t.hero.enroll, href: enrollUrl } : { label: t.hero.primary, href: guide },
       { label: t.hero.secondary, href: "#calculator", variant: "ghost" },
     ]}
     mascot={{ mood: "love", accessory: "none" }}
@@ -58,7 +84,7 @@ const open = PROGRAM_OPEN.advocates;
 
   <section class="section" id="how-it-works">
     <div class="container prog-stack">
-      <ProgramStatus open={open} label={open ? shared.status.open : shared.status.closed} detail={t.statusDetail} />
+      <ProgramStatus open={open} label={open ? shared.status.open : shared.status.closed} detail={open ? t.statusOpenDetail : t.statusDetail} />
       <p class="prog-notice" role="status" hidden data-link-notice="invalid" set:html={inlineMarkup(t.invalidLink)} />
       <p class="prog-notice" role="status" hidden data-link-notice="unavailable" set:html={inlineMarkup(t.unavailableLink)} />
       <SectionHead eyebrow={t.how.eyebrow} title={t.how.title} />
@@ -109,14 +135,14 @@ const open = PROGRAM_OPEN.advocates;
   <section class="section section--tight" id="faq">
     <div class="container prog-faq">
       <SectionHead eyebrow={t.faq.eyebrow} title={t.faq.title} />
-      <Faq items={t.faq.items} />
+      <Faq items={faqItems} />
     </div>
   </section>
 
   <CtaBand
-    title={t.cta.title}
-    body={t.cta.body}
-    primary={{ label: t.cta.primary, href: guide }}
+    title={enrollUrl ? t.cta.openTitle : t.cta.title}
+    body={enrollUrl ? t.cta.openBody : t.cta.body}
+    primary={enrollUrl ? { label: t.cta.openPrimary, href: enrollUrl } : { label: t.cta.primary, href: guide }}
     secondary={{ label: t.cta.secondary, href: href("/contact") }}
     note={t.cta.note}
   />
