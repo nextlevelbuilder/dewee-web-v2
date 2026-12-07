@@ -1,0 +1,16 @@
+---
+/**
+ * /use-cases/software-factory (EN) and /vi/use-cases/software-factory (VI): the Software Factory
+ * flagship showcase. A static route, so it takes precedence over use-cases/[slug].astro.
+ * Scenario and copy: src/content/use-cases/flagship/software-factory/.
+ */
+import FlagshipShowcase from "~/components/blocks/showcase/FlagshipShowcase.astro";
+import { langPaths, type Locale } from "~/i18n/config";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<FlagshipShowcase slug="software-factory" locale={locale} />

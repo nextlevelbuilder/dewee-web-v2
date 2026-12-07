@@ -1,0 +1,67 @@
+/*
+ * Shared pieces of the showcase blocks (InteractiveAgentSim, ProductMockupStage,
+ * OutcomeTelemetryBoard): the framed sheet, the tab strip, small labels and tone colours.
+ * Tokens only. Each block keeps its own layout in its scoped <style>.
+ */
+.sc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; min-inline-size: 0; }
+/* Components set `display` on elements the islands hide, so the attribute has to win. */
+.sc [hidden] { display: none !important; }
+
+.sc-frame {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-4);
+  box-shadow: var(--shadow-2); overflow: hidden; min-inline-size: 0;
+}
+.sc-caption { font-size: var(--step--2); color: var(--ink-3); text-align: center; }
+.sc-kicker {
+  font-family: var(--font-mono-stack); font-size: var(--step--2); letter-spacing: var(--tracking-caps);
+  text-transform: uppercase; color: var(--ink-3);
+}
+.sc-mono { font-family: var(--font-mono-stack); font-size: 0.92em; }
+
+.sc-tabs {
+  display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); overflow-x: auto;
+  border-block-end: 1px solid var(--rule); background: var(--paper-2); scrollbar-width: thin;
+}
+.sc-tab {
+  display: inline-flex; align-items: center; gap: var(--space-2); flex: none;
+  min-block-size: 2.75rem; padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent; border-radius: var(--radius-round); background: transparent;
+  color: var(--ink-2); font: inherit; font-size: var(--step--1); font-weight: 600; cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+.sc-tab:hover { background: var(--surface-hover); }
+.sc-tab[aria-selected="true"] { background: var(--surface); border-color: var(--rule-strong); color: var(--accent-ink); box-shadow: var(--shadow-1); }
+.sc-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Tone of a state chip or a pipeline column: the colour is always paired with a label. */
+.sc-tone { --tone: var(--ink-3); --tone-soft: var(--paper-3); }
+.sc-tone[data-tone="progress"] { --tone: var(--accent-ink); --tone-soft: var(--accent-soft); }
+.sc-tone[data-tone="review"] { --tone: color-mix(in oklch, var(--warning) 70%, var(--ink)); --tone-soft: var(--warning-soft); }
+.sc-tone[data-tone="done"] { --tone: color-mix(in oklch, var(--success) 65%, var(--ink)); --tone-soft: var(--success-soft); }
+.sc-tone[data-tone="blocked"] { --tone: color-mix(in oklch, var(--danger) 70%, var(--ink)); --tone-soft: var(--danger-soft); }
+.sc-state {
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 0.22rem 0.6rem; border-radius: var(--radius-round);
+  background: var(--tone-soft); color: var(--tone); font-size: var(--step--2); font-weight: 600; white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .sc-tabs { padding-inline: var(--space-3); }
+  .sc-tab { padding-inline: var(--space-3); }
+}
+
+/* A real table on wide screens; on narrow ones each row becomes a card labelled by `data-label`. */
+.sc-table { inline-size: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.sc-table th, .sc-table td { padding: var(--space-3); text-align: start; vertical-align: top; border-block-end: 1px solid var(--rule); }
+.sc-table thead th { font-family: var(--font-mono-stack); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.sc-table tbody th { font-weight: 600; color: var(--ink); }
+.sc-table td { color: var(--ink-2); }
+.sc-table tbody tr:last-child > * { border-block-end: 0; }
+
+@media (max-width: 640px) {
+  .sc-table, .sc-table tbody, .sc-table tr, .sc-table th, .sc-table td { display: block; inline-size: auto; }
+  .sc-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sc-table tbody tr { padding-block: var(--space-3); border-block-end: 1px solid var(--rule); }
+  .sc-table tbody tr:last-child { border-block-end: 0; }
+  .sc-table tbody th, .sc-table td { padding: var(--space-1) 0; border: 0; }
+  .sc-table td::before { content: attr(data-label); display: block; font-family: var(--font-mono-stack); font-size: var(--step--2); color: var(--ink-3); }
+}

@@ -1,0 +1,85 @@
+---
+/**
+ * Monitoring and outcomes in three parts: a causal trace waterfall with bounded gauges, the
+ * improvement loop that feeds results back, and a table of what the team delivers (deliverable,
+ * cadence, the person in the loop, the KPI category to track).
+ *
+ * The table lists categories, never customer figures; `ui.caption` must say the values in the
+ * trace are illustrative. Parts that are not released carry an availability tag.
+ */
+import type { Availability, TelemetryScenario } from "~/content/use-cases/flagship/types";
+import type { FlagshipUi } from "~/content/use-cases/flagship/ui";
+import TraceWaterfall from "./showcase/TraceWaterfall.astro";
+import OutcomeLoop from "./showcase/OutcomeLoop.astro";
+import "./showcase/showcase.css";
+
+interface Props {
+  /** Unique on the page; prefixes the heading ids */
+  id: string;
+  telemetry: TelemetryScenario;
+  ui: FlagshipUi["telemetry"];
+  availability: Record<Availability, string>;
+}
+const { id, telemetry, ui, availability } = Astro.props;
+const { trace, loop, outcomes } = telemetry;
+const cols = outcomes.columns;
+---
+
+<div class="sc otb" id={id}>
+  <section class="sc-frame otb__part" aria-labelledby={`${id}-trace`} data-reveal>
+    <header class="otb__head">
+      <h3 class="otb__title" id={`${id}-trace`}>{trace.title}</h3>
+      <p class="otb__body">{trace.body}</p>
+    </header>
+    <TraceWaterfall trace={trace} availability={availability} />
+    <p class="sc-caption">{ui.caption}</p>
+  </section>
+
+  <section class="otb__part otb__part--open" aria-labelledby={`${id}-loop`} data-reveal>
+    <header class="otb__head">
+      <h3 class="otb__title" id={`${id}-loop`}>{loop.title}</h3>
+      <p class="otb__body">{loop.body}</p>
+    </header>
+    <OutcomeLoop loop={loop} availability={availability} />
+  </section>
+
+  <section class="sc-frame otb__part" aria-labelledby={`${id}-outcomes`} data-reveal>
+    <header class="otb__head">
+      <h3 class="otb__title" id={`${id}-outcomes`}>{outcomes.title}</h3>
+      <p class="otb__body">{outcomes.body}</p>
+    </header>
+    <table class="sc-table">
+      <thead>
+        <tr>
+          <th scope="col">{cols.deliverable}</th>
+          <th scope="col">{cols.cadence}</th>
+          <th scope="col">{cols.checkpoint}</th>
+          <th scope="col">{cols.kpi}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {outcomes.rows.map((row) => (
+          <tr>
+            <th scope="row">{row.deliverable}</th>
+            <td data-label={cols.cadence}>{row.cadence}</td>
+            <td data-label={cols.checkpoint}>{row.checkpoint}</td>
+            <td data-label={cols.kpi}>{row.kpi}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="otb__note">{outcomes.note}</p>
+  </section>
+</div>
+
+<style>
+  .otb { gap: clamp(2rem, 1rem + 3vw, 3.5rem); }
+  .otb__part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); }
+  .otb__part--open { padding: 0; }
+  .otb__head { display: grid; gap: var(--space-2); max-inline-size: var(--measure); }
+  .otb__title { font-size: var(--step-2); line-height: var(--leading-snug); }
+  .otb__body { color: var(--ink-2); }
+  .otb__note { font-size: var(--step--1); color: var(--ink-3); padding-block-start: var(--space-3); border-block-start: 1px dashed var(--rule-strong); }
+
+  @media (max-width: 560px) { .otb__part { padding: var(--space-4) var(--space-3); } .otb__part--open { padding: 0; } }
+</style>

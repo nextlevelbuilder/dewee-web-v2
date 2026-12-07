@@ -1,0 +1,65 @@
+/*
+ * Steps of an agent simulation (AgentSimStep.astro). Kept in a stylesheet rather than a scoped
+ * block because the island adds `.is-new` to steps it reveals. Tokens only.
+ */
+.st { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; }
+.st__msg { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.st__avatar {
+  display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: 50%;
+  background: var(--paper-3); color: var(--ink-2); font-size: var(--step--2); font-weight: 600;
+}
+.st__msg--agent .st__avatar { background: var(--accent-soft); color: var(--accent-ink); }
+.st__body { display: grid; gap: var(--space-1); min-inline-size: 0; }
+.st__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: center; font-size: var(--step--2); color: var(--ink-3); }
+.st__meta b { color: var(--ink); font-size: var(--step--1); }
+.st__msg--agent .st__meta b { color: var(--accent-ink); }
+.st__text { font-size: var(--step--1); line-height: var(--leading-body); color: var(--ink-2); overflow-wrap: anywhere; }
+.st__msg--agent .st__text {
+  padding: var(--space-2) var(--space-3); background: var(--accent-soft); color: var(--ink);
+  border-radius: var(--radius-1) var(--radius-3) var(--radius-3) var(--radius-3);
+}
+
+.st__handoff, .st__card, .st__note { margin-inline-start: calc(2rem + var(--space-3)); }
+.st__pill {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) var(--space-3); border: 1px dashed var(--rule-strong); border-radius: var(--radius-round);
+  font-size: var(--step--2); color: var(--ink-2); background: var(--paper);
+}
+.st__to { color: var(--ink-3); }
+.st__pill code { color: var(--accent-ink); background: var(--accent-soft); border-radius: var(--radius-1); padding-inline: 0.4em; }
+.st__quote {
+  margin-block-start: var(--space-2); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--rule-strong);
+  font-size: var(--step--1); color: var(--ink-2); font-style: italic;
+}
+
+.st__card {
+  display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule); border-radius: var(--radius-3); background: var(--paper);
+}
+.st__card--receipt { border-style: dashed; border-color: var(--rule-strong); }
+.st__card--approval { border-color: var(--warning); background: var(--warning-soft); }
+.st__card-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--step--1); color: var(--ink); }
+.st__card-head > .icon { color: var(--ink-3); flex: none; }
+.st__sub { font-family: var(--font-mono-stack); font-size: var(--step--2); color: var(--ink-3); }
+.st__lines { display: grid; gap: var(--space-1); font-size: var(--step--1); color: var(--ink-2); }
+.st__lines li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+.st__lines .icon { margin-block-start: 0.3em; color: var(--success); }
+.st__decide { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.st__btn { min-block-size: 2.75rem; }
+.st__btn[aria-pressed="true"] { outline: 2px solid var(--focus); outline-offset: 2px; }
+.st__outcome { font-size: var(--step--1); color: var(--ink-2); }
+.st__outcome b { color: var(--ink); }
+
+.st__note {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  font-size: var(--step--2); color: var(--ink-3);
+}
+.st__note > .icon { flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .st.is-new { animation: st-in var(--dur-4) var(--ease-out) both; }
+  @keyframes st-in { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (max-width: 560px) {
+  .st__handoff, .st__card, .st__note { margin-inline-start: 0; }
+}
