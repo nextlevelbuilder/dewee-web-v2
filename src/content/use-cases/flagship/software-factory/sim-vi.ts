@@ -10,7 +10,7 @@ export const SIM_VI: SimScenario = {
       id: "internal",
       tab: "Nội bộ · Telegram",
       channel: "telegram",
-      room: "Dev team",
+      room: "Đội kỹ thuật",
       persona: { label: "Vai trò ở đây", value: "Đội phát triển" },
       ceiling: {
         label: "Được dùng",

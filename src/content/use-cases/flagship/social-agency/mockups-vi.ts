@@ -36,7 +36,7 @@ export const MOCKUPS_VI: MockupTab[] = [
       { name: "Hàng rào khán giả không tin cậy", cells: ["Không áp dụng: thành viên là đội của bạn", "Không áp dụng: thành viên là đội của khách", "Áp dụng: mọi bình luận và tin nhắn đều được xem là dữ liệu"], availability: "in-development" },
       { name: "Trần chi tiêu", cells: ["Giới hạn sử dụng theo giờ, ngày, tuần hoặc tháng", "Giới hạn sử dụng theo giờ, ngày, tuần hoặc tháng", "Giới hạn sử dụng theo giờ, ngày, tuần hoặc tháng"], availability: "partial" },
       { name: "Chính sách thường trực", cells: ["Lên lịch các bài khách đã chốt", "Không có: lịch nào cũng chờ khách chốt", "Không có: việc nhạy cảm chuyển cho người thật"], availability: "in-development" },
-      { name: "Con người phê duyệt", cells: ["Chủ agency duyệt từng workspace khách mới", "Khách hàng chốt từng lịch nội dung", "Khiếu nại và hoàn tiền chuyển cho account manager"], availability: "partial" },
+      { name: "Con người phê duyệt", cells: ["Chủ agency duyệt từng workspace khách mới", "Khách hàng chốt từng lịch nội dung", "Khiếu nại và hoàn tiền chuyển cho quản lý khách hàng"], availability: "partial" },
     ],
   },
   {

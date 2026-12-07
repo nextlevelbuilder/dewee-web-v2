@@ -10,7 +10,7 @@ export const SIM_VI: SimScenario = {
       id: "agency",
       tab: "Agency · Telegram",
       channel: "telegram",
-      room: "Agency ops",
+      room: "Vận hành agency",
       persona: { label: "Vai trò ở đây", value: "Đội agency" },
       ceiling: {
         label: "Được dùng",
@@ -19,7 +19,7 @@ export const SIM_VI: SimScenario = {
         blocked: ["Chốt lịch nội dung", "Workspace cho khách mới"],
       },
       steps: [
-        { kind: "message", from: "human", who: "Chị Linh", role: "Account manager", text: "Thứ Sáu này phải có lịch nội dung tháng sau của Tiệm bánh Mây. Chủ đề là đặt trước bánh trung thu, đăng trên Facebook, Instagram, Threads và X." },
+        { kind: "message", from: "human", who: "Chị Linh", role: "Quản lý khách hàng", text: "Thứ Sáu này phải có lịch nội dung tháng sau của Tiệm bánh Mây. Chủ đề là đặt trước bánh trung thu, đăng trên Facebook, Instagram, Threads và X." },
         {
           kind: "message",
           from: "agent",
@@ -57,7 +57,7 @@ export const SIM_VI: SimScenario = {
           lines: ["Lượt tiếp cận, tương tác và thời gian phản hồi đọc từ phần thống kê của công cụ lên lịch", "Điều gì hiệu quả, điều gì chưa, và đề xuất cho tuần sau", "Gửi vào phòng này và phòng của khách"],
           status: { label: "Đã gửi", tone: "done" },
         },
-        { kind: "message", from: "human", who: "Chị Linh", role: "Account manager", text: "Mình vừa ký thêm một tiệm hoa. Dựng cho họ đúng bộ này nhé." },
+        { kind: "message", from: "human", who: "Chị Linh", role: "Quản lý khách hàng", text: "Mình vừa ký thêm một tiệm hoa. Dựng cho họ đúng bộ này nhé." },
         {
           kind: "approval",
           title: "Mở workspace cho khách hàng mới",
@@ -116,7 +116,7 @@ export const SIM_VI: SimScenario = {
       persona: { label: "Vai trò ở đây", value: "Chăm sóc cộng đồng" },
       ceiling: {
         label: "Được dùng",
-        allowed: ["Câu trả lời đã duyệt trong kho tri thức", "Trả lời bình luận", "Tin nhắn riêng", "Human handoff"],
+        allowed: ["Câu trả lời đã duyệt trong kho tri thức", "Trả lời bình luận", "Tin nhắn riêng", "Chuyển cho người thật"],
         blockedLabel: "Ngoài tầm với ở đây",
         blocked: ["Công cụ lên lịch", "Lịch nội dung và báo cáo", "Quyết định hoàn tiền"],
         availability: "in-development",
@@ -142,7 +142,7 @@ export const SIM_VI: SimScenario = {
         {
           kind: "tool",
           actor: "Community agent",
-          title: "Human handoff · account manager",
+          title: "Chuyển cho người thật · quản lý khách hàng",
           lines: ["Khiếu nại và yêu cầu hoàn tiền: agent không tự quyết những việc này", "Đính kèm mạch hội thoại, thông tin đơn hàng và một bản tóm tắt ngắn", "Chị Linh được báo trong phòng của agency"],
           status: { label: "Đã chuyển cho người thật", tone: "review" },
         },
