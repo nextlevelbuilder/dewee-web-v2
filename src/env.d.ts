@@ -61,6 +61,11 @@ interface Env {
   DOCS_GITHUB_APP_PRIVATE_KEY?: string;
   /** Fallback when no GitHub App is set: a fine-grained token for the docs repository only (secret). */
   DOCS_GITHUB_TOKEN?: string;
+  /**
+   * Origin of the hosted app that serves `GET /api/public/programs`, e.g. `https://app.dewee.sh`. Unset means the
+   * program pages render their static copy and offer no call to action.
+   */
+  DEWEE_PROGRAMS_ORIGIN?: string;
 }
 
 /** Types `env` from "cloudflare:workers" with the same bindings. */
