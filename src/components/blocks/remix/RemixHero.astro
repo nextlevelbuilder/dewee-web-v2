@@ -21,9 +21,11 @@ interface Props {
   fine: string;
   /** Shown instead of nothing when the primary action is not the copy (remix is not open). */
   notice?: string;
+  /** Whether the `aside` slot has content; a conditional slot still counts as passed, so the page says so. */
+  aside?: boolean;
 }
-const { eyebrow, title, description, creator, facts = [], tags = [], primary, secondary, fine, notice } = Astro.props;
-const hasAside = Astro.slots.has("aside");
+const { eyebrow, title, description, creator, facts = [], tags = [], primary, secondary, fine, notice, aside = false } = Astro.props;
+const hasAside = aside && Astro.slots.has("aside");
 const blank = (external?: boolean) => (external ? { target: "_blank", rel: "noopener" } : {});
 ---
 

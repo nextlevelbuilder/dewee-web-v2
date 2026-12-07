@@ -89,6 +89,7 @@ const jsonLd = [
   breadcrumbs={[{ name: share.title, path }]}
 >
   <RemixHero
+    aside={share.steps.length > 0}
     eyebrow={t.hero.eyebrow}
     title={share.title}
     description={share.description}
