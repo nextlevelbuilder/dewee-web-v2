@@ -12,8 +12,12 @@ type IconItem = Item & { icon: string };
 
 export interface ReferralPage {
   meta: { title: string; description: string; crumb: string };
-  hero: { eyebrow: string; title: string; lede: string; note: string; primary: string; secondary: string };
+  hero: { eyebrow: string; title: string; lede: string; note: string; openNote: string; primary: string; enroll: string; secondary: string };
   statusDetail: string;
+  /** Shown instead of `statusDetail` while the hosted sign-up route is actually open. */
+  statusOpenDetail: string;
+  /** Replaces the "can I join now?" answer while sign-up is open. */
+  faqJoinOpen: { q: string; a: string };
   invalidLink: string;
   unavailableLink: string;
   how: { eyebrow: string; title: string; label: string; items: Item[] };
@@ -23,7 +27,7 @@ export interface ReferralPage {
   payouts: { eyebrow: string; title: string; items: string[] };
   sharing: { eyebrow: string; title: string; lede: string; items: IconItem[]; links: { caption: string; head: string[]; rows: string[][] } };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
-  cta: { title: string; body: string; primary: string; secondary: string; note: string };
+  cta: { title: string; body: string; primary: string; secondary: string; note: string; openTitle: string; openBody: string; openPrimary: string };
 }
 
 const r = PROGRAM_RULES;
@@ -43,10 +47,17 @@ export const REFERRAL: Bi<ReferralPage> = {
       title: "Recommend dewee, *share* the reward.",
       lede: "Give the people you refer a discount and earn a commission on their first purchase. You choose how the reward splits, up to your tier's cap. No workspace needed, only your own account.",
       note: "not open for sign-up yet",
+      openNote: "sign-up open",
       primary: "Read the guide",
+      enroll: "Join from your account",
       secondary: "Try the calculator",
     },
     statusDetail: "Sign-up will open from your dewee account. Until then, nothing on this page is an offer.",
+    statusOpenDetail: "Sign-up is open. Joining starts in your dewee account; this website keeps no enrolment of its own.",
+    faqJoinOpen: {
+      q: "Can I join now?",
+      a: "Yes. Joining starts in your dewee account, where you get your own link and choose how the reward splits. Commission still needs a qualified customer.",
+    },
     invalidLink: "That referral link is not a valid code, so no discount applies. Check the link with the person who shared it, or [see pricing](/pricing) without one.",
     unavailableLink: "Referral links are only forwarded from dewee.sh. Open the link there, or [see pricing](/pricing).",
     how: {
@@ -129,6 +140,9 @@ export const REFERRAL: Bi<ReferralPage> = {
       primary: "Open the Advocates guide",
       secondary: "Ask a question",
       note: "no spam, ever",
+      openTitle: "Join Dewee Advocates.",
+      openBody: "Start in your dewee account: get your own link and choose how the reward splits.",
+      openPrimary: "Join from your account",
     },
   },
   vi: {
@@ -143,10 +157,17 @@ export const REFERRAL: Bi<ReferralPage> = {
       title: "Giới thiệu dewee, *cùng chia* phần thưởng.",
       lede: "Tặng người bạn giới thiệu một khoản giảm giá và nhận hoa hồng từ lần mua đầu của họ. Bạn tự chọn cách chia, tối đa bằng mức trần của hạng. Không cần workspace, chỉ cần tài khoản của bạn.",
       note: "chưa mở đăng ký",
+      openNote: "đã mở đăng ký",
       primary: "Đọc hướng dẫn",
+      enroll: "Tham gia từ tài khoản",
       secondary: "Tính thử phần thưởng",
     },
     statusDetail: "Đăng ký sẽ mở từ tài khoản dewee của bạn. Trước đó, nội dung trang này chưa phải là một đề nghị.",
+    statusOpenDetail: "Đăng ký đã mở. Việc tham gia bắt đầu từ tài khoản dewee của bạn; trang này không lưu giữ đăng ký nào.",
+    faqJoinOpen: {
+      q: "Tôi tham gia ngay được không?",
+      a: "Được. Việc tham gia bắt đầu từ tài khoản dewee, nơi bạn nhận liên kết riêng và chọn cách chia phần thưởng. Hoa hồng vẫn cần khách hàng đủ điều kiện.",
+    },
     invalidLink: "Liên kết giới thiệu đó không có mã hợp lệ nên không có giảm giá. Hãy hỏi lại người đã gửi, hoặc [xem bảng giá](/vi/pricing) mà không cần liên kết.",
     unavailableLink: "Liên kết giới thiệu chỉ được chuyển tiếp từ dewee.sh. Hãy mở liên kết ở đó, hoặc [xem bảng giá](/vi/pricing).",
     how: {
@@ -229,6 +250,9 @@ export const REFERRAL: Bi<ReferralPage> = {
       primary: "Mở hướng dẫn Advocates",
       secondary: "Đặt câu hỏi",
       note: "không bao giờ spam",
+      openTitle: "Tham gia Dewee Advocates.",
+      openBody: "Bắt đầu từ tài khoản dewee: nhận liên kết riêng và chọn cách chia phần thưởng.",
+      openPrimary: "Tham gia từ tài khoản",
     },
   },
 };

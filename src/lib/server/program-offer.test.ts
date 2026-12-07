@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { canApply, loadProgramOffer, offerProgression, offerTiers, parseProgramOffer, PROGRAM_OFFER_VERSION } from "./program-offer";
+import { canApply, canEnroll, loadProgramOffer, offerProgression, offerTiers, parseProgramOffer, PROGRAM_OFFER_VERSION } from "./program-offer";
 
 /**
  * The program pages must never advertise an application the hosted app would refuse, and must never show a number
@@ -63,6 +63,22 @@ describe("program offer", () => {
       ["builder", false, 2000],
       ["vanguard", true, null],
     ]);
+  });
+
+  it("offers the Advocates sign-up only when the enrolment route is open", async () => {
+    // `document` takes builders first, then advocates.
+    const advocates = (enrollment: boolean) => ({
+      status: "available",
+      capabilities: { enrollment },
+      handoff: { path: "/referrals", url: "https://app.dewee.sh/referrals" },
+    });
+    const closed = await loadProgramOffer(env(), respond(document(available(), advocates(false))));
+    expect(canEnroll(closed.advocates)).toBe(false);
+    const open = await loadProgramOffer(env(), respond(document(available(), advocates(true))));
+    expect(canEnroll(open.advocates)).toBe(true);
+    // The two programs are gated by different capabilities and must not borrow each other's.
+    expect(canApply(open.advocates)).toBe(false);
+    expect(canEnroll(open.builders)).toBe(false);
   });
 
   it("only offers to apply when the application route is open and names an absolute URL", async () => {

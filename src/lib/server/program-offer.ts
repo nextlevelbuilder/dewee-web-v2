@@ -170,12 +170,22 @@ export async function loadProgramOffer(env: OfferEnv, fetchImpl: typeof fetch = 
 }
 
 /**
- * Whether a visitor may be sent to the hosted application. True only when the offer says the application route is
- * open and names an absolute URL to hand off to; the hosted route still checks its own flags when it is opened, so
- * a stale page cannot complete a flow that has been switched off.
+ * Whether a visitor may be sent to a hosted route that starts something. True only when the offer says that
+ * capability is released and names an absolute URL to hand off to; the hosted route still checks its own flags when
+ * it is opened, so a stale page cannot complete a flow that has been switched off.
  */
+function canHandOff(program: OfferProgram, capability: string): boolean {
+  return program.status === "available" && program.capabilities?.[capability] === true && Boolean(program.handoff?.url);
+}
+
+/** Whether the hosted Builders application route is open. */
 export function canApply(program: OfferProgram): boolean {
-  return program.status === "available" && program.capabilities?.applications === true && Boolean(program.handoff?.url);
+  return canHandOff(program, "applications");
+}
+
+/** Whether the hosted Advocates sign-up route is open. */
+export function canEnroll(program: OfferProgram): boolean {
+  return canHandOff(program, "enrollment");
 }
 
 /**
