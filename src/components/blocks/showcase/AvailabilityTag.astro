@@ -1,0 +1,24 @@
+---
+/**
+ * The honesty tag of the showcase blocks: says whether something is in a stable release,
+ * partly shipped or still being built. Renders nothing when no level is given, so content
+ * that makes no product claim (a person's message) stays unmarked.
+ */
+import type { Availability } from "~/content/use-cases/flagship/types";
+interface Props {
+  level?: Availability;
+  /** Localised label per level */
+  labels: Record<Availability, string>;
+  /** Hide the tag for released things, where it would only add noise (default false) */
+  quiet?: boolean;
+}
+const { level, labels, quiet = false } = Astro.props;
+const tone = { available: "chip--success", partial: "chip--accent", "in-development": "chip--warning" } as const;
+const show = level && !(quiet && level === "available");
+---
+
+{show && <span class:list={["chip", "av", tone[level]]}><span class="dot" aria-hidden="true"></span>{labels[level]}</span>}
+
+<style>
+  .av { flex: none; white-space: nowrap; font-weight: 600; }
+</style>

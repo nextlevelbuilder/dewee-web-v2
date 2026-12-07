@@ -10,6 +10,8 @@ import { langPaths, localePath, pick, type Locale } from "~/i18n/config";
 import { SITE } from "~/content/site";
 import { HOME, HOME_H1_CATEGORY, HOME_UI, HOME_USE_CASE_SLUGS, HOME_WORKFLOW, HOME_WORKFLOW_ANCHOR } from "~/content/pages/home";
 import { useCaseBySlug, type UseCase } from "~/content/use-cases";
+import { FLAGSHIP_STRIP } from "~/content/use-cases/flagship";
+import { flagshipCards } from "~/content/use-cases/flagship/cards";
 import { CHANNELS, PROVIDERS } from "~/content/integrations";
 import { ccpShotProps } from "~/content/ccp-screens";
 import { plansFor } from "~/content/plans";
@@ -21,6 +23,7 @@ import HomeHero from "~/components/blocks/HomeHero.astro";
 import { H1_TEST_ENABLED } from "~/lib/hero-h1-experiment";
 import MultiplayerWorkflow from "~/components/blocks/MultiplayerWorkflow.astro";
 import FeatureGrid from "~/components/blocks/FeatureGrid.astro";
+import FlagshipStrip from "~/components/blocks/showcase/FlagshipStrip.astro";
 import TocIndex from "~/components/blocks/TocIndex.astro";
 import CcpShot from "~/components/blocks/CcpShot.astro";
 import LogoWall from "~/components/blocks/LogoWall.astro";
@@ -41,6 +44,8 @@ const story = pick(HOME_WORKFLOW, locale);
 const href = (p: string) => localePath(locale, p);
 // home.test.ts guarantees every curated slug exists; the filter only keeps the type honest.
 const homeUseCases = HOME_USE_CASE_SLUGS.map(useCaseBySlug).filter((u): u is UseCase => Boolean(u));
+const strip = pick(FLAGSHIP_STRIP, locale);
+const flagships = flagshipCards(locale);
 const plans = plansFor(locale).map((p) => ({
   id: p.id,
   icon: p.icon,
@@ -92,6 +97,7 @@ const shotSizes = "(min-width: 1200px) 34rem, (min-width: 901px) 45vw, 94vw";
   <section class="section band" id="use-cases">
     <div class="container home-stack">
       <SectionHead eyebrow={t.useCases.eyebrow} title={t.useCases.title} lede={t.useCases.lede} />
+      <FlagshipStrip items={flagships} label={strip.label} tag={strip.tag} readLabel={strip.read} />
       <TocIndex items={homeUseCases.map((u) => ({ title: pick(u.title, locale), meta: pick(u.team, locale), href: href(`/use-cases/${u.slug}`), icon: u.icon }))} />
       <div class="home-foot" data-reveal>
         <a class="btn btn--ink" href={href("/use-cases")}>{t.useCases.cta}<Icon name="arrow-right" class="arrow" /></a>

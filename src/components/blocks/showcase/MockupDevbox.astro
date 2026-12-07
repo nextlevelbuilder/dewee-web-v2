@@ -1,0 +1,75 @@
+---
+/**
+ * Product mockup: one DevBox run as a stream of steps, with the isolation badges of the box
+ * (gVisor runsc, read-only root, …) and the artifact the run produced. Each step states its
+ * state in words as well as by mark. Drawn with tokens; it is not a screenshot.
+ */
+import type { DevboxTab } from "~/content/use-cases/flagship/types";
+import Icon from "~/components/ui/Icon.astro";
+interface Props {
+  tab: DevboxTab;
+  /** Localised names of the step states */
+  states: Record<DevboxTab["stream"][number]["state"], string>;
+}
+const { tab, states } = Astro.props;
+---
+
+<div class="db">
+  <div class="db__term">
+    <p class="db__bar">
+      <Icon name="square-terminal" size={16} /><b class="sc-mono">{tab.box}</b>
+      <span class="chip">{tab.runtime}</span>
+    </p>
+    <ul class="db__badges" role="list">
+      {tab.badges.map((badge) => <li class="chip chip--success"><Icon name="shield-check" size={12} />{badge}</li>)}
+    </ul>
+    <ol class="db__stream" role="list">
+      {tab.stream.map((line) => (
+        <li class="db__line" data-state={line.state}>
+          <span class="db__mark" aria-hidden="true">{line.state === "done" && <Icon name="check" size={12} />}</span>
+          <span class="db__text sc-mono">{line.text}</span>
+          <span class="db__state">{states[line.state]}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="db__artifact">
+    <p class="sc-kicker">{tab.artifact.label}</p>
+    <p class="db__title"><Icon name="git-pull-request" size={16} /><b>{tab.artifact.title}</b></p>
+    <ul class="db__facts" role="list">
+      {tab.artifact.lines.map((line) => <li>{line}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .db { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-4); align-items: start; }
+  .db__term { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--rule); border-radius: var(--radius-3); background: var(--paper-2); min-inline-size: 0; }
+  .db__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--ink-2); font-size: var(--step--1); }
+  .db__badges { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+  .db__stream { display: grid; gap: var(--space-2); margin: 0; padding-block-start: var(--space-3); border-block-start: 1px dashed var(--rule-strong); }
+  .db__line { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; font-size: var(--step--1); color: var(--ink-2); }
+  .db__mark { display: grid; place-items: center; inline-size: 1.125rem; block-size: 1.125rem; border-radius: 50%; border: 1px solid var(--rule-strong); color: var(--success); }
+  .db__line[data-state="done"] .db__mark { border-color: var(--success); background: var(--success-soft); }
+  .db__line[data-state="running"] .db__mark { border-color: var(--accent); background: var(--accent-soft); }
+  .db__line[data-state="running"] .db__text { color: var(--ink); }
+  .db__line[data-state="queued"] { color: var(--ink-3); }
+  .db__text { overflow-wrap: anywhere; }
+  .db__state { font-size: var(--step--2); color: var(--ink-3); white-space: nowrap; }
+  .db__line[data-state="running"] .db__state { color: var(--accent-ink); font-weight: 600; }
+
+  .db__artifact { display: grid; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--rule); border-radius: var(--radius-3); background: var(--surface); box-shadow: var(--shadow-1); min-inline-size: 0; }
+  .db__title { display: flex; align-items: start; gap: var(--space-2); font-size: var(--step--1); color: var(--ink); }
+  .db__title :global(.icon) { flex: none; margin-block-start: 0.2em; color: var(--ink-3); }
+  .db__facts { display: grid; gap: var(--space-1); font-size: var(--step--1); color: var(--ink-2); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .db__line[data-state="running"] .db__mark { animation: db-pulse var(--dur-5) var(--ease-in-out) infinite alternate; }
+    @keyframes db-pulse { to { box-shadow: 0 0 0 4px var(--accent-soft); } }
+  }
+  @media (max-width: 760px) { .db { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .db__line { grid-template-columns: 1.25rem minmax(0, 1fr); }
+    .db__state { grid-column: 2; }
+  }
+</style>

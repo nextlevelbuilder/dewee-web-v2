@@ -1,0 +1,53 @@
+---
+/**
+ * The improvement loop as a numbered chain of stations (deliver → record the outcome → optimizer
+ * → canary and rollback → playbook) that returns to its start. Each station carries its
+ * availability tag, because some of the loop is not released yet.
+ */
+import type { Availability, TelemetryScenario } from "~/content/use-cases/flagship/types";
+import Icon from "~/components/ui/Icon.astro";
+import AvailabilityTag from "./AvailabilityTag.astro";
+interface Props { loop: TelemetryScenario["loop"]; availability: Record<Availability, string> }
+const { loop, availability } = Astro.props;
+---
+
+<div class="ol">
+  <ol class="ol__nodes" role="list" aria-label={loop.label} style={`--n:${loop.nodes.length}`}>
+    {loop.nodes.map((node, i) => (
+      <li class="ol__node" data-level={node.availability ?? "available"}>
+        <p class="ol__no sc-mono" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+        <p class="ol__title"><b>{node.title}</b></p>
+        <AvailabilityTag level={node.availability} labels={availability} />
+        <p class="ol__body">{node.body}</p>
+        {i < loop.nodes.length - 1 && <Icon name="arrow-right" size={16} class="ol__arrow" />}
+      </li>
+    ))}
+  </ol>
+  <p class="ol__return"><Icon name="rotate-ccw" size={16} /><span>{loop.returns}</span></p>
+</div>
+
+<style>
+  .ol { display: grid; gap: 0; }
+  .ol__nodes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-5); margin: 0; }
+  .ol__node {
+    position: relative; display: grid; align-content: start; justify-items: start; gap: var(--space-2);
+    padding: var(--space-4); border: 1px solid var(--rule); border-radius: var(--radius-3); background: var(--surface); box-shadow: var(--shadow-1); min-inline-size: 0;
+  }
+  .ol__node[data-level="in-development"] { border-style: dashed; border-color: var(--rule-strong); box-shadow: none; background: var(--paper); }
+  .ol__no { color: var(--ink-3); font-size: var(--step--2); }
+  .ol__title { font-size: var(--step-0); color: var(--ink); overflow-wrap: anywhere; }
+  .ol__body { font-size: var(--step--1); color: var(--ink-2); }
+  .ol__node :global(.ol__arrow) { position: absolute; inset-inline-end: calc(var(--space-5) * -0.5 - 8px); inset-block-start: var(--space-5); color: var(--ink-3); }
+  /* The way back: a bracket under the chain, closing the loop. */
+  .ol__return {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-inline: var(--space-6);
+    padding-block: var(--space-3); border: 1px dashed var(--rule-strong); border-block-start: 0;
+    border-radius: 0 0 var(--radius-3) var(--radius-3); font-size: var(--step--2); color: var(--ink-3);
+  }
+
+  @media (max-width: 1100px) {
+    .ol__nodes { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+    .ol__node :global(.ol__arrow) { inset-inline-end: auto; inset-inline-start: var(--space-5); inset-block-start: auto; inset-block-end: calc(var(--space-5) * -0.5 - 8px); transform: rotate(90deg); }
+    .ol__return { margin-inline: 0; margin-block-start: var(--space-4); border-block-start: 1px dashed var(--rule-strong); border-radius: var(--radius-3); }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+/**
+ * The honesty note of a showcase page: what is released today and what is still being built,
+ * with one line per availability tag. Shown once, before the first block that uses the tags.
+ * `body` takes inline markup.
+ */
+import { inlineMarkup } from "~/lib/inline-markup";
+import type { Availability } from "~/content/use-cases/flagship/types";
+import AvailabilityTag from "./AvailabilityTag.astro";
+interface Props {
+  title: string;
+  body: string;
+  legendTitle: string;
+  labels: Record<Availability, string>;
+  items: Record<Availability, string>;
+}
+const { title, body, legendTitle, labels, items } = Astro.props;
+const levels: Availability[] = ["available", "partial", "in-development"];
+---
+
+<aside class="al" data-reveal>
+  <div class="al__text">
+    <p class="al__title">{title}</p>
+    <p class="al__body" set:html={inlineMarkup(body)} />
+  </div>
+  <div class="al__legend">
+    <p class="al__legend-title">{legendTitle}</p>
+    <dl>
+      {levels.map((level) => (
+        <div>
+          <dt><AvailabilityTag level={level} labels={labels} /></dt>
+          <dd>{items[level]}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</aside>
+
+<style>
+  .al {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    padding: var(--space-5) var(--space-6); border: 1px solid var(--rule-strong); border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-3); background: var(--surface);
+  }
+  .al__text { display: grid; align-content: start; gap: var(--space-2); }
+  .al__title { font-family: var(--font-display-stack); font-size: var(--step-2); line-height: var(--leading-snug); color: var(--ink); }
+  .al__body { color: var(--ink-2); }
+  .al__legend { display: grid; align-content: start; gap: var(--space-3); }
+  .al__legend-title { font-family: var(--font-mono-stack); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+  .al dl { display: grid; gap: var(--space-3); margin: 0; }
+  .al dl > div { display: grid; grid-template-columns: minmax(9rem, auto) minmax(0, 1fr); gap: var(--space-3); align-items: baseline; }
+  .al dd { margin: 0; font-size: var(--step--1); color: var(--ink-2); }
+
+  @media (max-width: 900px) { .al { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); } }
+  @media (max-width: 560px) { .al dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
+</style>

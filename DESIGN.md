@@ -160,6 +160,15 @@ builder can render the same component from stored JSON.
 | `Faq` | details/summary list | items[{q, a}] |
 | `Quote` | pull quote on the margin | text, cite?, role? |
 | `CtaBand` | closing call to action with mascot | title, body, primary, secondary{label, href? \| chat}, note |
+| `InteractiveAgentSim` | a room conversation replayed step by step on one or more surfaces (persona, tool limits, handoffs, tool cards, receipts, approval cards); reads in full without JavaScript | id, surfaces[{id, channel, tab, room, persona, ceiling, steps[]}], ui (must say the simulation is illustrative), availability |
+| `ProductMockupStage` | tabbed token-drawn product mock-ups: pipeline, DevBox run, guardrails matrix, Blueprint card | id, tabs[{kind, id, tab, icon, title, body, availability, …}], ui (must say the views are mock-ups), availability |
+| `OutcomeTelemetryBoard` | trace waterfall, outcome loop and an outcomes table without invented numbers | id, telemetry{trace, loop, outcomes}, ui, availability |
+
+The three showcase blocks share `blocks/showcase/` (step, mock-up and tag parts, the player and
+tab islands) and are fed by a scenario in `src/content/use-cases/flagship/`. Every step, tab,
+span and row carries an availability tag (available, partly shipped, in development) that the
+block prints, so a page never shows planned behaviour as shipped. A new scenario page is a
+content folder, one entry in `flagship/index.ts` and a route file that renders `FlagshipShowcase`.
 
 New blocks go in `src/components/blocks/<PascalName>.astro` with a header comment that says
 what the block is for, take plain-string props, use tokens only and include responsive rules.

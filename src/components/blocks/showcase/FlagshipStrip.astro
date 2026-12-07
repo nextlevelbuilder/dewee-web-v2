@@ -1,0 +1,65 @@
+---
+/**
+ * Links to the flagship showcase pages, as wide cards: who the page is for, the title, one line
+ * of summary and the channels the team works in. Used on /use-cases and the homepage. The whole
+ * card is clickable through a stretched title link, so there is exactly one link per card.
+ */
+import Icon from "~/components/ui/Icon.astro";
+import BrandMark from "~/components/ui/BrandMark.astro";
+import type { IconName } from "~/components/ui/icon-paths";
+
+interface Props {
+  items: { href: string; icon: IconName; title: string; summary: string; audience: string; channels: { brand: string; name: string }[] }[];
+  /** Accessible name of the list */
+  label: string;
+  /** Small tag on each card, e.g. "Interactive" */
+  tag: string;
+  readLabel: string;
+  level?: 2 | 3;
+}
+const { items, label, tag, readLabel, level = 3 } = Astro.props;
+const Tag = `h${level}` as "h2" | "h3";
+---
+
+<ul class="fs" role="list" aria-label={label} data-reveal-group>
+  {items.map((item, i) => (
+    <li class="card card--link fs__card drum-texture" data-reveal style={`--reveal-i:${i}`}>
+      <span class="fs__icon" aria-hidden="true"><Icon name={item.icon} size={28} /></span>
+      <div class="fs__text">
+        <p class="fs__meta"><span class="chip chip--accent">{tag}</span><span>{item.audience}</span></p>
+        <Tag class="fs__title"><a class="fs__link" href={item.href}>{item.title}</a></Tag>
+        <p class="fs__summary">{item.summary}</p>
+      </div>
+      <p class="fs__foot">
+        <span class="fs__channels" aria-hidden="true">{item.channels.map((c) => <BrandMark brand={c.brand} name={c.name} size={18} />)}</span>
+        <span class="sr-only">{item.channels.map((c) => c.name).join(", ")}</span>
+        <span class="fs__read" aria-hidden="true">{readLabel}<Icon name="arrow-right" size={16} /></span>
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .fs { display: grid; gap: var(--space-4); }
+  .fs__card {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-5); align-items: center;
+    padding: var(--space-5) var(--space-6); border-color: var(--rule-strong);
+  }
+  .fs__icon { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; border-radius: var(--radius-3); background: var(--accent-soft); color: var(--accent-ink); }
+  .fs__text { display: grid; gap: var(--space-2); min-inline-size: 0; }
+  .fs__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--step--2); color: var(--ink-3); }
+  .fs__title { font-size: var(--step-3); line-height: var(--leading-tight); }
+  .fs__link { color: inherit; text-decoration: none; }
+  .fs__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .fs__link:focus-visible { outline: none; }
+  .fs__link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .fs__summary { color: var(--ink-2); max-inline-size: var(--measure); }
+  .fs__foot { display: grid; justify-items: end; gap: var(--space-3); color: var(--ink-3); }
+  .fs__channels { display: flex; gap: var(--space-2); }
+  .fs__read { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; font-size: var(--step--1); color: var(--accent-ink); white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    .fs__card { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-5) var(--space-4); }
+    .fs__foot { grid-template-columns: auto auto; justify-content: space-between; justify-items: start; align-items: center; }
+  }
+</style>

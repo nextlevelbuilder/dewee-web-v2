@@ -1,0 +1,49 @@
+---
+/**
+ * Product mockup: a Blueprint card, the packaged setup another workspace can start from.
+ * The clone link is rendered only when the scenario supplies a real destination; until a
+ * remix page exists the card says so in `pending` instead of pointing somewhere else.
+ * `tryIt` opens the site chat.
+ */
+import type { BlueprintTab } from "~/content/use-cases/flagship/types";
+import Icon from "~/components/ui/Icon.astro";
+interface Props { tab: BlueprintTab }
+const { tab } = Astro.props;
+---
+
+<div class="bp drum-texture">
+  <p class="bp__name"><span class="bp__icon" aria-hidden="true"><Icon name="copy" size={20} /></span><b>{tab.name}</b></p>
+  <div class="bp__includes">
+    <p class="sc-kicker">{tab.includesLabel}</p>
+    <ul role="list">
+      {tab.includes.map((item) => <li><Icon name="check" size={14} /><span>{item}</span></li>)}
+    </ul>
+  </div>
+  <div class="bp__foot">
+    {tab.clone ? (
+      <a class="btn btn--primary" href={tab.clone.href}>{tab.clone.label}<Icon name="arrow-right" class="arrow" /></a>
+    ) : (
+      <p class="bp__pending"><Icon name="info" size={14} /><span>{tab.pending}</span></p>
+    )}
+    {tab.tryIt && <button class="btn" type="button" data-open-chat><Icon name="message-circle" />{tab.tryIt.label}</button>}
+  </div>
+</div>
+
+<style>
+  .bp {
+    display: grid; gap: var(--space-4); max-inline-size: 44rem; margin-inline: auto; padding: var(--space-6);
+    border: 1px solid var(--rule-strong); border-radius: var(--radius-4); background: var(--surface); box-shadow: var(--shadow-2);
+  }
+  .bp__name { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display-stack); font-size: var(--step-2); color: var(--ink); }
+  .bp__name b { font-weight: 500; }
+  .bp__icon { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--radius-2); background: var(--accent-soft); color: var(--accent-ink); flex: none; }
+  .bp__includes { display: grid; gap: var(--space-2); }
+  .bp__includes ul { display: grid; gap: var(--space-2); font-size: var(--step--1); color: var(--ink-2); }
+  .bp__includes li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+  .bp__includes li :global(.icon) { margin-block-start: 0.3em; color: var(--success); }
+  .bp__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block-start: var(--space-4); border-block-start: 1px dashed var(--rule-strong); }
+  .bp__pending { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); flex: 1 1 16rem; font-size: var(--step--1); color: var(--ink-2); }
+  .bp__pending :global(.icon) { margin-block-start: 0.3em; color: var(--ink-3); }
+
+  @media (max-width: 560px) { .bp { padding: var(--space-4); } }
+</style>

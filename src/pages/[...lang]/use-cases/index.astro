@@ -1,7 +1,7 @@
 ---
 /**
- * /use-cases (EN) and /vi/use-cases (VI): every use case as a card, filterable by kind of work,
- * then the "one very full timetable" signature visual and an invitation to bring your own.
+ * /use-cases (EN) and /vi/use-cases (VI): the flagship showcases first, then every use case as a
+ * card, filterable by kind of work, then the "one very full timetable" signature visual and an invitation to bring your own.
  * Copy: src/content/pages/use-cases.ts. Case stories: src/content/use-cases/.
  */
 import LegacySectionArchive from "~/components/docs/LegacySectionArchive.astro";
@@ -9,10 +9,13 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import { langPaths, localePath, pick, type Locale } from "~/i18n/config";
 import { USE_CASES_PAGE, USE_CASE_DETAIL_UI, USE_CASE_TIMETABLE } from "~/content/pages/use-cases";
 import { CHANNEL_MARKS, USE_CASES, USE_CASE_AREAS, useCaseBySlug } from "~/content/use-cases";
+import { FLAGSHIP_STRIP } from "~/content/use-cases/flagship";
+import { flagshipCards } from "~/content/use-cases/flagship/cards";
 import PageHero from "~/components/blocks/PageHero.astro";
 import SectionHead from "~/components/blocks/SectionHead.astro";
 import CtaBand from "~/components/blocks/CtaBand.astro";
 import UseCaseGrid from "~/components/blocks/use-cases/UseCaseGrid.astro";
+import FlagshipStrip from "~/components/blocks/showcase/FlagshipStrip.astro";
 import UseCaseTimetable from "~/components/blocks/use-cases/UseCaseTimetable.astro";
 import { areaStyle, exerciseNo } from "~/components/blocks/use-cases/area-accent";
 
@@ -24,6 +27,9 @@ const t = pick(USE_CASES_PAGE, locale);
 const ui = pick(USE_CASE_DETAIL_UI, locale);
 const href = (p: string) => localePath(locale, p);
 const contactHref = href("/contact?topic=use-case");
+
+const strip = pick(FLAGSHIP_STRIP, locale);
+const flagships = flagshipCards(locale);
 
 const cards = USE_CASES.map((u, i) => ({
   href: href(`/use-cases/${u.slug}`),
@@ -57,6 +63,13 @@ const rows = USE_CASE_TIMETABLE.map((period) => ({
 >
   <LegacySectionArchive path="/use-cases" locale={locale} />
   <PageHero eyebrow={t.hero.eyebrow} title={t.hero.title} lede={t.hero.lede} note={t.hero.note} mascot={{ mood: "wink" }} />
+
+  <section class="section section--tight band uc-index" aria-labelledby="uc-flagship">
+    <div class="container uc-index__stack">
+      <SectionHead eyebrow={strip.eyebrow} title={strip.title} lede={strip.lede} id="uc-flagship" />
+      <FlagshipStrip items={flagships} label={strip.label} tag={strip.tag} readLabel={strip.read} />
+    </div>
+  </section>
 
   <section class="section uc-index" aria-labelledby="uc-browse">
     <div class="container uc-index__stack">
