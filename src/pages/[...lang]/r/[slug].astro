@@ -98,7 +98,7 @@ const jsonLd = [
     tags={share.tags}
     primary={primary}
     secondary={secondary}
-    fine={t.hero.fine}
+    fine={share.remixUrl ? t.hero.fine : t.hero.fineClosed}
     notice={share.remixUrl ? undefined : t.hero.closed}
   >
     {share.steps.length > 0 && <RemixFlow slot="aside" title={t.flow.title} caption={t.flow.caption} steps={share.steps} kinds={t.flow.kinds} />}

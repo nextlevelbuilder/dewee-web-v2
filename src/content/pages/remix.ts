@@ -24,6 +24,8 @@ export interface RemixPage {
     tryIt: string;
     inside: string;
     fine: string;
+    /** The same line while copying is not open: only what is true without the copy. */
+    fineClosed: string;
     closed: string;
   };
   flow: { title: string; caption: string; kinds: Kinds };
@@ -62,6 +64,7 @@ export const REMIX: Bi<RemixPage> = {
       tryIt: "Try it live",
       inside: "See what is inside",
       fine: "Copying is free. Secrets are never part of a blueprint: you add your own credentials afterwards.",
+      fineClosed: "Secrets are never part of a blueprint: a copy starts with your own credentials.",
       closed: "Copying this blueprint is not open yet. You can still read how it works.",
     },
     flow: {
@@ -128,6 +131,7 @@ export const REMIX: Bi<RemixPage> = {
       tryIt: "Dùng thử trực tiếp",
       inside: "Xem bên trong có gì",
       fine: "Sao chép miễn phí. Blueprint không bao giờ chứa thông tin bí mật: bạn tự thêm credential của mình sau đó.",
+      fineClosed: "Blueprint không bao giờ chứa thông tin bí mật: bản sao bắt đầu bằng credential của chính bạn.",
       closed: "Blueprint này chưa mở để sao chép. Bạn vẫn có thể xem cách nó hoạt động.",
     },
     flow: {
