@@ -12,6 +12,7 @@ import type { IconName } from "~/components/ui/icon-paths";
 import type { ChannelId } from "../types";
 import type { FlagshipScenario } from "./types";
 import { SOFTWARE_FACTORY } from "./software-factory";
+import { CREATOR_STUDIO } from "./creator-studio";
 
 export type { Availability, FlagshipScenario, MockupTab, SimScenario, SimStep, SimSurface, TelemetryScenario } from "./types";
 export { FLAGSHIP_UI } from "./ui";
@@ -42,6 +43,18 @@ export const FLAGSHIPS: Flagship[] = [
     audience: { en: "Outsourcing firms, SaaS and software companies", vi: "Công ty outsourcing, SaaS và công ty phần mềm" },
     channels: ["telegram", "discord"],
     scenario: SOFTWARE_FACTORY,
+  },
+  {
+    slug: "creator-studio",
+    icon: "clapperboard",
+    title: { en: "Creator Video Studio", vi: "Creator Video Studio" },
+    summary: {
+      en: "One agent team turns a trend into a scheduled video in your Discord studio and answers comments inside a policy you set.",
+      vi: "Một đội agent biến xu hướng thành video đã lên lịch ngay trong studio Discord của bạn, và trả lời bình luận theo chính sách bạn đặt.",
+    },
+    audience: { en: "Creators, influencers, KOLs and KOCs", vi: "Creator, influencer, KOL và KOC" },
+    channels: ["discord"],
+    scenario: CREATOR_STUDIO,
   },
 ];
 
