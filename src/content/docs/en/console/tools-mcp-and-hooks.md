@@ -57,7 +57,7 @@ Servers marked **Built-in** or **Instance-wide** are managed outside the workspa
 
 The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: select **Authorize** and finish signing in with the provider. Saved values for headers and secret variables are masked.
 
-From Gateway v3.68.0: on Linux hosts with Landlock, a stdio server runs in a sandbox of its own and can no longer read the gateway's data folder or write in the home folder. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers) for what changes.
+From Gateway v3.68.0: on the Standard edition on Linux hosts with Landlock, a stdio server runs in a sandbox of its own and can no longer read the gateway's data folder or write in the home folder. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers) for what changes.
 
 ### Server tabs
 
@@ -80,7 +80,7 @@ With the flag on, the **Tools** tab and the gateway dashboard's tools dialog no 
 - A server that uses each person's own credentials has no single list and is never recorded (`user_credentials`).
 - Descriptions are the server's own text, cut at 1,024 characters, with credentials removed and links replaced by `[link]`. At most 500 tools are kept, and the list never includes the server's URL, headers or credentials.
 
-The same list is read by `dewee mcp tools <server>` (see the [CLI reference](/docs/runtime/cli#dewee-mcp)) and by the Workspace MCP tool `mcp_server_tools`, which answers `FEATURE_DISABLED` while the flag is off. With the flag off, everything lists the tools live, as before.
+The same list is read by `dewee mcp tools <server>` (see the [CLI reference](/docs/runtime/cli#dewee-mcp)) and by the Workspace MCP tool `mcp_server_tools`, which is not listed while the flag is off and answers `FEATURE_DISABLED` if the flag was turned off after the gateway started. With the flag off, everything lists the tools live, as before.
 
 ### Confirm a server-wide sign-in
 
@@ -90,7 +90,7 @@ A server-wide OAuth sign-in started from the dashboard, the CLI or the API finis
 
 - Only a credential that proves who you are can start the sign-in: your own personal API key, or your Dewee app session. A start with the shared gateway token or another credential that only claims a user is refused with `oauth_confirm_identity_required`. A starter who is not a workspace owner or admin is refused with `oauth_confirm_role_required`.
 - After the provider's sign-in, the page says which account signed in and that nothing is connected yet. The server keeps its current credential and status, and shows the waiting sign-in next to it: the account, the scopes, who started it and when it expires. The account is marked unverified unless the provider verified the email address.
-- Only the person who started it, while still an owner or admin, can confirm it: **Confirm sign-in** in the OAuth panel, or `dewee mcp oauth confirm <server>`. **Discard sign-in** or `dewee mcp oauth cancel <server>` throws it away; the CLI asks first, and needs `--force` without a terminal.
+- Only the person who started it, while still an owner or admin, can confirm it: **Confirm sign-in** in the OAuth panel, or `dewee mcp oauth confirm <server>` (human only: an agent is refused with `PERMISSION_DENIED`). **Discard sign-in** or `dewee mcp oauth cancel <server>` throws it away; the CLI asks first, and needs `--force` without a terminal.
 - A waiting sign-in is discarded after 10 minutes, on cancel, when a new sign-in starts, on disconnect, when the server's endpoint changes, or when confirming fails. Its tokens are then revoked at the provider when the provider supports it.
 
 Personal sign-ins and sign-ins renewed from chat are not affected. With this flag or `mcp_shared_oauth_handoff` on, starting a new server-wide sign-in also cancels the older one: finishing the older link answers `oauth_flow_superseded`.

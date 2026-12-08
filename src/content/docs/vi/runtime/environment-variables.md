@@ -264,7 +264,7 @@ Endpoint MCP của agent tại `/mcp/server`. Đọc [Webhook và MCP](/docs/api
 
 ### MCP server
 
-Từ Gateway v3.68.0. Khác với phần lớn flag trên trang này, các flag dưới đây được đọc ở mỗi yêu cầu, nên thay đổi có hiệu lực mà không cần khởi động lại. Mỗi flag chỉ bật khi giá trị đúng bằng `1`. Kill switch tắt flag của nó với mọi giá trị khác rỗng, `0` hoặc `false`.
+Từ Gateway v3.68.0. Khác với phần lớn flag trên trang này, các flag dưới đây được đọc ở mỗi yêu cầu: giá trị lưu bằng `dewee feature-flags set` có hiệu lực mà không cần khởi động lại, còn thay đổi chính biến môi trường thì vẫn cần khởi động lại. Danh sách công cụ Workspace MCP theo giá trị lúc gateway khởi động. Mỗi flag chỉ bật khi giá trị đúng bằng `1`. Kill switch tắt flag của nó với mọi giá trị khác rỗng, `0` hoặc `false`.
 
 | Biến | Tác dụng |
 |---|---|

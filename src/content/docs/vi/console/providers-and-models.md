@@ -45,7 +45,7 @@ Giá trị callback bị xoá ngay sau khi dùng, và không bao giờ xuất hi
 
 Claude CLI, Ollama và ACP không kết nối được bằng cách dán key, vì cần có sẵn một thành phần trên máy chủ runtime: Claude CLI, một Ollama truy cập được hoặc một endpoint ACP proxy. Trên Dedicated và On-Premises, thẻ của chúng trong danh mục được đánh dấu **Cần cài trên máy chủ**, và biểu mẫu liệt kê **Điều kiện tiên quyết** cùng các bước **Thực hiện trên host runtime** mà người vận hành cần làm. Trên Shared AaaS, chúng được đánh dấu **Không khả dụng** vì các workspace dùng chung máy chủ runtime.
 
-Từ Gateway v3.68.0: trên mọi máy chủ, lượt chạy của workspace không phải master workspace không còn nạp MCP server riêng của người dùng trên máy chủ. Trên máy chủ Linux có Landlock, mỗi lượt chạy Claude CLI còn chạy trong sandbox riêng, và lượt chạy của master workspace cũng thôi nạp các server đó. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio).
+Từ Gateway v3.68.0: trên mọi máy chủ, lượt chạy của workspace không phải master workspace không còn nạp MCP server riêng của người dùng trên máy chủ. Trên bản Standard chạy Linux có Landlock, mỗi lượt chạy Claude CLI còn chạy trong sandbox riêng, và lượt chạy của master workspace cũng thôi nạp các server đó. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio).
 
 ## Quản lý một nhà cung cấp
 

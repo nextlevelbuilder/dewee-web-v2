@@ -57,7 +57,7 @@ Server gắn nhãn **Tích hợp sẵn** hoặc **Toàn hệ thống** được 
 
 Trang của server sẽ mở ra. Nếu server dùng OAuth, trang mở ở tab **Thông tin xác thực**: chọn **Xác thực** và hoàn tất đăng nhập với nhà cung cấp. Giá trị header và biến bí mật được che sau khi lưu.
 
-Từ Gateway v3.68.0: trên máy chủ Linux có Landlock, mỗi server stdio chạy trong sandbox riêng và không còn đọc được thư mục dữ liệu của gateway hay ghi vào thư mục home. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio) để biết những gì thay đổi.
+Từ Gateway v3.68.0: trên bản Standard chạy Linux có Landlock, mỗi server stdio chạy trong sandbox riêng và không còn đọc được thư mục dữ liệu của gateway hay ghi vào thư mục home. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio) để biết những gì thay đổi.
 
 ### Các tab của server
 
@@ -72,7 +72,7 @@ Bạn thu hồi quyền trong tab **Quyền truy cập**. Tắt một server s�
 
 ### Nguồn của danh sách công cụ
 
-Từ Gateway v3.68.0, sau feature flag `mcp_reported_tools` (mặc định tắt; xem [feature flag](/docs/runtime/environment-variables#mcp-server)).
+Từ Gateway v3.68.0, khi bật feature flag `mcp_reported_tools` (mặc định tắt; xem [feature flag](/docs/runtime/environment-variables#mcp-server)).
 
 Khi bật flag, tab **Công cụ** và hộp thoại công cụ trên dashboard của gateway không còn kết nối tới server mỗi lần mở. Chúng hiện danh sách công cụ gateway thấy gần nhất, kèm thời điểm: lấy từ kết nối dùng chung đang chạy của runtime nếu có (nguồn `runtime`), nếu không thì từ lần kiểm tra kết nối thành công gần nhất của server (nguồn `last_test`). **Kiểm tra kết nối** và **Liệt kê từ máy chủ** vẫn kết nối tới server.
 
@@ -80,17 +80,17 @@ Khi bật flag, tab **Công cụ** và hộp thoại công cụ trên dashboard 
 - Server dùng thông tin xác thực riêng của từng người không có một danh sách chung và không bao giờ được ghi lại (`user_credentials`).
 - Mô tả là nội dung do server viết, cắt ở 1.024 ký tự, đã gỡ thông tin xác thực và thay liên kết bằng `[link]`. Giữ tối đa 500 công cụ, và danh sách không bao giờ chứa URL, header hay thông tin xác thực của server.
 
-`dewee mcp tools <server>` (xem [tham chiếu CLI](/docs/runtime/cli#dewee-mcp)) và công cụ Workspace MCP `mcp_server_tools` đọc cùng danh sách này; công cụ Workspace MCP trả về `FEATURE_DISABLED` khi flag tắt. Khi flag tắt, mọi nơi liệt kê công cụ trực tiếp như trước.
+`dewee mcp tools <server>` (xem [tham chiếu CLI](/docs/runtime/cli#dewee-mcp)) và công cụ Workspace MCP `mcp_server_tools` đọc cùng danh sách này; công cụ này không có trong danh mục khi flag tắt, và trả về `FEATURE_DISABLED` nếu flag bị tắt sau khi gateway đã khởi động. Khi flag tắt, mọi nơi liệt kê công cụ trực tiếp như trước.
 
 ### Xác nhận đăng nhập dùng chung cho cả server
 
-Từ Gateway v3.68.0, sau feature flag `mcp_shared_oauth_confirm` (mặc định tắt).
+Từ Gateway v3.68.0, khi bật feature flag `mcp_shared_oauth_confirm` (mặc định tắt).
 
 Đăng nhập OAuth dùng chung cho cả server, bắt đầu từ dashboard, CLI hoặc API, kết thúc trong trình duyệt, và gateway không biết ai đang cầm trình duyệt đó. Khi bật flag, lượt đăng nhập được giữ lại thay vì lưu ngay, nên một liên kết uỷ quyền bị chuyển tiếp không còn kết nối được tài khoản của người khác cho cả workspace:
 
 - Chỉ thông tin xác thực chứng minh được bạn là ai mới bắt đầu được lượt đăng nhập: API key cá nhân của chính bạn, hoặc phiên đăng nhập ứng dụng Dewee của bạn. Lượt bắt đầu bằng gateway token dùng chung hoặc thông tin xác thực chỉ tự khai user bị từ chối với `oauth_confirm_identity_required`. Người bắt đầu không phải chủ workspace hoặc quản trị viên bị từ chối với `oauth_confirm_role_required`.
 - Sau bước đăng nhập ở nhà cung cấp, trang cho biết tài khoản nào đã đăng nhập và chưa có gì được kết nối. Server giữ nguyên thông tin xác thực và trạng thái hiện tại, và hiện lượt đăng nhập đang chờ bên cạnh: tài khoản, phạm vi quyền, người bắt đầu và thời điểm hết hạn. Tài khoản được đánh dấu chưa xác minh, trừ khi nhà cung cấp đã xác minh địa chỉ email.
-- Chỉ người đã bắt đầu, khi vẫn là chủ workspace hoặc quản trị viên, mới xác nhận được: **Xác nhận đăng nhập** trong bảng OAuth, hoặc `dewee mcp oauth confirm <server>`. **Hủy đăng nhập** hoặc `dewee mcp oauth cancel <server>` sẽ bỏ lượt đó; CLI hỏi lại trước, và cần `--force` khi không có terminal.
+- Chỉ người đã bắt đầu, khi vẫn là chủ workspace hoặc quản trị viên, mới xác nhận được: **Xác nhận đăng nhập** trong bảng OAuth, hoặc `dewee mcp oauth confirm <server>` (chỉ người dùng thực hiện được: agent bị từ chối với `PERMISSION_DENIED`). **Huỷ đăng nhập** hoặc `dewee mcp oauth cancel <server>` sẽ bỏ lượt đó; CLI hỏi lại trước, và cần `--force` khi không có terminal.
 - Lượt đăng nhập đang chờ bị bỏ sau 10 phút, khi huỷ, khi có lượt đăng nhập mới, khi ngắt kết nối, khi endpoint của server đổi, hoặc khi xác nhận thất bại. Khi đó token của nó được thu hồi ở nhà cung cấp nếu nhà cung cấp hỗ trợ.
 
 Đăng nhập cá nhân và đăng nhập gia hạn từ chat không bị ảnh hưởng. Khi bật flag này hoặc `mcp_shared_oauth_handoff`, việc bắt đầu một lượt đăng nhập mới cho cả server cũng huỷ lượt cũ: hoàn tất liên kết cũ sẽ nhận `oauth_flow_superseded`.
@@ -191,7 +191,7 @@ Agent không bao giờ nhận token hay URL xác thực.
 
 ### Gia hạn đăng nhập dùng chung từ chat
 
-Từ Gateway v3.68.0, sau feature flag `mcp_shared_oauth_handoff` (mặc định tắt).
+Từ Gateway v3.68.0, khi bật feature flag `mcp_shared_oauth_handoff` (mặc định tắt).
 
 Khi bật flag, agent đã bật **Yêu cầu thông tin xác thực** có thể nhờ chủ workspace hoặc quản trị viên gia hạn phiên đăng nhập dùng chung đã hết hạn của một máy chủ MCP, thay vì chỉ gửi trang của máy chủ:
 

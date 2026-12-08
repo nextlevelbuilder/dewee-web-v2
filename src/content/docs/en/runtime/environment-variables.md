@@ -264,7 +264,7 @@ The agent MCP endpoint at `/mcp/server`. Read [Webhooks and MCP](/docs/api/webho
 
 ### MCP servers
 
-From Gateway v3.68.0. Unlike most flags on this page, these are read on each request, so a change applies without a restart. Each flag is on only for exactly `1`. A kill switch turns its flag off for any value other than empty, `0` or `false`.
+From Gateway v3.68.0. Unlike most flags on this page, these are read on each request: a value saved with `dewee feature-flags set` applies without a restart, while a change to the variable itself still needs one. The Workspace MCP tool list follows the value the gateway started with. Each flag is on only for exactly `1`. A kill switch turns its flag off for any value other than empty, `0` or `false`.
 
 | Variable | What it does |
 |---|---|
