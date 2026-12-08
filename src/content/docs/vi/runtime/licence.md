@@ -70,9 +70,13 @@ Runtime báo danh mỗi năm phút bằng ID kích hoạt và credential của n
 
 ## <span id="move-a-hosted-subscription-to-a-self-install-licence">Chuyển gói hosted sang license Tự cài đặt</span>
 
-Từ v3.66.0, chúng tôi có thể chuyển phần thời gian đã thanh toán còn lại của gói hosted theo năm sang license Tự cài đặt mà không thu thêm phí. Tính năng này tắt theo mặc định và do đội ngũ dewee thực hiện theo yêu cầu; hãy [liên hệ chúng tôi](/vi/contact). Workspace cần tắt tự gia hạn, và key được gửi qua email cho chủ sở hữu workspace.
+Chủ sở hữu một workspace hosted dùng gói theo năm có thể chuyển phần thời gian đã thanh toán còn lại sang license Tự cài đặt, không thu thêm phí. Trên app.dewee.sh, mở **Tài khoản › Quản lý license** (`/account/licenses`). Mỗi license của tài khoản được ghi rõ là **Self-hosted** (key cho máy chủ của bạn) hay **AaaS (hosted)** (gói của workspace trên app.dewee.sh).
 
-License chỉ gồm phần thời gian đã thanh toán còn lại và không tự gia hạn. Hãy kích hoạt trong vòng 72 giờ: trong bản dewee tự cài đặt, mở trang Kênh của workspace và chọn **Tôi có key**, hoặc chạy `dewee license activate --key-stdin`. Nếu không kích hoạt kịp, key ngừng hoạt động và workspace hosted giữ nguyên. Khi runtime tự cài đặt xác nhận kích hoạt, workspace hosted chuyển về gói Free và giữ nguyên dữ liệu. Trong lúc chuyển, mục **Thanh toán** trong console hiển thị tiến trình.
+1. Tắt tự gia hạn trước: mở **Thanh toán** của workspace, chọn **Cập nhật trong cổng bảo mật** và huỷ gia hạn ở đó, để phần thời gian được chuyển không bao giờ bị tính tiền hai lần. Trước khi tắt, thẻ gói sẽ cho biết vì sao chưa chuyển được.
+2. Trên thẻ của gói, chọn **Chuyển sang Self-hosted** và xác nhận.
+3. Sao chép key. Key chỉ hiện một lần và được gửi tới email đã xác minh của tài khoản.
+
+License chỉ gồm phần thời gian đã thanh toán còn lại và không tự gia hạn. Hãy kích hoạt trong vòng 72 giờ: trong bản dewee tự cài đặt, mở **Quản trị › License** rồi dán key, hoặc chạy `dewee license activate --key-stdin`. Nếu không kích hoạt kịp, key ngừng hoạt động và workspace hosted giữ nguyên. Khi runtime tự cài đặt xác nhận kích hoạt, workspace hosted chuyển về gói Free và giữ nguyên dữ liệu. Trong lúc chuyển, thẻ gói và mục **Thanh toán** hiển thị tiến trình. Gói hosted được tặng không chuyển được trên trang này; hãy [liên hệ chúng tôi](/vi/contact).
 
 ## <span id="the-licence-page-on-a-self-install">Trang License trên bản Tự cài đặt</span>
 
@@ -85,7 +89,7 @@ Mỗi license dành cho một workspace trên một máy chủ. Để chuyển n
 1. Trên máy chủ cũ, mở **Quản trị › License**, chọn **Huỷ kích hoạt license** và gõ tên workspace để xác nhận. Các kênh nhắn tin của workspace đó tạm dừng ngay; agent, nhà cung cấp, lịch sử trò chuyện và dữ liệu khác vẫn giữ nguyên.
 2. Trên máy chủ mới, mở **Quản trị › License** và dán cùng key đó. Seat đã được giải phóng khi bạn huỷ kích hoạt, nên key kích hoạt được ngay.
 
-Nếu máy chủ cũ không còn và bạn chưa kịp huỷ kích hoạt, key sẽ tự được giải phóng khi máy chủ đó đã ngoại tuyến hết thời gian gia hạn ngoại tuyến của license, mặc định 7 ngày. [Liên hệ chúng tôi](/contact) nếu bạn cần sớm hơn. Trước lúc đó, kích hoạt trên máy chủ mới sẽ báo key vẫn đang hoạt động trên một máy chủ khác.
+Nếu máy chủ cũ không còn và bạn chưa kịp huỷ kích hoạt, hãy đăng nhập app.dewee.sh bằng email đã mua hoặc nhận key và mở **Tài khoản › Quản lý license**. Khi máy chủ cũ đã không kết nối hai giờ, chọn **Gỡ khỏi máy này** bên cạnh nó, rồi dán key trên máy chủ mới. Nếu không, key sẽ tự được giải phóng khi máy chủ đó đã ngoại tuyến hết thời gian gia hạn ngoại tuyến của license, mặc định 7 ngày. Trước khi seat được giải phóng, kích hoạt trên máy chủ mới sẽ báo key vẫn đang hoạt động trên một máy chủ khác.
 
 ## License hiển thị ở đâu trong console
 
