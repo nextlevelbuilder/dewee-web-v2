@@ -87,7 +87,7 @@ If the gateway reports `security.exec_fs_confinement_unavailable`, tenant comman
 
 ### Claude CLI turns and stdio MCP servers
 
-In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO.
+From Gateway v3.68.0.
 
 On the Standard edition on Linux with Landlock ABI 3 or later, each Claude CLI turn runs in a sandbox of its own, and so does each stdio MCP server the gateway starts. Turns run on the same host account, so without this, code in one turn, such as a hook or a stdio MCP server, could reach another turn that runs at the same time. Now a turn cannot read the gateway's data folder (`GOCLAW_DATA_DIR`) or configuration file, or another running turn's MCP configuration, environment, memory or transcripts. It cannot change another turn's files, the hook scripts, the CLI installation, or anything in the home folder and `~/.claude`, which it can only read. Only `~/.claude.json` and the operator's Claude credential stay writable by every turn, because the CLI needs them.
 

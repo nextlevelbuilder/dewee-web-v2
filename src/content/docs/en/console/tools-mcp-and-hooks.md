@@ -57,7 +57,7 @@ Servers marked **Built-in** or **Instance-wide** are managed outside the workspa
 
 The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: select **Authorize** and finish signing in with the provider. Saved values for headers and secret variables are masked.
 
-In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO: on Linux hosts with Landlock, a stdio server runs in a sandbox of its own and can no longer read the gateway's data folder or write in the home folder. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers) for what changes.
+From Gateway v3.68.0: on Linux hosts with Landlock, a stdio server runs in a sandbox of its own and can no longer read the gateway's data folder or write in the home folder. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers) for what changes.
 
 ### Server tabs
 
@@ -72,7 +72,7 @@ Revoke a grant from the **Access** tab. Turning a server off keeps it configured
 
 ### Where the tool list comes from
 
-In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO, behind the `mcp_reported_tools` feature flag (off by default; see [feature flags](/docs/runtime/environment-variables#mcp-servers)).
+From Gateway v3.68.0, behind the `mcp_reported_tools` feature flag (off by default; see [feature flags](/docs/runtime/environment-variables#mcp-servers)).
 
 With the flag on, the **Tools** tab and the gateway dashboard's tools dialog no longer connect to the server each time they open. They show the tools the gateway last saw, and when: from the runtime's live shared connection when there is one (source `runtime`), otherwise from the server's last successful connection test (source `last_test`). **Test connection** and **List from server** still connect to the server.
 
@@ -84,7 +84,7 @@ The same list is read by `dewee mcp tools <server>` (see the [CLI reference](/do
 
 ### Confirm a server-wide sign-in
 
-In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO, behind the `mcp_shared_oauth_confirm` feature flag (off by default).
+From Gateway v3.68.0, behind the `mcp_shared_oauth_confirm` feature flag (off by default).
 
 A server-wide OAuth sign-in started from the dashboard, the CLI or the API finishes in the browser, and the gateway cannot tell who is holding that browser. With the flag on, the sign-in is held instead of stored, so a forwarded authorization link can no longer connect someone else's account for the whole workspace:
 
@@ -191,7 +191,7 @@ The agent never receives a token or an authorization URL.
 
 ### Renew a shared sign-in from chat
 
-In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO, behind the `mcp_shared_oauth_handoff` feature flag (off by default).
+From Gateway v3.68.0, behind the `mcp_shared_oauth_handoff` feature flag (off by default).
 
 With the flag on, an agent with **Credential requests** turned on can ask a workspace owner or admin to renew a shared MCP server's expired sign-in, instead of only pointing to the server's page:
 

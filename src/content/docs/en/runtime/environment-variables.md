@@ -264,7 +264,7 @@ The agent MCP endpoint at `/mcp/server`. Read [Webhooks and MCP](/docs/api/webho
 
 ### MCP servers
 
-In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO. Unlike most flags on this page, these are read on each request, so a change applies without a restart. Each flag is on only for exactly `1`. A kill switch turns its flag off for any value other than empty, `0` or `false`.
+From Gateway v3.68.0. Unlike most flags on this page, these are read on each request, so a change applies without a restart. Each flag is on only for exactly `1`. A kill switch turns its flag off for any value other than empty, `0` or `false`.
 
 | Variable | What it does |
 |---|---|

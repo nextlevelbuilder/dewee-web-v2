@@ -87,7 +87,7 @@ Nếu gateway ghi `security.exec_fs_confinement_unavailable`, lệnh chạy trê
 
 ### Lượt chạy Claude CLI và MCP server stdio
 
-Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO.
+Từ Gateway v3.68.0.
 
 Trên bản Standard chạy Linux có Landlock ABI 3 trở lên, mỗi lượt chạy Claude CLI có sandbox riêng, và mỗi MCP server stdio do gateway khởi động cũng vậy. Các lượt chạy dùng chung một tài khoản trên máy chủ, nên nếu không có lớp này, mã trong một lượt, như hook hay MCP server stdio, có thể chạm tới một lượt khác đang chạy cùng lúc. Giờ đây một lượt chạy không đọc được thư mục dữ liệu của gateway (`GOCLAW_DATA_DIR`) hay file cấu hình, cũng không đọc được cấu hình MCP, biến môi trường, bộ nhớ hay transcript của lượt khác đang chạy. Lượt chạy không sửa được file của lượt khác, script hook, bản cài CLI, hay bất cứ thứ gì trong thư mục home và `~/.claude`, những nơi nó chỉ được đọc. Chỉ `~/.claude.json` và thông tin xác thực Claude của người vận hành vẫn ghi được từ mọi lượt, vì CLI cần chúng.
 

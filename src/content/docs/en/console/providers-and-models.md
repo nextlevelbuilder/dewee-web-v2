@@ -45,7 +45,7 @@ The callback value is cleared once it is used, and it is never shown in the time
 
 Claude CLI, Ollama and ACP cannot be connected by pasting a key, because something must already exist on the runtime host: the Claude CLI, a reachable Ollama instance or an ACP proxy endpoint. On Dedicated and On-Premises, their catalog card is marked **Host setup**, and the form lists the **Prerequisites** and the steps **Performed on the runtime host** by an operator. On Shared AaaS they are marked **Unavailable**, because workspaces share a runtime host.
 
-In beta from Gateway v3.68.0-beta.BETA_VERSION_TODO: turns of a workspace other than the master workspace no longer load the host user's own MCP servers, on every host. On Linux hosts with Landlock, each Claude CLI turn also runs in a sandbox of its own, and master-workspace turns stop loading those servers too. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers).
+From Gateway v3.68.0: turns of a workspace other than the master workspace no longer load the host user's own MCP servers, on every host. On Linux hosts with Landlock, each Claude CLI turn also runs in a sandbox of its own, and master-workspace turns stop loading those servers too. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers).
 
 ## Manage a provider
 

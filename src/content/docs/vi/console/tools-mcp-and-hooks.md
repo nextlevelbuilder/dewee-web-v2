@@ -57,7 +57,7 @@ Server gắn nhãn **Tích hợp sẵn** hoặc **Toàn hệ thống** được 
 
 Trang của server sẽ mở ra. Nếu server dùng OAuth, trang mở ở tab **Thông tin xác thực**: chọn **Xác thực** và hoàn tất đăng nhập với nhà cung cấp. Giá trị header và biến bí mật được che sau khi lưu.
 
-Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO: trên máy chủ Linux có Landlock, mỗi server stdio chạy trong sandbox riêng và không còn đọc được thư mục dữ liệu của gateway hay ghi vào thư mục home. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio) để biết những gì thay đổi.
+Từ Gateway v3.68.0: trên máy chủ Linux có Landlock, mỗi server stdio chạy trong sandbox riêng và không còn đọc được thư mục dữ liệu của gateway hay ghi vào thư mục home. Xem [Lượt chạy Claude CLI và MCP server stdio](/docs/security/overview#lượt-chạy-claude-cli-và-mcp-server-stdio) để biết những gì thay đổi.
 
 ### Các tab của server
 
@@ -72,7 +72,7 @@ Bạn thu hồi quyền trong tab **Quyền truy cập**. Tắt một server s�
 
 ### Nguồn của danh sách công cụ
 
-Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO, sau feature flag `mcp_reported_tools` (mặc định tắt; xem [feature flag](/docs/runtime/environment-variables#mcp-server)).
+Từ Gateway v3.68.0, sau feature flag `mcp_reported_tools` (mặc định tắt; xem [feature flag](/docs/runtime/environment-variables#mcp-server)).
 
 Khi bật flag, tab **Công cụ** và hộp thoại công cụ trên dashboard của gateway không còn kết nối tới server mỗi lần mở. Chúng hiện danh sách công cụ gateway thấy gần nhất, kèm thời điểm: lấy từ kết nối dùng chung đang chạy của runtime nếu có (nguồn `runtime`), nếu không thì từ lần kiểm tra kết nối thành công gần nhất của server (nguồn `last_test`). **Kiểm tra kết nối** và **Liệt kê từ máy chủ** vẫn kết nối tới server.
 
@@ -84,7 +84,7 @@ Khi bật flag, tab **Công cụ** và hộp thoại công cụ trên dashboard 
 
 ### Xác nhận đăng nhập dùng chung cho cả server
 
-Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO, sau feature flag `mcp_shared_oauth_confirm` (mặc định tắt).
+Từ Gateway v3.68.0, sau feature flag `mcp_shared_oauth_confirm` (mặc định tắt).
 
 Đăng nhập OAuth dùng chung cho cả server, bắt đầu từ dashboard, CLI hoặc API, kết thúc trong trình duyệt, và gateway không biết ai đang cầm trình duyệt đó. Khi bật flag, lượt đăng nhập được giữ lại thay vì lưu ngay, nên một liên kết uỷ quyền bị chuyển tiếp không còn kết nối được tài khoản của người khác cho cả workspace:
 
@@ -191,7 +191,7 @@ Agent không bao giờ nhận token hay URL xác thực.
 
 ### Gia hạn đăng nhập dùng chung từ chat
 
-Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO, sau feature flag `mcp_shared_oauth_handoff` (mặc định tắt).
+Từ Gateway v3.68.0, sau feature flag `mcp_shared_oauth_handoff` (mặc định tắt).
 
 Khi bật flag, agent đã bật **Yêu cầu thông tin xác thực** có thể nhờ chủ workspace hoặc quản trị viên gia hạn phiên đăng nhập dùng chung đã hết hạn của một máy chủ MCP, thay vì chỉ gửi trang của máy chủ:
 

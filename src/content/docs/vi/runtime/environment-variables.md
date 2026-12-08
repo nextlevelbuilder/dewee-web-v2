@@ -264,7 +264,7 @@ Endpoint MCP của agent tại `/mcp/server`. Đọc [Webhook và MCP](/docs/api
 
 ### MCP server
 
-Tính năng này đang ở giai đoạn beta, có từ Gateway v3.68.0-beta.BETA_VERSION_TODO. Khác với phần lớn flag trên trang này, các flag dưới đây được đọc ở mỗi yêu cầu, nên thay đổi có hiệu lực mà không cần khởi động lại. Mỗi flag chỉ bật khi giá trị đúng bằng `1`. Kill switch tắt flag của nó với mọi giá trị khác rỗng, `0` hoặc `false`.
+Từ Gateway v3.68.0. Khác với phần lớn flag trên trang này, các flag dưới đây được đọc ở mỗi yêu cầu, nên thay đổi có hiệu lực mà không cần khởi động lại. Mỗi flag chỉ bật khi giá trị đúng bằng `1`. Kill switch tắt flag của nó với mọi giá trị khác rỗng, `0` hoặc `false`.
 
 | Biến | Tác dụng |
 |---|---|
