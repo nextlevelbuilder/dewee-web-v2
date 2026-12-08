@@ -1,0 +1,38 @@
+---
+/**
+ * /desktop: Dewee Desktop coming-soon page. app.dewee.sh redirects its root here; the main call
+ * to action takes existing users to the console (SITE.appUrl). Copy lives in src/content/pages/desktop.ts.
+ */
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { langPaths, localePath, pick, type Locale } from "~/i18n/config";
+import { SITE } from "~/content/site";
+import { DESKTOP_PAGE } from "~/content/pages/desktop";
+import PageHero from "~/components/blocks/PageHero.astro";
+import SectionHead from "~/components/blocks/SectionHead.astro";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pick(DESKTOP_PAGE, locale);
+const href = (p: string) => localePath(locale, p);
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description} locale={locale} path="/desktop"
+  breadcrumbs={[{ name: t.meta.crumb, path: "/desktop" }]}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    lede={t.hero.lede}
+    note={t.hero.note}
+    actions={[{ label: t.hero.primary, href: SITE.appUrl }, { label: t.hero.secondary, href: href("/") }]}
+    mascot={{ mood: "happy" }}
+  />
+
+  <section class="section band" id="console">
+    <div class="container">
+      <SectionHead title={t.moved.title} lede={t.moved.body} size="m" />
+      <p><a class="link" href={SITE.appUrl}>{t.moved.link}</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -18,7 +18,7 @@ Nếu tự host, Workspace MCP **mặc định tắt**. Hệ thống cần Postg
 
 ## Kết nối client
 
-1. Trong console Dewee, chọn workspace. Mở **Quản trị → Khóa API & tài liệu → Kết nối MCP client → Workspace MCP** và sao chép URL kết nối. Trên Cloud, URL là `https://app.dewee.sh/mcp/workspace` và OAuth issuer là `https://app.dewee.sh`.
+1. Trong console Dewee, chọn workspace. Mở **Quản trị → Khóa API & tài liệu → Kết nối MCP client → Workspace MCP** và sao chép URL kết nối. Trên Cloud, URL là `https://console.dewee.sh/mcp/workspace` và OAuth issuer là `https://console.dewee.sh`.
 2. Trong ChatGPT, thêm ứng dụng hoặc trình kết nối tùy chỉnh bằng URL này và chọn OAuth. Trong Claude Desktop hoặc claude.ai, thêm URL làm trình kết nối tùy chỉnh. Bắt đầu kết nối từ ứng dụng AI, đăng nhập Dewee và kiểm tra workspace đã chọn.
 3. Chọn quyền vừa đủ cho tác vụ. **Đọc** (`workspace.read`) cho phép xem dữ liệu. **Cấu hình** (`workspace.configure`) cho phép thay đổi cấu hình. **Thao tác đặc quyền** (`workspace.privileged`) cho phép thực thi hoặc quản trị trong phạm vi được cấp. **Quản lý nền tảng** (`workspace.operator`) còn yêu cầu bạn là chủ sở hữu hiện tại của nền tảng, đang chọn workspace nền tảng và hệ thống đã bật quyền vận hành đó. Chủ sở hữu workspace thông thường chỉ quản lý được workspace của mình.
 4. Chọn riêng việc cho phép tự động gia hạn, xác nhận và quay lại ứng dụng AI. Khi kết nối hiện có cần thêm quyền, hãy cấp lại quyền rồi làm mới danh sách công cụ. Kết nối chỉ đọc giữ nguyên phạm vi đã cấp.
@@ -38,7 +38,7 @@ Client dùng URI riêng như `cursor://` sẽ không đăng nhập được theo
 Dùng URL trên thẻ rồi chọn máy chủ trong `/mcp` để xác thực:
 
 ```bash
-claude mcp add --transport http dewee-workspace https://app.dewee.sh/mcp/workspace
+claude mcp add --transport http dewee-workspace https://console.dewee.sh/mcp/workspace
 ```
 
 ### VS Code

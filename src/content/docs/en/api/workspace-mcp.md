@@ -18,7 +18,7 @@ For a self-hosted deployment, Workspace MCP is **off by default**. It requires P
 
 ## Connect a client
 
-1. In the Dewee console, select your workspace. Open **Administration → API Keys & Docs → Connect an MCP client → Workspace MCP**. Copy the connection URL. On Cloud it is `https://app.dewee.sh/mcp/workspace`, and the OAuth issuer is `https://app.dewee.sh`.
+1. In the Dewee console, select your workspace. Open **Administration → API Keys & Docs → Connect an MCP client → Workspace MCP**. Copy the connection URL. On Cloud it is `https://console.dewee.sh/mcp/workspace`, and the OAuth issuer is `https://console.dewee.sh`.
 2. In ChatGPT, add a custom connector/app with that URL and OAuth. In Claude Desktop or claude.ai, add the URL as a custom connector. Start the connection in the AI app, sign in to Dewee, and check the selected workspace.
 3. Choose the smallest access that covers the task. **Read** (`workspace.read`) allows reads. **Configuration** (`workspace.configure`) allows configuration changes. **Privileged operations** (`workspace.privileged`) allows eligible execution or governance actions. **Platform management** (`workspace.operator`) additionally requires a current platform owner, the platform workspace and enabled operator access. A workspace owner on an ordinary workspace stays within that workspace.
 4. Choose automatic renewal separately, approve, and return to the AI app. For an existing connection that needs more access, authorize the new scopes and refresh its tools. An existing read grant keeps its original scope.
@@ -38,7 +38,7 @@ A client using a private `cursor://` redirect cannot complete this sign-in. An M
 Use the URL shown in the card, then select the server in `/mcp` to authenticate:
 
 ```bash
-claude mcp add --transport http dewee-workspace https://app.dewee.sh/mcp/workspace
+claude mcp add --transport http dewee-workspace https://console.dewee.sh/mcp/workspace
 ```
 
 ### VS Code

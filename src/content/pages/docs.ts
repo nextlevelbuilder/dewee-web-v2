@@ -22,7 +22,7 @@ export const DOC_SECTIONS: DocSection[] = [
     id: "console",
     icon: "app-window",
     title: { en: "Console guide", vi: "Hướng dẫn console" },
-    blurb: { en: "Every screen of app.dewee.sh, with real screenshots and what each button does.", vi: "Từng màn hình của app.dewee.sh, kèm ảnh chụp thật và công dụng của từng nút." },
+    blurb: { en: "Every screen of console.dewee.sh, with real screenshots and what each button does.", vi: "Từng màn hình của console.dewee.sh, kèm ảnh chụp thật và công dụng của từng nút." },
   },
   {
     id: "concepts",

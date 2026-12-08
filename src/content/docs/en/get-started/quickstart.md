@@ -19,7 +19,7 @@ There are two ways to start. Most teams use **the console path**: sign in, conne
 
 ### 1. Sign in
 
-Open `app.dewee.sh` and choose **Continue with GitHub**, **Continue with Google**, or enter your email to receive a one-time sign-in link. There are no passwords to manage.
+Open `console.dewee.sh` and choose **Continue with GitHub**, **Continue with Google**, or enter your email to receive a one-time sign-in link. There are no passwords to manage.
 
 ::shot{id="sign-in"}
 
