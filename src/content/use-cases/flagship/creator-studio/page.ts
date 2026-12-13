@@ -27,7 +27,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     honesty: {
       title: "What is real today, and what is not yet",
-      body: "This page shows where the Creator Video Studio is going. Team Rooms on Discord, scheduled runs, web search, DevBox tasks and traces are in stable releases. Remotion, the upload CLI and the Zernio account are tools you bring: dewee runs them for you, it does not own them. Some *Available* parts, such as room limits, standing policies, completion wake-ups and outcome reporting, are in the stable release but off by default; we switch them on with you. Work Center has its API, CLI and MCP tools but not yet its single view, so it is tagged *Partly available*. The parts tagged *In development* are designed and being built; we show them so you can judge the direction, not to sell them as finished.",
+      body: "This page shows where the Creator Video Studio is going. Team Rooms on Discord, scheduled runs, web search, DevBox tasks and traces are in stable releases. Remotion, the upload CLI and the Zernio account are tools you bring: dewee runs them for you, it does not own them. Some *Available* parts, such as room limits, standing policies, completion wake-ups and outcome reporting, are in the stable release but off by default; we switch them on with you. Work Center has its API, CLI and MCP tools but not yet its single view, so it is tagged *Partly shipped*. The parts tagged *In development* are designed and being built; we show them so you can judge the direction, not to sell them as finished.",
     },
     sim: {
       eyebrow: "Watch it work",
