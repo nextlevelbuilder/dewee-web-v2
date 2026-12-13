@@ -1,13 +1,14 @@
 /**
  * Software Factory telemetry, English: the trace, the improvement loop and what a team gets.
- * Facts checked against the dewee repository at v3.69.0:
+ * Facts checked against the dewee repository at v3.70.0 (stable):
  * - every loop iteration is recorded as spans: model calls, tool calls, tokens and cost
  *   (docs/10-tracing-observability.md);
  * - approvals are durable records and Team Room deliveries keep their state and reason code,
  *   but one causal trace across both is still being joined up, hence "partly shipped";
  * - the optimizer has observe, suggest, auto_safe and auto_canary modes with canary and
  *   rollback (internal/optimizer/), and the site roadmap lists it as first parts shipped;
- * - `record_outcome` (#3846) and playbook distillation are not released.
+ * - `record_outcome` (#3846) ships in v3.70.0 behind `external_outcomes` (off by default);
+ *   playbook distillation is not released.
  * The outcomes table lists categories only. It carries no customer numbers on purpose.
  */
 import type { TelemetryScenario } from "../types";
@@ -23,7 +24,7 @@ export const TELEMETRY_EN: TelemetryScenario = {
       { name: "Tool · DevBox", detail: "Fix, tests, pull request", depth: 1, start: 16, width: 46, availability: "available" },
       { name: "Policy · approval", detail: "Staging allowed, production approved", depth: 1, start: 62, width: 18, availability: "partial" },
       { name: "Delivery", detail: "Deploy and reply in the room", depth: 1, start: 80, width: 12, availability: "partial" },
-      { name: "record_outcome", detail: "Result reported back the next day", depth: 2, start: 92, width: 8, availability: "in-development" },
+      { name: "record_outcome", detail: "Result reported back later", depth: 2, start: 92, width: 8, availability: "available" },
     ],
     gauges: [
       { label: "Time", bound: "Bounded by the turn timeout", fill: 58 },
@@ -37,7 +38,7 @@ export const TELEMETRY_EN: TelemetryScenario = {
     label: "The improvement loop, in order",
     nodes: [
       { title: "Deliver", body: "The fix is deployed and the trace is closed.", availability: "available" },
-      { title: "record_outcome", body: "Once a day, an outside result is reported against the run: did the fix hold, was the pull request reverted.", availability: "in-development" },
+      { title: "record_outcome", body: "An outside result is reported against the run: did the fix hold, was the pull request reverted.", availability: "available" },
       { title: "Optimizer", body: "Proposed changes to an agent are replayed on saved examples and approved before they go live.", availability: "partial" },
       { title: "Canary and rollback", body: "An approved change runs on a share of live traffic first and is rolled back if it regresses.", availability: "partial" },
       { title: "Playbook", body: "What keeps working is written down as a playbook the team's agents share.", availability: "in-development" },

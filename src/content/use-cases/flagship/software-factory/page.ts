@@ -26,7 +26,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     honesty: {
       title: "What is real today, and what is not yet",
-      body: "This page shows where the Software Factory is going. Team Rooms, DevBox runs, tool ceilings and traces are in stable releases. The parts tagged *In development* are designed and being built; we show them so you can judge the direction, not to sell them as finished.",
+      body: "This page shows where the Software Factory is going. Team Rooms, DevBox runs, tool ceilings and traces are in stable releases; room limits, standing policies and completion wake-ups shipped in v3.70.0 and are switched on by the operator. The parts tagged *Partly shipped* or *In development* are still being built; we show them so you can judge the direction, not to sell them as finished.",
     },
     sim: {
       eyebrow: "Watch it work",
@@ -69,7 +69,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     honesty: {
       title: "Điều gì đã có thật, điều gì chưa",
-      body: "Trang này cho thấy hướng đi của Software Factory. Team Room, các lần chạy DevBox, trần công cụ và trace đã có trong bản stable. Những phần gắn nhãn *Đang phát triển* đã được thiết kế và đang xây dựng; chúng tôi đưa lên để bạn đánh giá hướng đi, không phải để bán như thứ đã xong.",
+      body: "Trang này cho thấy hướng đi của Software Factory. Team Room, các lần chạy DevBox, trần công cụ và trace đã có trong bản stable; giới hạn theo phòng, chính sách thường trực và cơ chế đánh thức khi xong việc đã phát hành ở v3.70.0 và do người vận hành bật. Những phần gắn nhãn *Đã có một phần* hoặc *Đang phát triển* vẫn đang được xây dựng; chúng tôi đưa lên để bạn đánh giá hướng đi, không phải để bán như thứ đã xong.",
     },
     sim: {
       eyebrow: "Xem đội làm việc",

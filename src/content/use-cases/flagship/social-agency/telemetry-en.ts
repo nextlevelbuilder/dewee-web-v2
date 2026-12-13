@@ -1,13 +1,14 @@
 /**
  * Social Media Agency telemetry, English: the trace, the improvement loop and what an agency gets.
- * Facts checked against the dewee repository at v3.69.0:
+ * Facts checked against the dewee repository at v3.70.0:
  * - every loop iteration is recorded as spans: model calls, tool calls, tokens and cost
  *   (docs/10-tracing-observability.md);
  * - approvals are durable records and Team Room deliveries keep their state and reason code,
  *   but one causal trace across both is still being joined up, hence "partly shipped";
  * - the optimizer has observe, suggest, auto_safe and auto_canary modes with canary and
  *   rollback (internal/optimizer/), and the site roadmap lists it as first parts shipped;
- * - `record_outcome` (#3846) and playbook distillation are not released.
+ * - `record_outcome` (#3846) ships in v3.70.0 dark behind `external_outcomes`, an operator flag,
+ *   hence "available"; playbook distillation is not released.
  * The outcomes table lists categories only. It carries no customer numbers on purpose.
  */
 import type { TelemetryScenario } from "../types";
@@ -23,7 +24,7 @@ export const TELEMETRY_EN: TelemetryScenario = {
       { name: "Tool · drafts", detail: "Captions and image options", depth: 1, start: 14, width: 34, availability: "available" },
       { name: "Policy · approval", detail: "Client signs off, scheduling allowed", depth: 1, start: 48, width: 20, availability: "partial" },
       { name: "Delivery", detail: "Posts queued, both rooms told", depth: 1, start: 68, width: 16, availability: "partial" },
-      { name: "record_outcome", detail: "Reach and engagement reported back", depth: 2, start: 86, width: 12, availability: "in-development" },
+      { name: "record_outcome", detail: "Reach and engagement reported back", depth: 2, start: 86, width: 12, availability: "available" },
     ],
     gauges: [
       { label: "Time", bound: "Bounded by the turn timeout", fill: 52 },
@@ -37,7 +38,7 @@ export const TELEMETRY_EN: TelemetryScenario = {
     label: "The improvement loop, in order",
     nodes: [
       { title: "Publish", body: "Signed-off posts go out through the scheduler and the trace is closed.", availability: "available" },
-      { title: "record_outcome", body: "Once a day, outside results are reported against the posts that caused them: reach, engagement and how fast comments were answered.", availability: "in-development" },
+      { title: "record_outcome", body: "On a schedule the agency sets, outside results are reported against the posts that caused them: reach, engagement and how fast comments were answered.", availability: "available" },
       { title: "Optimizer", body: "Proposed changes to an agent are replayed on saved examples and approved before they go live.", availability: "partial" },
       { title: "Canary and rollback", body: "An approved change runs on a share of live traffic first and is rolled back if it regresses.", availability: "partial" },
       { title: "Playbook", body: "What keeps working for a client is written down as a playbook that client's agents share.", availability: "in-development" },

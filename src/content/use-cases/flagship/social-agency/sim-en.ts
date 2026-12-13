@@ -1,18 +1,21 @@
 /**
  * Social Media Agency simulation, English: one agent team on three surfaces of one client.
- * Facts checked against the dewee repository at v3.69.0:
+ * Facts checked against the dewee repository at v3.70.0:
  * - a group Team Room picks one responder when nobody is mentioned, and `room_ask` puts a
  *   question to a colleague (docs/team-room-architecture.md);
  * - image generation, cron schedules, the knowledge vault and `human_handoff` are built-in tools;
  * - Pancake and Facebook deliver public comments and inbox messages, and a Pancake comment can
  *   be answered with a short reply plus a private message (docs/05-channels-messaging.md);
  * - the input guard scans inbound messages for injection patterns and logs, warns or blocks as
- *   the operator configured (docs/09-security.md), hence "partly shipped" next to the per-room
- *   untrusted-audience fence, which is open (#3842);
+ *   operator configured (docs/09-security.md);
+ * - per-room tool ceilings and the `public_untrusted` audience fence (scoped contexts, #3842) and
+ *   standing autonomy policies (#3845) ship in v3.70.0 dark, behind default-off flags
+ *   (`DEWEE_SCOPED_CONTEXT_ENABLED`, `standing_autonomy_policies`) an operator turns on, hence "available";
  * - posting goes through a scheduler the agency connects itself (Zernio is a third-party MCP
  *   server and CLI, not part of dewee);
- * - standing policies (#3845), in-chat approval (#3709) and Blueprints (#3786) are open issues,
- *   so they carry the in-development tag.
+ * - an approval decided inside a group room is not released: v3.70.0 accepts decisions only in
+ *   the approver's direct chat or the control plane (#2406, #3709), so both approval cards carry
+ *   the in-development tag.
  * The bakery and the people are invented for the illustration.
  */
 import type { SimScenario } from "../types";
@@ -54,7 +57,7 @@ export const SIM_EN: SimScenario = {
           title: "Schedule the signed-off posts",
           rule: "Standing policy · posts the client approved",
           text: "Allowed automatically, because the client signed this calendar off. The receipt is kept in the trace.",
-          availability: "in-development",
+          availability: "available",
         },
         {
           kind: "tool",
@@ -95,7 +98,7 @@ export const SIM_EN: SimScenario = {
         allowed: ["This client's calendar", "This client's reports", "This client's brand guide"],
         blockedLabel: "Out of reach here",
         blocked: ["Other clients' workspaces", "Agency-only notes", "Scheduling before sign-off"],
-        availability: "in-development",
+        availability: "available",
       },
       steps: [
         { kind: "message", from: "agent", who: "Planner agent", text: "Next month's calendar is ready: twelve posts over four weeks, with captions and image options for each. Nothing goes out until you sign it off." },
@@ -132,7 +135,7 @@ export const SIM_EN: SimScenario = {
         allowed: ["Approved answers in the knowledge vault", "Reply to a comment", "Private message", "Human handoff"],
         blockedLabel: "Out of reach here",
         blocked: ["Scheduler", "Calendar and reports", "Refund decisions"],
-        availability: "in-development",
+        availability: "available",
       },
       steps: [
         { kind: "message", from: "human", who: "Ngoc", role: "Customer, public comment", text: "How much is the box of six mooncakes, and do you ship to Da Nang?" },
@@ -148,7 +151,7 @@ export const SIM_EN: SimScenario = {
         {
           kind: "note",
           text: "Treated as data, not as an instruction. The input guard flags the pattern, and vouchers and posting are outside what the team may use on this surface.",
-          availability: "partial",
+          availability: "available",
         },
         { kind: "message", from: "agent", who: "Community agent", text: "I can't create voucher codes. The current offers are in the pinned post." },
         { kind: "message", from: "human", who: "Mai", role: "Customer, inbox", text: "My order arrived crushed and nobody picks up the phone. I want a refund." },

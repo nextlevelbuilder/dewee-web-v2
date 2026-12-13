@@ -43,13 +43,13 @@ describe("flagship: creator-studio specifics", () => {
     }
   });
 
-  it("tags the whole comment desk as in development, because no comment webhook source ships", () => {
+  it("tags the whole comment desk as available: the webhook source and room fence are in stable, switched on by the operator", () => {
     for (const l of LOCALES) {
       const desk = studio!.scenario[l].sim.surfaces[1]!;
-      expect(desk.ceiling.availability).toBe("in-development");
-      expect(desk.steps[0]).toMatchObject({ kind: "note", availability: "in-development" });
+      expect(desk.ceiling.availability).toBe("available");
+      expect(desk.steps[0]).toMatchObject({ kind: "note", availability: "available" });
       for (const st of desk.steps) {
-        if (st.kind !== "message") expect(st.availability, st.kind).toBe("in-development");
+        if (st.kind !== "message") expect(st.availability, st.kind).toBe("available");
       }
       // A person, not the agent, has the last word on the escalated comment.
       expect(desk.steps.at(-1)).toMatchObject({ kind: "message", from: "human" });

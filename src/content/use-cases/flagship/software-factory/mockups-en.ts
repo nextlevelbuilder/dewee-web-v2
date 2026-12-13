@@ -1,6 +1,6 @@
 /**
  * Software Factory product views, English. They are drawn for this page, not screenshots.
- * Facts checked against the dewee repository at v3.69.0:
+ * Facts checked against the dewee repository at v3.70.0 (stable):
  * - DevBox: Docker with gVisor (`runsc`), read-only root, unprivileged user, CPU, memory and
  *   process limits, one headless task at a time (docs/adr/adr-033, the public DevBox guide);
  * - Team Room chain limits: 6 turns, 200,000 model tokens, 3 questions per turn
@@ -8,8 +8,10 @@
  * - a run's tool ceiling is a hard bound no policy widens (docs/03-tools-system.md);
  * - usage caps are stored per hour, day, week or month (internal/store/usage_caps.go), on the
  *   PostgreSQL edition only, hence "partly shipped";
- * - Work Center (#3328), per-room ceilings (#3842), standing policies (#3845), in-chat approval
- *   (#3709) and Blueprints (#3786) are open, so they are tagged in development.
+ * - per-room ceilings and the untrusted fence (#3842) and standing policies (#3845) ship in
+ *   v3.70.0 behind off-by-default flags, so they read "available" (switched on by the operator);
+ * - Work Center (#3328) and Blueprint export/import ship dark through the API, CLI and MCP only,
+ *   with no single dashboard view or one-click clone yet, hence "partly shipped".
  */
 import type { MockupTab } from "../types";
 
@@ -20,8 +22,8 @@ export const MOCKUPS_EN: MockupTab[] = [
     icon: "kanban",
     kind: "pipeline",
     title: "Every request has a state you can point at",
-    body: "Work moves from a queue, through a DevBox run, to a verified result and a delivery. Today the team task board and the DevBox task queue hold these states; the single Work Center view is being built.",
-    availability: "in-development",
+    body: "Work moves from a queue, through a DevBox run, to a verified result and a delivery. The Work Center API, CLI and MCP tools hold these states today, switched on by the operator; the single dashboard view is being built.",
+    availability: "partial",
     columns: [
       { title: "Queued", tone: "neutral", cards: [{ title: "Export orders as CSV", owner: "PM agent", meta: "Waiting for a free box" }] },
       { title: "DevBox running", tone: "progress", cards: [{ title: "Fix coupon expiry crash", owner: "Tech Lead agent", meta: "Claude Code · tests running" }] },
@@ -61,11 +63,11 @@ export const MOCKUPS_EN: MockupTab[] = [
     columns: ["Internal · Telegram", "Public · Discord"],
     rows: [
       { name: "Run tool ceiling", cells: ["Hard bound on a run; no policy widens it", "Hard bound on a run; no policy widens it"], availability: "available" },
-      { name: "Tool ceiling per room", cells: ["Board, DevBox, GitHub CLI, staging deploy", "Public docs, file an issue, record feedback"], availability: "in-development" },
-      { name: "Untrusted audience fence", cells: ["Not applied: members are your team", "Applied: every message is treated as data"], availability: "in-development" },
+      { name: "Tool ceiling per room", cells: ["Board, DevBox, GitHub CLI, staging deploy", "Public docs, file an issue, record feedback"], availability: "available" },
+      { name: "Untrusted audience fence", cells: ["Not applied: members are your team", "Applied: every message is treated as data"], availability: "available" },
       { name: "Chain limits", cells: ["6 turns and 200,000 model tokens per chain", "6 turns and 200,000 model tokens per chain"], availability: "available" },
       { name: "Spend cap", cells: ["Usage cap per hour, day, week or month", "Usage cap per hour, day, week or month"], availability: "partial" },
-      { name: "Standing policy", cells: ["Staging deploys allowed automatically", "None: nothing runs unattended"], availability: "in-development" },
+      { name: "Standing policy", cells: ["Staging deploys allowed automatically", "None: nothing runs unattended"], availability: "available" },
       { name: "Human approval", cells: ["Production deploy waits for the tech lead", "A person replies to anything sensitive"], availability: "partial" },
     ],
   },
@@ -76,11 +78,11 @@ export const MOCKUPS_EN: MockupTab[] = [
     kind: "blueprint",
     title: "Start from this team instead of a blank page",
     body: "A Blueprint packages the agents, their rooms and their limits so another workspace can start from the same setup.",
-    availability: "in-development",
+    availability: "partial",
     name: "Software Factory",
     includesLabel: "What the Blueprint carries",
     includes: ["PM, Tech Lead and QA agents with their roles", "An internal room and a public room, each with its own limits", "The standing policy and the approval rule for deploys", "No credentials: every workspace connects its own"],
-    pending: "One-click cloning opens when Blueprints ship. Until then we set this team up with you.",
+    pending: "Export and import work today through the API, CLI and MCP once the operator switches them on. One-click cloning is not built yet, so we set this team up with you.",
     tryIt: { label: "Ask dewee about this setup" },
   },
 ];

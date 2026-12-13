@@ -15,7 +15,7 @@ export const TELEMETRY_VI: TelemetryScenario = {
       { name: "Tool · DevBox", detail: "Bản sửa, test, pull request", depth: 1, start: 16, width: 46, availability: "available" },
       { name: "Chính sách · phê duyệt", detail: "Staging được phép, production được duyệt", depth: 1, start: 62, width: 18, availability: "partial" },
       { name: "Bàn giao", detail: "Deploy và trả lời trong phòng", depth: 1, start: 80, width: 12, availability: "partial" },
-      { name: "record_outcome", detail: "Kết quả được báo về vào hôm sau", depth: 2, start: 92, width: 8, availability: "in-development" },
+      { name: "record_outcome", detail: "Kết quả được báo về sau đó", depth: 2, start: 92, width: 8, availability: "available" },
     ],
     gauges: [
       { label: "Thời gian", bound: "Bị chặn bởi thời hạn của mỗi lượt", fill: 58 },
@@ -29,7 +29,7 @@ export const TELEMETRY_VI: TelemetryScenario = {
     label: "Vòng lặp cải thiện, theo thứ tự",
     nodes: [
       { title: "Bàn giao", body: "Bản sửa được deploy và trace được đóng lại.", availability: "available" },
-      { title: "record_outcome", body: "Mỗi ngày một lần, kết quả bên ngoài được báo về cho lần chạy: bản sửa có trụ được không, pull request có bị revert không.", availability: "in-development" },
+      { title: "record_outcome", body: "Kết quả bên ngoài được báo về cho lần chạy: bản sửa có trụ được không, pull request có bị revert không.", availability: "available" },
       { title: "Optimizer", body: "Thay đổi đề xuất cho agent được chạy lại trên các ví dụ đã lưu và phải được duyệt trước khi áp dụng.", availability: "partial" },
       { title: "Canary và rollback", body: "Thay đổi đã duyệt chạy thử trên một phần lưu lượng thật trước, và được rollback nếu kết quả kém đi.", availability: "partial" },
       { title: "Playbook", body: "Cách làm nào còn hiệu quả sẽ được ghi lại thành playbook để các agent trong đội cùng dùng.", availability: "in-development" },
