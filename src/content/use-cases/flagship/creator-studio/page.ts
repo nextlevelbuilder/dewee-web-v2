@@ -27,7 +27,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     honesty: {
       title: "What is real today, and what is not yet",
-      body: "This page shows where the Creator Video Studio is going. Team Rooms on Discord, scheduled runs, web search, DevBox tasks and traces are in stable releases. Remotion, the upload CLI and the Zernio account are tools you bring: dewee runs them for you, it does not own them. The parts tagged *In development* are designed and being built; we show them so you can judge the direction, not to sell them as finished.",
+      body: "This page shows where the Creator Video Studio is going. Team Rooms on Discord, scheduled runs, web search, DevBox tasks and traces are in stable releases. Remotion, the upload CLI and the Zernio account are tools you bring: dewee runs them for you, it does not own them. Some *Available* parts, such as Work Center, room limits, standing policies, completion wake-ups and outcome reporting, are in the stable release but off by default; we switch them on with you. The parts tagged *In development* are designed and being built; we show them so you can judge the direction, not to sell them as finished.",
     },
     sim: {
       eyebrow: "Watch it work",
@@ -70,7 +70,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     honesty: {
       title: "Điều gì đã có thật, điều gì chưa",
-      body: "Trang này cho thấy hướng đi của Creator Video Studio. Team Room trên Discord, các lần chạy theo lịch, tìm kiếm web, task DevBox và trace đã có trong bản stable. Remotion, CLI tải lên và tài khoản Zernio là công cụ do bạn mang tới: dewee chạy chúng giúp bạn chứ không sở hữu chúng. Những phần gắn nhãn *Đang phát triển* đã được thiết kế và đang xây dựng; chúng tôi đưa lên để bạn đánh giá hướng đi, không phải để bán như thứ đã xong.",
+      body: "Trang này cho thấy hướng đi của Creator Video Studio. Team Room trên Discord, các lần chạy theo lịch, tìm kiếm web, task DevBox và trace đã có trong bản stable. Remotion, CLI tải lên và tài khoản Zernio là công cụ do bạn mang tới: dewee chạy chúng giúp bạn chứ không sở hữu chúng. Một số phần gắn nhãn *Đã có*, như Work Center, giới hạn theo phòng, chính sách thường trực, đánh thức khi việc xong và báo cáo kết quả, nằm trong bản stable nhưng mặc định tắt; chúng tôi cùng bạn bật chúng lên. Những phần gắn nhãn *Đang phát triển* đã được thiết kế và đang xây dựng; chúng tôi đưa lên để bạn đánh giá hướng đi, không phải để bán như thứ đã xong.",
     },
     sim: {
       eyebrow: "Xem đội làm việc",

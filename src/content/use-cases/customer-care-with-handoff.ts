@@ -48,14 +48,14 @@ export const customerCareWithHandoff: UseCase = {
     },
     guardrails: {
       en: [
-        "You write the handoff rules: which topics, which words and which moods always go to a person.",
+        "You write the handoff rules into the agent's instructions: which topics, which words and which moods always go to a person.",
         "Handoffs go to a route you name, with a structured summary, so nobody has to ask the customer twice.",
         "When a teammate replies on Facebook, the agent steps back from that conversation.",
         "Messages are checked for prompt-injection attempts before the agent acts on them.",
         "Every answer is traced back to the knowledge it used.",
       ],
       vi: [
-        "Bạn tự đặt quy tắc chuyển giao: chủ đề nào, từ khoá nào, sắc thái nào thì luôn chuyển người thật.",
+        "Bạn tự viết quy tắc chuyển giao vào hướng dẫn của agent: chủ đề nào, từ khoá nào, sắc thái nào thì luôn chuyển người thật.",
         "Việc chuyển giao đi tới đúng nơi bạn chỉ định, kèm tóm tắt có cấu trúc, không ai phải hỏi khách lần thứ hai.",
         "Khi có nhân viên trả lời trên Facebook, agent tự lùi khỏi cuộc trò chuyện đó.",
         "Tin nhắn được kiểm tra dấu hiệu prompt injection trước khi agent xử lý.",

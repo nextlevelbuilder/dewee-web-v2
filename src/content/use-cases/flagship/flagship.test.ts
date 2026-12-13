@@ -146,18 +146,19 @@ for (const f of FLAGSHIPS) {
       }
     });
 
-    it("tags what is not released: standing policy, approvals in chat, Blueprints and record_outcome", () => {
+    it("tags availability against the stable release: shipped-but-off is available, Blueprints are partial", () => {
       const s = f.scenario.en;
       const steps = s.sim.surfaces.flatMap((x) => x.steps);
-      for (const st of steps) {
-        if (st.kind === "receipt" || st.kind === "approval") expect(st.availability, st.title).toBe("in-development");
-      }
-      for (const m of s.mockups) if (m.kind === "blueprint" || m.kind === "pipeline") expect(m.availability, m.id).toBe("in-development");
+      // Standing policies ship in stable behind an operator flag, so a receipt is "available".
+      for (const st of steps) if (st.kind === "receipt") expect(st.availability, st.title).toBe("available");
+      // Export and import ship; a one-click new workspace from a Blueprint does not.
+      for (const m of s.mockups) if (m.kind === "blueprint") expect(m.availability, m.id).toBe("partial");
       const outcome = s.telemetry.trace.spans.find((p) => p.name === "record_outcome");
-      expect(outcome?.availability).toBe("in-development");
-      expect(s.telemetry.loop.nodes.some((n) => n.availability === "in-development")).toBe(true);
+      if (outcome) expect(outcome.availability).toBe("available");
+      // Every page still shows at least one thing that is not fully released.
+      const tags = [...steps.map((x) => x.availability), ...s.mockups.map((m) => m.availability), ...s.telemetry.loop.nodes.map((n) => n.availability)];
+      expect(tags.some((a) => a === "partial" || a === "in-development")).toBe(true);
     });
-
     it("links a Blueprint card only to the remix page of a blueprint slug, in the page's own language", () => {
       // /r/<slug> is the remix page of a shared Blueprint, and /r/<code> is still a referral link.
       // A card may point at the first and never at the second. It carries a link only once the

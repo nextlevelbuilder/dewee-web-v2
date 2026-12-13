@@ -53,16 +53,16 @@ describe("flagship: social-agency page", () => {
     }
   });
 
-  it("marks the injection fence as partly shipped and the per-surface limits as in development", () => {
+  it("marks the injection fence and the per-surface limits as available", () => {
     for (const l of LOCALES) {
       const { sim, mockups } = SOCIAL_AGENCY[l];
       const [agency, client, audience] = sim.surfaces;
       expect(agency.ceiling.availability).toBeUndefined();
-      expect(client.ceiling.availability).toBe("in-development");
-      expect(audience.ceiling.availability).toBe("in-development");
+      expect(client.ceiling.availability).toBe("available");
+      expect(audience.ceiling.availability).toBe("available");
       const fence = audience.steps.filter((s) => s.kind === "note");
       expect(fence).toHaveLength(1);
-      expect(fence[0]?.availability).toBe("partial");
+      expect(fence[0]?.availability).toBe("available");
       // The note credits the input guard, whose patterns are English only, so the comment it
       // answers stays in English in every locale. Mirrors dewee's `disregard_safety` pattern.
       const attempt = audience.steps[audience.steps.indexOf(fence[0]!) - 1];
@@ -87,7 +87,7 @@ describe("flagship: social-agency page", () => {
       const blueprint = SOCIAL_AGENCY[l].mockups.find((m) => m.kind === "blueprint");
       if (blueprint?.kind !== "blueprint") throw new Error("blueprint tab missing");
       expect(blueprint.clone).toBeUndefined();
-      expect(blueprint.availability).toBe("in-development");
+      expect(blueprint.availability).toBe("partial");
       expect(blueprint.body).toMatch(wording[l]);
       // Durations and counts stay out of every other claim on the page.
       const rest = JSON.stringify([SOCIAL_AGENCY[l].page, SOCIAL_AGENCY[l].telemetry.outcomes, SOCIAL_AGENCY[l].telemetry.loop]);

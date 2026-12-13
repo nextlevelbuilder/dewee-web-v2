@@ -1,6 +1,6 @@
 /**
  * Creator Video Studio product views, English. They are drawn for this page, not screenshots.
- * Facts checked against the dewee repository at v3.69.0:
+ * Facts checked against the dewee repository at v3.70.0:
  * - DevBox: Docker with gVisor (`runsc`), read-only root, unprivileged user, CPU, memory and
  *   process limits, one headless task at a time (docs/adr/adr-033, the public DevBox guide);
  * - Remotion, multix and f2u are third-party tools a workspace installs in its own box. They are
@@ -10,9 +10,12 @@
  * - Team Room chain limits: 6 turns, 200,000 model tokens (docs/runbooks/team-room-operations.md);
  * - usage caps per hour, day, week or month exist on the PostgreSQL edition only, hence "partly
  *   shipped" (internal/store/usage_caps.go);
- * - Work Center (#3328), per-room ceilings and the untrusted-audience fence (#3842), standing
- *   policies (#3845), in-chat approval (#3709) and Blueprints (#3786) are open, so they are
- *   tagged in development.
+ * - Work Center (core, inbox and board), scoped contexts with per-room ceilings and the
+ *   untrusted-audience fence (#3842) and standing policies (#3845) are in v3.70.0 behind
+ *   off-by-default flags, so they are tagged available (CHANGELOG, docs/feature-flags.md);
+ * - Blueprints: `dewee blueprints export|import` and the parameterized dewee.blueprint.v1 format
+ *   ship in v3.70.0 (docs/resource-archive-contract.md); sharing is off by default
+ *   (`blueprint_sharing`), hence available. In-chat approval (#3709) is still open.
  */
 import type { MockupTab } from "../types";
 
@@ -23,8 +26,8 @@ export const MOCKUPS_EN: MockupTab[] = [
     icon: "kanban",
     kind: "pipeline",
     title: "Every video has a state you can point at",
-    body: "A video moves from a queue, through a DevBox render, to a reviewed draft and a scheduled post. Today the team task board and the DevBox task queue hold these states; the single Work Center view is being built.",
-    availability: "in-development",
+    body: "A video moves from a queue, through a DevBox render, to a reviewed draft and a scheduled post. Work Center holds these states in one inbox and board; it is in the stable release but off by default, so we switch it on with you.",
+    availability: "available",
     columns: [
       { title: "Queued", tone: "neutral", cards: [{ title: "Weekly recap video", owner: "Producer agent", meta: "Waiting for a free box" }] },
       { title: "DevBox running", tone: "progress", cards: [{ title: "Budget lighting short", owner: "Editor agent", meta: "Remotion · rendering" }] },
@@ -64,12 +67,12 @@ export const MOCKUPS_EN: MockupTab[] = [
     columns: ["Studio · Discord", "Comment desk · Discord"],
     rows: [
       { name: "Run tool ceiling", cells: ["Hard bound on a run; no policy widens it", "Hard bound on a run; no policy widens it"], availability: "available" },
-      { name: "Tool ceiling per room", cells: ["Search, radar, DevBox, upload and scheduling CLIs", "Read comments, reply inside the policy, escalate"], availability: "in-development" },
-      { name: "Untrusted audience fence", cells: ["Not applied: members are your team", "Applied: every comment is treated as data"], availability: "in-development" },
+      { name: "Tool ceiling per room", cells: ["Search, radar, DevBox, upload and scheduling CLIs", "Read comments, reply inside the policy, escalate"], availability: "available" },
+      { name: "Untrusted audience fence", cells: ["Not applied: members are your team", "Applied: every comment is treated as data"], availability: "available" },
       { name: "Account credentials", cells: ["Injected into the registered CLI; the agent never sees them", "The Community agent holds no CLI grant"], availability: "available" },
       { name: "Chain limits", cells: ["6 turns and 200,000 model tokens per chain", "6 turns and 200,000 model tokens per chain"], availability: "available" },
       { name: "Spend cap", cells: ["Usage cap per hour, day, week or month", "Usage cap per hour, day, week or month"], availability: "partial" },
-      { name: "Standing policy", cells: ["Private drafts saved automatically", "Routine replies inside a daily limit"], availability: "in-development" },
+      { name: "Standing policy", cells: ["Private drafts saved automatically", "Routine replies inside a daily limit"], availability: "available" },
       { name: "Human approval", cells: ["Publishing waits for the creator", "Money, brands and complaints go to the creator"], availability: "partial" },
     ],
   },
@@ -80,11 +83,11 @@ export const MOCKUPS_EN: MockupTab[] = [
     kind: "blueprint",
     title: "Start from this studio instead of a blank page",
     body: "A Blueprint packages the agents, their rooms and their limits so another workspace can start from the same setup.",
-    availability: "in-development",
+    availability: "partial",
     name: "Creator Video Studio",
     includesLabel: "What the Blueprint carries",
     includes: ["Research, Producer, Writer, Editor and Community agents with their roles", "A studio room and a comment desk, each with its own limits", "The radar schedule, the standing policies and the publishing approval", "No credentials: every workspace connects its own accounts"],
-    pending: "One-click cloning opens when Blueprints ship. Until then we set this studio up with you.",
+    pending: "Blueprint export and import are in the stable release; sharing a Blueprint is off by default, so for now we set this studio up with you.",
     tryIt: { label: "Ask dewee about this setup" },
   },
 ];

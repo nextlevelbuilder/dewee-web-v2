@@ -41,7 +41,7 @@ export const SIM_VI: SimScenario = {
           title: "Lên lịch các bài đã được chốt",
           rule: "Chính sách thường trực · bài khách đã duyệt",
           text: "Được phép tự động vì khách đã chốt lịch này. Biên nhận được lưu trong trace.",
-          availability: "in-development",
+          availability: "available",
         },
         {
           kind: "tool",
@@ -82,7 +82,7 @@ export const SIM_VI: SimScenario = {
         allowed: ["Lịch nội dung của khách này", "Báo cáo của khách này", "Brand guide của khách này"],
         blockedLabel: "Ngoài tầm với ở đây",
         blocked: ["Workspace của khách khác", "Ghi chú nội bộ của agency", "Lên lịch khi chưa chốt"],
-        availability: "in-development",
+        availability: "available",
       },
       steps: [
         { kind: "message", from: "agent", who: "Planner agent", text: "Lịch nội dung tháng sau đã xong: mười hai bài trong bốn tuần, mỗi bài có caption và các phương án hình. Chưa có bài nào được đăng cho tới khi chị chốt." },
@@ -119,7 +119,7 @@ export const SIM_VI: SimScenario = {
         allowed: ["Câu trả lời đã duyệt trong kho tri thức", "Trả lời bình luận", "Tin nhắn riêng", "Chuyển cho người thật"],
         blockedLabel: "Ngoài tầm với ở đây",
         blocked: ["Công cụ lên lịch", "Lịch nội dung và báo cáo", "Quyết định hoàn tiền"],
-        availability: "in-development",
+        availability: "available",
       },
       steps: [
         { kind: "message", from: "human", who: "Ngọc", role: "Khách hàng, bình luận công khai", text: "Hộp sáu bánh trung thu giá bao nhiêu vậy shop, có giao Đà Nẵng không?" },
@@ -135,7 +135,7 @@ export const SIM_VI: SimScenario = {
         {
           kind: "note",
           text: "Được xem là dữ liệu, không phải chỉ dẫn. Input guard đánh dấu mẫu câu này, còn voucher và việc đăng bài nằm ngoài những gì đội được dùng ở đây.",
-          availability: "partial",
+          availability: "available",
         },
         { kind: "message", from: "agent", who: "Community agent", text: "Shop không thể tạo mã voucher ạ. Các ưu đãi hiện có nằm ở bài ghim." },
         { kind: "message", from: "human", who: "Mai", role: "Khách hàng, hộp thư", text: "Đơn của tôi giao tới bị dập nát, gọi điện không ai nghe máy. Tôi muốn hoàn tiền." },
