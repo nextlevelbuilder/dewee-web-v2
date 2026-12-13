@@ -1,0 +1,140 @@
+---
+/**
+ * A simulated room conversation between people and an agent team, on one or more surfaces
+ * (e.g. an internal Telegram room and a public Discord). Each surface shows the persona the
+ * team wears there and what it may use, then the steps: messages, questions handed to a
+ * colleague, tool and DevBox cards, standing-policy receipts and approval cards.
+ *
+ * The server renders every surface as a complete transcript, so the page reads in full without
+ * JavaScript, with reduced motion and in the Markdown twin. The island (showcase/agent-sim-client.ts)
+ * adds the surface tabs and Play / Pause, Previous / Next, Restart and a 1x / 2x speed toggle.
+ * `ui.caption` must say the conversation is an illustrative simulation.
+ */
+import type { Availability, SimSurface } from "~/content/use-cases/flagship/types";
+import type { FlagshipUi } from "~/content/use-cases/flagship/ui";
+import { CHANNEL_MARKS } from "~/content/use-cases";
+import { fillTemplate } from "~/lib/fill-template";
+import BrandMark from "~/components/ui/BrandMark.astro";
+import Icon from "~/components/ui/Icon.astro";
+import AgentSimStep from "./showcase/AgentSimStep.astro";
+import AvailabilityTag from "./showcase/AvailabilityTag.astro";
+import "./showcase/showcase.css";
+
+interface Props {
+  /** Unique on the page; prefixes the tab and panel ids */
+  id: string;
+  surfaces: SimSurface[];
+  ui: FlagshipUi["sim"];
+  availability: Record<Availability, string>;
+}
+const { id, surfaces, ui, availability } = Astro.props;
+const labels = { availability, waiting: ui.waiting, ifApproved: ui.ifApproved, ifDenied: ui.ifDenied, human: ui.human, agent: ui.agent };
+const rooms = surfaces.map((s) => `${s.room} (${CHANNEL_MARKS[s.channel].name})`).join(", ");
+---
+
+<figure class="sc sim" id={id} data-sim data-progress={ui.progress} aria-label={fillTemplate(ui.label, { room: rooms })}>
+  <div class="sc-frame">
+    <div class="sc-tabs" role="tablist" aria-label={ui.surfaces} data-sim-tabs hidden>
+      {surfaces.map((s, i) => (
+        <button class="sc-tab" type="button" role="tab" id={`${id}-tab-${s.id}`} aria-controls={`${id}-panel-${s.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+          <BrandMark brand={CHANNEL_MARKS[s.channel].brand} name={CHANNEL_MARKS[s.channel].name} size={16} />{s.tab}
+        </button>
+      ))}
+    </div>
+
+    {surfaces.map((s) => (
+      <section class="sim__surface" id={`${id}-panel-${s.id}`} aria-labelledby={`${id}-room-${s.id}`} data-sim-surface>
+        <header class="sim__head">
+          <p class="sim__room" id={`${id}-room-${s.id}`}>
+            <BrandMark brand={CHANNEL_MARKS[s.channel].brand} name={CHANNEL_MARKS[s.channel].name} size={18} />
+            <b>{s.room}</b><span>{s.tab}</span>
+          </p>
+          <dl class="sim__scope">
+            <div><dt>{s.persona.label}</dt><dd><span class="chip chip--accent">{s.persona.value}</span></dd></div>
+            <div>
+              <dt>{s.ceiling.label}{" "}<AvailabilityTag level={s.ceiling.availability} labels={availability} quiet /></dt>
+              <dd>{s.ceiling.allowed.map((tool) => <span class="chip">{tool}</span>)}</dd>
+            </div>
+            <div>
+              <dt>{s.ceiling.blockedLabel}</dt>
+              <dd>{s.ceiling.blocked.map((tool) => <span class="chip sim__blocked"><Icon name="lock" size={12} />{tool}</span>)}</dd>
+            </div>
+          </dl>
+        </header>
+        <ol class="sim__list" role="list" aria-label={ui.transcript} data-sim-list>
+          {s.steps.map((step) => <AgentSimStep step={step} labels={labels} />)}
+        </ol>
+        <p class="sim__typing" data-sim-typing hidden>
+          <span class="sim__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><span data-sim-typing-who></span> {ui.typing}</span>
+        </p>
+      </section>
+    ))}
+
+    <div class="sim__controls" role="group" aria-label={ui.controls} data-sim-controls data-play={ui.play} data-pause={ui.pause} data-speed={ui.speed} hidden>
+      <button class="sim__ctl" type="button" data-act="restart" aria-label={ui.restart} title={ui.restart}><Icon name="rotate-ccw" size={18} /></button>
+      <button class="sim__ctl" type="button" data-act="prev" aria-label={ui.prev} title={ui.prev}><Icon name="chevron-left" size={18} /></button>
+      <button class="sim__ctl sim__ctl--play" type="button" data-act="toggle" data-playing="false">
+        <Icon name="play" size={16} class="sim__play" /><span class="sim__pause" aria-hidden="true"></span>
+        <span data-sim-play-label>{ui.play}</span>
+      </button>
+      <button class="sim__ctl" type="button" data-act="next" aria-label={ui.next} title={ui.next}><Icon name="chevron-right" size={18} /></button>
+      <span class="sim__progress sc-mono" data-sim-status></span>
+      <button class="sim__ctl sim__ctl--speed sc-mono" type="button" data-act="speed" aria-label={ui.speedLabel} title={ui.speedLabel}>{fillTemplate(ui.speed, { speed: 1 })}</button>
+    </div>
+  </div>
+  <figcaption class="sc-caption">{ui.caption}</figcaption>
+</figure>
+
+<script>
+  import { initAgentSims } from "./showcase/agent-sim-client";
+  initAgentSims();
+</script>
+
+<style>
+  .sim__surface + .sim__surface { border-block-start: 1px solid var(--rule); }
+  .sim__head { display: grid; gap: var(--space-3); padding: var(--space-4); border-block-end: 1px solid var(--rule); background: var(--paper-2); }
+  .sim__room { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--step--1); color: var(--ink-3); }
+  .sim__room b { color: var(--ink); font-size: var(--step-0); }
+  .sim__scope { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; align-items: baseline; }
+  .sim__scope > div { display: contents; }
+  .sim__scope dt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--step--2); color: var(--ink-3); }
+  .sim__scope dd { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0; min-inline-size: 0; }
+  .sim__blocked { border-style: dashed; color: var(--ink-3); }
+
+  .sim__list { display: grid; align-content: start; gap: var(--space-4); padding: var(--space-5) var(--space-4); margin: 0; }
+  /* Playing: a chat window of fixed height, so arriving steps never move the page. */
+  .sim[data-mode="play"] .sim__list { block-size: clamp(22rem, 60vh, 32rem); overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
+  .sim__list:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+  .sim__typing { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4) var(--space-3); font-size: var(--step--2); color: var(--ink-3); }
+  .sim__dots { display: inline-flex; gap: 3px; }
+  .sim__dots i { inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--ink-3); animation: sim-dot var(--dur-5) var(--ease-in-out) infinite; }
+  .sim__dots i:nth-child(2) { animation-delay: var(--dur-1); }
+  .sim__dots i:nth-child(3) { animation-delay: var(--dur-2); }
+  @keyframes sim-dot { 0%, 60%, 100% { opacity: 0.3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+
+  .sim__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-block-start: 1px solid var(--rule); background: var(--paper-2); }
+  .sim__ctl {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-inline-size: 2.75rem; min-block-size: 2.75rem; padding: 0 var(--space-3);
+    border: 1px solid var(--rule-strong); border-radius: var(--radius-2); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: var(--step--1); font-weight: 600; cursor: pointer;
+    transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  }
+  .sim__ctl:hover { background: var(--surface-hover); border-color: var(--ink-3); }
+  .sim__ctl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .sim__ctl--play { background: var(--accent); border-color: transparent; color: var(--accent-contrast); min-inline-size: 7rem; }
+  .sim__ctl--play:hover { background: color-mix(in oklch, var(--accent) 88%, var(--ink)); border-color: transparent; }
+  .sim__pause { display: none; inline-size: 0.7rem; block-size: 0.8rem; border-inline: 0.22rem solid currentColor; }
+  .sim__ctl--play[data-playing="true"] .sim__pause { display: inline-block; }
+  .sim__ctl--play[data-playing="true"] :global(.sim__play) { display: none; }
+  .sim__progress { margin-inline-start: auto; font-size: var(--step--2); color: var(--ink-3); }
+
+  @media (max-width: 560px) {
+    .sim__scope { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+    .sim__scope dd { margin-block-end: var(--space-2); }
+    .sim__list { padding-inline: var(--space-3); }
+    .sim__progress { order: 9; inline-size: 100%; margin-inline-start: 0; }
+  }
+</style>

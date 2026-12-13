@@ -1,0 +1,67 @@
+---
+/**
+ * A causal trace as a waterfall: one row per span (Run → Model → Tool → Policy → Delivery →
+ * outcome), each bar placed by `start` and `width` as a share of the run, plus bounded gauges
+ * for time, tokens and budget. Built from HTML and CSS so the rows are readable text for screen
+ * readers and the Markdown twin. Positions and fills are illustrative, so no numbers are printed.
+ */
+import type { Availability, TelemetryScenario } from "~/content/use-cases/flagship/types";
+import AvailabilityTag from "./AvailabilityTag.astro";
+interface Props { trace: TelemetryScenario["trace"]; availability: Record<Availability, string> }
+const { trace, availability } = Astro.props;
+const pct = (n: number) => `${Math.max(0, Math.min(100, n))}%`;
+---
+
+<div class="tw">
+  <ol class="tw__rows" role="list" aria-label={trace.label}>
+    {trace.spans.map((span) => (
+      <li class="tw__row" data-level={span.availability ?? "available"} style={`--depth:${span.depth}`}>
+        <p class="tw__label">
+          <b class="sc-mono">{span.name}</b>
+          <AvailabilityTag level={span.availability} labels={availability} quiet />
+          <span class="tw__detail">{span.detail}</span>
+        </p>
+        <span class="tw__track" aria-hidden="true"><span class="tw__bar" style={`--start:${pct(span.start)};--width:${pct(span.width)}`}></span></span>
+      </li>
+    ))}
+  </ol>
+  <ul class="tw__gauges" role="list">
+    {trace.gauges.map((gauge) => (
+      <li class="tw__gauge">
+        <p class="tw__gauge-label"><b>{gauge.label}</b><span>{gauge.bound}</span></p>
+        <span class="tw__meter" aria-hidden="true"><span style={`--fill:${pct(gauge.fill)}`}></span></span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .tw { display: grid; gap: var(--space-5); }
+  .tw__rows { display: grid; gap: var(--space-2); margin: 0; }
+  .tw__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: center; padding-block: var(--space-2); border-block-end: 1px dashed var(--rule); }
+  .tw__row:last-child { border-block-end: 0; }
+  .tw__label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); padding-inline-start: calc(var(--depth) * var(--space-4)); font-size: var(--step--1); min-inline-size: 0; }
+  .tw__label b { color: var(--ink); }
+  .tw__detail { flex: 1 1 100%; color: var(--ink-3); font-size: var(--step--2); }
+  .tw__track { position: relative; block-size: var(--space-4); border-radius: var(--radius-1); background: var(--paper-3); overflow: hidden; }
+  .tw__bar { position: absolute; inset-block: 0; inset-inline-start: var(--start); inline-size: var(--width); border-radius: var(--radius-1); background: var(--accent); }
+  /* Not released yet: outlined, never filled, so the difference does not rest on colour alone. */
+  .tw__row[data-level="partial"] .tw__bar { background: repeating-linear-gradient(135deg, var(--accent) 0 6px, var(--accent-soft) 6px 12px); }
+  .tw__row[data-level="in-development"] .tw__bar { background: transparent; border: 2px dashed var(--warning); }
+
+  .tw__gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .tw__gauge { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--rule); border-radius: var(--radius-2); background: var(--paper-2); }
+  .tw__gauge-label { display: grid; gap: var(--space-1); font-size: var(--step--2); color: var(--ink-3); }
+  .tw__gauge-label b { font-size: var(--step--1); color: var(--ink); }
+  .tw__meter { display: block; block-size: var(--space-2); border-radius: var(--radius-round); background: var(--paper-3); overflow: hidden; }
+  .tw__meter > span { display: block; block-size: 100%; inline-size: var(--fill); border-radius: inherit; background: var(--success); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .tw__bar, :global(html.js) .tw__meter > span { transform: scaleX(0); transform-origin: left; transition: transform var(--dur-5) var(--ease-out); }
+    :global(html.js) :global(.is-in) .tw__bar, :global(html.js) :global(.is-in) .tw__meter > span { transform: none; }
+  }
+  @media (max-width: 760px) {
+    .tw__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+    .tw__gauges { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -8,6 +8,9 @@ import { LOCALES } from "~/i18n/config";
 import { FACTS } from "~/content/facts";
 import { ICONS } from "~/components/ui/icon-paths";
 import { useCaseBySlug } from "~/content/use-cases";
+import { CLOUD_FREE, plansFor } from "~/content/plans";
+import { SITE } from "~/content/site";
+import { PRICING } from "./pricing";
 import { HOME, HOME_UI, HOME_USE_CASE_SLUGS, HOME_WORKFLOW, HOME_WORKFLOW_ANCHOR } from "./home";
 
 const plain = (s: string) => s.replace(/[*~=]/g, "");
@@ -19,7 +22,7 @@ describe("homepage hero", () => {
     expect(h.eyebrow).toBe("The multiplayer agent platform");
     expect(plain(h.title)).toBe("Your team just got new teammates.");
     expect(h.lede).toBe("Bring humans and AI agents into one workspace. Delegate tasks, collaborate across agents, approve important actions, and keep work moving in the tools your team already uses.");
-    expect(h.primary).toBe("Start your workspace");
+    expect(h.primary).toBe("Start a free workspace");
     expect(h.secondary).toBe("See how it works");
     expect(h.microcopy).toBe("Humans + AI agents. Working together.");
   });
@@ -29,7 +32,7 @@ describe("homepage hero", () => {
     expect(h.eyebrow).toBe("Nền tảng cộng tác giữa con người và AI agent");
     expect(plain(h.title)).toBe("Đội ngũ của bạn vừa có thêm đồng đội.");
     expect(h.lede).toBe("Đưa con người và AI agent vào cùng một workspace. Giao việc, phối hợp giữa các agent, phê duyệt hành động quan trọng và vận hành ngay trên những công cụ đội ngũ đang sử dụng.");
-    expect(h.primary).toBe("Cài dewee miễn phí");
+    expect(h.primary).toBe("Tạo workspace miễn phí");
     expect(h.secondary).toBe("Xem cách hoạt động");
     expect(h.microcopy).toBe("Con người và AI agent. Cùng làm việc như một đội.");
   });
@@ -41,6 +44,27 @@ describe("homepage hero", () => {
   it("labels the simulated chat visibly, not only for screen readers", () => {
     expect(HOME_UI.en.chatCaption.toLowerCase()).toMatch(/illustrative/);
     expect(HOME_UI.vi.chatCaption.toLowerCase()).toMatch(/minh hoạ/);
+  });
+});
+
+describe("homepage start call to action", () => {
+  it("opens the hosted Free plan in both languages, with the same label in the hero and the closing band", () => {
+    expect(CLOUD_FREE.href).toBe(SITE.appUrl);
+    for (const locale of LOCALES) expect(HOME[locale].cta.primary).toBe(HOME[locale].hero.primary);
+  });
+
+  it("states the Free plan's real limits, and that chat channels are not part of it", () => {
+    const { agents, members, messagesPerMonth, apiKeys, channels } = CLOUD_FREE.limits;
+    expect(channels).toBe(false);
+    expect(HOME.en.cta.body).toContain(`${agents} agent, ${members} member, ${messagesPerMonth} messages a month, no chat channels`);
+    expect(HOME.vi.cta.body).toContain(`${agents} agent, ${members} thành viên, ${messagesPerMonth} tin nhắn mỗi tháng, chưa gồm kênh chat`);
+    // The same numbers the pricing FAQ publishes; a change to the plan has to be made in both places on purpose.
+    expect(JSON.stringify(PRICING.en)).toContain(`Free: ${agents} agent, ${members} workspace member, ${messagesPerMonth} messages a month and ${apiKeys} API key`);
+  });
+
+  it("keeps self-install in the Vietnamese closing band and the Vietnamese plan cards unchanged", () => {
+    expect(HOME.vi.cta.body).toContain("tự cài dewee");
+    expect(plansFor("vi").map((p) => p.id)).toEqual(["self-hosted", "on-premises"]);
   });
 });
 

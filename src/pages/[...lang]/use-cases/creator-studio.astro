@@ -1,0 +1,16 @@
+---
+/**
+ * /use-cases/creator-studio (EN) and /vi/use-cases/creator-studio (VI): the Creator Video Studio
+ * flagship showcase. A static route, so it takes precedence over use-cases/[slug].astro.
+ * Scenario and copy: src/content/use-cases/flagship/creator-studio/.
+ */
+import FlagshipShowcase from "~/components/blocks/showcase/FlagshipShowcase.astro";
+import { langPaths, type Locale } from "~/i18n/config";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<FlagshipShowcase slug="creator-studio" locale={locale} />

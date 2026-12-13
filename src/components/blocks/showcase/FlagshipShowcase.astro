@@ -1,0 +1,101 @@
+---
+/**
+ * A whole flagship showcase page, built from one registry entry: hero → what is real today
+ * (the availability legend) → the room simulation → the product views → trace, loop and
+ * outcomes → call to action. A page file under src/pages/[...lang]/use-cases/ only names the
+ * slug, so a new scenario needs content, a registry entry and a five-line route.
+ */
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { SITE } from "~/content/site";
+import { LOCALE_META, localePath, pick, type Locale } from "~/i18n/config";
+import { FLAGSHIPS_REVIEWED, FLAGSHIP_UI, flagshipBySlug } from "~/content/use-cases/flagship";
+import { articleJsonLd } from "~/lib/json-ld";
+import PageHero from "~/components/blocks/PageHero.astro";
+import SectionHead from "~/components/blocks/SectionHead.astro";
+import CtaBand from "~/components/blocks/CtaBand.astro";
+import InteractiveAgentSim from "~/components/blocks/InteractiveAgentSim.astro";
+import ProductMockupStage from "~/components/blocks/ProductMockupStage.astro";
+import OutcomeTelemetryBoard from "~/components/blocks/OutcomeTelemetryBoard.astro";
+import AvailabilityLegend from "./AvailabilityLegend.astro";
+
+interface Props { slug: string; locale: Locale }
+const { slug, locale } = Astro.props;
+const flagship = flagshipBySlug(slug);
+if (!flagship) throw new Error(`Unknown flagship showcase: ${slug}`);
+
+const { page, sim, mockups, telemetry } = pick(flagship.scenario, locale);
+const ui = pick(FLAGSHIP_UI, locale);
+const href = (p: string) => localePath(locale, p);
+const path = `/use-cases/${flagship.slug}`;
+const contactHref = href("/contact?topic=use-case");
+const jsonLd = [
+  {
+    ...articleJsonLd({ title: page.meta.title, description: page.meta.description, url: `${SITE.url}${href(path)}`, published: FLAGSHIPS_REVIEWED, modified: FLAGSHIPS_REVIEWED }),
+    "@type": "Article",
+    inLanguage: LOCALE_META[locale].htmlLang,
+    articleSection: pick(flagship.audience, locale),
+  },
+];
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  locale={locale}
+  path={path}
+  type="article"
+  published={FLAGSHIPS_REVIEWED}
+  modified={FLAGSHIPS_REVIEWED}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: ui.crumb, path: "/use-cases" }, { name: page.meta.crumb, path }]}
+>
+  <PageHero
+    back={{ label: ui.back, href: href("/use-cases") }}
+    eyebrow={page.hero.eyebrow}
+    title={page.hero.title}
+    lede={page.hero.lede}
+    note={page.hero.note}
+    actions={[{ label: page.hero.primary, href: contactHref }, { label: page.hero.secondary, href: "#simulation", variant: "ghost" }]}
+    mascot={{ mood: "focused", accessory: "glasses" }}
+  />
+
+  <section class="section section--tight">
+    <div class="container fsp-stack">
+      <p class="eyebrow">{page.hero.audience}</p>
+      <AvailabilityLegend title={page.honesty.title} body={page.honesty.body} legendTitle={ui.legend.title} labels={ui.availability} items={ui.legend.items} />
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="fsp-sim">
+    <div class="container fsp-stack">
+      <SectionHead eyebrow={page.sim.eyebrow} title={page.sim.title} lede={page.sim.lede} id="fsp-sim" />
+      <InteractiveAgentSim id="simulation" surfaces={sim.surfaces} ui={ui.sim} availability={ui.availability} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fsp-views">
+    <div class="container fsp-stack">
+      <SectionHead eyebrow={page.mockups.eyebrow} title={page.mockups.title} lede={page.mockups.lede} id="fsp-views" />
+      <ProductMockupStage id="views" tabs={mockups} ui={ui.mockups} availability={ui.availability} />
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="fsp-outcomes">
+    <div class="container fsp-stack">
+      <SectionHead eyebrow={page.telemetry.eyebrow} title={page.telemetry.title} lede={page.telemetry.lede} id="fsp-outcomes" />
+      <OutcomeTelemetryBoard id="outcomes" telemetry={telemetry} ui={ui.telemetry} availability={ui.availability} />
+    </div>
+  </section>
+
+  <CtaBand
+    title={page.cta.title}
+    body={page.cta.body}
+    primary={{ label: page.cta.primary, href: contactHref }}
+    secondary={{ label: page.cta.secondary, chat: true }}
+    note={page.cta.note}
+  />
+</BaseLayout>
+
+<style>
+  .fsp-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 3.5rem); }
+</style>

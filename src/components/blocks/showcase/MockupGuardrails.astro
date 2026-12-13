@@ -1,0 +1,38 @@
+---
+/**
+ * Product mockup: a matrix of guardrails (tool ceiling, untrusted-audience fence, limits, spend
+ * cap, approvals) against the surfaces a team works on. Every row carries its availability tag.
+ * A real table on wide screens; on narrow ones each row becomes a labelled card.
+ */
+import type { Availability, GuardrailsTab } from "~/content/use-cases/flagship/types";
+import AvailabilityTag from "./AvailabilityTag.astro";
+interface Props { tab: GuardrailsTab; availability: Record<Availability, string> }
+const { tab, availability } = Astro.props;
+---
+
+<table class="sc-table gm">
+  <thead>
+    <tr>
+      <th scope="col">{tab.rowHeader}</th>
+      {tab.columns.map((col) => <th scope="col">{col}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {tab.rows.map((row) => (
+      <tr>
+        <th scope="row">
+          <span class="gm__name">{row.name}</span>
+          <AvailabilityTag level={row.availability} labels={availability} />
+        </th>
+        {row.cells.map((cell, i) => <td data-label={tab.columns[i]}>{cell}</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .gm tbody th { inline-size: 30%; }
+  .gm tbody th > :global(*) { margin-block-end: var(--space-1); }
+  .gm__name { display: block; }
+  @media (max-width: 640px) { .gm tbody th { inline-size: auto; } }
+</style>

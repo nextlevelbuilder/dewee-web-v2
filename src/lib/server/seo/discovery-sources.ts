@@ -1,12 +1,14 @@
 /**
  * Everything the discovery routes list, from two sources: the build manifest of prerendered pages
- * (static assets) and D1 (published posts and pages, the blog index, the changelog). Worker-only.
+ * (static assets), D1 (published posts and pages, the blog index, the changelog) and the public blueprints
+ * the hosted app lists (remix pages at /r/<slug>). Worker-only.
  */
 import { LOCALES, type Locale } from "~/i18n/config";
 import { NAV_COMPANY } from "~/content/site";
 import { CHANGELOG } from "~/content/pages/changelog";
 import { indexablePages, loadSeoManifest, type SeoManifest, type SeoPage } from "./seo-manifest";
 import { listDynamicPages, type DynamicPage, type IndexCopy } from "./dynamic-pages";
+import { listBlueprintPages } from "../blueprint-list";
 import { isExcludedPath } from "./sitemap-xml";
 
 const byLocale = <T>(get: (locale: Locale) => T) => Object.fromEntries(LOCALES.map((l) => [l, get(l)])) as Record<Locale, T>;
@@ -33,8 +35,9 @@ export type DiscoverySources = {
   dynamicPages: DynamicPage[];
 };
 
-export async function loadDiscovery(env: Pick<Env, "ASSETS" | "DB">): Promise<DiscoverySources> {
-  const [manifest, dynamic] = await Promise.all([loadSeoManifest(env.ASSETS), listDynamicPages(env.DB, INDEX_COPY)]);
+export async function loadDiscovery(env: Pick<Env, "ASSETS" | "DB"> & Partial<Pick<Env, "KV" | "DEWEE_BLUEPRINTS_ORIGIN">>): Promise<DiscoverySources> {
+  const [manifest, rows, blueprints] = await Promise.all([loadSeoManifest(env.ASSETS), listDynamicPages(env.DB, INDEX_COPY), listBlueprintPages(env)]);
+  const dynamic = [...rows, ...blueprints];
   const staticPages = indexablePages(manifest).filter((p) => !isExcludedPath(p.path));
   const staticPaths = new Set(staticPages.map((p) => p.path));
   // A prerendered page wins over a D1 row at the same path (the static asset is what gets served).

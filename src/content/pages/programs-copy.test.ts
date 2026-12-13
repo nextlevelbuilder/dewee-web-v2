@@ -1,10 +1,13 @@
 /**
  * The reward program pages: SEO limits (REVIEW.md §3), the policy numbers they show (copied from the dewee
- * repo, so a change there has to be made here on purpose), the split arithmetic and the launch gate.
+ * repo, so a change there has to be made here on purpose) and the split arithmetic.
+ *
+ * Whether a program is open is deliberately not asserted here: the pages read that from the hosted offer
+ * (`src/lib/server/program-offer.ts`), which fails closed, so a constant in this repo can no longer decide it.
  */
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "~/i18n/config";
-import { ADVOCATES_TIERS, BUILDERS_TIERS, illustrateSplit, PROGRAM_OPEN, PROGRAM_RULES } from "~/content/programs";
+import { ADVOCATES_TIERS, BUILDERS_TIERS, illustrateSplit, PROGRAM_RULES } from "~/content/programs";
 import { CONTRIBUTORS } from "./contributors";
 import { PROGRAMS_SHARED } from "./programs-shared";
 import { REFERRAL } from "./referral";
@@ -44,10 +47,6 @@ describe("published policy", () => {
       ["legend", 50, 75, 180, 50, 125, false],
     ]);
     expect(PROGRAM_RULES.builders).toEqual({ floorPoints: 5, floorWindowDays: 30, floorGraceDays: 14, firstWindowDays: 30, maxLeaveDays: 90, licenseCycleMonths: 12 });
-  });
-
-  it("keeps both programs closed until the owner approves the launch", () => {
-    expect(PROGRAM_OPEN).toEqual({ advocates: false, builders: false });
   });
 
   it("shows locked tiers as locked on /contributors and only enabled tiers on /referral", () => {

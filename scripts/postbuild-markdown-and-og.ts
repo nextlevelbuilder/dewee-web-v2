@@ -21,6 +21,7 @@ import { LOCALES, localePath, pick, splitLocale, type Locale } from "../src/i18n
 import { SITE } from "../src/content/site.ts";
 import { CHANGELOG } from "../src/content/pages/changelog.ts";
 import { BLOG } from "../src/content/pages/blog.ts";
+import { REMIX } from "../src/content/pages/remix.ts";
 import { markdownTwinPath, ogSlug, OG_DEFAULT_SLUG, pathForHtmlFile, SSR_CARD_ROUTES, type SsrCardRoute } from "../src/lib/server/seo/seo-paths.ts";
 import { fullTextRank, SECTION_LABEL, sectionOf, type SectionId } from "../src/lib/server/seo/page-sections.ts";
 import { fullTextSection, joinWithinBudget, LLMS_FULL_MAX_BYTES } from "../src/lib/server/seo/llms-full-text.ts";
@@ -38,6 +39,7 @@ const SSR_CARDS: Record<SsrCardRoute, Record<Locale, { title: string; descriptio
     en: { title: plain(BLOG.hero.title.en), description: BLOG.meta.description.en },
     vi: { title: plain(BLOG.hero.title.vi), description: BLOG.meta.description.vi },
   },
+  "/r": { en: REMIX.en.card, vi: REMIX.vi.card },
 };
 /** Sections that stay in llms-full.txt when everything together is over budget. */
 const CORE_SECTIONS = new Set<SectionId>(["docs", "home", "product"]);

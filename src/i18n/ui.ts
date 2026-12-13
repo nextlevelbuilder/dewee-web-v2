@@ -3,6 +3,7 @@ import type { Locale } from "./config";
 /** Interface strings shared by layout chrome. Page copy lives next to each page in src/content/pages. */
 const en = {
   skip: "Skip to content",
+  brandHome: "dewee — home",
   menu: "Menu",
   close: "Close",
   talkToUs: "Talk to us",
@@ -68,6 +69,7 @@ export type UiKey = keyof typeof en;
 
 const vi: Record<UiKey, string> = {
   skip: "Bỏ qua, tới nội dung",
+  brandHome: "dewee — trang chủ",
   menu: "Menu",
   close: "Đóng",
   talkToUs: "Trò chuyện",

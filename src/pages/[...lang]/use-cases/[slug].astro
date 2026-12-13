@@ -18,6 +18,7 @@ import CtaBand from "~/components/blocks/CtaBand.astro";
 import NotebookLabel from "~/components/blocks/use-cases/NotebookLabel.astro";
 import FlowSteps from "~/components/blocks/use-cases/FlowSteps.astro";
 import ChatTranscript from "~/components/blocks/use-cases/ChatTranscript.astro";
+import LiveDemo from "~/components/blocks/use-cases/LiveDemo.astro";
 import CrewAndTools from "~/components/blocks/use-cases/CrewAndTools.astro";
 import Guardrails from "~/components/blocks/use-cases/Guardrails.astro";
 import CaseOutcome from "~/components/blocks/use-cases/CaseOutcome.astro";
@@ -138,13 +139,15 @@ const jsonLd = [
     <div class="container ucd-stack">
       <SectionHead eyebrow={ui.crew.eyebrow} title={ui.crew.title} id="uc-chat" />
       <div class="ucd-chat">
-        <ChatTranscript
-          room={pick(d.chat.room, locale)}
-          channel={CHANNEL_MARKS[d.chat.channel]}
-          label={ui.crew.chatLabel(pick(d.chat.room, locale))}
-          lines={pick(d.transcript, locale)}
-          caption={ui.crew.caption}
-        />
+        <LiveDemo locale={locale} slug={uc.slug}>
+          <ChatTranscript
+            room={pick(d.chat.room, locale)}
+            channel={CHANNEL_MARKS[d.chat.channel]}
+            label={ui.crew.chatLabel(pick(d.chat.room, locale))}
+            lines={pick(d.transcript, locale)}
+            caption={ui.crew.caption}
+          />
+        </LiveDemo>
         <CrewAndTools agentsTitle={ui.crew.agents} agents={agents} capabilitiesTitle={ui.crew.capabilities} capabilities={pick(d.capabilities, locale)} />
       </div>
     </div>

@@ -63,7 +63,7 @@ const tools: WebMcpTool[] = [
     description: "Opens the dewee support chat. An optional message is typed into the box for the visitor to review and send.",
     inputSchema: { type: "object", properties: { message: { type: "string", maxLength: 1000 } }, additionalProperties: false },
     execute: async (args) => {
-      if (!document.querySelector("dewee-chat")) return failure("The chat is not available on this page.");
+      if (!document.querySelector("dewee-chat[data-chat]")) return failure("The chat is not available on this page.");
       const message = str(args, "message", 1000);
       const trigger = document.createElement("button");
       trigger.type = "button";

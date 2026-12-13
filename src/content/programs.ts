@@ -1,6 +1,11 @@
 /**
  * Facts of the two reward programs (Dewee Advocates and Dewee Builders) that the public pages show.
  *
+ * These are the fallback copy. The pages read the authoritative offer from the hosted app
+ * (`src/lib/server/program-offer.ts`, `GET /api/public/programs`) and use it whenever it can be read, so a
+ * policy change there shows up without a deploy. What is here is what a visitor sees when that read fails, so
+ * it must stay true and must never be the thing that decides whether a program is open.
+ *
  * Every number is copied from the dewee repo, which owns the rules and the money; the website owns only
  * the explanation and the hand-off to the hosted account:
  *  - Advocates: `packages/dewee-commercial/src/reward-policy.ts`, `defaultAdvocatesPolicy` (version 1,
@@ -14,15 +19,6 @@
  * Nothing syncs these from dewee: a policy change there has to be copied here by hand, and
  * `pages/programs-copy.test.ts` makes that copy a deliberate edit.
  */
-
-export type ProgramKey = "advocates" | "builders";
-
-/**
- * Whether a program accepts new members from the public site. Both stay closed until the owner has
- * approved the launch after the staging run-through; until then the pages explain the program and send
- * people to the docs, never to an enrolment or checkout that would answer "not available".
- */
-export const PROGRAM_OPEN: Record<ProgramKey, boolean> = { advocates: false, builders: false };
 
 export interface AdvocatesTier {
   key: "explorer" | "advocate" | "champion" | "ambassador" | "vanguard";

@@ -4,7 +4,7 @@ description: Turn built-in tools on or off for the workspace, connect MCP server
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 Tools are how agents act: search the web, read files, call an API. dewee starts from default-deny, so an agent can only use a tool once you allow it. This page covers the three areas that decide what agents can call and what runs around those calls, plus the **Runtime packages** and **Voice** areas.
@@ -57,6 +57,7 @@ Servers marked **Built-in** or **Instance-wide** are managed outside the workspa
 
 The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: select **Authorize** and finish signing in with the provider. Saved values for headers and secret variables are masked.
 
+From Gateway v3.68.0: on the Standard edition on Linux hosts with Landlock, a stdio server runs in a sandbox of its own and can no longer read the gateway's data folder or write in the home folder. See [Claude CLI turns and stdio MCP servers](/docs/security/overview#claude-cli-turns-and-stdio-mcp-servers) for what changes.
 
 ### Server tabs
 
@@ -68,6 +69,31 @@ The server's page opens. If it uses OAuth, it opens on the **Credentials** tab: 
 - **Activities**: changes to the server's configuration, access and credentials.
 
 Revoke a grant from the **Access** tab. Turning a server off keeps it configured but unavailable to agents.
+
+### Where the tool list comes from
+
+From Gateway v3.68.0, behind the `mcp_reported_tools` feature flag (off by default; see [feature flags](/docs/runtime/environment-variables#mcp-servers)).
+
+With the flag on, the **Tools** tab and the gateway dashboard's tools dialog no longer connect to the server each time they open. They show the tools the gateway last saw, and when: from the runtime's live shared connection when there is one (source `runtime`), otherwise from the server's last successful connection test (source `last_test`). **Test connection** and **List from server** still connect to the server.
+
+- A server that has never been tested, or was changed since its last successful test, has no list yet (`not_tested`). Any change to the server, including new OAuth credentials, clears the recorded list. To record a new one, run **Test connection** on the saved server, or `dewee mcp test <server>` (`dewee mcp oauth test <server>` for an OAuth server).
+- A server that uses each person's own credentials has no single list and is never recorded (`user_credentials`).
+- Descriptions are the server's own text, cut at 1,024 characters, with credentials removed and links replaced by `[link]`. At most 500 tools are kept, and the list never includes the server's URL, headers or credentials.
+
+The same list is read by `dewee mcp tools <server>` (see the [CLI reference](/docs/runtime/cli#dewee-mcp)) and by the Workspace MCP tool `mcp_server_tools`, which is not listed while the flag is off and answers `FEATURE_DISABLED` if the flag was turned off after the gateway started. With the flag off, everything lists the tools live, as before.
+
+### Confirm a server-wide sign-in
+
+From Gateway v3.68.0, behind the `mcp_shared_oauth_confirm` feature flag (off by default).
+
+A server-wide OAuth sign-in started from the dashboard, the CLI or the API finishes in the browser, and the gateway cannot tell who is holding that browser. With the flag on, the sign-in is held instead of stored, so a forwarded authorization link can no longer connect someone else's account for the whole workspace:
+
+- Only a credential that proves who you are can start the sign-in: your own personal API key, or your Dewee app session. A start with the shared gateway token or another credential that only claims a user is refused with `oauth_confirm_identity_required`. A starter who is not a workspace owner or admin is refused with `oauth_confirm_role_required`.
+- After the provider's sign-in, the page says which account signed in and that nothing is connected yet. The server keeps its current credential and status, and shows the waiting sign-in next to it: the account, the scopes, who started it and when it expires. The account is marked unverified unless the provider verified the email address.
+- Only the person who started it, while still an owner or admin, can confirm it: **Confirm sign-in** in the OAuth panel, or `dewee mcp oauth confirm <server>` (human only: an agent is refused with `PERMISSION_DENIED`). **Discard sign-in** or `dewee mcp oauth cancel <server>` throws it away; the CLI asks first, and needs `--force` without a terminal.
+- A waiting sign-in is discarded after 10 minutes, on cancel, when a new sign-in starts, on disconnect, when the server's endpoint changes, or when confirming fails. Its tokens are then revoked at the provider when the provider supports it.
+
+Personal sign-ins and sign-ins renewed from chat are not affected. With this flag or `mcp_shared_oauth_handoff` on, starting a new server-wide sign-in also cancels the older one: finishing the older link answers `oauth_flow_superseded`.
 
 ### Approve external MCP actions
 
@@ -159,9 +185,22 @@ From Gateway v3.66.0, a granted MCP server whose tools fail to load is named in 
 
 - `status` lists each granted server with its state, the reason and the next step. A per-user server shows your own state, such as whether you have stored a key; in a group it shows the sending member's state, with the step to connect in a direct chat.
 - `check` tests one server again and reconnects it, so its tools return on the next message.
-- For an expired shared sign-in, the agent sends you the server's page, where only a workspace owner or admin can renew it. A per-user sign-in goes through `request_credentials`.
+- For an expired shared sign-in, the agent sends you the server's page, where only a workspace owner or admin can renew it, or asks an owner or admin to renew it from chat when that is turned on (see [Renew a shared sign-in from chat](#renew-a-shared-sign-in-from-chat)). A per-user sign-in goes through `request_credentials`.
 
 The agent never receives a token or an authorization URL.
+
+### Renew a shared sign-in from chat
+
+From Gateway v3.68.0, behind the `mcp_shared_oauth_handoff` feature flag (off by default).
+
+With the flag on, an agent with **Credential requests** turned on can ask a workspace owner or admin to renew a shared MCP server's expired sign-in, instead of only pointing to the server's page:
+
+- The agent sends the card only to a person who is an owner or admin at that moment and whose chat account is linked to their Dewee account. It never sends one for a per-user server, or for a server it cannot reach. In a group, the card goes to that person's direct chat.
+- The sign-in completes only in that person's own signed-in Dewee session. Someone else who opens a forwarded link is refused, and nothing is stored.
+- The owner or admin role, the card, the agent's switches and the flag are checked again when the sign-in starts, before it is stored, and after the server lists its tools with the new sign-in.
+- When it succeeds, the conversation resumes with the server's tools.
+
+Turning the flag off refuses open cards at their next check; credentials already stored stay as they are.
 
 ### Find a connected server's tools
 

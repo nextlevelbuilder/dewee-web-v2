@@ -1,0 +1,16 @@
+---
+/**
+ * /use-cases/social-agency (EN) and /vi/use-cases/social-agency (VI): the Social Media Agency
+ * flagship showcase. A static route, so it takes precedence over use-cases/[slug].astro.
+ * Scenario and copy: src/content/use-cases/flagship/social-agency/.
+ */
+import FlagshipShowcase from "~/components/blocks/showcase/FlagshipShowcase.astro";
+import { langPaths, type Locale } from "~/i18n/config";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<FlagshipShowcase slug="social-agency" locale={locale} />

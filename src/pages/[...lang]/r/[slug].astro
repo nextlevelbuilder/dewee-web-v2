@@ -1,0 +1,138 @@
+---
+/**
+ * /r/<slug> (EN) and /vi/r/<slug> (VI): the public page of a shared Dewee Blueprint with its one-click remix.
+ * Page copy: src/content/pages/remix.ts. The blueprint itself is read from the hosted app
+ * (src/lib/server/blueprint-share.ts), which fails closed.
+ *
+ * `/r/` is also the short address of a Dewee Advocates referral link. The worker answers those before this
+ * page runs (src/lib/server/edge-routes.ts), and an address that is neither a referral code nor a shared
+ * blueprint lands on the program page with the same notice as before, so no existing link changes meaning.
+ * The copy action only appears when the hosted app says remix is open and names a route on its own origin.
+ */
+import { env } from "cloudflare:workers";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { SITE } from "~/content/site";
+import { CLOUD_FREE } from "~/content/plans";
+import { REMIX } from "~/content/pages/remix";
+import { formatDate, LOCALE_META, localePath, pick, type Locale } from "~/i18n/config";
+import { blueprintSlug, loadBlueprintShare } from "~/lib/server/blueprint-share";
+import { cleanText } from "~/lib/server/blueprint-share-parse";
+import { referralProgramPath } from "~/lib/server/referral-link-redirect";
+import SectionHead from "~/components/blocks/SectionHead.astro";
+import CtaBand from "~/components/blocks/CtaBand.astro";
+import RemixHero from "~/components/blocks/remix/RemixHero.astro";
+import RemixFlow from "~/components/blocks/remix/RemixFlow.astro";
+import RemixInside from "~/components/blocks/remix/RemixInside.astro";
+import RemixReplay from "~/components/blocks/remix/RemixReplay.astro";
+
+export const prerender = false;
+
+const { lang, slug: raw = "" } = Astro.params;
+if (lang !== undefined && lang !== "vi") return new Response(null, { status: 404 });
+const locale: Locale = lang === "vi" ? "vi" : "en";
+
+const slug = blueprintSlug(raw);
+const lookup = slug ? await loadBlueprintShare(env, slug) : ({ status: "not_found", reason: "invalid_slug" } as const);
+if (lookup.status === "unavailable") {
+  console.error("blueprint share: lookup failed", lookup.reason);
+  return new Response(null, { status: 503, headers: { "retry-after": "30" } });
+}
+if (lookup.status === "not_found") {
+  return new Response(null, {
+    status: 302,
+    headers: { location: referralProgramPath(locale, "invalid"), "cache-control": "no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex, nofollow" },
+  });
+}
+
+Astro.response.headers.set("cache-control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
+
+const share = lookup.share;
+const t = pick(REMIX, locale);
+const path = `/r/${share.slug}`;
+const families = share.families.map((family) =>
+  family in t.inside.families ? t.inside.families[family as keyof typeof t.inside.families] : { icon: "box", label: family, body: t.inside.otherFamily },
+);
+const needs = [
+  { label: t.inside.packages, items: share.requires.packages },
+  { label: t.inside.mcpServers, items: share.requires.mcpServers },
+  { label: t.inside.devboxTools, items: share.requires.devboxTools },
+].filter((group) => group.items.length > 0);
+const facts = [
+  ...(share.updatedAt ? [`${t.hero.updated} ${formatDate(share.updatedAt, locale)}`] : []),
+  ...(share.locale && share.locale !== locale ? [t.hero.writtenIn] : []),
+];
+// The copy action is the hosted route the share names; without it the page offers the free workspace instead.
+const primary = share.remixUrl ? { label: t.hero.remix, href: share.remixUrl } : { label: t.hero.start, href: CLOUD_FREE.href };
+const secondary = share.tryUrl ? { label: t.hero.tryIt, href: share.tryUrl, external: true } : { label: t.hero.inside, href: "#inside" };
+const jsonLd = [
+  {
+    "@type": "CreativeWork",
+    name: share.title,
+    description: share.description,
+    url: `${SITE.url}${localePath(locale, path)}`,
+    inLanguage: LOCALE_META[share.locale ?? locale].htmlLang,
+    ...(share.creator ? { author: { "@type": "Person", name: share.creator } } : {}),
+    ...(share.updatedAt ? { dateModified: share.updatedAt } : {}),
+    ...(share.tags.length ? { keywords: share.tags.join(", ") } : {}),
+  },
+];
+---
+
+<BaseLayout
+  title={cleanText(share.title, 60)}
+  description={cleanText(share.description, 160)}
+  locale={locale}
+  path={path}
+  ogImage={share.ogImage ?? undefined}
+  modified={share.updatedAt ?? undefined}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: share.title, path }]}
+>
+  <RemixHero
+    aside={share.steps.length > 0}
+    eyebrow={t.hero.eyebrow}
+    title={share.title}
+    description={share.description}
+    creator={share.creator ? { label: t.hero.by, handle: share.creator } : undefined}
+    facts={facts}
+    tags={share.tags}
+    primary={primary}
+    secondary={secondary}
+    fine={share.remixUrl ? t.hero.fine : t.hero.fineClosed}
+    notice={share.remixUrl ? undefined : t.hero.closed}
+  >
+    {share.steps.length > 0 && <RemixFlow slot="aside" title={t.flow.title} caption={t.flow.caption} steps={share.steps} kinds={t.flow.kinds} />}
+  </RemixHero>
+
+  <section class="section band" id="inside">
+    <div class="container rx-stack">
+      <SectionHead eyebrow={t.inside.eyebrow} title={t.inside.title} lede={t.inside.lede} />
+      <RemixInside includedTitle={t.inside.included} families={families} needsTitle={t.inside.needs} needs={needs} noNeeds={t.inside.noNeeds} how={t.inside.how} />
+    </div>
+  </section>
+
+  {share.replay.length > 0 && (
+    <section class="section" id="replay">
+      <div class="container rx-split">
+        <SectionHead eyebrow={t.replay.eyebrow} title={t.replay.title} lede={t.replay.lede} />
+        <RemixReplay room={t.replay.room} label={t.replay.label} caption={t.replay.caption} lines={share.replay} roles={t.replay.roles} />
+      </div>
+    </section>
+  )}
+
+  <CtaBand
+    title={t.cta.title}
+    body={share.remixUrl ? t.cta.body : t.cta.closedBody}
+    primary={primary}
+    secondary={{ label: t.cta.secondary, chat: true }}
+    note={t.cta.note}
+  />
+</BaseLayout>
+
+<style>
+  .rx-stack { display: grid; gap: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); }
+  .rx-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+  @media (max-width: 960px) {
+    .rx-split { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

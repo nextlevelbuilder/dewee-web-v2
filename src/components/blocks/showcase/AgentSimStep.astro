@@ -1,0 +1,89 @@
+---
+/**
+ * One beat of an agent simulation, by kind: a person's or an agent's message, a question handed
+ * to a colleague, a tool or DevBox card, a standing-policy receipt, an approval card or a room
+ * note. Rendered complete on the server; the island only hides and reveals the <li>.
+ */
+import type { Availability, SimStep } from "~/content/use-cases/flagship/types";
+import Icon from "~/components/ui/Icon.astro";
+import AvailabilityTag from "./AvailabilityTag.astro";
+import "./agent-sim-step.css";
+
+export type StepLabels = { availability: Record<Availability, string>; waiting: string; ifApproved: string; ifDenied: string; human: string; agent: string };
+interface Props { step: SimStep; labels: StepLabels }
+const { step, labels } = Astro.props;
+
+const initial = (name: string) => (name.trim().split(/\s+/).slice(-1)[0] ?? "").slice(0, 1).toUpperCase();
+// Messages are announced by a typing indicator; an approval hands the next move to the visitor.
+const who = step.kind === "message" ? step.who : step.kind === "handoff" ? step.from : step.kind === "tool" ? step.actor : "";
+---
+
+<li class:list={["st", `st--${step.kind}`]} data-sim-step data-typed={String(step.kind === "message")} data-gate={String(step.kind === "approval")} data-who={who}>
+  {step.kind === "message" && (
+    <div class:list={["st__msg", { "st__msg--agent": step.from === "agent" }]}>
+      <span class="st__avatar" aria-hidden="true">{step.from === "agent" ? <Icon name="bot" size={18} /> : initial(step.who)}</span>
+      <div class="st__body">
+        <p class="st__meta">
+          <b>{step.who}</b>
+          <span>{step.role ?? (step.from === "agent" ? labels.agent : labels.human)}</span>
+          {step.badge && <span class="chip chip--accent st__badge"><Icon name="radio" size={12} />{step.badge}</span>}
+          <AvailabilityTag level={step.availability} labels={labels.availability} quiet />
+        </p>
+        <p class="st__text">{step.text}</p>
+      </div>
+    </div>
+  )}
+
+  {step.kind === "handoff" && (
+    <div class="st__handoff">
+      <p class="st__pill">
+        <b>{step.from}</b><span class="st__to">→</span><b>{step.to}</b>
+        <code class="sc-mono">{step.via}</code>
+        <AvailabilityTag level={step.availability} labels={labels.availability} quiet />
+      </p>
+      <p class="st__quote">{step.text}</p>
+    </div>
+  )}
+
+  {step.kind === "tool" && (
+    <div class="st__card">
+      <p class="st__card-head">
+        <Icon name="square-terminal" size={16} /><b>{step.title}</b>
+        <span class="sc-tone sc-state" data-tone={step.status.tone}>{step.status.label}</span>
+        <AvailabilityTag level={step.availability} labels={labels.availability} quiet />
+      </p>
+      <p class="st__sub">{step.actor}</p>
+      <ul class="st__lines" role="list">
+        {step.lines.map((line) => <li><Icon name="check" size={14} /><span>{line}</span></li>)}
+      </ul>
+    </div>
+  )}
+
+  {step.kind === "receipt" && (
+    <div class="st__card st__card--receipt">
+      <p class="st__card-head"><Icon name="receipt" size={16} /><b>{step.title}</b><AvailabilityTag level={step.availability} labels={labels.availability} quiet /></p>
+      <p class="st__sub">{step.rule}</p>
+      <p class="st__text">{step.text}</p>
+    </div>
+  )}
+
+  {step.kind === "approval" && (
+    <div class="st__card st__card--approval" data-sim-approval>
+      <p class="st__card-head">
+        <Icon name="shield-alert" size={16} /><b>{step.title}</b>
+        <span class="sc-tone sc-state" data-tone="review">{labels.waiting}</span>
+        <AvailabilityTag level={step.availability} labels={labels.availability} quiet />
+      </p>
+      <p class="st__text">{step.text}</p>
+      <p class="st__sub">{step.needs}</p>
+      <div class="st__decide" data-sim-decisions hidden>
+        <button class="btn btn--primary btn--sm st__btn" type="button" data-sim-decide="approve" aria-pressed="false">{step.approve}</button>
+        <button class="btn btn--sm st__btn" type="button" data-sim-decide="deny" aria-pressed="false">{step.deny}</button>
+      </div>
+      <p class="st__outcome" data-outcome="approve"><b>{labels.ifApproved}:</b> {step.approved}</p>
+      <p class="st__outcome" data-outcome="deny"><b>{labels.ifDenied}:</b> {step.denied}</p>
+    </div>
+  )}
+
+  {step.kind === "note" && <p class="st__note"><Icon name="info" size={14} /><span>{step.text}</span><AvailabilityTag level={step.availability} labels={labels.availability} quiet /></p>}
+</li>

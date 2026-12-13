@@ -1,0 +1,56 @@
+---
+/**
+ * Product mockup: work moving through states as columns (e.g. Queued → DevBox running →
+ * Verified → Delivered). A card may carry a `wake` line: it was picked up again because the
+ * run it waited on finished. Drawn with tokens; it is not a screenshot.
+ */
+import type { PipelineTab } from "~/content/use-cases/flagship/types";
+import Icon from "~/components/ui/Icon.astro";
+interface Props { tab: PipelineTab }
+const { tab } = Astro.props;
+---
+
+<ol class="pl" role="list">
+  {tab.columns.map((col, i) => (
+    <li class="pl__col sc-tone" data-tone={col.tone}>
+      <p class="pl__head">
+        <span class="sc-state">{col.title}</span>
+        <span class="pl__count sc-mono">{col.cards.length}</span>
+        {i < tab.columns.length - 1 && <Icon name="arrow-right" size={14} class="pl__arrow" />}
+      </p>
+      <ul class="pl__cards" role="list">
+        {col.cards.map((card) => (
+          <li class="pl__card">
+            <b>{card.title}</b>
+            <span class="pl__owner">{card.owner}</span>
+            {card.meta && <span class="pl__meta sc-mono">{card.meta}</span>}
+            {card.wake && <span class="chip chip--accent pl__wake"><Icon name="bell" size={12} />{card.wake}</span>}
+          </li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .pl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+  .pl__col { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-3); background: var(--paper-2); border-block-start: 3px solid var(--tone); min-inline-size: 0; }
+  .pl__head { display: flex; align-items: center; gap: var(--space-2); }
+  .pl__count { color: var(--ink-3); font-size: var(--step--2); }
+  .pl__head :global(.pl__arrow) { margin-inline-start: auto; color: var(--ink-3); }
+  .pl__cards { display: grid; gap: var(--space-2); }
+  .pl__card {
+    display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--rule); border-radius: var(--radius-2);
+    background: var(--surface); box-shadow: var(--shadow-1); font-size: var(--step--1); min-inline-size: 0;
+  }
+  .pl__card b { color: var(--ink); overflow-wrap: anywhere; }
+  .pl__owner { color: var(--ink-2); font-size: var(--step--2); }
+  .pl__meta { color: var(--ink-3); font-size: var(--step--2); }
+  .pl__wake { justify-self: start; white-space: normal; }
+
+  @media (max-width: 960px) { .pl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .pl { grid-template-columns: minmax(0, 1fr); }
+    .pl__head :global(.pl__arrow) { transform: rotate(90deg); }
+  }
+</style>

@@ -13,8 +13,12 @@ type IconItem = Item & { icon: string };
 
 export interface ContributorsPage {
   meta: { title: string; description: string; crumb: string };
-  hero: { eyebrow: string; title: string; lede: string; note: string; primary: string; secondary: string };
+  hero: { eyebrow: string; title: string; lede: string; note: string; openNote: string; primary: string; apply: string; secondary: string };
   statusDetail: string;
+  /** Shown instead of `statusDetail` while the hosted application route is actually open. */
+  statusOpenDetail: string;
+  /** Replaces the "can I apply now?" answer while applications are open. */
+  faqApplyOpen: { q: string; a: string };
   /** Calculator option for a tier whose cap is above the products' own cap: {name}, {cap}, {rate}. */
   calculatorCappedOption: string;
   fit: { eyebrow: string; title: string; lede: string; items: IconItem[] };
@@ -24,7 +28,7 @@ export interface ContributorsPage {
   benefits: { eyebrow: string; title: string; items: IconItem[] };
   calculator: { eyebrow: string; title: string; lede: string };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
-  cta: { title: string; body: string; primary: string; secondary: string; note: string };
+  cta: { title: string; body: string; primary: string; secondary: string; note: string; openTitle: string; openBody: string; openPrimary: string };
 }
 
 const r = PROGRAM_RULES;
@@ -53,11 +57,18 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       title: "Contribute to dewee, *grow* with it.",
       lede: "A free program for engineers who ship real work on dewee. No deposit, no fee. You show what you can do on a trial task, sign the agreement, and move up by accepted contributions or by the customers you bring.",
       note: "pilot, not open for applications yet",
+      openNote: "pilot, applications open",
       primary: "Read the guide",
+      apply: "Apply from your account",
       secondary: "Compare the programs",
     },
     calculatorCappedOption: "{name} · {cap}% ({rate}% on current products)",
     statusDetail: "Applications will open from your dewee account when the pilot starts. Until then, nothing on this page is an offer.",
+    statusOpenDetail: "Applications are open. Applying starts in your dewee account; this website keeps no application of its own.",
+    faqApplyOpen: {
+      q: "Can I apply now?",
+      a: "Yes. Applying starts in your dewee account, where you verify your GitHub account and hand in a trial task. An operator approves you; access and earnings are never guaranteed.",
+    },
     fit: {
       eyebrow: "Is it for you",
       title: "Proof of *contribution*, not a pitch.",
@@ -103,7 +114,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       items: [
         { icon: "link", title: "Referral share", body: "Recommend dewee with an Advocates link. When Builders pays more for a product, the sale is rewarded at your Builders tier, once, and counts toward your customers." },
         { icon: "key-round", title: "Personal licence discount", body: `One personal Self-install licence every ${b.licenseCycleMonths} months, discounted at your tier's rate, up to the product's ${r.advocatesProductCapPct}% cap. Not transferable, not resellable, no stacking, and it earns no commission or points.` },
-        { icon: "wallet", title: "Cash or credits", body: `Commission follows the Advocates rules: available after ${r.qualificationDays} days, paid in cash from $${r.minCashUsd} in a batch on days ${r.payoutDays.first}–${r.payoutDays.last} of the next month, Vietnam time, or converted to credits from $${r.minCreditsUsd}.` },
+        { icon: "wallet", title: "Cash or credits", body: `Commission follows the Advocates rules and needs a qualified customer: a first purchase that is still standing after ${r.qualificationDays} days. It is paid in cash from $${r.minCashUsd} in a batch on days ${r.payoutDays.first}–${r.payoutDays.last} of the next month, Vietnam time, or converted to credits from $${r.minCreditsUsd}.` },
       ],
     },
     calculator: {
@@ -118,7 +129,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
         { q: "Can I apply now?", a: "Not yet. Applications open from your dewee account when the pilot starts. Until then this page and the guide set out the rules." },
         { q: "Do I need to pay or buy anything?", a: "No. Builders is free, with no deposit. The personal licence discount is optional." },
         { q: "Will I get access to the private source?", a: "Only what an approved task needs, granted per repository by an operator and removed when it is no longer needed. Access is never guaranteed." },
-        { q: "What earns points?", a: "Work that a maintainer accepts on the task board. Points are reversed if accepted work is reverted." },
+        { q: "What earns points?", a: "Work that a maintainer accepts on the task board. Points are reversed if accepted work is reverted. Points are not money: they move you up the tiers and keep your membership active, and are never paid out or converted to cash." },
         { q: "Is there a leaderboard or bounty marketplace?", a: "No. There is no public leaderboard, no bounties and no deposit in the pilot." },
         { q: "Can I be both an Advocate and a Builder?", a: "Yes. A sale earns once, under whichever program pays more for that product." },
         { q: "What happens to my licence if I leave?", a: "A licence you paid for is not revoked. At renewal, eligibility for the discount is checked again." },
@@ -130,6 +141,9 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       primary: "Open the Builders guide",
       secondary: "Ask a question",
       note: "we read every message",
+      openTitle: "Apply to Dewee Builders.",
+      openBody: "Start in your dewee account: verify your GitHub account, hand in a trial task, sign the agreement.",
+      openPrimary: "Apply from your account",
     },
   },
   vi: {
@@ -144,11 +158,18 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       title: "Đóng góp cho dewee, *cùng phát triển*.",
       lede: "Chương trình miễn phí cho kỹ sư làm việc thật trên dewee. Không đặt cọc, không phí. Bạn thể hiện năng lực qua một task thử, ký thoả thuận, rồi lên hạng bằng đóng góp được duyệt hoặc bằng khách hàng bạn giới thiệu.",
       note: "đang thí điểm, chưa nhận đơn",
+      openNote: "đang thí điểm, đã mở đơn",
       primary: "Đọc hướng dẫn",
+      apply: "Đăng ký từ tài khoản",
       secondary: "So sánh các chương trình",
     },
     calculatorCappedOption: "{name} · {cap}% ({rate}% với sản phẩm hiện tại)",
     statusDetail: "Đơn đăng ký sẽ mở từ tài khoản dewee khi đợt thí điểm bắt đầu. Trước đó, nội dung trang này chưa phải là một đề nghị.",
+    statusOpenDetail: "Đơn đăng ký đã mở. Việc đăng ký bắt đầu từ tài khoản dewee của bạn; trang này không lưu giữ đơn đăng ký nào.",
+    faqApplyOpen: {
+      q: "Tôi đăng ký ngay được không?",
+      a: "Được. Việc đăng ký bắt đầu từ tài khoản dewee, nơi bạn xác minh tài khoản GitHub và nộp một task thử. Người vận hành sẽ duyệt; quyền truy cập và thu nhập không bao giờ được đảm bảo.",
+    },
     fit: {
       eyebrow: "Có hợp với bạn",
       title: "Chứng minh bằng *đóng góp*, không bằng lời.",
@@ -209,7 +230,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
         { q: "Tôi đăng ký ngay được không?", a: "Chưa. Đơn đăng ký sẽ mở từ tài khoản dewee khi đợt thí điểm bắt đầu. Trong lúc chờ, trang này và hướng dẫn trình bày đầy đủ luật chơi." },
         { q: "Tôi có phải trả tiền hay mua gì không?", a: "Không. Builders miễn phí, không đặt cọc. Ưu đãi license cá nhân là tuỳ chọn." },
         { q: "Tôi có được truy cập mã nguồn đóng không?", a: "Chỉ phần một task được duyệt cần, do người vận hành cấp theo từng repository và thu hồi khi không còn cần. Quyền truy cập không bao giờ được đảm bảo." },
-        { q: "Điểm đến từ đâu?", a: "Từ công việc được maintainer chấp nhận trên bảng task. Điểm bị trừ nếu công việc đã duyệt bị hoàn tác." },
+        { q: "Điểm đến từ đâu?", a: "Từ công việc được maintainer chấp nhận trên bảng task. Điểm bị trừ nếu công việc đã duyệt bị hoàn tác. Điểm không phải tiền: điểm giúp bạn lên hạng và duy trì tư cách thành viên, và không bao giờ được trả tiền hay quy đổi thành tiền mặt." },
         { q: "Có bảng xếp hạng hay sàn tiền thưởng không?", a: "Không. Giai đoạn thí điểm không có bảng xếp hạng công khai, không có bounty và không đặt cọc." },
         { q: "Tôi vừa là Advocate vừa là Builder được không?", a: "Được. Mỗi giao dịch chỉ thưởng một lần, theo chương trình trả cao hơn cho sản phẩm đó." },
         { q: "Rời chương trình thì license của tôi ra sao?", a: "License đã mua không bị thu hồi. Đến kỳ gia hạn, điều kiện hưởng ưu đãi sẽ được xét lại." },
@@ -221,6 +242,9 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       primary: "Mở hướng dẫn Builders",
       secondary: "Đặt câu hỏi",
       note: "chúng tôi đọc mọi tin nhắn",
+      openTitle: "Đăng ký Dewee Builders.",
+      openBody: "Bắt đầu từ tài khoản dewee: xác minh tài khoản GitHub, nộp một task thử, ký thoả thuận.",
+      openPrimary: "Đăng ký từ tài khoản",
     },
   },
 };

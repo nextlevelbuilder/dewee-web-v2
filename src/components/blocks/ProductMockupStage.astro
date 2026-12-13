@@ -1,0 +1,87 @@
+---
+/**
+ * Tabbed product mockups drawn with design tokens: a work pipeline, a DevBox run, a guardrails
+ * matrix and a Blueprint card. Each tab is one `MockupTab` from content, so another page reuses
+ * the stage with a different scenario (and any subset of the four kinds).
+ *
+ * The server renders every panel with its own heading, so all of them read without JavaScript
+ * and in the Markdown twin; the island turns the headings' strip into tabs (arrow keys, Home,
+ * End). `ui.caption` must say the views are illustrative mock-ups, not screenshots.
+ */
+import type { Availability, MockupTab } from "~/content/use-cases/flagship/types";
+import type { FlagshipUi } from "~/content/use-cases/flagship/ui";
+import Icon from "~/components/ui/Icon.astro";
+import AvailabilityTag from "./showcase/AvailabilityTag.astro";
+import MockupPipeline from "./showcase/MockupPipeline.astro";
+import MockupDevbox from "./showcase/MockupDevbox.astro";
+import MockupGuardrails from "./showcase/MockupGuardrails.astro";
+import MockupBlueprint from "./showcase/MockupBlueprint.astro";
+import "./showcase/showcase.css";
+
+interface Props {
+  /** Unique on the page; prefixes the tab and panel ids */
+  id: string;
+  tabs: MockupTab[];
+  ui: FlagshipUi["mockups"];
+  availability: Record<Availability, string>;
+}
+const { id, tabs, ui, availability } = Astro.props;
+---
+
+<figure class="sc stage" id={id} data-stage aria-label={ui.label}>
+  <div class="sc-frame">
+    <div class="sc-tabs" role="tablist" aria-label={ui.tabs} data-stage-tabs hidden>
+      {tabs.map((t, i) => (
+        <button class="sc-tab" type="button" role="tab" id={`${id}-tab-${t.id}`} aria-controls={`${id}-panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+          <Icon name={t.icon} size={16} />{t.tab}
+        </button>
+      ))}
+    </div>
+
+    {tabs.map((t) => (
+      <section class="stage__panel" id={`${id}-panel-${t.id}`} aria-labelledby={`${id}-title-${t.id}`} data-stage-panel>
+        <header class="stage__head">
+          <p class="stage__kicker"><span class="sc-kicker">{t.tab}</span><AvailabilityTag level={t.availability} labels={availability} /></p>
+          <h3 class="stage__title" id={`${id}-title-${t.id}`}>{t.title}</h3>
+          <p class="stage__body">{t.body}</p>
+        </header>
+        {t.kind === "pipeline" && <MockupPipeline tab={t} />}
+        {t.kind === "devbox" && <MockupDevbox tab={t} states={ui.states} />}
+        {t.kind === "guardrails" && <MockupGuardrails tab={t} availability={availability} />}
+        {t.kind === "blueprint" && <MockupBlueprint tab={t} />}
+      </section>
+    ))}
+  </div>
+  <figcaption class="sc-caption">{ui.caption}</figcaption>
+</figure>
+
+<script>
+  import { bindTabs, paintTabs, readTabs } from "./showcase/tabs-client";
+
+  /** Turn the stacked panels into tabs, once per stage. */
+  function initMockupStages() {
+    document.querySelectorAll<HTMLElement>("[data-stage]").forEach((root) => {
+      const tablist = root.querySelector<HTMLElement>("[data-stage-tabs]");
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-stage-panel]"));
+      if (!tablist || panels.length === 0 || root.dataset.stageReady) return;
+      root.dataset.stageReady = "1";
+      const set = readTabs(tablist, panels);
+      panels.forEach((panel) => panel.setAttribute("role", "tabpanel"));
+      tablist.hidden = false;
+      paintTabs(set, 0);
+      bindTabs(tablist, set, (index) => paintTabs(set, index));
+    });
+  }
+  initMockupStages();
+</script>
+
+<style>
+  .stage__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); }
+  .stage__panel + .stage__panel { border-block-start: 1px solid var(--rule); }
+  .stage__head { display: grid; gap: var(--space-2); max-inline-size: var(--measure); }
+  .stage__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .stage__title { font-size: var(--step-2); line-height: var(--leading-snug); }
+  .stage__body { color: var(--ink-2); }
+
+  @media (max-width: 560px) { .stage__panel { padding: var(--space-4) var(--space-3); } }
+</style>

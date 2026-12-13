@@ -29,12 +29,17 @@ export function normalizeReferralCode(raw: string): string | null {
   return CODE.test(code) ? code : null;
 }
 
+/** The program page with a notice: where a link that cannot be followed lands, in the visitor's language. */
+export function referralProgramPath(locale: "en" | "vi", notice: "invalid" | "unavailable"): string {
+  return `${locale === "vi" ? "/vi" : ""}/referral?link=${notice}#how-it-works`;
+}
+
 export function referralLinkRedirect(url: URL, appUrl: string | null): Response | null {
   const match = ROUTE.exec(url.pathname);
   if (!match) return null;
   const locale = match[1] === "vi" ? "vi" : "en";
   const code = normalizeReferralCode(match[2]);
-  const programPage = (notice: "invalid" | "unavailable") => `${locale === "vi" ? "/vi" : ""}/referral?link=${notice}#how-it-works`;
+  const programPage = (notice: "invalid" | "unavailable") => referralProgramPath(locale, notice);
   let location: string;
   if (code && !appUrl) {
     location = programPage("unavailable");

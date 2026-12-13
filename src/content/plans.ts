@@ -1,9 +1,21 @@
 /**
  * Deployment models and prices, from the deployment diagram supplied by the founders and
  * dewee docs/commercial-runtime-control-plane.md. Self-install (free to install, a $500/year
- * licence to connect channels) is the owners' decision. Vietnam: Self-install and On-Premises.
+ * licence to connect channels) is the owners' decision. Vietnam: Self-install and On-Premises as plans;
+ * the hosted Free plan below is where every visitor can start.
  */
 import type { Bi } from "~/i18n/config";
+import { SITE } from "~/content/site";
+
+/**
+ * The hosted Free plan every "start" call to action opens, in both languages: a workspace at app.dewee.sh with
+ * these limits (dewee-app free-tier entitlements; the same numbers as the /pricing FAQ). Chat channels are not
+ * part of it. The plan cards are unchanged: `plansFor("vi")` still lists Self-install and On-Premises only.
+ */
+export const CLOUD_FREE = {
+  href: SITE.appUrl,
+  limits: { agents: 1, members: 1, messagesPerMonth: 100, apiKeys: 1, channels: false },
+} as const;
 
 export type PlanId = "self-hosted" | "saas" | "dedicated" | "on-premises";
 

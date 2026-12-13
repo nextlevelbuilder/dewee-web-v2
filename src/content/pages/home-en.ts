@@ -4,6 +4,7 @@
  * Inline markup: *em*, ==mark==, ~~scribble~~ (see src/lib/inline-markup.ts).
  */
 import { FACTS } from "~/content/facts";
+import { CLOUD_FREE } from "~/content/plans";
 import type { HomeCopy } from "./home-types";
 
 export const HOME_EN: HomeCopy = {
@@ -17,7 +18,7 @@ export const HOME_EN: HomeCopy = {
     title: "Your team just got new *teammates*.",
     lede:
       "Bring humans and AI agents into one workspace. Delegate tasks, collaborate across agents, approve important actions, and keep work moving in the tools your team already uses.",
-    primary: "Start your workspace",
+    primary: "Start a free workspace",
     secondary: "See how it works",
     microcopy: "Humans + AI agents. Working together.",
     note: "and Thursday's follow-up is booked",
@@ -125,8 +126,8 @@ export const HOME_EN: HomeCopy = {
   },
   cta: {
     title: "Put your agents *to work*.",
-    body: "Start a workspace and give your first agent a real task, or tell us about the work your team would rather hand off. We reply to every message.",
-    primary: "Start your workspace",
+    body: `Start on the Free plan (${CLOUD_FREE.limits.agents} agent, ${CLOUD_FREE.limits.members} member, ${CLOUD_FREE.limits.messagesPerMonth} messages a month, no chat channels) and give your first agent a real task, or tell us about the work your team would rather hand off. We reply to every message.`,
+    primary: "Start a free workspace",
     secondary: "Talk to us",
     note: "Your team. Your agents. Your rules.",
   },

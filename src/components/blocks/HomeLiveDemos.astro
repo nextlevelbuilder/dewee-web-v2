@@ -1,0 +1,88 @@
+---
+/**
+ * Homepage, inside the use-cases band: the use cases that have a live demo, one at a time. A radio group
+ * picks the job with CSS alone, so it works without JavaScript; browsers without `:has()` simply
+ * show every job. Each panel is the case's sample chat wrapped in LiveDemo, which adds the
+ * "try it live" switch only where the chat backend offers that sandbox agent.
+ * Copy lives in src/content/live-demos.ts and the use-case files.
+ */
+import { localePath, pick, type Locale } from "~/i18n/config";
+import { HOME_LIVE_DEMOS, LIVE_DEMOS } from "~/content/live-demos";
+import { USE_CASE_DETAIL_UI } from "~/content/pages/use-cases";
+import { CHANNEL_MARKS, useCaseBySlug, type UseCase } from "~/content/use-cases";
+import SectionHead from "~/components/blocks/SectionHead.astro";
+import ChatTranscript from "~/components/blocks/use-cases/ChatTranscript.astro";
+import LiveDemo from "~/components/blocks/use-cases/LiveDemo.astro";
+import Icon from "~/components/ui/Icon.astro";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = pick(HOME_LIVE_DEMOS, locale);
+const crew = pick(USE_CASE_DETAIL_UI, locale).crew;
+// live-demos.test.ts guarantees every demo names a real use case; the filter keeps the type honest.
+const cases = LIVE_DEMOS.map((d) => useCaseBySlug(d.slug)).filter((u): u is UseCase => Boolean(u));
+// One job at a time, picked by the radio group. Slugs are our own kebab-case identifiers.
+const pickCss = `@supports selector(:has(*)) { .hld__body:has(input:checked) .hld__panel { display: none; } ${cases
+  .map((u) => `.hld__body:has(input[value="${u.slug}"]:checked) .hld__panel[data-job="${u.slug}"] { display: grid; }`)
+  .join(" ")} }`;
+---
+
+<style is:inline set:html={pickCss}></style>
+<div class="hld" id="live-demos" role="group" aria-labelledby="hld-title">
+  <SectionHead title={t.title} lede={t.lede} level={3} size="m" id="hld-title" />
+  <div class="hld__body">
+    <fieldset class="hld__pick" data-reveal data-md-skip>
+      <legend class="sr-only">{t.pick}</legend>
+      {cases.map((u, i) => (
+        <label class="hld__option">
+          <input type="radio" name="hld-job" value={u.slug} checked={i === 0} class="sr-only" />
+          <Icon name={u.icon} size={18} />
+          <span>{pick(u.title, locale)}</span>
+        </label>
+      ))}
+    </fieldset>
+    {cases.map((u) => {
+      const room = pick(u.detail.chat.room, locale);
+      return (
+        <div class="hld__panel" data-job={u.slug}>
+          <h4 class="sr-only">{pick(u.title, locale)}</h4>
+          <LiveDemo locale={locale} slug={u.slug}>
+            <ChatTranscript room={room} channel={CHANNEL_MARKS[u.detail.chat.channel]} label={crew.chatLabel(room)} lines={pick(u.detail.transcript, locale)} caption={crew.caption} />
+          </LiveDemo>
+          <a class="btn btn--ghost hld__read" href={localePath(locale, `/use-cases/${u.slug}`)}>{t.read}<Icon name="arrow-right" class="arrow" /></a>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .hld {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start;
+    padding-block-start: var(--space-6); border-block-start: 1px solid var(--rule);
+  }
+  .hld__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); min-inline-size: 0; }
+  .hld__pick { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+  .hld__option {
+    display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem;
+    padding: var(--space-2) var(--space-4); border: 1px solid var(--rule-strong); border-radius: var(--radius-round);
+    font-size: var(--step--1); font-weight: 500; color: var(--ink-2); background: var(--surface); cursor: pointer;
+    transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+  .hld__option:hover { border-color: var(--ink-3); color: var(--ink); }
+  .hld__option:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .hld__option:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .hld__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); justify-items: start; }
+  .hld__panel > :global(:is(.ld, .ct)) { inline-size: 100%; }
+
+  @media (max-width: 900px) {
+    .hld { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .hld__option { flex: 1 1 100%; }
+    .hld__read { inline-size: 100%; min-block-size: 2.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hld__option { transition: none; }
+  }
+</style>
