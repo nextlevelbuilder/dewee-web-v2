@@ -10,7 +10,7 @@
  * - Team Room chain limits: 6 turns, 200,000 model tokens (docs/runbooks/team-room-operations.md);
  * - usage caps per hour, day, week or month exist on the PostgreSQL edition only, hence "partly
  *   shipped" (internal/store/usage_caps.go);
- * - Work Center (core, inbox and board), scoped contexts with per-room ceilings and the
+ * - Work Center (API, CLI and MCP; tagged partial until its single view ships), scoped contexts with per-room ceilings and the
  *   untrusted-audience fence (#3842) and standing policies (#3845) are in v3.70.0 behind
  *   off-by-default flags, so they are tagged available (CHANGELOG, docs/feature-flags.md);
  * - Blueprints: `dewee blueprints export|import` and the parameterized dewee.blueprint.v1 format
@@ -26,8 +26,8 @@ export const MOCKUPS_EN: MockupTab[] = [
     icon: "kanban",
     kind: "pipeline",
     title: "Every video has a state you can point at",
-    body: "A video moves from a queue, through a DevBox render, to a reviewed draft and a scheduled post. Work Center holds these states in one inbox and board; it is in the stable release but off by default, so we switch it on with you.",
-    availability: "available",
+    body: "A video moves from a queue, through a DevBox render, to a reviewed draft and a scheduled post. The Work Center API, CLI and MCP tools hold these states today, switched on by the operator; the single dashboard view is being built.",
+    availability: "partial",
     columns: [
       { title: "Queued", tone: "neutral", cards: [{ title: "Weekly recap video", owner: "Producer agent", meta: "Waiting for a free box" }] },
       { title: "DevBox running", tone: "progress", cards: [{ title: "Budget lighting short", owner: "Editor agent", meta: "Remotion · rendering" }] },

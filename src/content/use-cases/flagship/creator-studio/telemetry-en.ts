@@ -25,7 +25,7 @@ export const TELEMETRY_EN: TelemetryScenario = {
       { name: "Tool · DevBox", detail: "Composition, render, upload", depth: 1, start: 18, width: 44, availability: "available" },
       { name: "Policy · approval", detail: "Draft allowed, publishing approved", depth: 1, start: 62, width: 16, availability: "partial" },
       { name: "Delivery", detail: "Scheduled and reported in the room", depth: 1, start: 78, width: 14, availability: "partial" },
-      { name: "record_outcome", detail: "Platform results reported the next day", depth: 2, start: 92, width: 8, availability: "available" },
+      { name: "record_outcome", detail: "Platform results reported back later", depth: 2, start: 92, width: 8, availability: "available" },
     ],
     gauges: [
       { label: "Time", bound: "Bounded by the turn timeout", fill: 64 },
@@ -39,7 +39,7 @@ export const TELEMETRY_EN: TelemetryScenario = {
     label: "The improvement loop, in order",
     nodes: [
       { title: "Publish", body: "The approved short goes out on schedule and the trace is closed.", availability: "available" },
-      { title: "record_outcome", body: "Once a day, platform results are reported against the run: views, retention and click-through rate.", availability: "available" },
+      { title: "record_outcome", body: "On a schedule you set, platform results are reported against the run: views, retention and click-through rate.", availability: "available" },
       { title: "Optimizer", body: "Proposed changes to an agent are replayed on saved examples and approved before they go live.", availability: "partial" },
       { title: "Canary and rollback", body: "An approved change runs on a share of live work first and is rolled back if it regresses.", availability: "partial" },
       { title: "Playbook", body: "Hooks and formats that keep working are written down as a playbook the studio's agents share.", availability: "in-development" },

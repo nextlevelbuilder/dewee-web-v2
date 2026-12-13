@@ -10,7 +10,7 @@
  *   operator configured (docs/09-security.md);
  * - per-room tool ceilings and the `public_untrusted` audience fence (scoped contexts, #3842) and
  *   standing autonomy policies (#3845) ship in v3.70.0 dark, behind default-off flags
- *   (`scoped_context`, `standing_autonomy_policies`) an operator turns on, hence "available";
+ *   (`DEWEE_SCOPED_CONTEXT_ENABLED`, `standing_autonomy_policies`) an operator turns on, hence "available";
  * - posting goes through a scheduler the agency connects itself (Zernio is a third-party MCP
  *   server and CLI, not part of dewee);
  * - an approval decided inside a group room is not released: v3.70.0 accepts decisions only in

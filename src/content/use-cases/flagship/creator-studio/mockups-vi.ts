@@ -11,8 +11,8 @@ export const MOCKUPS_VI: MockupTab[] = [
     icon: "kanban",
     kind: "pipeline",
     title: "Mỗi video đều có một trạng thái rõ ràng",
-    body: "Một video đi từ hàng chờ, qua một lần render trong DevBox, tới bản nháp đã duyệt rồi bài đăng đã lên lịch. Work Center giữ các trạng thái này trong một hộp việc và một bảng; tính năng đã có trong bản stable nhưng mặc định tắt, nên chúng tôi cùng bạn bật nó lên.",
-    availability: "available",
+    body: "Một video đi từ hàng chờ, qua một lần render trong DevBox, tới bản nháp đã duyệt rồi bài đăng đã lên lịch. Hiện API, CLI và công cụ MCP của Work Center giữ các trạng thái này khi người vận hành bật lên; màn hình tổng hợp duy nhất đang được xây dựng.",
+    availability: "partial",
     columns: [
       { title: "Đang chờ", tone: "neutral", cards: [{ title: "Video tổng kết tuần", owner: "Producer agent", meta: "Chờ box trống" }] },
       { title: "DevBox đang chạy", tone: "progress", cards: [{ title: "Short về đèn giá rẻ", owner: "Editor agent", meta: "Remotion · đang render" }] },

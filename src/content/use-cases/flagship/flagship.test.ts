@@ -153,11 +153,15 @@ for (const f of FLAGSHIPS) {
       for (const st of steps) if (st.kind === "receipt") expect(st.availability, st.title).toBe("available");
       // Export and import ship; a one-click new workspace from a Blueprint does not.
       for (const m of s.mockups) if (m.kind === "blueprint") expect(m.availability, m.id).toBe("partial");
+      // Work Center ships its API, CLI and MCP tools but not its single view.
+      for (const m of s.mockups) if (m.kind === "pipeline") expect(m.availability, m.id).toBe("partial");
+      // Approvals decided inside a group room are not released; a decision in the approver's direct chat is.
+      for (const st of steps) {
+        if (st.kind === "approval" && !/direct chat/i.test(st.text)) expect(st.availability, st.title).toBe("in-development");
+      }
       const outcome = s.telemetry.trace.spans.find((p) => p.name === "record_outcome");
-      if (outcome) expect(outcome.availability).toBe("available");
-      // Every page still shows at least one thing that is not fully released.
-      const tags = [...steps.map((x) => x.availability), ...s.mockups.map((m) => m.availability), ...s.telemetry.loop.nodes.map((n) => n.availability)];
-      expect(tags.some((a) => a === "partial" || a === "in-development")).toBe(true);
+      expect(outcome).toBeDefined();
+      expect(outcome?.availability).toBe("available");
     });
     it("links a Blueprint card only to the remix page of a blueprint slug, in the page's own language", () => {
       // /r/<slug> is the remix page of a shared Blueprint, and /r/<code> is still a referral link.
