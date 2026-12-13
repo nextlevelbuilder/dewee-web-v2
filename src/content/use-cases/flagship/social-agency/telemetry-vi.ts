@@ -15,7 +15,7 @@ export const TELEMETRY_VI: TelemetryScenario = {
       { name: "Tool · bản nháp", detail: "Caption và các phương án hình", depth: 1, start: 14, width: 34, availability: "available" },
       { name: "Chính sách · phê duyệt", detail: "Khách chốt, được phép lên lịch", depth: 1, start: 48, width: 20, availability: "partial" },
       { name: "Bàn giao", detail: "Bài vào hàng chờ, báo cho cả hai phòng", depth: 1, start: 68, width: 16, availability: "partial" },
-      { name: "record_outcome", detail: "Lượt tiếp cận và tương tác được báo về", depth: 2, start: 86, width: 12, availability: "in-development" },
+      { name: "record_outcome", detail: "Lượt tiếp cận và tương tác được báo về", depth: 2, start: 86, width: 12, availability: "available" },
     ],
     gauges: [
       { label: "Thời gian", bound: "Giới hạn bởi thời gian chờ của lượt", fill: 52 },
@@ -29,7 +29,7 @@ export const TELEMETRY_VI: TelemetryScenario = {
     label: "Vòng lặp cải tiến, theo thứ tự",
     nodes: [
       { title: "Đăng bài", body: "Các bài đã chốt được đăng qua công cụ lên lịch và trace được đóng lại.", availability: "available" },
-      { title: "record_outcome", body: "Mỗi ngày một lần, kết quả bên ngoài được báo về cho đúng những bài đã tạo ra nó: lượt tiếp cận, tương tác và tốc độ trả lời bình luận.", availability: "in-development" },
+      { title: "record_outcome", body: "Theo lịch agency tự đặt, kết quả bên ngoài được báo về cho đúng những bài đã tạo ra nó: lượt tiếp cận, tương tác và tốc độ trả lời bình luận.", availability: "available" },
       { title: "Optimizer", body: "Các thay đổi đề xuất cho agent được chạy lại trên những ví dụ đã lưu và phải được duyệt trước khi áp dụng.", availability: "partial" },
       { title: "Canary và rollback", body: "Thay đổi đã duyệt chạy thử trên một phần lưu lượng thật trước, và được rollback nếu kết quả kém đi.", availability: "partial" },
       { title: "Playbook", body: "Những gì hiệu quả bền vững với một khách hàng được ghi lại thành playbook mà các agent của khách đó dùng chung.", availability: "in-development" },

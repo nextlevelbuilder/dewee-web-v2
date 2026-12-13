@@ -27,7 +27,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     honesty: {
       title: "What is real today, and what is not yet",
-      body: "This page shows where the Social Media Agency setup is going. Team Rooms, image generation, schedules, Pancake and Facebook replies, human handoff, separate workspaces and traces are in stable releases. Posting runs through a scheduler you connect yourself, such as Zernio, which is a third-party service. The parts tagged *In development* are designed and being built; we show them so you can judge the direction, not to sell them as finished.",
+      body: "This page shows where the Social Media Agency setup is going. Team Rooms, image generation, schedules, Pancake and Facebook replies, human handoff, separate workspaces and traces are in stable releases. Per-room limits, standing policies and outcome reporting are in the stable release too, switched on by your operator. Work Center and Blueprints are *Partly shipped*. Posting runs through a scheduler you connect yourself, such as Zernio, which is a third-party service. The parts tagged *In development* are designed and being built; we show them so you can judge the direction, not to sell them as finished.",
     },
     sim: {
       eyebrow: "Watch it work",
@@ -70,7 +70,7 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     },
     honesty: {
       title: "Điều gì đã có thật, điều gì chưa",
-      body: "Trang này cho thấy hướng đi của cách thiết lập Agency mạng xã hội. Team Room, tạo hình ảnh, lịch chạy định kỳ, trả lời trên Pancake và Facebook, human handoff, workspace tách riêng và trace đã có trong bản stable. Việc đăng bài đi qua một công cụ lên lịch do bạn tự kết nối, ví dụ Zernio, vốn là dịch vụ của bên thứ ba. Những phần gắn nhãn *Đang phát triển* đã được thiết kế và đang xây dựng; chúng tôi đưa lên để bạn đánh giá hướng đi, không phải để bán như thứ đã xong.",
+      body: "Trang này cho thấy hướng đi của cách thiết lập Agency mạng xã hội. Team Room, tạo hình ảnh, lịch chạy định kỳ, trả lời trên Pancake và Facebook, human handoff, workspace tách riêng và trace đã có trong bản stable. Giới hạn theo từng phòng, chính sách thường trực và báo cáo kết quả cũng đã có trong bản stable, do người vận hành bật. Work Center và Blueprint được gắn nhãn *Đã có một phần*. Việc đăng bài đi qua một công cụ lên lịch do bạn tự kết nối, ví dụ Zernio, vốn là dịch vụ của bên thứ ba. Những phần gắn nhãn *Đang phát triển* đã được thiết kế và đang xây dựng; chúng tôi đưa lên để bạn đánh giá hướng đi, không phải để bán như thứ đã xong.",
     },
     sim: {
       eyebrow: "Xem đội làm việc",

@@ -19,7 +19,7 @@ export type { Availability, FlagshipScenario, MockupTab, SimScenario, SimStep, S
 export { FLAGSHIP_UI } from "./ui";
 
 /** Date the flagship copy was last checked against the dewee repository (Article JSON-LD dates). */
-export const FLAGSHIPS_REVIEWED = "2026-12-07";
+export const FLAGSHIPS_REVIEWED = "2026-12-13";
 
 export type Flagship = {
   slug: string;

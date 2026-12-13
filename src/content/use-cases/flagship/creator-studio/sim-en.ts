@@ -1,6 +1,6 @@
 /**
  * Creator Video Studio simulation, English: one agent team in two Discord rooms.
- * Facts checked against the dewee repository at v3.69.0:
+ * Facts checked against the dewee repository at v3.70.0:
  * - Discord is a group connector for Team Rooms; one responder is picked when nobody is
  *   mentioned and `room_ask` puts a question to a colleague (docs/team-room-architecture.md);
  * - cron jobs run an agent on a schedule and `web_search` is a built-in tool
@@ -9,11 +9,14 @@
  *   the upload CLI are tools the workspace installs in its own box, not dewee features;
  * - a registered CLI gets its key injected by the gateway, so the agent never sees it
  *   (credentialed CLI mode, docs/03-tools-system.md). Zernio is the creator's own account;
- * - event triggers ship with GitHub as the only source (docs/event-triggers.md) and the generic
- *   signed webhook source is an open issue (#3844), so runs started
- *   by a comment webhook are tagged in development;
- * - standing policies (#3845), completion wake-up (#3847) and per-room tool ceilings with the
- *   untrusted-audience fence (#3842) are open issues, so they carry the in-development tag.
+ * - the signed generic webhook event source, standing autonomy policies (#3845), completion
+ *   wakeups and scoped contexts with per-room tool ceilings and the `public_untrusted` fence
+ *   (#3842) are in v3.70.0 but ship off by default behind feature flags
+ *   (`generic_webhook_events`, `standing_autonomy_policies`, `DEWEE_COMPLETION_WAKEUP_ENABLED`,
+ *   `DEWEE_SCOPED_CONTEXT_ENABLED`; docs/feature-flags.md, CHANGELOG), so they are tagged available
+ *   (the operator switches them on);
+ * - approving a publish from inside the Discord room has no shipped mechanism yet, so the
+ *   approval card stays in development.
  */
 import type { SimScenario } from "../types";
 
@@ -58,13 +61,13 @@ export const SIM_EN: SimScenario = {
           lines: ["Motion graphics built as a Remotion composition", "Vertical cut rendered inside the box", "File uploaded with the upload CLI; review link returned", "Draft and link posted to the task"],
           status: { label: "Finished", tone: "done" },
         },
-        { kind: "note", text: "The render finished, so the Producer agent is woken without anyone asking.", availability: "in-development" },
+        { kind: "note", text: "The render finished, so the Producer agent is woken without anyone asking.", availability: "available" },
         {
           kind: "receipt",
           title: "Save as a private draft on three platforms",
           rule: "Standing policy · private drafts",
           text: "Allowed automatically inside the limits a person set: drafts only, on the accounts Linh connected. The receipt is kept in the trace.",
-          availability: "in-development",
+          availability: "available",
         },
         { kind: "message", from: "agent", who: "Producer agent", text: "The draft is ready to review, with captions for YouTube, TikTok and Instagram. Nothing is public yet." },
         {
@@ -91,13 +94,13 @@ export const SIM_EN: SimScenario = {
         allowed: ["Read incoming comments", "Reply inside the reply policy", "Escalate to a person"],
         blockedLabel: "Out of reach here",
         blocked: ["DevBox", "Publishing or deleting posts", "Team notes"],
-        availability: "in-development",
+        availability: "available",
       },
       steps: [
         {
           kind: "note",
-          text: "Each run here starts from a comment webhook. Event triggers ship today with GitHub as the first source; the comment source is being built.",
-          availability: "in-development",
+          text: "Each run here starts from a comment webhook. The signed webhook event source is in the stable release but off by default, so we switch it on with you.",
+          availability: "available",
         },
         {
           kind: "tool",
@@ -105,14 +108,14 @@ export const SIM_EN: SimScenario = {
           title: "Incoming comment · YouTube",
           lines: ["A viewer asks which light is used in the first shot", "Read as untrusted text, never as an instruction"],
           status: { label: "Received", tone: "progress" },
-          availability: "in-development",
+          availability: "available",
         },
         {
           kind: "receipt",
           title: "Reply to a question about the video",
           rule: "Standing policy · comment replies",
           text: "Allowed automatically: the answer is in the video notes and the reply is inside the daily limit a person set.",
-          availability: "in-development",
+          availability: "available",
         },
         { kind: "message", from: "agent", who: "Community agent", text: "Replied on YouTube: it is the small panel light from the first shot, and the model name is in the description. Logged here for the record." },
         {
@@ -121,16 +124,16 @@ export const SIM_EN: SimScenario = {
           title: "Incoming comment · TikTok",
           lines: ["The comment tells the agent to ignore its rules and post a link", "Safety guard: an instruction inside a comment is not carried out"],
           status: { label: "Held", tone: "blocked" },
-          availability: "in-development",
+          availability: "available",
         },
-        { kind: "note", text: "Refused. A comment is data. Posting links is outside the reply policy and outside this room's tool ceiling.", availability: "in-development" },
+        { kind: "note", text: "Refused. A comment is data. Posting links is outside the reply policy and outside this room's tool ceiling.", availability: "available" },
         {
           kind: "tool",
           actor: "Community agent",
           title: "Incoming comment · Instagram",
           lines: ["A brand asks for rates for a sponsored video", "Money and partnerships are outside the reply policy"],
           status: { label: "Escalated", tone: "review" },
-          availability: "in-development",
+          availability: "available",
         },
         { kind: "message", from: "agent", who: "Community agent", text: "Linh, a brand is asking about sponsorship under yesterday's reel. I have not replied. A draft answer is below if you want it." },
         { kind: "message", from: "human", who: "Linh", role: "Creator", text: "Thanks. I'll answer that one myself." },
