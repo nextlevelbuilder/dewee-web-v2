@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('en');
+const portalUrl = import.meta.env.PUBLIC_DEWEE_BUILDERS_PORTAL_ENABLED === 'true' 
+  ? 'https://app.dewee.sh/account/contributors' 
+  : '#disabled';
+---
+
+<BaseLayout title="Dewee Builders & Contributors" description="Public bilingual onboarding, program positioning, and secure handoff for Dewee Builders.">
+  <main class="max-w-5xl mx-auto px-4 py-12">
+    <header class="mb-12 text-center">
+      <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium mb-4">
+        Dewee Builders Program (Pilot)
+      </span>
+      <h1 class="text-4xl font-extrabold tracking-tight mb-4">Contribute, Build, and Grow with Dewee</h1>
+      <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+        Join our builder ecosystem with zero deposit, free application, clear proof-of-contribution, and dual-path progression.
+      </p>
+    </header>
+
+    <section class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="border rounded-xl p-6 bg-card">
+        <h3 class="font-semibold text-xl mb-2">Advocates</h3>
+        <p class="text-sm text-muted-foreground">Focus on community sharing, referral links, and initial outreach.</p>
+      </div>
+      <div class="border-2 border-primary rounded-xl p-6 bg-card shadow-sm">
+        <span class="text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded font-bold uppercase">This Program</span>
+        <h3 class="font-semibold text-xl mt-2 mb-2">Builders</h3>
+        <p class="text-sm text-muted-foreground">Engineering tasks, direct contributions, code progression, and milestone rewards.</p>
+      </div>
+      <div class="border rounded-xl p-6 bg-card">
+        <h3 class="font-semibold text-xl mb-2">Partners</h3>
+        <p class="text-sm text-muted-foreground">Strategic commercial integrations, enterprise scale, and dedicated support.</p>
+      </div>
+    </section>
+
+    <section class="border rounded-xl p-8 mb-12 bg-muted/30">
+      <h2 class="text-2xl font-bold mb-4">Secure Hosted Access</h2>
+      <p class="text-muted-foreground mb-6">
+        Dewee manages applications and contributions securely via our core platform. No separate financial DB or GitHub administration is hosted on this website.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        {portalUrl !== '#disabled' ? (
+          <a href={portalUrl} class="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition">
+            Access Contributor Portal (SSO)
+          </a>
+        ) : (
+          <div class="space-y-2">
+            <button disabled class="bg-muted text-muted-foreground px-6 py-3 rounded-lg font-medium cursor-not-allowed">
+              Portal Currently Disabled in Pilot / Gated
+            </button>
+            <p class="text-xs text-muted-foreground">Applications require parent release gates and active pilot configuration.</p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold">Tier Structure & Authoritative Policies</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b">
+              <th class="py-3 px-4">Tier</th>
+              <th class="py-3 px-4">Margin Cap</th>
+              <th class="py-3 px-4">Initial Requirements (Rolling 90d)</th>
+              <th class="py-3 px-4">Maintenance</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr class="border-b">
+              <td class="py-3 px-4 font-semibold">Builder</td>
+              <td class="py-3 px-4">20%</td>
+              <td class="py-3 px-4">0 / 0</td>
+              <td class="py-3 px-4">0 / 0</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4 font-semibold">Craftsman</td>
+              <td class="py-3 px-4">30%</td>
+              <td class="py-3 px-4">4 customers / 25 points</td>
+              <td class="py-3 px-4">2 / 18</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4 font-semibold">Architect</td>
+              <td class="py-3 px-4">40%</td>
+              <td class="py-3 px-4">12 customers / 50 points</td>
+              <td class="py-3 px-4">8 / 35</td>
+            </tr>
+            <tr class="border-b text-muted-foreground">
+              <td class="py-3 px-4 font-semibold">Vanguard (Locked in Pilot)</td>
+              <td class="py-3 px-4">45%</td>
+              <td class="py-3 px-4">30 customers / 100 points</td>
+              <td class="py-3 px-4">20 / 70</td>
+            </tr>
+            <tr class="border-b text-muted-foreground">
+              <td class="py-3 px-4 font-semibold">Legend (Locked in Pilot)</td>
+              <td class="py-3 px-4">50%</td>
+              <td class="py-3 px-4">75 customers / 180 points</td>
+              <td class="py-3 px-4">50 / 125</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
