@@ -114,7 +114,7 @@ stays on 6.x (`astro check`); worker types shadow some DOM types; add bindings t
 - Feature branch → PR into `dev` (deploys `staging.dewee.sh`) → PR `dev` → `main` (deploys
   `dewee.sh`). CI and deploy gates are owned by `.github/workflows/`: deploy jobs need
   `DEPLOY_ENABLED=true` and the Cloudflare secrets; `release-metadata.yml` fails when
-  `FACTS.stableRelease` in `src/content/site.ts` is behind the latest stable dewee release; set
+  `FACTS.stableRelease` in `src/content/facts.ts` (see `docs/marketing-facts.md`) is behind the latest stable dewee release; set
   worker secrets per environment with `wrangler secret put [--env staging]`.
 
 ## Definition of done
