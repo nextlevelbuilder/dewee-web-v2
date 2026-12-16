@@ -1,172 +1,123 @@
 # AGENTS.md
 
-Instructions for AI agents (and humans) working on **dewee-web-v2**, the dewee.sh marketing
-site, docs and page builder. Read `DESIGN.md` before touching UI and `REVIEW.md` before
-opening a pull request.
+Instructions for AI agents (and humans) working on **dewee-web-v2**: the dewee.sh marketing
+site, the public docs (`dewee.sh/docs`, `dewee.sh/vi/docs`) and the page builder. Read
+`DESIGN.md` before touching UI and `REVIEW.md` before opening a pull request. The product-wide
+rules these adapt live in the gateway repo's
+[AGENTS.md](https://github.com/nextlevelbuilder/dewee/blob/dev/AGENTS.md).
 
-## Stack
+## Product philosophy: Dewee owns the complexity
 
-- **Astro 7** (`output: "server"`, pages opt in to `prerender = true`) on **Cloudflare Workers**
-  via `@astrojs/cloudflare`. Custom worker entry: `src/worker.ts`.
-- Cloudflare bindings (`wrangler.jsonc`): D1 `DB`, KV `KV` + `SESSION`, R2 `MEDIA` (served at
-  `cdn.dewee.sh`), Durable Object `CHAT_ROOM`, static `ASSETS`, an hourly cron for the changelog sync and the daily chat digest.
-- No UI framework on public pages. Islands are small vanilla TypeScript modules.
-- Package manager: **pnpm**. Node ≥ 22.
+**Readers come to dewee.sh to solve their own problem, not to learn Dewee.** The site and docs
+carry the complexity so a busy, non-technical owner never has to study internals first.
 
-## Map
+- **Plain language.** No jargon, internal names, UUIDs or table/field names in the main path;
+  technical detail goes in a clearly marked reference or collapsed section.
+- **Every guide ends in a working outcome.** A page states what the reader will have at the end
+  and walks there without detours to another page, person or ticket.
+- **Fastest path first.** Lead with the preset or default and the chat-first way ("ask your
+  agent to …"), then CLI/MCP, then advanced options.
+- **Four experiences, judged together:** **UX** (a visitor understands and starts in minutes),
+  **CX** (an integrator finds one canonical contract), **AX** (agents read the site: every page
+  has a `.md` twin, `llms.txt` / `llms-full.txt`, the docs MCP tools and WebMCP stay accurate
+  and machine-readable), **DX** (a contributor finds one obvious way to build, test and ship).
+- **Describe defaults accurately.** Every feature flag is on by default. The workspace owner
+  or admin turns any flag on or off for their own workspace in CCP, the API, MCP, the `dewee`
+  CLI and in chat, with its description and risk note shown; gateway-wide flags are toggled by
+  the install's operator (on a self-hosted install, its owner). Device and page control
+  (desktop Computer Use, extension page reading) is a user consent step, not a flag. Never tell a reader
+  to open a ticket for something they can turn on themselves, and never promise one they
+  cannot.
 
-| Path | What lives there |
-|---|---|
-| `src/pages/[...lang]/` | public pages; `[...lang]` is empty for EN and `vi` for Vietnamese |
-| `src/content/` | all copy as `Bi<T>` (`{ en, vi }`); `pages/<page>.ts` per page |
-| `src/components/blocks/` | reusable sections (also used by the page builder) |
-| `src/components/layout/` | header, footer, SEO head, theme, cookie badge, page actions |
-| `src/components/mascot/` | the ink-drop mascot |
-| `src/i18n/` | locale helpers (`langPaths`, `localePath`, `pick`) and UI strings |
-| `src/lib/` | shared helpers; `lib/server/` runs only in the worker |
-| `src/styles/` | `tokens.css` (design tokens), `global.css` (utilities) |
-| `src/lib/blocks/`, `src/lib/server/{api,auth,mcp,pages,media}/` | content platform (see below) |
-| `cli/` | the `dewee-web` CLI |
-| `migrations/` | D1 SQL migrations, applied in order |
-| `public/` | static files served as-is |
-| `plans/` | plans and reports (not shipped) |
-| `docs/experiments/` | pre-registered A/B tests (e.g. `homepage-h1.md`: hypothesis, sample size, stopping rule, flag switch) |
+## Parity with the gateway
 
-## Content platform (API, MCP, CLI, WebMCP)
+- **Docs track the real contracts.** CLI, REST/OpenAPI, MCP tools and release facts come from
+  the dewee repo or a verified release, preferably through the generators (`pnpm docs:cli`,
+  `docs:mcp`, `docs:mcp-catalog`, `releases:check`), not hand-copied.
+- **Never document behaviour that does not exist.** Publish only released behaviour; mark beta,
+  experimental and flag-required features as such. When the site and the product disagree,
+  fix the doc or file an issue; do not describe intent as shipped.
+- **Follow-ups arrive as `ai-handle` issues** filed here by the dewee repo for user-visible
+  changes. Claim one like any other issue, verify against the gateway's released behaviour,
+  and update EN and VI together.
+- `dewee.sh/docs` (EN) and `dewee.sh/vi/docs` (VI) are the only canonical public docs; new
+  pages go in `src/content/docs/{en,vi}/`. `docs.dewee.sh` is redirect-only: map every migrated
+  legacy route in `src/lib/legacy-docs-map.ts` in the same PR (`docs/legacy-docs-migration.md`).
+  `pnpm docs:health` reports parity, staleness and legacy content.
 
-Pages at `/p/<slug>` and blog posts at `/blog/<slug>` are rows in D1, built from the registered
-blocks. Everything else is code. `/developers` is the public guide.
+## Where things live
 
-| Surface | Where | Notes |
-|---|---|---|
-| Blocks | `src/lib/blocks/registry.ts` | the only block types the builder accepts; each has a schema |
-| Post widgets | `src/lib/blocks/post-widgets/` | blocks with `contexts` incl. `post`, placed in `body_md` by `::widget{id="…"}`; one renderer for page, preview, RSS and `.md` (how to add one: `post-widget-registry.ts`) |
-| Widget answers | `src/lib/server/post-widget-votes/` | Poll/Quiz/Survey forms post to `/api/post-widgets/vote`; `/api/post-widgets/results` gives aggregates; D1 `widget_responses` keeps a salted hash per voter, never the cookie or IP; survey results only in `/admin/widgets` |
-| Page service | `src/lib/server/pages/` | validation, slugs, versions (stale writes get 409), revisions |
-| Docs proposals | `src/lib/server/docs/` | `/docs` Markdown stays in Git: reads come from `DOCS_GITHUB_BASE` (default `dev`) and writes open a branch plus a pull request, never a direct push; checks shared with the build (`src/lib/docs-schema.ts`); stale `expected_sha` gets 409 |
-| REST | `/api/v1/*`, spec at `/api/v1/openapi.json` | one route table drives both dispatch and the spec (`src/lib/server/api/`) |
-| MCP | `POST /mcp` (JSON-RPC, streamable HTTP) | bearer API key, or OAuth 2.1 for connector clients (Claude, ChatGPT): discovery at `/.well-known/oauth-*`, DCR `/oauth/register` (10 per IP per hour), super-admin consent `/admin/oauth/authorize` (pick each scope; only the read scopes are ticked by default, the grant never exceeds the request), PKCE token `/oauth/token` (edge route), revoke at `/admin/connections`; clients, codes and tokens live in D1 (`src/lib/server/auth/oauth-*.ts`) and the hourly cron purges expired codes and tokens (registered clients are kept so a revoked connector can reconnect); `tools/list` shows only what the scopes allow; `search_docs` / `fetch_doc` read the deployed docs (`/docs/corpus.json`) with no scope, and a request with no credentials gets just those two (`?login` or calling any other tool answers 401 so OAuth clients sign in; `POST /mcp/docs` is kept as an alias) |
-| CLI | `cli/` (`dewee-web`) | REST client plus an MCP stdio bridge (`dewee-web mcp`) |
-| WebMCP | `src/components/webmcp/` | public tools on every page (read as Markdown, language, theme, chat); admin tools in `/admin` |
-| Admin | `/admin` (noindex, English) | email code or Cloudflare Access; API keys, connected apps (OAuth grants), pages, posts, leads, widget answers, audit log |
+Pages in `src/pages/[...lang]/` (empty for EN, `vi`); copy in `src/content/` as `{ en, vi }`;
+blocks in `src/components/blocks/`; worker-only code in `src/lib/server/`; the `dewee-web` CLI
+in `cli/`; D1 migrations in `migrations/`; pre-registered A/B tests (hypothesis, sample size,
+stopping rule, flag switch) in `docs/experiments/`; plans and reports in `plans/` (not shipped). Stack:
+Astro on Cloudflare Workers (`src/worker.ts`, bindings in `wrangler.jsonc`), vanilla TS
+islands, pnpm, Node ≥ 22.
 
-- **Scopes:** `pages:read`, `pages:write`, `posts:read`, `posts:write`, `media:write`,
-  `leads:read`, `docs:read`, `docs:write`. Keys are shown once, stored hashed, and only super-admins can create them.
-- **Writes are idempotent** with an `Idempotency-Key` header. Admin browser calls send the session
-  plus `X-CSRF-Token`; API keys never reach the browser.
-- **Docs GitHub access** comes only from worker secrets: a GitHub App (`DOCS_GITHUB_APP_ID`,
-  `DOCS_GITHUB_APP_INSTALLATION_ID`, `DOCS_GITHUB_APP_PRIVATE_KEY`; Contents and Pull requests
-  read/write on this repo only) or a fine-grained `DOCS_GITHUB_TOKEN`. Without them the docs
-  tools answer 503. `DOCS_GITHUB_REPO` / `DOCS_GITHUB_BASE` are plain vars in `wrangler.jsonc`.
-- **Live demos** (`src/content/live-demos.ts`, `LiveDemo.astro`) swap a use case's sample chat for
-  an inline sandbox conversation on `/` and `/use-cases/<slug>`. A demo appears only when
-  `/api/dewee/config` lists its agent key, so it is switched on by adding that agent to the
-  "Website chat" integration, not by a deploy. Never point a demo at the advisor agent.
-- To operate content (not code) with an AI agent, use `docs/skills/dewee-web-content/SKILL.md`.
-- Local run: `pnpm build && pnpm exec wrangler d1 migrations apply DB --local && pnpm exec wrangler dev --port 4389 --var ENVIRONMENT:development`.
-  Outside production the sign-in code is logged to the console when `RESEND_API_KEY` is unset.
+Content platform (pages, posts, widgets, docs proposals, REST, MCP, OAuth, WebMCP, admin): the
+owning code is `src/lib/blocks/` and `src/lib/server/{api,auth,mcp,pages,media,docs,post-widget-votes}/`; the REST
+contract is `/api/v1/openapi.json`. Rules that bind it:
 
-## Public documentation ownership
-
-- **`dewee.sh/docs` (EN) and `dewee.sh/vi/docs` (VI) are the only canonical public docs.** All new
-  public documentation goes into `src/content/docs/{en,vi}/` here, never into the dewee repo's
-  retired `apps/dewee-docs` (docs.dewee.sh). The dewee repo stays the technical source (runtime, OpenAPI,
-  CLI metadata, MCP registries, releases); generated references come from a verified release.
-- `docs.dewee.sh` is redirect infrastructure only: `src/lib/legacy-docs-map.ts` maps every legacy
-  route; see `docs/legacy-docs-migration.md` for dispositions, cutover and rollback. When a legacy
-  topic is migrated, update its map entry in the same PR.
-- Publish only released behaviour, and mark beta, experimental or flag-required features as such.
-  Never copy private runbooks, internal operations, secrets or customer identifiers into public docs.
-- `pnpm docs:health` reports EN/VI parity, stale pages and legacy content still to migrate.
+- One route table drives REST dispatch and the spec. Writes take an `Idempotency-Key`; admin
+  browser calls send the session plus `X-CSRF-Token`; API keys never reach the browser, are
+  shown once and stored hashed. Scopes are `pages`, `posts` and `docs` (read and write),
+  `media:write` and `leads:read`; only super-admins create keys.
+- Widget answers (`src/lib/server/post-widget-votes/`) store a salted voter hash only, never
+  the cookie or IP; survey results are visible only in `/admin/widgets`.
+- Docs edits through the API open a branch and pull request, never a direct push. GitHub
+  access comes only from worker secrets; without them the docs tools answer 503.
+- A live demo (`src/content/live-demos.ts`) appears only when `/api/dewee/config` lists its
+  agent, so adding the agent to the "Website chat" integration switches it on with no deploy;
+  never point one at the advisor agent.
+- To operate content (not code) with an agent, use `docs/skills/dewee-web-content/SKILL.md`.
 
 ## Commands
 
-```bash
-pnpm install
-pnpm dev            # astro dev on :4388 (no worker bindings)
-pnpm build          # production build into dist/
-pnpm preview        # wrangler dev on :4389 with local D1/KV/R2/DO
-pnpm check          # astro check (types)
-pnpm test           # vitest (tests/**, src/**/*.test.ts)
-pnpm build:staging  # build with the flattened staging config (CLOUDFLARE_ENV=staging)
-pnpm docs:health    # docs parity, staleness and legacy-migration report
-pnpm exec wrangler d1 migrations apply DB --local   # before `pnpm preview` if you use D1
-```
-
-Use `pnpm preview` for anything that touches the worker (chat, API, MCP, redirects, `.md` twins).
-`astro build` writes the deploy config to `dist/server/wrangler.json` (staging when
-`CLOUDFLARE_ENV=staging`), so a plain `wrangler deploy` after a build deploys the right worker;
-`pnpm deploy:staging` / `pnpm deploy:production` do build → remote migrations → deploy.
-
-### Toolchain notes
-
-- **TypeScript stays on 6.x**: `astro check` does not support TypeScript 7 yet.
-- **Worker types shadow some DOM types** (`@cloudflare/workers-types` is global). In client
-  islands use `appendChild` instead of `append`, and treat `el.hidden` as `boolean | "until-found"`
-  (compare with `!== false`).
-- `env` from `"cloudflare:workers"` is typed by the global `Env` in `src/env.d.ts`; add new
-  bindings or vars there and in `wrangler.jsonc` together.
+See `package.json` scripts. For anything touching the worker (chat, API, MCP, redirects, `.md`
+twins) run `pnpm build && pnpm exec wrangler d1 migrations apply DB --local && pnpm exec
+wrangler dev --port 4389 --var ENVIRONMENT:development`; outside production the sign-in code
+is logged to the console when `RESEND_API_KEY` is unset. `pnpm dev` has no bindings. Before a PR: `pnpm test`, `pnpm check`, `pnpm build`. TypeScript
+stays on 6.x (`astro check`); worker types shadow some DOM types; add bindings to
+`src/env.d.ts` and `wrangler.jsonc` together.
 
 ## Conventions
 
-- **Bilingual by default.** Every public page exists in EN and VI. Paths are English and
-  unprefixed (`/features`); `localePath(locale, "/features")` adds `/vi`.
-- **Copy never lives in `.astro` files.** Put it in `src/content/pages/<page>.ts`.
-- **Facts are verified.** Numbers and claims come from the dewee repo, the changelog or
-  `src/content/site.ts`. Never invent customers, metrics or testimonials.
-- **VI pricing is Self-install and On-Premises only.** Use `plansFor(locale)`.
-- **Tokens only.** No raw colours, sizes or durations in components (see `DESIGN.md`).
-- Files are named in kebab-case for TS and PascalCase for Astro components. Keep files under
-  about 200 lines and split when a real boundary appears.
-- Comments explain *why*. Do not put plan IDs or ticket numbers in code or commits.
-- Conventional commits (`feat:`, `fix:`, `refactor:`, …) with no AI attribution.
+- **Bilingual by default.** Every public page exists in EN and VI; paths are English and
+  unprefixed, `localePath()` adds `/vi`.
+- **Copy never lives in `.astro` files**; it goes in `src/content/pages/<page>.ts`.
+- **Facts are verified** against the dewee repo, the changelog or `src/content/site.ts`. Never
+  invent customers, metrics or testimonials. VI pricing uses `plansFor(locale)`; its rules are in `REVIEW.md` and `DESIGN.md`.
+- **Tokens only** for colours, sizes and durations (`DESIGN.md`).
+- kebab-case TS files, PascalCase Astro components; split at real boundaries.
+- Comments explain *why*. Conventional commits; no plan IDs or ticket numbers in code or commits.
 
 ## Safety
 
-- **Never print or commit secrets.** `.env` and `.dev.vars` are ignored. Pipe secrets into
-  `wrangler secret put` or `gh secret set` without echoing them.
-- Super-admin rights are limited to the four emails in the server allowlist. Do not widen it.
-- Page-builder content is data. Render it through `inlineMarkup()` and block components, never as raw HTML.
+- **This repo is public.** Never commit or print secrets, internal hostnames, tenant or account
+  IDs, customer names or unreleased security details. Pipe secrets into `wrangler secret put`
+  or `gh secret set` without echoing them; `.env` and `.dev.vars` stay ignored.
+- **Never force-push, never `--no-verify`.**
+- **Production boundary.** `main` deploys dewee.sh; it changes only through a reviewed PR from
+  `dev`. Never deploy production by hand, run remote production migrations, or claim a
+  release is live without evidence. Staging may be used freely.
+- Super-admin rights come only from the server allowlist (`src/lib/server/auth/allowlist.ts`);
+  do not widen it. Page-builder content is data: render it through `inlineMarkup()` and block
+  components, never as raw HTML.
 
-## Issues and labels
+## Issues, branches and deploys
 
-Every issue you work on shows who owns it and where it is, so two people (or agents) never build
-the same thing.
-
-- **Claim before coding:** `gh issue edit <n> --add-assignee @me` and add `in progress`. First check
-  the issue's assignees, labels, linked PRs and branches; if someone holds it, comment instead.
-- **Keep exactly one lifecycle label** and remove the previous one at each step:
-
-  | Label | When |
-  |---|---|
-  | `in progress` | Claimed; work under way |
-  | `blocked` | Cannot continue; the latest comment says why and what unblocks it |
-  | `in review` | Implementation done; reviewed in a fresh context |
-  | `done` | PR open and review findings resolved; stays until the change reaches `main` |
-  | `shipped` | Merged into `main` |
-
-- **New findings become new issues**, assigned and labelled the same way if you take them on, not
-  scope creep in the current PR.
-
-## Branches and deploys
-
-| Branch | Deploys to | How |
-|---|---|---|
-| `dev` | `staging.dewee.sh` (noindex) | GitHub Actions on push |
-| `main` (protected) | `dewee.sh`, `www.dewee.sh` | GitHub Actions on push; PRs only |
-
-Work on a feature branch, open a PR into `dev`, and promote `dev` to `main` with a PR.
-
-CI (`.github/workflows/ci-deploy.yml`) runs `pnpm test`, `pnpm check` and `pnpm build` on every
-PR and push. `.github/workflows/release-metadata.yml` runs `pnpm releases:check` daily
-and on PRs that touch the release data; it fails when GitHub has a newer stable dewee release than
-`FACTS.stableRelease`, without blocking unrelated PRs or deploys. Deploy steps (remote D1 migrations → `wrangler deploy` → smoke test of `/`, `/vi`,
-`/index.md`) run only on pushes to `dev`/`main` when the repository variable
-`DEPLOY_ENABLED=true` and the secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (the
-account that owns dewee.sh) are set. Worker secrets (`DISCORD_WEBHOOK_URL`, `RESEND_API_KEY`,
-`GITHUB_TOKEN`, …) are set once per environment with `wrangler secret put [--env staging]`.
+- **Claim before coding:** check assignees, labels, linked PRs and branches; then assign
+  yourself and add `in progress`. If someone holds it, comment instead.
+- **One lifecycle label at a time:** `in progress` → `blocked` (comment says what unblocks) →
+  `in review` → `done` (PR open, findings resolved) → `shipped` (in `main`). New findings
+  become new issues.
+- Feature branch → PR into `dev` (deploys `staging.dewee.sh`) → PR `dev` → `main` (deploys
+  `dewee.sh`). CI and deploy gates are owned by `.github/workflows/`: deploy jobs need
+  `DEPLOY_ENABLED=true` and the Cloudflare secrets; `release-metadata.yml` fails when
+  `FACTS.stableRelease` in `src/content/facts.ts` (see `docs/marketing-facts.md`) is behind the latest stable dewee release; set
+  worker secrets per environment with `wrangler secret put [--env staging]`.
 
 ## Definition of done
 
-A change is done when it is deployed, checked in a real browser at 375, 768 and 1440 px in
-both themes and both languages, and `REVIEW.md` passes.
+Deployed to staging, checked in a real browser at 375, 768 and 1440 px in both themes and both
+languages, and `REVIEW.md` passes.
