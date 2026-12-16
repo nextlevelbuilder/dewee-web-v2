@@ -49,28 +49,34 @@ carry the complexity so a busy, non-technical owner never has to study internals
 
 Pages in `src/pages/[...lang]/` (empty for EN, `vi`); copy in `src/content/` as `{ en, vi }`;
 blocks in `src/components/blocks/`; worker-only code in `src/lib/server/`; the `dewee-web` CLI
-in `cli/`; D1 migrations in `migrations/`; plans and reports in `plans/` (not shipped). Stack:
+in `cli/`; D1 migrations in `migrations/`; pre-registered A/B tests (hypothesis, sample size,
+stopping rule, flag switch) in `docs/experiments/`; plans and reports in `plans/` (not shipped). Stack:
 Astro on Cloudflare Workers (`src/worker.ts`, bindings in `wrangler.jsonc`), vanilla TS
 islands, pnpm, Node ≥ 22.
 
 Content platform (pages, posts, widgets, docs proposals, REST, MCP, OAuth, WebMCP, admin): the
-owning code is `src/lib/blocks/` and `src/lib/server/{api,auth,mcp,pages,media,docs}/`; the REST
+owning code is `src/lib/blocks/` and `src/lib/server/{api,auth,mcp,pages,media,docs,post-widget-votes}/`; the REST
 contract is `/api/v1/openapi.json`. Rules that bind it:
 
 - One route table drives REST dispatch and the spec. Writes take an `Idempotency-Key`; admin
   browser calls send the session plus `X-CSRF-Token`; API keys never reach the browser, are
-  shown once and stored hashed.
+  shown once and stored hashed. Scopes are `pages`, `posts` and `docs` (read and write),
+  `media:write` and `leads:read`; only super-admins create keys.
+- Widget answers (`src/lib/server/post-widget-votes/`) store a salted voter hash only, never
+  the cookie or IP; survey results are visible only in `/admin/widgets`.
 - Docs edits through the API open a branch and pull request, never a direct push. GitHub
   access comes only from worker secrets; without them the docs tools answer 503.
-- A live demo appears only when `/api/dewee/config` lists its agent; never point one at the
-  advisor agent.
+- A live demo (`src/content/live-demos.ts`) appears only when `/api/dewee/config` lists its
+  agent, so adding the agent to the "Website chat" integration switches it on with no deploy;
+  never point one at the advisor agent.
 - To operate content (not code) with an agent, use `docs/skills/dewee-web-content/SKILL.md`.
 
 ## Commands
 
-See `package.json` scripts. Use `pnpm preview` (wrangler, local D1/KV/R2/DO; apply
-`pnpm exec wrangler d1 migrations apply DB --local` first) for anything touching the worker;
-`pnpm dev` has no bindings. Before a PR: `pnpm test`, `pnpm check`, `pnpm build`. TypeScript
+See `package.json` scripts. For anything touching the worker (chat, API, MCP, redirects, `.md`
+twins) run `pnpm build && pnpm exec wrangler d1 migrations apply DB --local && pnpm exec
+wrangler dev --port 4389 --var ENVIRONMENT:development`; outside production the sign-in code
+is logged to the console when `RESEND_API_KEY` is unset. `pnpm dev` has no bindings. Before a PR: `pnpm test`, `pnpm check`, `pnpm build`. TypeScript
 stays on 6.x (`astro check`); worker types shadow some DOM types; add bindings to
 `src/env.d.ts` and `wrangler.jsonc` together.
 
@@ -80,7 +86,7 @@ stays on 6.x (`astro check`); worker types shadow some DOM types; add bindings t
   unprefixed, `localePath()` adds `/vi`.
 - **Copy never lives in `.astro` files**; it goes in `src/content/pages/<page>.ts`.
 - **Facts are verified** against the dewee repo, the changelog or `src/content/site.ts`. Never
-  invent customers, metrics or testimonials. VI pricing uses `plansFor(locale)`.
+  invent customers, metrics or testimonials. VI pricing uses `plansFor(locale)`; its rules are in `REVIEW.md` and `DESIGN.md`.
 - **Tokens only** for colours, sizes and durations (`DESIGN.md`).
 - kebab-case TS files, PascalCase Astro components; split at real boundaries.
 - Comments explain *why*. Conventional commits; no plan IDs or ticket numbers in code or commits.
@@ -106,7 +112,10 @@ stays on 6.x (`astro check`); worker types shadow some DOM types; add bindings t
   `in review` → `done` (PR open, findings resolved) → `shipped` (in `main`). New findings
   become new issues.
 - Feature branch → PR into `dev` (deploys `staging.dewee.sh`) → PR `dev` → `main` (deploys
-  `dewee.sh`). CI and deploy gates are owned by `.github/workflows/`.
+  `dewee.sh`). CI and deploy gates are owned by `.github/workflows/`: deploy jobs need
+  `DEPLOY_ENABLED=true` and the Cloudflare secrets; `release-metadata.yml` fails when
+  `FACTS.stableRelease` in `src/content/site.ts` is behind the latest stable dewee release; set
+  worker secrets per environment with `wrangler secret put [--env staging]`.
 
 ## Definition of done
 
