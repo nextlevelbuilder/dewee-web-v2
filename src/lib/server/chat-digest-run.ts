@@ -4,7 +4,7 @@
  * Discord accepts the post, so a failed post is retried by the next hourly run that day.
  * Only production posts it: staging has no real visitors, so its digest is noise in the team channel.
  */
-import { composeDigest, type DigestData, type DigestLead, type DigestSession } from "./chat-digest";
+import { composeDigest, type DigestData, type DigestLead } from "./chat-digest";
 import { notifyTeam } from "./notify";
 
 export const DIGEST_HOUR_UTC = 1;
@@ -17,16 +17,10 @@ export type DigestRun = "sent" | "already-sent" | "not-due" | "not-production" |
 export const digestMarker = (now: Date) => `chat-digest:${now.toISOString().slice(0, 10)}`;
 
 export async function loadDigestData(db: D1Database, since: string): Promise<DigestData> {
-  const [sessions, leads] = await Promise.all([
-    db.prepare(
-      `SELECT locale, country, landing_path, page_path, utm_source, referrer, first_message, created_at, outcome,
-              agent_failures, faq_fallbacks, handoff_at
-         FROM chat_sessions WHERE last_at >= ?1 ORDER BY created_at DESC LIMIT 500`,
-    ).bind(since).all<DigestSession>(),
-    db.prepare("SELECT email, payload, created_at FROM leads WHERE kind = 'chat' AND created_at >= ?1 ORDER BY created_at DESC LIMIT 50")
-      .bind(since).all<DigestLead>(),
-  ]);
-  return { since, sessions: sessions.results, leads: leads.results };
+  const leads = await db.prepare(
+    "SELECT email, name, payload, created_at FROM leads WHERE kind = 'chat' AND created_at >= ?1 ORDER BY created_at DESC LIMIT 50",
+  ).bind(since).all<DigestLead>();
+  return { since, leads: leads.results };
 }
 
 export async function runDailyDigest(env: Env, now = new Date()): Promise<DigestRun> {

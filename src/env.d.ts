@@ -7,7 +7,9 @@ interface Env {
   KV: KVNamespace;
   SESSION: KVNamespace;
   MEDIA: R2Bucket;
-  CHAT_ROOM: DurableObjectNamespace<import("./lib/server/chat-room").ChatRoom>;
+  /** Retired chat Durable Objects, kept bound until a migration deletes them. */
+  CHAT_ROOM: DurableObjectNamespace;
+  CHAT_LIMITER: DurableObjectNamespace;
   SITE_URL: string;
   CDN_URL: string;
   ENVIRONMENT: "production" | "staging" | "development";
@@ -23,24 +25,8 @@ interface Env {
   RESEND_API_KEY?: string;
   /** Sender for Resend mail, e.g. `dewee <hi@dewee.sh>` (optional; defaults to noreply@dewee.sh). */
   RESEND_FROM_EMAIL?: string;
-  /** Discord webhook that receives new chat sessions, chat leads, handoffs, the daily chat digest and form leads (optional). */
+  /** Discord webhook that receives chat leads, the daily chat-lead digest and form leads (optional). */
   DISCORD_WEBHOOK_URL?: string;
-  /** Where visitor chat messages are forwarded for dewee's own agent to answer (optional). */
-  CHAT_AGENT_WEBHOOK_URL?: string;
-  /** Per-IP and site-wide counters for the website chat. */
-  CHAT_LIMITER: DurableObjectNamespace<import("./lib/server/chat-limiter").ChatLimiter>;
-  /** HMAC key for signed chat sessions and hashed visitor IPs; without it the chat runs unsigned and the agent stays off (secret). */
-  CHAT_SESSION_SECRET?: string;
-  /** Kill switch: the dewee advisor agent answers only when this var is "true". */
-  CHAT_AGENT_ENABLED?: string;
-  /** Agent replies allowed per UTC day across the site (default 500); past it visitors get the FAQ. */
-  CHAT_AGENT_DAILY_BUDGET?: string;
-  /** Base URL of the dewee runtime that hosts the advisor agent, e.g. https://dewee.zuey.me. */
-  DEWEE_CHAT_AGENT_URL?: string;
-  /** Agent key or id of the advisor agent on that runtime. */
-  DEWEE_CHAT_AGENT_ID?: string;
-  /** Runtime API key used only for the advisor chat (secret). */
-  DEWEE_CHAT_AGENT_API_KEY?: string;
   /** Website chat widget (dewee-webchat, CCP transport): ingress URL and integration id from the CCP "Website chat" page. */
   DEWEE_CCP_CHAT_URL?: string;
   DEWEE_WEBCHAT_INTEGRATION_ID?: string;
