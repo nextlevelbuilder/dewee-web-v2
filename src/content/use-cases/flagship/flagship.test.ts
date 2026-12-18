@@ -10,7 +10,7 @@ import { sectionOf } from "~/lib/server/seo/page-sections";
 import { blueprintRoute } from "~/lib/server/blueprint-share";
 import { markdownTwinPath, pathForHtmlFile } from "~/lib/server/seo/seo-paths";
 import { FLAGSHIPS, FLAGSHIP_STRIP, FLAGSHIP_UI, flagshipBySlug } from "./index";
-import { flagshipCards } from "./cards";
+import { flagshipCards, flagshipTryHref } from "./cards";
 import type { Availability, FlagshipScenario } from "./types";
 
 const LOCALES = ["en", "vi"] as const;
@@ -213,3 +213,23 @@ for (const f of FLAGSHIPS) {
     });
   });
 }
+
+describe("flagship try-it link", () => {
+  /** Starter Recipe ids the app (apps/dewee-app starter-recipes.ts) accepts in `?starter=`. */
+  const APP_STARTERS = ["software-factory", "creator-studio", "social-agency"];
+
+  it("opens the app with the flagship's own Starter Recipe", () => {
+    for (const f of FLAGSHIPS) {
+      expect(APP_STARTERS, f.slug).toContain(f.slug);
+      const url = new URL(flagshipTryHref("https://app.dewee.sh/", f.slug));
+      expect(url.origin).toBe("https://app.dewee.sh");
+      expect(url.pathname).toBe("/");
+      expect(url.searchParams.get("starter")).toBe(f.slug);
+    }
+  });
+
+  it("labels the link in both languages", () => {
+    expect(FLAGSHIP_UI.en.tryFree).toBeTruthy();
+    expect(FLAGSHIP_UI.vi.tryFree).toBeTruthy();
+  });
+});
