@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { chatLeadSchema, handleChatLead } from "../src/lib/server/webchat/webchat-lead";
+import { chatLeadMail, chatLeadSchema, handleChatLead } from "../src/lib/server/webchat/webchat-lead";
 
 const ok = { email: "An@Acme.io", name: "An", phone: "+84 90 123 4567", company: "Acme", useCase: "Support bot", consent: true, locale: "vi" };
 
@@ -25,6 +25,9 @@ describe("chat lead schema", () => {
     expect(chatLeadSchema.safeParse({ ...noContact, zalo: "0901 234 567" }).success).toBe(true);
     expect(chatLeadSchema.safeParse({ ...noContact, phone: "+84 90 123 4567" }).success).toBe(true);
     expect(chatLeadSchema.safeParse(noContact).success).toBe(false);
+    // Blank fields count as not given, so a stray space never rejects an otherwise good lead.
+    expect(chatLeadSchema.safeParse({ ...noContact, phone: "   ", zalo: "0901234567" }).success).toBe(true);
+    expect(chatLeadSchema.safeParse({ ...noContact, email: "  ", phone: " " }).success).toBe(false);
     expect(chatLeadSchema.safeParse(ok).success).toBe(true);
     expect(chatLeadSchema.safeParse({ ...ok, consent: false }).success).toBe(false);
     expect(chatLeadSchema.safeParse({ ...ok, email: "nope" }).success).toBe(false);
@@ -58,5 +61,17 @@ describe("handleChatLead", () => {
     const t = env();
     for (let i = 0; i < 5; i++) await handleChatLead(post(ok), t.env);
     expect((await handleChatLead(post(ok), t.env)).status).toBe(429);
+  });
+});
+
+describe("chatLeadMail", () => {
+  it("labels non-production mail, skips empty fields, escapes HTML and replies to the visitor's email", () => {
+    const m = chatLeadMail("staging", "An", "an@acme.io", { Email: "an@acme.io", Zalo: undefined, "Use case": "<b>bot</b>" });
+    expect(m.to).toEqual(["hi@nextlevelbuilder.io"]);
+    expect(m.subject).toBe("[staging] Chat lead: An");
+    expect(m.replyTo).toBe("an@acme.io");
+    expect(m.text).toBe("Email: an@acme.io\nUse case: <b>bot</b>");
+    expect(m.html).toContain("&lt;b&gt;bot&lt;/b&gt;");
+    expect(chatLeadMail("production", "0901", undefined, {}).replyTo).toBeUndefined();
   });
 });

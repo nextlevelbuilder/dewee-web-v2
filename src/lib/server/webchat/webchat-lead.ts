@@ -5,25 +5,29 @@
  * the widget shows the visitor exactly what will be sent and asks them to confirm, and only then
  * the page posts here. So every stored chat lead is something the visitor approved, and consent
  * is required. Rows land in the same `leads` table (kind 'chat') the admin, the API (`leads:read`)
- * and the daily digest already read, so sales has one place to look.
+ * and the daily digest already read, so sales has one place to look. Like contact-form leads, each
+ * one is also posted to Discord and emailed to the team inbox, whichever of the two is configured.
  */
 import { z } from "zod";
 import { EMAIL_RE, notifyTeam } from "../notify";
+import { TEAM_INBOX } from "../lead-mail";
+import { escapeHtml, sendResendEmail } from "../resend-mailer";
 import { parseJsonObject, rateLimitKey, readCount, sameHost, writeCount, RATE_LIMIT } from "../leads";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const line = (max: number) => z.string().trim().max(max).optional().transform((v) => v || undefined);
 
 const PHONE = /^[+()0-9 .-]{6,40}$/;
+/** Trimmed first, so blank or whitespace-only input counts as not given rather than invalid. */
 const optionalMatch = (max: number, re: RegExp) =>
-  z.string().trim().max(max).regex(re).optional().or(z.literal("").transform(() => undefined));
+  z.preprocess((v) => (typeof v === "string" ? v.trim() || undefined : v), z.string().max(max).regex(re).optional());
 
 /**
  * A lead needs one way to reach the visitor: email, phone or Zalo. Many Vietnamese visitors would
  * rather leave a phone or Zalo number than an email, and a lead without email is still worth a call.
  */
 export const chatLeadSchema = z.object({
-  email: z.string().trim().toLowerCase().max(254).regex(EMAIL_RE).optional().or(z.literal("").transform(() => undefined)),
+  email: z.preprocess((v) => (typeof v === "string" ? v.trim().toLowerCase() || undefined : v), z.string().max(254).regex(EMAIL_RE).optional()),
   name: line(120),
   phone: optionalMatch(40, PHONE),
   zalo: optionalMatch(40, PHONE),
@@ -80,11 +84,31 @@ export async function handleChatLead(request: Request, env: Env, ctx?: { waitUnt
     return json({ ok: false, error: "server_error" }, 500);
   }
 
-  const who = [lead.name, lead.company].filter(Boolean).join(" · ") || lead.email || lead.phone || lead.zalo;
-  const notify = notifyTeam(env, `Chat lead: ${who}`, {
+  const who = [lead.name, lead.company].filter(Boolean).join(" · ") || lead.email || lead.phone || lead.zalo || "visitor";
+  const fields = {
     Email: lead.email, Name: lead.name, Phone: lead.phone, Zalo: lead.zalo, Company: lead.company, "Use case": lead.useCase,
     "Team size": lead.teamSize, Plan: lead.plan, Page: lead.page, Locale: lead.locale,
-  }).catch((err) => console.warn("chat lead notify failed", err instanceof Error ? err.message : err));
+  };
+  const warn = (what: string) => (err: unknown) => console.warn(`chat lead ${what} failed`, err instanceof Error ? err.message : err);
+  const notify = Promise.all([
+    notifyTeam(env, `Chat lead: ${who}`, fields).catch(warn("notify")),
+    env.RESEND_API_KEY ? sendResendEmail(env, chatLeadMail(env.ENVIRONMENT, who, lead.email, fields)).catch(warn("mail")) : undefined,
+  ]);
   if (ctx) ctx.waitUntil(notify); else await notify;
   return json({ ok: true }, 200);
+}
+
+/** The team-inbox copy of a chat lead; replies go straight to the visitor when they left an email. */
+export function chatLeadMail(environment: string | undefined, who: string, email: string | undefined, fields: Record<string, string | undefined>) {
+  const prefix = environment && environment !== "production" ? `[${environment}] ` : "";
+  const rows = Object.entries(fields).filter((e): e is [string, string] => Boolean(e[1]));
+  return {
+    to: [TEAM_INBOX],
+    ...(email ? { replyTo: email } : {}),
+    subject: `${prefix}Chat lead: ${who}`.slice(0, 200),
+    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+    html: `<table cellpadding="6" style="border-collapse:collapse;font:14px/1.5 system-ui,sans-serif">${rows
+      .map(([k, v]) => `<tr><th align="left" valign="top">${escapeHtml(k)}</th><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`)
+      .join("")}</table>`,
+  };
 }
