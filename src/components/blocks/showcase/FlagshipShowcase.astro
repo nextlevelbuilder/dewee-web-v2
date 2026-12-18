@@ -9,6 +9,7 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import { SITE } from "~/content/site";
 import { LOCALE_META, localePath, pick, type Locale } from "~/i18n/config";
 import { FLAGSHIPS_REVIEWED, FLAGSHIP_UI, flagshipBySlug } from "~/content/use-cases/flagship";
+import { flagshipTryHref } from "~/content/use-cases/flagship/cards";
 import { articleJsonLd } from "~/lib/json-ld";
 import PageHero from "~/components/blocks/PageHero.astro";
 import SectionHead from "~/components/blocks/SectionHead.astro";
@@ -28,6 +29,7 @@ const ui = pick(FLAGSHIP_UI, locale);
 const href = (p: string) => localePath(locale, p);
 const path = `/use-cases/${flagship.slug}`;
 const contactHref = href("/contact?topic=use-case");
+const tryHref = flagshipTryHref(SITE.appUrl, flagship.slug);
 const jsonLd = [
   {
     ...articleJsonLd({ title: page.meta.title, description: page.meta.description, url: `${SITE.url}${href(path)}`, published: FLAGSHIPS_REVIEWED, modified: FLAGSHIPS_REVIEWED }),
@@ -55,7 +57,7 @@ const jsonLd = [
     title={page.hero.title}
     lede={page.hero.lede}
     note={page.hero.note}
-    actions={[{ label: page.hero.primary, href: contactHref }, { label: page.hero.secondary, href: "#simulation", variant: "ghost" }]}
+    actions={[{ label: ui.tryFree, href: tryHref }, { label: page.hero.primary, href: contactHref, variant: "ghost" }]}
     mascot={{ mood: "focused", accessory: "glasses" }}
   />
 
@@ -90,7 +92,7 @@ const jsonLd = [
   <CtaBand
     title={page.cta.title}
     body={page.cta.body}
-    primary={{ label: page.cta.primary, href: contactHref }}
+    primary={{ label: ui.tryFree, href: tryHref }}
     secondary={{ label: page.cta.secondary, chat: true }}
     note={page.cta.note}
   />
