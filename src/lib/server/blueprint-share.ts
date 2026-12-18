@@ -3,10 +3,12 @@
  * page at `/r/<slug>`.
  *
  * The website keeps no blueprint store. It asks the hosted app for the public share document, checks every
- * field it is about to render (blueprint-share-parse.ts) and fails closed: no origin configured, a 404 or a body
- * that is not JSON (what a gateway without blueprint sharing answers) is `not_found`, and the page then behaves
- * exactly as `/r/<anything>` did before blueprints existed. A timeout, a 5xx or a document this module does
- * not recognise is `unavailable`, so a real link is never reported as a broken one.
+ * field it is about to render (blueprint-share-parse.ts) and fails closed: no origin configured, a 404, a redirect
+ * or a body that is not JSON (what a gateway without blueprint sharing answers) is `not_found`, and the page then
+ * behaves exactly as `/r/<anything>` did before blueprints existed. A timeout, a 5xx, a 429 or any other refusal,
+ * or a document this module does not recognise is `unavailable`, so a real link is never reported as a broken one.
+ * Every page render shares the Worker's caller budget on the hosted app, so a rate-limited read must not say a
+ * published blueprint is missing.
  */
 import { normalizeReferralCode } from "./referral-link-redirect";
 import { BLUEPRINT_SHARE_VERSION, parseBlueprintShare, type BlueprintShare } from "./blueprint-share-parse";
@@ -15,13 +17,35 @@ const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,62}[a-z0-9])$/;
 const ROUTE = /^\/(?:(vi)\/)?r\/([^/]+?)(\.md)?\/?$/;
 const CACHE_TTL_SECONDS = 60;
 const FETCH_TIMEOUT_MS = 3000;
+/** The longest `retry-after` passed on, so a hostile or broken header cannot park the page for hours. */
+const MAX_RETRY_AFTER_SECONDS = 300;
+
+/** A `retry-after` header as whole seconds: delta-seconds or an HTTP date, bounded; undefined when unusable. */
+export function retryAfterSeconds(value: string | null, now: number = Date.now()): number | undefined {
+  const raw = (value ?? "").trim();
+  if (!raw) return undefined;
+  let seconds: number;
+  if (/^\d+$/.test(raw)) seconds = Number(raw);
+  else {
+    // Every HTTP date form starts with the weekday; Date.parse would also accept "-5" or "1.5" as years.
+    if (!/^[A-Za-z]{3}/.test(raw)) return undefined;
+    const at = Date.parse(raw);
+    if (Number.isNaN(at)) return undefined;
+    seconds = Math.ceil((at - now) / 1000);
+  }
+  if (!Number.isFinite(seconds)) return undefined;
+  return Math.min(Math.max(seconds, 1), MAX_RETRY_AFTER_SECONDS);
+}
 
 export type BlueprintLookup =
   | { status: "ok"; share: BlueprintShare }
   /** No such public blueprint (or blueprint sharing is not released on the hosted app). */
   | { status: "not_found"; reason: string }
-  /** The hosted app could not answer, or answered something this module cannot trust. */
-  | { status: "unavailable"; reason: string };
+  /**
+   * The hosted app could not answer, refused for now (429), or answered something this module cannot trust.
+   * `retryAfterSeconds` carries the hosted app's `retry-after` when it sent a usable one.
+   */
+  | { status: "unavailable"; reason: string; retryAfterSeconds?: number };
 
 /**
  * A blueprint slug: lower-case letters, digits and single hyphens, 3 to 64 characters. A slug that reads as a
@@ -81,10 +105,18 @@ export async function loadBlueprintShare(env: BlueprintEnv, slug: string, fetchI
       headers: { accept: "application/json" },
       redirect: "manual",
       // Misses are cached at the edge too, so an unknown slug cannot be used to hammer the hosted app.
-      cf: { cacheTtlByStatus: { "200-299": CACHE_TTL_SECONDS, "404": CACHE_TTL_SECONDS } },
+      // A refusal or failure is never cached, whatever cache headers the hosted app sends with it.
+      cf: { cacheTtlByStatus: { "200-299": CACHE_TTL_SECONDS, "404": CACHE_TTL_SECONDS, "429": -1, "500-599": -1 } },
     } as RequestInit);
-    if (response.status >= 500) return { status: "unavailable", reason: `http_${response.status}` };
-    if (!response.ok) return { status: "not_found", reason: `http_${response.status}` };
+    // Only "no such blueprint" (404) and a redirect (a gateway without the route sends people to sign in) mean
+    // missing. A 429, any other refusal and a 5xx are the hosted app being unable to answer right now.
+    if (response.status === 404 || (response.status >= 300 && response.status < 400)) {
+      return { status: "not_found", reason: `http_${response.status}` };
+    }
+    if (!response.ok) {
+      const retryAfter = retryAfterSeconds(response.headers.get("retry-after"));
+      return { status: "unavailable", reason: `http_${response.status}`, ...(retryAfter ? { retryAfterSeconds: retryAfter } : {}) };
+    }
     if (!(response.headers.get("content-type") ?? "").includes("json")) return { status: "not_found", reason: "not_json" };
     // The document is cached as the hosted app sent it and re-validated by the same parser on the way out.
     const body: unknown = await response.json();
