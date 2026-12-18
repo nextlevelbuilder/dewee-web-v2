@@ -664,7 +664,11 @@ print_log_tail() {
 migrate() {
   local cur="$OPT_HOME/current" log="$OPT_HOME/logs/install.log"
   info "Applying database migrations"
-  if ! run_with_env "$cur/bin/dewee" upgrade >>"$log" 2>&1; then
+  # Output goes to the log, so no prompt could be answered: skip the interactive smoke step (the
+  # installer checks the services itself once they start), and take the automatic backup only
+  # when it can (--backup=auto warns and continues when pg_dump is missing, e.g. a keg-only
+  # Homebrew postgresql, or the disk is short).
+  if ! run_with_env "$cur/bin/dewee" upgrade --backup=auto --no-smoke >>"$log" 2>&1; then
     print_log_tail "$log"
     die 1 "runtime database migration failed"
   fi
