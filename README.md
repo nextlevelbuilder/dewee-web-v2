@@ -14,7 +14,7 @@ The website of **dewee**, the enterprise AI-agent platform from
 - Official docs, changelog (synced from GitHub releases), blog and partner programme
 - A page builder with predefined blocks, editable through a REST API, a CLI, MCP and WebMCP
 - Agent-friendly output: a `.md` twin for every URL, `llms.txt`, `llms-full.txt`, sitemap and structured data
-- A live chat widget backed by a Durable Object over WebSocket
+- A website chat on the [`dewee-webchat`](https://github.com/nextlevelbuilder/dewee-webchat) widget, answered by dewee's own advisor agent, with lead capture
 
 ## Develop
 
