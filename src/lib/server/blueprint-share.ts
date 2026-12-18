@@ -27,8 +27,8 @@ export function retryAfterSeconds(value: string | null, now: number = Date.now()
   let seconds: number;
   if (/^\d+$/.test(raw)) seconds = Number(raw);
   else {
-    // An HTTP date names its weekday and month; Date.parse would also accept "-5" or "1.5" as years.
-    if (!/^[A-Za-z]{3}, /.test(raw)) return undefined;
+    // Every HTTP date form starts with the weekday; Date.parse would also accept "-5" or "1.5" as years.
+    if (!/^[A-Za-z]{3}/.test(raw)) return undefined;
     const at = Date.parse(raw);
     if (Number.isNaN(at)) return undefined;
     seconds = Math.ceil((at - now) / 1000);
@@ -105,7 +105,8 @@ export async function loadBlueprintShare(env: BlueprintEnv, slug: string, fetchI
       headers: { accept: "application/json" },
       redirect: "manual",
       // Misses are cached at the edge too, so an unknown slug cannot be used to hammer the hosted app.
-      cf: { cacheTtlByStatus: { "200-299": CACHE_TTL_SECONDS, "404": CACHE_TTL_SECONDS } },
+      // A refusal or failure is never cached, whatever cache headers the hosted app sends with it.
+      cf: { cacheTtlByStatus: { "200-299": CACHE_TTL_SECONDS, "404": CACHE_TTL_SECONDS, "429": -1, "500-599": -1 } },
     } as RequestInit);
     // Only "no such blueprint" (404) and a redirect (a gateway without the route sends people to sign in) mean
     // missing. A 429, any other refusal and a 5xx are the hosted app being unable to answer right now.

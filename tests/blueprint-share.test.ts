@@ -166,6 +166,8 @@ describe("loading a share", () => {
     expect(await loadBlueprintShare(env(), "outlier-radar", limited as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "http_429", retryAfterSeconds: 17 });
     const limitedNoHeader = vi.fn(async () => new Response("slow down", { status: 429 }));
     expect(await loadBlueprintShare(env(), "outlier-radar", limitedNoHeader as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "http_429" });
+    const down = vi.fn(async () => new Response("down", { status: 503, headers: { "retry-after": "45" } }));
+    expect(await loadBlueprintShare(env(), "outlier-radar", down as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "http_503", retryAfterSeconds: 45 });
     const forbidden = vi.fn(async () => new Response("no", { status: 403 }));
     expect(await loadBlueprintShare(env(), "outlier-radar", forbidden as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "http_403" });
   });
@@ -177,6 +179,8 @@ describe("loading a share", () => {
     expect(retryAfterSeconds("99999", now)).toBe(300);
     expect(retryAfterSeconds("Fri, 18 Dec 2026 12:00:45 GMT", now)).toBe(45);
     expect(retryAfterSeconds("Fri, 18 Dec 2026 11:00:00 GMT", now)).toBe(1);
+    expect(retryAfterSeconds("Friday, 18-Dec-26 12:00:30 GMT", now)).toBe(30);
+    expect(retryAfterSeconds("Fri Dec 18 12:00:20 2026", now)).toBeGreaterThanOrEqual(1);
     for (const bad of [null, "", "soon", "-5", "1.5"]) expect(retryAfterSeconds(bad, now)).toBeUndefined();
   });
 
