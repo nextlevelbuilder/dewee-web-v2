@@ -4,7 +4,7 @@
  * a guess. The fixtures are the proposed `GET /api/public/blueprints[/<slug>]` documents.
  */
 import { describe, expect, it, vi } from "vitest";
-import { blueprintRoute, blueprintSlug, loadBlueprintShare } from "../src/lib/server/blueprint-share";
+import { blueprintRoute, blueprintSlug, loadBlueprintShare, retryAfterSeconds } from "../src/lib/server/blueprint-share";
 import { parseBlueprintShare } from "../src/lib/server/blueprint-share-parse";
 import { listBlueprintPages, pagesFromBlueprintList } from "../src/lib/server/blueprint-list";
 import { referralLinkRedirect } from "../src/lib/server/referral-link-redirect";
@@ -159,6 +159,25 @@ describe("loading a share", () => {
     expect(await loadBlueprintShare(env(), "outlier-radar", newer as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "unrecognized_document" });
     const broken = vi.fn(async () => { throw new TypeError("network"); });
     expect((await loadBlueprintShare(env(), "outlier-radar", broken as unknown as typeof fetch)).status).toBe("unavailable");
+  });
+
+  it("is unavailable, never not found, when the hosted app rate-limits or refuses the read", async () => {
+    const limited = vi.fn(async () => new Response("slow down", { status: 429, headers: { "retry-after": "17" } }));
+    expect(await loadBlueprintShare(env(), "outlier-radar", limited as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "http_429", retryAfterSeconds: 17 });
+    const limitedNoHeader = vi.fn(async () => new Response("slow down", { status: 429 }));
+    expect(await loadBlueprintShare(env(), "outlier-radar", limitedNoHeader as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "http_429" });
+    const forbidden = vi.fn(async () => new Response("no", { status: 403 }));
+    expect(await loadBlueprintShare(env(), "outlier-radar", forbidden as unknown as typeof fetch)).toEqual({ status: "unavailable", reason: "http_403" });
+  });
+
+  it("reads retry-after as bounded seconds or an HTTP date", () => {
+    const now = Date.parse("2026-12-18T12:00:00Z");
+    expect(retryAfterSeconds("17", now)).toBe(17);
+    expect(retryAfterSeconds("0", now)).toBe(1);
+    expect(retryAfterSeconds("99999", now)).toBe(300);
+    expect(retryAfterSeconds("Fri, 18 Dec 2026 12:00:45 GMT", now)).toBe(45);
+    expect(retryAfterSeconds("Fri, 18 Dec 2026 11:00:00 GMT", now)).toBe(1);
+    for (const bad of [null, "", "soon", "-5", "1.5"]) expect(retryAfterSeconds(bad, now)).toBeUndefined();
   });
 
   it("reads the share from the hosted app and then from the cache", async () => {
