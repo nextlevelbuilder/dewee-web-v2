@@ -12,7 +12,7 @@ import { WEBCHAT_ENDPOINT, webchatConfig } from "~/lib/webchat-config";
 import { ACCENT, AVATAR, followSiteTheme, siteTheme, track } from "./webchat-shared";
 
 type Chat = ReturnType<typeof mount>;
-type LeadArgs = { email: string; name?: string; phone?: string; company?: string; useCase?: string; teamSize?: string; plan?: string; consent: boolean };
+type LeadArgs = { email?: string; name?: string; phone?: string; zalo?: string; company?: string; useCase?: string; teamSize?: string; plan?: string; consent: boolean };
 
 let conversationId: string | undefined;
 
@@ -26,11 +26,13 @@ function leadAction(locale: string, description: string): PageAction<LeadArgs> {
       type: "object",
       properties: {
         email: { type: "string", maxLength: 254, pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
-        name: str(120), phone: { type: "string", maxLength: 40, pattern: "^[+()0-9 .-]{6,40}$" }, company: str(160),
+        name: str(120), phone: { type: "string", maxLength: 40, pattern: "^[+()0-9 .-]{6,40}$" },
+        zalo: { type: "string", maxLength: 40, pattern: "^[+()0-9 .-]{6,40}$" }, company: str(160),
         useCase: str(1000), teamSize: str(40), plan: str(40),
         consent: { type: "boolean", const: true },
       },
-      required: ["email", "consent"],
+      // At least one of email, phone or zalo; the server enforces it and answers contact_required.
+      required: ["consent"],
       additionalProperties: false,
     },
     handler: async (args) => {

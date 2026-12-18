@@ -1,48 +1,42 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { composeDigest, digestTitle, tally, topQuestions, type DigestSession } from "../src/lib/server/chat-digest";
+import { composeDigest, digestTitle } from "../src/lib/server/chat-digest";
 import { digestMarker, runDailyDigest } from "../src/lib/server/chat-digest-run";
-import { recordTurn, recordVisitorMessage } from "../src/lib/server/chat-room-records";
 import { memoryKv, sqliteD1 } from "./helpers/sqlite-d1";
 
 const NOW = new Date("2026-10-08T01:17:00Z");
 const SINCE = "2026-10-07T01:17:00.000Z";
 
-const session = (over: Partial<DigestSession>): DigestSession => ({
-  locale: "en", country: "VN", landing_path: "/", page_path: "/", utm_source: null, referrer: null, first_message: "hi",
-  created_at: "2026-10-07T10:00:00.000Z", outcome: "answered", agent_failures: 0, faq_fallbacks: 0, handoff_at: null, ...over,
-});
+const lead = (email: string | null, payload: object, name: string | null = null) =>
+  ({ email, name, payload: JSON.stringify(payload), created_at: "2026-10-07T11:00:00.000Z" });
 
 describe("composeDigest", () => {
-  it("summarises sessions, questions, fallbacks, handoffs and leads", () => {
+  it("lists each lead with its contact, need and team size", () => {
     const d = composeDigest({
       since: SINCE,
-      sessions: [
-        session({ locale: "vi", landing_path: "/vi/pricing", utm_source: "fb", first_message: "Giá bao nhiêu?", outcome: "lead" }),
-        session({ first_message: "giá bao nhiêu", faq_fallbacks: 2, agent_failures: 1, outcome: "faq_fallback", referrer: "google.com/search" }),
-        session({ first_message: "Can I self-host?", handoff_at: "2026-10-07T12:00:00.000Z", outcome: "handoff", country: "US" }),
-        session({ created_at: "2026-10-01T00:00:00.000Z", first_message: "old question", faq_fallbacks: 1 }),
+      leads: [
+        lead("lan@acme.vn", { useCase: "Zalo bot for staff", teamSize: "20" }, "Lan"),
+        lead(null, { zalo: "0901234567", useCase: "Telegram support" }),
+        lead(null, { phone: "+84 90 111 2222", need: "old chat lead" }),
       ],
-      leads: [{ email: "lan@acme.vn", payload: JSON.stringify({ sid: "x", need: "Zalo bot for 20 staff" }), created_at: "2026-10-07T11:00:00.000Z" }],
     }, NOW);
     expect(d.title).toBe("Website chat digest · 2026-10-08");
-    expect(d.lines.Sessions).toBe("3 new · 4 active in the last 24 h");
-    expect(d.lines["By locale"]).toBe("en 2 · vi 1");
-    expect(d.lines["By country"]).toBe("VN 2 · US 1");
-    expect(d.lines.Sources).toBe("direct 1 · google.com 1 · utm:fb 1");
-    expect(d.lines["Top questions"].split("\n")[0]).toBe("• Giá bao nhiêu? (×2)");
-    expect(d.lines["Top questions"]).not.toContain("old question");
-    expect(d.lines.Agent).toBe("3 FAQ fallbacks · 1 agent failures");
-    expect(d.lines.Handoffs).toBe("1");
-    expect(d.lines["New leads"]).toBe("• lan@acme.vn · Zalo bot for 20 staff");
+    expect(d.lines["New leads"]).toBe("3");
+    expect(d.lines.Leads.split("\n")).toEqual([
+      "• Lan · lan@acme.vn · Zalo bot for staff · 20",
+      "• Zalo 0901234567 · Telegram support",
+      "• +84 90 111 2222 · old chat lead",
+    ]);
   });
 
   it("says so on a quiet day", () => {
-    expect(composeDigest({ since: SINCE, sessions: [], leads: [] }, NOW).lines).toEqual({ Sessions: "No website chats in the last 24 hours." });
+    expect(composeDigest({ since: SINCE, leads: [] }, NOW).lines).toEqual({ "New leads": "No chat leads in the last 24 hours." });
   });
 
-  it("clips, escapes and limits", () => {
-    expect(topQuestions([{ first_message: `**${"x".repeat(200)}**`, created_at: SINCE }])).toMatch(/^• \\\*\\\*x+…$/);
-    expect(tally(["a", "b", "c"], 2)).toBe("a 1 · b 1 · +1 more");
+  it("escapes visitor text, limits the list and dates in Vietnam time", () => {
+    const many = Array.from({ length: 12 }, (_, i) => lead(`a${i}@x.io`, { useCase: "**bold**" }));
+    const lines = composeDigest({ since: SINCE, leads: many }, NOW).lines.Leads.split("\n");
+    expect(lines[0]).toBe("• a0@x.io · \\*\\*bold\\*\\*");
+    expect(lines.at(-1)).toBe("… and 2 more in /admin");
     expect(digestTitle(new Date("2026-10-07T18:30:00Z"))).toBe("Website chat digest · 2026-10-08");
   });
 });
@@ -61,10 +55,9 @@ describe("runDailyDigest (once per day)", () => {
 
   it("waits for 01:00 UTC, posts once, then skips the rest of the day", async () => {
     const { env, map, discord } = setup();
-    await recordVisitorMessage(env, "0f9b8c7d-1111-2222-3333-444455556666", "en", "Pricing?", { country: "VN" });
-    await recordTurn(env, "0f9b8c7d-1111-2222-3333-444455556666", "agent_failure");
+    await env.DB.prepare("INSERT INTO leads (kind, email, payload) VALUES ('chat', 'an@acme.io', ?1)").bind(JSON.stringify({ useCase: "Support bot" })).run();
     expect(await runDailyDigest(env, new Date("2026-10-08T00:17:00Z"))).toBe("not-due");
-    // Today at 01:17 UTC: the session recorded just now falls inside its 24-hour window.
+    // Today at 01:17 UTC: the lead recorded just now falls inside its 24-hour window.
     const at = new Date();
     at.setUTCHours(1, 17, 0, 0);
     expect(await runDailyDigest(env, at)).toBe("sent");
@@ -73,7 +66,7 @@ describe("runDailyDigest (once per day)", () => {
     expect(map.has(digestMarker(at))).toBe(true);
     const embed = JSON.parse(discord.mock.calls[0][1].body as string).embeds[0];
     expect(embed.title).toMatch(/^Website chat digest/);
-    expect(embed.fields).toEqual(expect.arrayContaining([{ name: "Agent", value: "1 FAQ fallbacks · 1 agent failures", inline: false }]));
+    expect(embed.fields).toEqual(expect.arrayContaining([{ name: "Leads", value: "• an@acme.io · Support bot", inline: false }]));
   });
 
   it("does not mark the day when Discord refuses, so the next hour retries", async () => {

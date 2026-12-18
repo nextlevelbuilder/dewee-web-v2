@@ -1,6 +1,6 @@
 /**
  * Worker entry. Edge concerns (host canonicalisation, brand links, Markdown twins, R2 media,
- * the chat WebSocket) are answered here; everything else is rendered by Astro. The hourly cron syncs
+ * the website chat backend) are answered here; everything else is rendered by Astro. The hourly cron syncs
  * the changelog, posts the daily website-chat digest and purges expired OAuth codes and tokens.
  */
 import astro from "@astrojs/cloudflare/entrypoints/server";
@@ -10,8 +10,8 @@ import { syncChangelog } from "./lib/server/changelog-sync";
 import { runDailyDigest } from "./lib/server/chat-digest-run";
 import { purgeOAuth } from "./lib/server/auth/oauth-connections";
 
-export { ChatRoom } from "./lib/server/chat-room";
-export { ChatLimiter } from "./lib/server/chat-limiter";
+// Retired chat Durable Objects stay exported until a migration deletes them (see that file).
+export { ChatRoom, ChatLimiter } from "./lib/server/retired-durable-objects";
 
 export default {
   async fetch(request, env, ctx) {

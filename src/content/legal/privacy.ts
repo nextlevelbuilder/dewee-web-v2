@@ -1,7 +1,7 @@
 /**
- * /privacy: Privacy Policy. Data facts are taken from this codebase: leads and chat summaries in
- * Cloudflare D1 (migrations/0001_init.sql), chat transcripts in a Durable Object per
- * conversation (src/lib/server/chat-room.ts), optional Discord team notifications
+ * /privacy: Privacy Policy. Data facts are taken from this codebase: leads in Cloudflare D1
+ * (migrations/0001_init.sql), the website chat answered by dewee's own advisor agent through the
+ * dewee-webchat widget (src/lib/server/webchat), optional Discord team notifications
  * (src/lib/server/notify.ts), self-hosted fonts (astro.config.mjs). Security facts come from the
  * dewee product (AES-256-GCM secrets at rest, SHA-256 hashed API keys). Retention periods are not
  * decided yet, so only the criteria are stated. The VI version is On-Premises only, apart from the
@@ -47,7 +47,7 @@ export const PRIVACY: Bi<LegalDoc> = {
               head: ["What", "Examples", "Where it comes from"],
               rows: [
                 ["Enquiries", "Name, email, company, your message, your language and the page you came from", "Contact and quote forms you fill in"],
-                ["Website chat", "The messages you type, a random chat ID, your language, and your email if you choose to leave it", "The chat on this website"],
+                ["Website chat", "The messages you type, a random chat ID, your language, and the contact details (email, phone or Zalo number) you choose to leave", "The chat on this website"],
                 ["Customer details", "Account email, workspace members and roles, order and billing records", "You, when you buy and use dewee"],
                 ["Workspace content", "Prompts, files, agent settings and conversations, plus AI provider keys (stored encrypted)", "You and your team, inside dewee"],
                 ["Licence check-ins", "An activation ID, a runtime token and the time of each check-in; never the raw key and never your content", "Dedicated and On-Premises runtimes"],
@@ -71,7 +71,7 @@ export const PRIVACY: Bi<LegalDoc> = {
                 ["Reply to your enquiry and prepare a quote", "Enquiries, website chat", "Steps you asked for before a contract; our legitimate interest in answering you"],
                 ["Provide, support and bill dewee", "Customer details, workspace content", "Performance of our contract with you"],
                 ["Check that licences are valid", "Licence check-ins", "Performance of our contract"],
-                ["Alert our team to new messages", "Your first chat message; your email and the latest chat lines when you leave an email", "Legitimate interest in replying quickly"],
+                ["Alert our team to a new contact request", "The contact details and need you confirmed in the chat", "Legitimate interest in replying quickly"],
                 ["Keep the site and product secure and prevent abuse", "Technical data, chat ID, rate-limit counters", "Legitimate interest in security"],
                 ["Learn how new accounts get started, so we can improve setup", "App analytics", "Your consent, which you can withdraw at any time"],
                 ["Keep accounting and legal records", "Order and billing records", "Legal obligation"],
@@ -88,11 +88,11 @@ export const PRIVACY: Bi<LegalDoc> = {
         body: [
           {
             defs: [
-              ["Cloudflare", "Hosts this website. Enquiries, chat summaries and admin sign-in sessions are stored in Cloudflare’s databases (D1 and KV), and each chat transcript in its own Cloudflare Durable Object."],
+              ["Cloudflare", "Hosts this website. Enquiries, the contact details you leave in the chat and admin sign-in sessions are stored in Cloudflare’s databases (D1 and KV)."],
               ["Google", "If you accept analytics cookies, Google Analytics (loaded through Google Tag Manager) receives anonymous page views and basic device data. See our [Cookie Policy](/cookies)."],
               ["PostHog", "Our product analytics service, one project for this website and the dewee app. On this website it stores its random ID in a cookie only after you press “Accept”; from the app it receives only the events described in [Analytics in the dewee app](/privacy#app-analytics), and only after you choose “Allow analytics”."],
-              ["Discord", "When you start a chat, our team receives your first message in a private Discord channel. If you leave your email, we also receive it with the latest lines of the conversation."],
-              ["dewee support agent", "Your chat messages, with the recent conversation, may be passed to dewee’s own support agent or to a person on our team so they can reply."],
+              ["Discord", "When you agree to be contacted in the chat, our team receives the contact details and need you confirmed in a private Discord channel."],
+              ["dewee support agent", "The website chat is answered by dewee’s own advisor agent, which runs on dewee and keeps the conversation there. A person on our team may read it to follow up or improve the answers."],
               ["Your AI providers", "When your agents call a model, your content goes to the provider you configured, with your own API key."],
               ["Your runtime", "AaaS runtimes run on shared servers we operate. Dedicated runtimes run on TOSE.sh. On-Premises runtimes run on your own machines."],
             ],
@@ -248,7 +248,7 @@ export const PRIVACY: Bi<LegalDoc> = {
               head: ["Loại dữ liệu", "Ví dụ", "Nguồn"],
               rows: [
                 ["Yêu cầu tư vấn", "Họ tên, email, công ty, nội dung tin nhắn, ngôn ngữ và trang bạn truy cập trước đó", "Biểu mẫu liên hệ và báo giá bạn điền"],
-                ["Chat trên website", "Tin nhắn bạn gõ, một mã chat ngẫu nhiên, ngôn ngữ, và email nếu bạn chọn để lại", "Khung chat trên website"],
+                ["Chat trên website", "Tin nhắn bạn gõ, một mã chat ngẫu nhiên, ngôn ngữ, và thông tin liên hệ (email, số điện thoại hoặc Zalo) nếu bạn chọn để lại", "Khung chat trên website"],
                 ["Thông tin khách hàng", "Email liên hệ, thành viên và vai trò, đơn hàng và chứng từ thanh toán", "Bạn cung cấp khi mua và sử dụng dewee"],
                 ["Kiểm tra license", "Mã kích hoạt, runtime token và thời điểm mỗi lần kiểm tra; không bao giờ có license key gốc hay nội dung của bạn", "Runtime On-Premises"],
                 ["Dữ liệu kỹ thuật", "Địa chỉ IP, loại trình duyệt và nhật ký truy cập", "Trình duyệt của bạn, qua nhà cung cấp hạ tầng Cloudflare"],
@@ -271,7 +271,7 @@ export const PRIVACY: Bi<LegalDoc> = {
                 ["Trả lời yêu cầu và chuẩn bị báo giá", "Yêu cầu tư vấn, chat trên website", "Bạn yêu cầu chúng tôi liên hệ"],
                 ["Triển khai, hỗ trợ và thu phí dewee", "Thông tin khách hàng", "Để thực hiện hợp đồng với bạn"],
                 ["Kiểm tra license còn hiệu lực", "Dữ liệu kiểm tra license", "Để thực hiện hợp đồng"],
-                ["Báo cho đội ngũ khi có tin nhắn mới", "Tin nhắn chat đầu tiên; email và các dòng chat gần nhất khi bạn để lại email", "Để trả lời kịp thời khi bạn chủ động nhắn tin"],
+                ["Báo cho đội ngũ khi có yêu cầu liên hệ mới", "Thông tin liên hệ và nhu cầu bạn đã xác nhận trong khung chat", "Để trả lời kịp thời khi bạn chủ động nhắn tin"],
                 ["Bảo vệ website và ngăn lạm dụng", "Dữ liệu kỹ thuật, mã chat, bộ đếm giới hạn tin nhắn", "Để bảo vệ hệ thống và người dùng"],
                 ["Tìm hiểu cách tài khoản mới bắt đầu, để cải thiện bước thiết lập", "Phân tích trong ứng dụng", "Bạn đồng ý, và có thể rút lại bất cứ lúc nào"],
                 ["Lưu chứng từ kế toán và pháp lý", "Đơn hàng và chứng từ thanh toán", "Pháp luật yêu cầu"],
@@ -288,11 +288,11 @@ export const PRIVACY: Bi<LegalDoc> = {
         body: [
           {
             defs: [
-              ["Cloudflare", "Vận hành website này. Yêu cầu tư vấn, tóm tắt các cuộc chat và phiên đăng nhập quản trị được lưu trong cơ sở dữ liệu của Cloudflare (D1 và KV); nội dung từng cuộc chat lưu trong một Cloudflare Durable Object riêng."],
+              ["Cloudflare", "Vận hành website này. Yêu cầu tư vấn, thông tin liên hệ bạn để lại trong khung chat và phiên đăng nhập quản trị được lưu trong cơ sở dữ liệu của Cloudflare (D1 và KV)."],
               ["Google", "Nếu bạn đồng ý cookie phân tích, Google Analytics (tải qua Google Tag Manager) nhận lượt xem trang ẩn danh và thông tin thiết bị cơ bản. Xem [Chính sách cookie](/vi/cookies)."],
               ["PostHog", "Dịch vụ phân tích sản phẩm của chúng tôi, dùng chung một dự án cho website này và ứng dụng dewee. Trên website này, PostHog chỉ lưu mã ngẫu nhiên vào cookie sau khi bạn bấm “Đồng ý”; từ ứng dụng, PostHog chỉ nhận các sự kiện mô tả ở mục [Phân tích trong ứng dụng dewee](/vi/privacy#app-analytics), và chỉ sau khi bạn chọn “Cho phép phân tích”."],
-              ["Discord", "Khi bạn bắt đầu chat, đội ngũ nhận tin nhắn đầu tiên trong một kênh Discord nội bộ. Nếu bạn để lại email, chúng tôi nhận email đó kèm các dòng chat gần nhất."],
-              ["Trợ lý hỗ trợ dewee", "Tin nhắn của bạn, kèm phần hội thoại gần đây, có thể được chuyển tới trợ lý hỗ trợ của chính dewee hoặc một thành viên trong đội để trả lời."],
+              ["Discord", "Khi bạn đồng ý được liên hệ trong khung chat, đội ngũ nhận thông tin liên hệ và nhu cầu bạn đã xác nhận trong một kênh Discord nội bộ."],
+              ["Trợ lý hỗ trợ dewee", "Khung chat trên website do trợ lý tư vấn của chính dewee trả lời; trợ lý chạy trên dewee và hội thoại được lưu ở đó. Thành viên trong đội có thể đọc lại để liên hệ hoặc cải thiện câu trả lời."],
               ["Nhà cung cấp AI của bạn", "Khi agent gọi mô hình, nội dung được gửi tới nhà cung cấp bạn đã cấu hình, bằng API key của chính bạn."],
               ["Máy của bạn", "Runtime và control plane On-Premises chạy trên VPS hoặc Mac mini của bạn. Dữ liệu vận hành nằm ở đó."],
             ],

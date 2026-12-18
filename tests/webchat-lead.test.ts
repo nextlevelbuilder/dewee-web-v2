@@ -20,7 +20,11 @@ const post = (body: unknown, origin = "https://dewee.sh") =>
   new Request("https://dewee.sh/api/chat/lead", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body) });
 
 describe("chat lead schema", () => {
-  it("requires email and explicit consent", () => {
+  it("needs one contact (email, phone or Zalo) and explicit consent", () => {
+    const { email: _e, phone: _p, ...noContact } = ok;
+    expect(chatLeadSchema.safeParse({ ...noContact, zalo: "0901 234 567" }).success).toBe(true);
+    expect(chatLeadSchema.safeParse({ ...noContact, phone: "+84 90 123 4567" }).success).toBe(true);
+    expect(chatLeadSchema.safeParse(noContact).success).toBe(false);
     expect(chatLeadSchema.safeParse(ok).success).toBe(true);
     expect(chatLeadSchema.safeParse({ ...ok, consent: false }).success).toBe(false);
     expect(chatLeadSchema.safeParse({ ...ok, email: "nope" }).success).toBe(false);
@@ -40,6 +44,15 @@ describe("handleChatLead", () => {
     expect((await handleChatLead(post(ok, "https://evil.example"), t.env)).status).toBe(403);
     expect((await handleChatLead(post({ ...ok, consent: undefined }), t.env)).status).toBe(400);
     expect(t.run).not.toHaveBeenCalled();
+  });
+  it("tells the agent when no contact was given, and stores a Zalo-only lead", async () => {
+    const t = env();
+    const { email: _e, phone: _p, ...noContact } = ok;
+    const missing = await handleChatLead(post(noContact), t.env);
+    expect(missing.status).toBe(400);
+    expect(await missing.json()).toEqual({ ok: false, error: "contact_required" });
+    expect((await handleChatLead(post({ ...noContact, zalo: "0901234567" }), t.env)).status).toBe(200);
+    expect(t.bind).toHaveBeenCalledWith(null, "An", "Acme", "vi", expect.stringContaining('"zalo":"0901234567"'));
   });
   it("rate-limits per IP", async () => {
     const t = env();

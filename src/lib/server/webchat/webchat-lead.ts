@@ -14,10 +14,19 @@ import { parseJsonObject, rateLimitKey, readCount, sameHost, writeCount, RATE_LI
 const MAX_BODY_BYTES = 8 * 1024;
 const line = (max: number) => z.string().trim().max(max).optional().transform((v) => v || undefined);
 
+const PHONE = /^[+()0-9 .-]{6,40}$/;
+const optionalMatch = (max: number, re: RegExp) =>
+  z.string().trim().max(max).regex(re).optional().or(z.literal("").transform(() => undefined));
+
+/**
+ * A lead needs one way to reach the visitor: email, phone or Zalo. Many Vietnamese visitors would
+ * rather leave a phone or Zalo number than an email, and a lead without email is still worth a call.
+ */
 export const chatLeadSchema = z.object({
-  email: z.string().trim().toLowerCase().max(254).regex(EMAIL_RE),
+  email: z.string().trim().toLowerCase().max(254).regex(EMAIL_RE).optional().or(z.literal("").transform(() => undefined)),
   name: line(120),
-  phone: z.string().trim().max(40).regex(/^[+()0-9 .-]{6,40}$/).optional().or(z.literal("").transform(() => undefined)),
+  phone: optionalMatch(40, PHONE),
+  zalo: optionalMatch(40, PHONE),
   company: line(160),
   useCase: line(1000),
   teamSize: line(40),
@@ -26,7 +35,7 @@ export const chatLeadSchema = z.object({
   locale: z.enum(["en", "vi"]).default("en"),
   page: z.string().max(200).regex(/^\/(?!\/)[^\s]*$/).optional(),
   conversationId: z.string().max(120).regex(/^[A-Za-z0-9:_-]+$/).optional(),
-}).strict();
+}).strict().refine((l) => l.email || l.phone || l.zalo, { message: "contact_required" });
 
 export type ChatLead = z.infer<typeof chatLeadSchema>;
 
@@ -36,7 +45,7 @@ const json = (body: Reply, status: number) =>
 
 /** What goes in `leads.payload`: everything except the columns `leads` already has. */
 export function chatLeadPayload(lead: ChatLead) {
-  return { via: "webchat", phone: lead.phone, useCase: lead.useCase, teamSize: lead.teamSize, plan: lead.plan, page: lead.page, conversationId: lead.conversationId, consent: true, consentAt: new Date().toISOString() };
+  return { via: "webchat", phone: lead.phone, zalo: lead.zalo, useCase: lead.useCase, teamSize: lead.teamSize, plan: lead.plan, page: lead.page, conversationId: lead.conversationId, consent: true, consentAt: new Date().toISOString() };
 }
 
 export async function handleChatLead(request: Request, env: Env, ctx?: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
@@ -49,7 +58,11 @@ export async function handleChatLead(request: Request, env: Env, ctx?: { waitUnt
   if (body.length > MAX_BODY_BYTES) return json({ ok: false, error: "payload_too_large" }, 413);
 
   const parsed = chatLeadSchema.safeParse(parseJsonObject(body) ?? {});
-  if (!parsed.success) return json({ ok: false, error: "invalid" }, 400);
+  if (!parsed.success) {
+    // The agent reads this error, so a missing contact gets its own code it can act on.
+    const noContact = parsed.error.issues.some((i) => i.message === "contact_required");
+    return json({ ok: false, error: noContact ? "contact_required" : "invalid" }, 400);
+  }
   const lead = parsed.data;
 
   // Shares the contact form's per-IP budget so the chat is not a side door around it.
@@ -60,16 +73,16 @@ export async function handleChatLead(request: Request, env: Env, ctx?: { waitUnt
 
   try {
     await env.DB.prepare("INSERT INTO leads (kind, email, name, company, locale, source, payload) VALUES ('chat', ?1, ?2, ?3, ?4, 'webchat', ?5)")
-      .bind(lead.email, lead.name ?? null, lead.company ?? null, lead.locale, JSON.stringify(chatLeadPayload(lead)))
+      .bind(lead.email ?? null, lead.name ?? null, lead.company ?? null, lead.locale, JSON.stringify(chatLeadPayload(lead)))
       .run();
   } catch (err) {
     console.error("chat lead insert failed", err instanceof Error ? err.message : err);
     return json({ ok: false, error: "server_error" }, 500);
   }
 
-  const who = [lead.name, lead.company].filter(Boolean).join(" · ") || lead.email;
+  const who = [lead.name, lead.company].filter(Boolean).join(" · ") || lead.email || lead.phone || lead.zalo;
   const notify = notifyTeam(env, `Chat lead: ${who}`, {
-    Email: lead.email, Name: lead.name, Phone: lead.phone, Company: lead.company, "Use case": lead.useCase,
+    Email: lead.email, Name: lead.name, Phone: lead.phone, Zalo: lead.zalo, Company: lead.company, "Use case": lead.useCase,
     "Team size": lead.teamSize, Plan: lead.plan, Page: lead.page, Locale: lead.locale,
   }).catch((err) => console.warn("chat lead notify failed", err instanceof Error ? err.message : err));
   if (ctx) ctx.waitUntil(notify); else await notify;

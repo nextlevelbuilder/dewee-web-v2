@@ -17,8 +17,8 @@ const SUGGESTIONS: Bi<string[]> = {
   vi: ["dewee giá bao nhiêu?", "Có cài on-premises được không?", "Dữ liệu được bảo vệ thế nào?", "Mình muốn nói chuyện với sales"],
 };
 const LEAD_ACTION: Bi = {
-  en: "Send your contact details to the dewee sales team so they can follow up. Only call after the visitor gave an email and agreed to be contacted.",
-  vi: "Gửi thông tin liên hệ của khách cho đội sales dewee để liên hệ lại. Chỉ gọi khi khách đã cho email và đồng ý được liên hệ.",
+  en: "Send the visitor's contact details to the dewee sales team so they can follow up. Call only after the visitor gave at least one of email, phone or Zalo number and agreed to be contacted. Pass only what the visitor typed.",
+  vi: "Gửi thông tin liên hệ của khách cho đội sales dewee để liên hệ lại. Chỉ gọi khi khách đã cho ít nhất một trong email, số điện thoại hoặc số Zalo và đồng ý được liên hệ. Chỉ truyền đúng những gì khách đã gõ.",
 };
 
 export type WebchatStrings = { title: string; subtitle: string; greeting: string; intro: string; placeholder: string; suggestions: string[]; leadAction: string };
