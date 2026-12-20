@@ -61,9 +61,9 @@ export const PROGRAMS_SHARED: Bi<ProgramsShared> = {
       head: ["", "Advocates", "Builders", "Partners"],
       rows: [
         ["Who it's for", "Customers and fans who recommend dewee", "Engineers who contribute to dewee", "Companies that deploy or sell dewee for clients"],
-        ["Cost to join", "Free", "Free, no deposit", "Deposit, by tier"],
+        ["Cost to join", "Free", "Free, no deposit; verified GitHub and signed agreements, approved by a person", "Deposit, by tier"],
         ["How you move up", "Qualified customers", "Accepted contribution points or qualified customers", "Partner tier and deal volume"],
-        ["What you earn", "Share of a first purchase", "Share of a first purchase and a personal licence discount", "Licence margin"],
+        ["What you earn", "Share of a first purchase", "Share of a first purchase, a free Developer License for development and a paid licence discount", "Licence margin"],
         ["Paid", `Cash from $${minCashUsd}, batched on days ${payoutDays.first}–${payoutDays.last} of the next month, or credits from $${minCreditsUsd}`, "Same as Advocates", "Partner agreement"],
       ],
     },
@@ -98,9 +98,9 @@ export const PROGRAMS_SHARED: Bi<ProgramsShared> = {
       head: ["", "Advocates", "Builders", "Đối tác"],
       rows: [
         ["Dành cho", "Khách hàng và người yêu thích dewee muốn giới thiệu", "Kỹ sư đóng góp cho dewee", "Doanh nghiệp triển khai hoặc phân phối dewee"],
-        ["Phí tham gia", "Miễn phí", "Miễn phí, không đặt cọc", "Đặt cọc theo hạng"],
+        ["Phí tham gia", "Miễn phí", "Miễn phí, không đặt cọc; xác minh GitHub, ký các thoả thuận, do một người duyệt", "Đặt cọc theo hạng"],
         ["Cách lên hạng", "Khách hàng đủ điều kiện", "Điểm đóng góp được duyệt hoặc khách hàng đủ điều kiện", "Hạng đối tác và doanh số"],
-        ["Bạn nhận gì", "Một phần giá trị lần mua đầu", "Một phần giá trị lần mua đầu và ưu đãi license cá nhân", "Biên lợi nhuận license"],
+        ["Bạn nhận gì", "Một phần giá trị lần mua đầu", "Một phần giá trị lần mua đầu, Developer License miễn phí để phát triển và ưu đãi khi mua license", "Biên lợi nhuận license"],
         ["Chi trả", `Tiền mặt từ $${minCashUsd}, gom đợt ngày ${payoutDays.first}–${payoutDays.last} tháng sau, hoặc credits từ $${minCreditsUsd}`, "Như Advocates", "Theo hợp đồng đối tác"],
       ],
     },

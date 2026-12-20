@@ -83,6 +83,25 @@ export const PROGRAM_RULES = {
   },
 } as const;
 
+/**
+ * Builders enrollment and activity terms, from the owner's Builders v2 decision and the dewee repo:
+ *  - weekly activity: `packages/dewee-commercial/src/builders-weekly-activity.ts` (`weekly-activity:v1`):
+ *    one contribution a week, a 7-day grace after confirmed repository access, misses counted over a rolling
+ *    8 weeks, misses 1-3 warn and the 4th suspends. It runs in shadow only: decisions are recorded and shown as
+ *    a preview, and nothing is warned, suspended or revoked from them, so the pages must say so.
+ *  - Developer License: issued on approval (`builders_license_intents`), developer tier, 90 days, self-install,
+ *    for development only, separate from the paid personal licence discount. Renewal is not stated because the
+ *    dewee repo does not confirm it yet.
+ */
+export const BUILDERS_ENROLLMENT = {
+  weeklyContributions: 1,
+  weeklyWindowWeeks: 8,
+  weeklyWarnings: 3,
+  weeklySuspendOnMiss: 4,
+  weeklyOnboardingGraceDays: 7,
+  developerLicenseDays: 90,
+} as const;
+
 export interface SplitIllustration {
   capPct: number;
   buyerPct: number;

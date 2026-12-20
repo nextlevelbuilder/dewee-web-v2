@@ -1,8 +1,8 @@
 ---
 /**
  * /contributors: Dewee Builders. Copy in src/content/pages/contributors.ts, shared program copy in
- * programs-shared.ts. Explains the program and hands off to the hosted account; applying, the trial, repository
- * access, points and the personal licence live there.
+ * programs-shared.ts. Explains the program and hands off to the hosted account; applying (GitHub proof, consent,
+ * one submit), approval, repository access, points and both licences live there.
  *
  * Server-rendered so the status, the call to action and the numbers come from the hosted offer rather than from a
  * copy of it: `loadProgramOffer` reads `GET /api/public/programs` and fails closed, so this page only offers to
@@ -117,7 +117,7 @@ const tiers = offered.map((tier) =>
   <section class="section band" id="benefits">
     <div class="container prog-stack">
       <SectionHead eyebrow={t.benefits.eyebrow} title={t.benefits.title} />
-      <FeatureGrid items={t.benefits.items} columns={3} />
+      <FeatureGrid items={t.benefits.items} columns={2} />
     </div>
   </section>
 
@@ -141,7 +141,8 @@ const tiers = offered.map((tier) =>
   <section class="section section--tight" id="faq">
     <div class="container prog-faq">
       <SectionHead eyebrow={t.faq.eyebrow} title={t.faq.title} />
-      <Faq items={t.faq.items} />
+      {/* The same items as the FAQPage JSON-LD, so the open-state answer and the structured data never disagree. */}
+      <Faq items={faqItems} />
     </div>
   </section>
 

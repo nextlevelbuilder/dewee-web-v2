@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "~/i18n/config";
-import { ADVOCATES_TIERS, BUILDERS_TIERS, illustrateSplit, PROGRAM_RULES } from "~/content/programs";
+import { ADVOCATES_TIERS, BUILDERS_ENROLLMENT, BUILDERS_TIERS, illustrateSplit, PROGRAM_RULES } from "~/content/programs";
 import { CONTRIBUTORS } from "./contributors";
 import { PROGRAMS_SHARED } from "./programs-shared";
 import { REFERRAL } from "./referral";
@@ -57,6 +57,41 @@ describe("published policy", () => {
       expect(rows.slice(3).every((r) => r[4] === status.locked)).toBe(true);
       expect(REFERRAL[locale].tiers.rows.map((r) => r[0])).toEqual(["Explorer", "Advocate", "Champion"]);
     }
+  });
+});
+
+describe("Builders enrollment copy", () => {
+  it("matches the weekly activity rule and the Developer License term in the dewee repo", () => {
+    expect(BUILDERS_ENROLLMENT).toEqual({
+      weeklyContributions: 1, weeklyWindowWeeks: 8, weeklyWarnings: 3, weeklySuspendOnMiss: 4, weeklyOnboardingGraceDays: 7, developerLicenseDays: 90,
+    });
+  });
+
+  // Enrollment is consent-only: a trial, screening or CV may appear only where the copy says there is none.
+  const RETIRED = /\b(trial|screening|CV)\b|task thử|bài thử|sàng lọc/i;
+  const NEGATED = /\bno\b[^.]*\b(trial|screening|CV)\b|\bkhông\b[^.]*(CV|task thử|bài thử|sàng lọc)|(CV|task thử|bài thử|sàng lọc)[^.]*\bkhông\b/i;
+
+  for (const locale of LOCALES) {
+    it(`never describes a trial, screening or CV as a step (${locale})`, () => {
+      // Every string on the page, split into sentences; a question ("Do I need a CV?") asserts nothing.
+      const strings = (value: unknown): string[] =>
+        typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+      const sentences = strings(CONTRIBUTORS[locale]).flatMap((text) => text.split(/(?<=[.?;])\s+/)).filter((s) => !s.trim().endsWith("?"));
+      const offending = sentences.filter((s) => RETIRED.test(s) && !NEGATED.test(s));
+      expect(offending).toEqual([]);
+    });
+
+    it(`labels the weekly rule as a preview that is not enforced (${locale})`, () => {
+      const { title, items } = CONTRIBUTORS[locale].active;
+      expect(title).toMatch(locale === "en" ? /preview, not enforced/ : /xem trước, chưa áp dụng/);
+      expect(items.join(" ")).toMatch(locale === "en" ? /nobody is warned, suspended or loses access/ : /không ai bị cảnh báo, tạm ngưng hay mất quyền truy cập/);
+    });
+  }
+
+  it("keeps EN and VI in step", () => {
+    const shape = (page: (typeof CONTRIBUTORS)["en"]) => [page.join.items.length, page.active.items.length, page.benefits.items.length, page.faq.items.length, page.fit.items.length];
+    expect(shape(CONTRIBUTORS.vi)).toEqual(shape(CONTRIBUTORS.en));
+    expect(PROGRAMS_SHARED.vi.compare.rows.length).toBe(PROGRAMS_SHARED.en.compare.rows.length);
   });
 });
 
