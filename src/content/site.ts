@@ -92,6 +92,8 @@ export const NAV_COMPANY: NavGroup = {
     { href: "/story", label: { en: "From GoClaw to dewee", vi: "Từ GoClaw đến dewee" }, description: { en: "Why we closed the source", vi: "Vì sao chúng tôi đóng mã nguồn" } },
     { href: "/about", label: { en: "About & founders", vi: "Về chúng tôi" }, description: { en: "NextLevelBuilder and the ecosystem", vi: "NextLevelBuilder và hệ sinh thái" } },
     { href: "/partners", label: { en: "Partners", vi: "Đối tác" }, description: { en: "Build, sell, earn with dewee", vi: "Triển khai, bán, cùng hưởng" } },
+    { href: "/referral", label: { en: "Advocates", vi: "Advocates" }, description: { en: "Recommend dewee, share the reward", vi: "Giới thiệu dewee, cùng chia thưởng" } },
+    { href: "/contributors", label: { en: "Builders", vi: "Builders" }, description: { en: "Contribute to dewee, grow with it", vi: "Đóng góp cho dewee, cùng phát triển" } },
     { href: "/blog", label: { en: "Blog", vi: "Blog" }, description: { en: "Notes, launches, lessons", vi: "Ghi chép, ra mắt, bài học" } },
     { href: "/contact", label: { en: "Contact", vi: "Liên hệ" }, description: { en: "Talk to a human", vi: "Nói chuyện với người thật" } },
   ],
