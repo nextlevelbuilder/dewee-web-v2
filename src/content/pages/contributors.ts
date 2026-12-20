@@ -2,9 +2,10 @@
  * /contributors: Dewee Builders, the program for engineers who contribute to dewee. Terms come from
  * `~/content/programs` (the dewee repo's Builders progression policy and enrollment terms). Applying (verified
  * GitHub, consent to the contributor documents, one submit), approval by a person, repository access, points and
- * both licences live in the hosted account and dewee's own tools; the website explains and hands off. Whether
+ * both licenses live in the hosted account and dewee's own tools; the website explains and hands off. Whether
  * applications are open comes from the hosted offer, never from this file. The weekly activity rule is described
- * as a preview because the dewee repo runs it in shadow only.
+ * as the announced v2 rule in preview, next to the points floor that is in force today, because the dewee repo runs
+ * it in shadow only. The Read invitation and the Developer License on approval are worded as planned for v2.
  */
 import type { Bi } from "~/i18n/config";
 import { BUILDERS_ENROLLMENT, BUILDERS_TIERS, PROGRAM_RULES } from "~/content/programs";
@@ -46,13 +47,21 @@ function tierRows(path: (customers: number, points: number) => string, start: st
   ]);
 }
 
+/**
+ * The FAQ for the page's current state. The visible FAQ and the FAQPage JSON-LD both use this, so the "can I
+ * apply now?" answer always agrees with the status the hosted offer reported.
+ */
+export function contributorsFaq(page: ContributorsPage, open: boolean): { q: string; a: string }[] {
+  return open ? page.faq.items.map((item, index) => (index === 0 ? page.faqApplyOpen : item)) : page.faq.items;
+}
+
 export const CONTRIBUTORS: Bi<ContributorsPage> = {
   en: {
     meta: {
       crumb: "Builders",
       title: "Dewee Builders: contribute to dewee, grow with it",
       description:
-        "Dewee Builders is a free program for engineers who contribute to dewee: no deposit, proof of contribution, dual-path tiers and a personal licence discount.",
+        "Dewee Builders is a free program for engineers who contribute to dewee: no deposit, proof of contribution, dual-path tiers and a personal license discount.",
     },
     hero: {
       eyebrow: "Dewee Builders",
@@ -87,9 +96,9 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       label: "Step",
       items: [
         { title: "Verify your GitHub account", body: "Sign in to your dewee account and prove the GitHub account you contribute with. The website keeps no application or profile of its own." },
-        { title: "Accept and submit once", body: "One page in your account shows the contributor agreement with the program terms, the CLA and the NDA. Accept each one and submit. There is no CV, questionnaire, screening or trial task." },
+        { title: "Accept and submit once", body: "One page in your account shows the contributor agreement, the CLA and the NDA. Accept each one and submit. There is no CV, questionnaire, screening or trial task." },
         { title: "A person decides", body: "A named person at dewee approves or declines, with a reason you can read. Nothing is approved automatically." },
-        { title: "Accept the invitation", body: "On approval, GitHub sends a Read invitation to the repositories you need. Accept it to get access; a pending invitation is not access." },
+        { title: "Accept the invitation", body: "When v2 enrollment opens, approval is planned to send a GitHub Read invitation to the repositories you need. Accept it to get access; a pending invitation is not access." },
       ],
     },
     tiers: {
@@ -102,22 +111,23 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
     },
     active: {
       eyebrow: "Staying active",
-      title: "Weekly activity rule (preview, not enforced)",
+      title: "The rule today, and the weekly rule that will replace it",
       items: [
-        `The announced rule: ${w.weeklyContributions} valid contribution a week, such as a work-board hand-in or a merged pull request. The first ${w.weeklyOnboardingGraceDays} days after your access works do not count.`,
-        `Misses are counted over a rolling ${w.weeklyWindowWeeks} weeks: misses 1 to ${w.weeklyWarnings} bring a warning, and the ${w.weeklySuspendOnMiss}th would suspend your membership. A week we cannot check yet is not counted as a miss.`,
-        "Today it is a preview only. Your weekly results are recorded so you can see them, but nobody is warned, suspended or loses access because of them. Appeals, recovery and exceptions, such as weeks blocked on our side, are published before it is switched on.",
-        `Need a break? Approved leave, up to ${b.maxLeaveDays} days in any 12 months, pauses the weekly count and your tier.`,
-        "Points can be reversed if accepted work is reverted. You can ask to leave at any time; a licence you paid for stays yours.",
+        `In force today: keep at least ${b.floorPoints} accepted points every ${b.floorWindowDays} days. Your first ${b.firstWindowDays} days after approval are exempt.`,
+        `Miss the floor and a ${b.floorGraceDays}-day grace starts. Recover and nothing changes; if the grace runs out, your membership is suspended and repository access is removed.`,
+        `Announced for v2, in preview: ${w.weeklyContributions} valid contribution a week, such as a work-board hand-in or a merged pull request, starting ${w.weeklyOnboardingGraceDays} days after your access works. Misses are counted over a rolling ${w.weeklyWindowWeeks} weeks: misses 1 to ${w.weeklyWarnings} bring a warning and the ${w.weeklySuspendOnMiss}th suspends.`,
+        "The weekly rule replaces the points floor only when it is switched on; until then the floor above applies. Details on exceptions, appeals and recovery will be published with the rule.",
+        `Need a break? Approved leave, up to ${b.maxLeaveDays} days in any 12 months, pauses the floor and your tier.`,
+        "Points can be reversed if accepted work is reverted. You can ask to leave at any time; a license you paid for stays yours.",
       ],
     },
     benefits: {
       eyebrow: "What you get",
-      title: "A share of sales, and a *licence* of your own.",
+      title: "A share of sales, and a *license* of your own.",
       items: [
-        { icon: "code", title: "Free Developer License", body: `On approval you get a free ${w.developerLicenseDays}-day Developer License for self-install, for development only. It is separate from the paid licence discount below and is not for production use.` },
+        { icon: "code", title: "Free Developer License", body: `When v2 enrollment opens, approval is planned to include a free ${w.developerLicenseDays}-day Developer License for self-install, for development only. It is separate from the paid license discount below and is not for production use.` },
         { icon: "link", title: "Referral share", body: "Recommend dewee with an Advocates link. When Builders pays more for a product, the sale is rewarded at your Builders tier, once, and counts toward your customers." },
-        { icon: "key-round", title: "Personal licence discount", body: `One personal Self-install licence every ${b.licenseCycleMonths} months, discounted at your tier's rate, up to the product's ${r.advocatesProductCapPct}% cap. Not transferable, not resellable, no stacking, and it earns no commission or points.` },
+        { icon: "key-round", title: "Personal license discount", body: `One personal Self-install license every ${b.licenseCycleMonths} months, discounted at your tier's rate, up to the product's ${r.advocatesProductCapPct}% cap. Not transferable, not resellable, no stacking, and it earns no commission or points.` },
         { icon: "wallet", title: "Cash or credits", body: `Commission follows the Advocates rules and needs a qualified customer: a first purchase that is still standing after ${r.qualificationDays} days. It is paid in cash from $${r.minCashUsd} in a batch on days ${r.payoutDays.first}–${r.payoutDays.last} of the next month, Vietnam time, or converted to credits from $${r.minCreditsUsd}.` },
       ],
     },
@@ -131,18 +141,18 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       title: "Before you *apply*.",
       items: [
         { q: "Can I apply now?", a: "Not yet. Applications open from your dewee account when the pilot starts. Until then this page and the guide set out the rules." },
-        { q: "Do I need to pay or buy anything?", a: "No. Builders is free, with no deposit. The Developer License for development comes free on approval; the personal licence discount for a paid licence is optional." },
+        { q: "Do I need to pay or buy anything?", a: "No. Builders is free, with no deposit. When v2 enrollment opens, a free Developer License for development is planned on approval; the personal license discount for a paid license is optional." },
         { q: "Do I need a CV or a test task?", a: "No. You verify your GitHub account, accept the contributor documents and submit once. A named person reviews the application; there is no screening, trial or automatic acceptance." },
-        { q: "Will I get access to the private source?", a: "On approval you are invited with Read access to the repositories you need, and you accept the invitation on GitHub. More than Read needs a second person. Access is removed when it is no longer needed and is never guaranteed." },
-        { q: "What earns points?", a: "Work that a maintainer accepts on the task board. Points are reversed if accepted work is reverted. Points are not money: they move you up the tiers and are never paid out or converted to cash." },
+        { q: "Will I get access to the private source?", a: "When v2 enrollment opens, approval is planned to invite you with Read access to the repositories you need, and you accept the invitation on GitHub. More than Read needs a second person. Access is removed when it is no longer needed and is never guaranteed." },
+        { q: "What earns points?", a: "Work that a maintainer accepts on the task board. Points are reversed if accepted work is reverted. Points are not money: they move you up the tiers and keep your membership active, and are never paid out or converted to cash." },
         { q: "Is there a leaderboard or bounty marketplace?", a: "No. There is no public leaderboard, no bounties and no deposit in the pilot." },
         { q: "Can I be both an Advocate and a Builder?", a: "Yes. A sale earns once, under whichever program pays more for that product." },
-        { q: "What happens to my licence if I leave?", a: "A licence you paid for is not revoked. At renewal, eligibility for the discount is checked again." },
+        { q: "What happens to my license if I leave?", a: "A license you paid for is not revoked. At renewal, eligibility for the discount is checked again." },
       ],
     },
     cta: {
       title: "Read the contribution guide.",
-      body: "Applying, tasks, points, the weekly rule, repository access, licences and support, in one place.",
+      body: "Applying, tasks, points, the weekly rule, repository access, licenses and support, in one place.",
       primary: "Open the Builders guide",
       secondary: "Ask a question",
       note: "we read every message",
@@ -187,13 +197,13 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
     },
     join: {
       eyebrow: "Cách tham gia",
-      title: "Từ đồng ý đến *task đầu tiên*.",
+      title: "Từ đăng ký đến *task đầu tiên*.",
       label: "Bước",
       items: [
         { title: "Xác minh GitHub", body: "Đăng nhập tài khoản dewee và chứng minh tài khoản GitHub bạn dùng để đóng góp. Website không lưu đơn hay hồ sơ nào riêng." },
-        { title: "Đồng ý và gửi một lần", body: "Một trang trong tài khoản hiển thị thoả thuận đóng góp kèm điều khoản chương trình, CLA và NDA. Bạn đồng ý từng văn bản rồi gửi. Không CV, không bảng hỏi, không sàng lọc, không task thử." },
+        { title: "Đồng ý và gửi một lần", body: "Một trang trong tài khoản hiển thị thoả thuận đóng góp, CLA và NDA. Bạn đồng ý từng văn bản rồi gửi. Không CV, không bảng hỏi, không sàng lọc, không task thử." },
         { title: "Một người quyết định", body: "Một người cụ thể ở dewee duyệt hoặc từ chối, kèm lý do bạn đọc được. Không có gì được duyệt tự động." },
-        { title: "Chấp nhận lời mời", body: "Khi được duyệt, GitHub gửi lời mời quyền Read vào các repository bạn cần. Bạn chấp nhận lời mời thì mới có quyền; lời mời còn chờ chưa phải là quyền truy cập." },
+        { title: "Chấp nhận lời mời", body: "Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ gửi lời mời GitHub quyền Read vào các repository bạn cần. Bạn chấp nhận lời mời thì mới có quyền; lời mời còn chờ chưa phải là quyền truy cập." },
       ],
     },
     tiers: {
@@ -206,12 +216,13 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
     },
     active: {
       eyebrow: "Duy trì hoạt động",
-      title: "Quy tắc hoạt động hằng tuần (bản xem trước, chưa áp dụng)",
+      title: "Quy tắc hiện hành, và quy tắc hằng tuần sẽ thay thế",
       items: [
-        `Quy tắc đã công bố: mỗi tuần ${w.weeklyContributions} đóng góp hợp lệ, ví dụ một bài nộp trên bảng task hoặc một pull request được merge. ${w.weeklyOnboardingGraceDays} ngày đầu sau khi quyền truy cập của bạn dùng được thì không tính.`,
-        `Số tuần trống được đếm trong ${w.weeklyWindowWeeks} tuần gần nhất: lần 1 đến ${w.weeklyWarnings} là cảnh báo, lần thứ ${w.weeklySuspendOnMiss} sẽ tạm ngưng tư cách thành viên. Tuần chúng tôi chưa kiểm tra được thì không tính là trống.`,
-        "Hiện đây chỉ là bản xem trước. Kết quả từng tuần được ghi lại để bạn theo dõi, nhưng không ai bị cảnh báo, tạm ngưng hay mất quyền truy cập vì nó. Cách khiếu nại, cách phục hồi và các ngoại lệ, như tuần bị chặn do phía chúng tôi, sẽ được công bố trước khi áp dụng.",
-        `Cần nghỉ? Kỳ nghỉ được duyệt, tối đa ${b.maxLeaveDays} ngày trong 12 tháng, tạm dừng cả việc đếm tuần lẫn hạng.`,
+        `Đang áp dụng: có ít nhất ${b.floorPoints} điểm được duyệt mỗi ${b.floorWindowDays} ngày. ${b.firstWindowDays} ngày đầu sau khi được duyệt không tính.`,
+        `Nếu thiếu, bạn có ${b.floorGraceDays} ngày ân hạn. Lấy lại kịp thì không có gì thay đổi; hết ân hạn, tư cách thành viên bị tạm ngưng và quyền truy cập repository bị thu hồi.`,
+        `Đã công bố cho v2, đang ở bản xem trước: mỗi tuần ${w.weeklyContributions} đóng góp hợp lệ, ví dụ một bài nộp trên bảng task hoặc một pull request được merge, bắt đầu tính ${w.weeklyOnboardingGraceDays} ngày sau khi quyền truy cập của bạn dùng được. Số tuần không đạt được đếm trong ${w.weeklyWindowWeeks} tuần gần nhất: lần 1 đến ${w.weeklyWarnings} là cảnh báo, lần thứ ${w.weeklySuspendOnMiss} bị tạm ngưng.`,
+        "Quy tắc hằng tuần chỉ thay mức sàn điểm khi được bật; trước đó vẫn áp dụng mức sàn ở trên. Chi tiết về ngoại lệ, khiếu nại và phục hồi sẽ được công bố cùng quy tắc.",
+        `Cần nghỉ? Kỳ nghỉ được duyệt, tối đa ${b.maxLeaveDays} ngày trong 12 tháng, tạm dừng cả mức sàn lẫn hạng.`,
         "Điểm có thể bị trừ nếu công việc đã duyệt bị hoàn tác. Bạn có thể xin rời chương trình bất cứ lúc nào; license đã mua vẫn là của bạn.",
       ],
     },
@@ -219,7 +230,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       eyebrow: "Bạn nhận gì",
       title: "Một phần doanh thu, và *license* của riêng bạn.",
       items: [
-        { icon: "code", title: "Developer License miễn phí", body: `Khi được duyệt, bạn nhận một Developer License Tự cài đặt miễn phí ${w.developerLicenseDays} ngày, chỉ dùng cho phát triển. License này tách riêng với ưu đãi license trả phí bên dưới và không dùng cho production.` },
+        { icon: "code", title: "Developer License miễn phí", body: `Khi mở đăng ký v2, việc phê duyệt dự kiến kèm một Developer License Tự cài đặt miễn phí ${w.developerLicenseDays} ngày, chỉ dùng cho phát triển. License này tách riêng với ưu đãi license trả phí bên dưới và không dùng cho production.` },
         { icon: "link", title: "Thưởng giới thiệu", body: "Giới thiệu dewee bằng liên kết Advocates. Khi Builders trả cao hơn cho sản phẩm đó, giao dịch được thưởng theo hạng Builders, một lần, và được tính vào số khách hàng của bạn." },
         { icon: "key-round", title: "Ưu đãi license cá nhân", body: `Một license Tự cài đặt cá nhân mỗi ${b.licenseCycleMonths} tháng, giảm theo mức của hạng, tối đa bằng trần ${r.advocatesProductCapPct}% của sản phẩm. Không chuyển nhượng, không bán lại, không cộng dồn, và không tính hoa hồng hay điểm.` },
         { icon: "wallet", title: "Tiền mặt hoặc credits", body: `Hoa hồng theo luật Advocates: khả dụng sau ${r.qualificationDays} ngày, chi trả tiền mặt từ $${r.minCashUsd} theo đợt vào ngày ${r.payoutDays.first}–${r.payoutDays.last} tháng sau, giờ Việt Nam, hoặc quy đổi credits từ $${r.minCreditsUsd}.` },
@@ -235,10 +246,10 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       title: "Trước khi *đăng ký*.",
       items: [
         { q: "Tôi đăng ký ngay được không?", a: "Chưa. Đơn đăng ký sẽ mở từ tài khoản dewee khi đợt thí điểm bắt đầu. Trong lúc chờ, trang này và hướng dẫn trình bày đầy đủ luật chơi." },
-        { q: "Tôi có phải trả tiền hay mua gì không?", a: "Không. Builders miễn phí, không đặt cọc. Developer License để phát triển được cấp miễn phí khi bạn được duyệt; ưu đãi khi mua license trả phí là tuỳ chọn." },
+        { q: "Tôi có phải trả tiền hay mua gì không?", a: "Không. Builders miễn phí, không đặt cọc. Khi mở đăng ký v2, Developer License để phát triển dự kiến được cấp miễn phí khi bạn được duyệt; ưu đãi khi mua license trả phí là tuỳ chọn." },
         { q: "Tôi có cần CV hay làm bài thử không?", a: "Không. Bạn xác minh tài khoản GitHub, chấp nhận các văn bản đóng góp và gửi một lần. Một người cụ thể xét đơn; không có sàng lọc, task thử hay duyệt tự động." },
-        { q: "Tôi có được truy cập mã nguồn đóng không?", a: "Khi được duyệt, bạn được mời với quyền Read vào các repository cần thiết và tự chấp nhận lời mời trên GitHub. Quyền cao hơn Read cần thêm một người duyệt. Quyền được thu hồi khi không còn cần và không bao giờ được đảm bảo." },
-        { q: "Điểm đến từ đâu?", a: "Từ công việc được maintainer chấp nhận trên bảng task. Điểm bị trừ nếu công việc đã duyệt bị hoàn tác. Điểm không phải tiền: điểm giúp bạn lên hạng và không bao giờ được trả tiền hay quy đổi thành tiền mặt." },
+        { q: "Tôi có được truy cập mã nguồn đóng không?", a: "Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ mời bạn với quyền Read vào các repository cần thiết và bạn tự chấp nhận lời mời trên GitHub. Quyền cao hơn Read cần thêm một người duyệt. Quyền được thu hồi khi không còn cần và không bao giờ được đảm bảo." },
+        { q: "Điểm đến từ đâu?", a: "Từ công việc được maintainer chấp nhận trên bảng task. Điểm bị trừ nếu công việc đã duyệt bị hoàn tác. Điểm không phải tiền: điểm giúp bạn lên hạng và duy trì tư cách thành viên, và không bao giờ được trả tiền hay quy đổi thành tiền mặt." },
         { q: "Có bảng xếp hạng hay sàn tiền thưởng không?", a: "Không. Giai đoạn thí điểm không có bảng xếp hạng công khai, không có bounty và không đặt cọc." },
         { q: "Tôi vừa là Advocate vừa là Builder được không?", a: "Được. Mỗi giao dịch chỉ thưởng một lần, theo chương trình trả cao hơn cho sản phẩm đó." },
         { q: "Rời chương trình thì license của tôi ra sao?", a: "License đã mua không bị thu hồi. Đến kỳ gia hạn, điều kiện hưởng ưu đãi sẽ được xét lại." },

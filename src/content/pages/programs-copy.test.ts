@@ -8,7 +8,9 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "~/i18n/config";
 import { ADVOCATES_TIERS, BUILDERS_ENROLLMENT, BUILDERS_TIERS, illustrateSplit, PROGRAM_RULES } from "~/content/programs";
-import { CONTRIBUTORS } from "./contributors";
+import { readFileSync } from "node:fs";
+import { faqJsonLd } from "~/lib/json-ld";
+import { CONTRIBUTORS, contributorsFaq } from "./contributors";
 import { PROGRAMS_SHARED } from "./programs-shared";
 import { REFERRAL } from "./referral";
 
@@ -61,30 +63,53 @@ describe("published policy", () => {
 });
 
 describe("Builders enrollment copy", () => {
-  it("matches the weekly activity rule and the Developer License term in the dewee repo", () => {
-    expect(BUILDERS_ENROLLMENT).toEqual({
-      weeklyContributions: 1, weeklyWindowWeeks: 8, weeklyWarnings: 3, weeklySuspendOnMiss: 4, weeklyOnboardingGraceDays: 7, developerLicenseDays: 90,
-    });
-  });
+  const w = BUILDERS_ENROLLMENT;
+  const b = PROGRAM_RULES.builders;
+  const guide = (locale: string) => readFileSync(new URL(`../docs/${locale}/resources/dewee-builders.md`, import.meta.url), "utf8");
+  const strings = (value: unknown): string[] =>
+    typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+  // A question ("Do I need a CV?") asserts nothing, so only statements are checked.
+  const statements = (texts: string[]) => texts.flatMap((text) => text.split(/(?<=[.?;:])\s+|\n+/)).filter((s) => !s.trim().endsWith("?"));
 
   // Enrollment is consent-only: a trial, screening or CV may appear only where the copy says there is none.
   const RETIRED = /\b(trial|screening|CV)\b|task thử|bài thử|sàng lọc/i;
   const NEGATED = /\bno\b[^.]*\b(trial|screening|CV)\b|\bkhông\b[^.]*(CV|task thử|bài thử|sàng lọc)|(CV|task thử|bài thử|sàng lọc)[^.]*\bkhông\b/i;
+  // The weekly rule runs in shadow only; nothing may say it is already enforced.
+  const WEEKLY_ENFORCED = /weekly[^.]*\b(is enforced|is in force|applies now|now applies)\b|hằng tuần[^.]*(đang áp dụng|đã áp dụng|đã được áp dụng)/i;
 
   for (const locale of LOCALES) {
-    it(`never describes a trial, screening or CV as a step (${locale})`, () => {
-      // Every string on the page, split into sentences; a question ("Do I need a CV?") asserts nothing.
-      const strings = (value: unknown): string[] =>
-        typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
-      const sentences = strings(CONTRIBUTORS[locale]).flatMap((text) => text.split(/(?<=[.?;])\s+/)).filter((s) => !s.trim().endsWith("?"));
-      const offending = sentences.filter((s) => RETIRED.test(s) && !NEGATED.test(s));
-      expect(offending).toEqual([]);
-    });
+    const page = CONTRIBUTORS[locale];
+    const sources = { page: strings(page), guide: [guide(locale)] };
 
-    it(`labels the weekly rule as a preview that is not enforced (${locale})`, () => {
-      const { title, items } = CONTRIBUTORS[locale].active;
-      expect(title).toMatch(locale === "en" ? /preview, not enforced/ : /xem trước, chưa áp dụng/);
-      expect(items.join(" ")).toMatch(locale === "en" ? /nobody is warned, suspended or loses access/ : /không ai bị cảnh báo, tạm ngưng hay mất quyền truy cập/);
+    for (const [name, texts] of Object.entries(sources)) {
+      it(`never describes a trial, screening or CV as a step (${locale} ${name})`, () => {
+        expect(statements(texts).filter((s) => RETIRED.test(s) && !NEGATED.test(s))).toEqual([]);
+      });
+
+      it(`never says the weekly rule is enforced (${locale} ${name})`, () => {
+        expect(statements(texts).filter((s) => WEEKLY_ENFORCED.test(s))).toEqual([]);
+      });
+
+      it(`states the points floor in force and the weekly rule as a v2 preview (${locale} ${name})`, () => {
+        const text = texts.join(" ");
+        expect(text).toContain(locale === "en" ? `${b.floorPoints} accepted points every ${b.floorWindowDays} days` : `${b.floorPoints} điểm được duyệt mỗi ${b.floorWindowDays} ngày`);
+        expect(text).toMatch(locale === "en" ? /v2, in preview/ : /v2, đang (ở bản )?xem trước/);
+        expect(text).toContain(locale === "en" ? `rolling ${w.weeklyWindowWeeks} weeks` : `${w.weeklyWindowWeeks} tuần gần nhất`);
+        expect(text).toMatch(locale === "en" ? /When v2 enrollment opens[^.]*Read/ : /Khi mở đăng ký v2[^.]*Read/);
+        expect(text).toMatch(locale === "en" ? /When v2 enrollment opens[^.]*Developer License/ : /Khi mở đăng ký v2[^.]*Developer License/);
+      });
+    }
+
+    it(`answers "can I apply now?" to match the status, in the visible FAQ and the JSON-LD alike (${locale})`, () => {
+      const closed = contributorsFaq(page, false);
+      const open = contributorsFaq(page, true);
+      expect(closed[0]).toBe(page.faq.items[0]);
+      expect(closed[0].a).toMatch(locale === "en" ? /^Not yet/ : /^Chưa/);
+      expect(open[0]).toBe(page.faqApplyOpen);
+      expect(open[0].a).toMatch(locale === "en" ? /^Yes/ : /^Được/);
+      expect(open.slice(1)).toEqual(closed.slice(1));
+      // The page passes this one list to both <Faq> and faqJsonLd, so the structured data is the visible FAQ.
+      expect((faqJsonLd(open).mainEntity as { name: string }[]).map((q) => q.name)).toEqual(open.map((item) => item.q));
     });
   }
 

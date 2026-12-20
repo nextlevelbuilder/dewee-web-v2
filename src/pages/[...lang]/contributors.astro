@@ -12,7 +12,7 @@
 import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { localePath, pick, type Locale } from "~/i18n/config";
-import { CONTRIBUTORS } from "~/content/pages/contributors";
+import { CONTRIBUTORS, contributorsFaq } from "~/content/pages/contributors";
 import { EXAMPLE_LIST_USD, PROGRAMS_SHARED } from "~/content/pages/programs-shared";
 import { BUILDERS_TIERS, PROGRAM_RULES } from "~/content/programs";
 import { canApply, loadProgramOffer, offerTiers } from "~/lib/server/program-offer";
@@ -46,9 +46,7 @@ const guide = href("/docs/resources/dewee-builders");
 const offer = await loadProgramOffer(env);
 const open = canApply(offer.builders);
 // The "can I apply now?" answer must agree with the status above, so it follows the same flag.
-const faqItems = open
-  ? t.faq.items.map((item, index) => (index === 0 ? t.faqApplyOpen : item))
-  : t.faq.items;
+const faqItems = contributorsFaq(t, open);
 // Only an absolute URL on the configured app origin is ever linked; the offer never carries a request-derived host.
 const applyUrl = open ? offer.builders.handoff?.url ?? null : null;
 
