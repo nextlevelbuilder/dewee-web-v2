@@ -1,9 +1,9 @@
 ---
 title: Hướng dẫn Dewee Builders
-description: "Luật chơi Dewee Builders: đăng ký bằng GitHub, task thử, điểm, hai cách lên hạng, mức sàn hoạt động, quyền truy cập repository và ưu đãi license."
+description: "Luật chơi Dewee Builders: đăng ký bằng GitHub và một lần đồng ý, một người duyệt, điểm, hạng, quy tắc hằng tuần (xem trước), quyền truy cập và license."
 section: resources
 order: 7
-updated: 2026-12-06
+updated: 2026-12-20
 ---
 
 Dewee Builders là chương trình miễn phí cho kỹ sư đóng góp vào dewee. Không đặt cọc, không phí. Bạn nhận thưởng từ đóng góp được duyệt và từ khách hàng bạn giới thiệu. Trang chương trình: [dewee.sh/vi/contributors](/vi/contributors).
@@ -12,12 +12,12 @@ Dewee Builders là chương trình miễn phí cho kỹ sư đóng góp vào dew
 
 ## Đăng ký
 
-1. Đăng nhập tài khoản dewee và xác minh tài khoản GitHub. Website không lưu đơn hay hồ sơ nào riêng.
-2. Làm một task thử: một phần việc nhỏ và có thật. Một maintainer khác xét duyệt.
-3. Đọc và chấp nhận thoả thuận đóng góp trong tài khoản.
-4. Người vận hành phê duyệt tư cách thành viên của bạn.
+1. Đăng nhập tài khoản dewee và xác minh tài khoản GitHub bạn dùng để đóng góp. Website không lưu đơn hay hồ sơ nào riêng; khi mở đơn, [trang chương trình](/vi/contributors) sẽ dẫn tới trang đăng ký trong tài khoản của bạn.
+2. Đọc các văn bản đang có hiệu lực trên một trang: thoả thuận đóng góp, CLA và NDA. Đồng ý rõ ràng với từng văn bản và gửi một lần. Bạn có thể rút đơn đang mở và đăng ký lại sau.
+3. Một người cụ thể ở dewee duyệt hoặc từ chối, kèm lý do bạn đọc được. Không có gì được duyệt tự động.
+4. Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ gửi bạn lời mời GitHub quyền Read vào các repository cần thiết. Bạn chấp nhận lời mời; lời mời còn chờ chưa phải là quyền truy cập.
 
-Không có bảng xếp hạng công khai, không có sàn tiền thưởng và không đặt cọc.
+Không CV, không bảng hỏi, không sàng lọc, không task thử. Không có bảng xếp hạng công khai, không có sàn tiền thưởng và không đặt cọc.
 
 ## Task và điểm
 
@@ -42,17 +42,30 @@ Nếu thấp hơn mức hạng cần, bạn có 14 ngày ân hạn. Lấy lại 
 
 ## Duy trì hoạt động
 
+Quy tắc đang áp dụng:
+
 - Có ít nhất 5 điểm được duyệt mỗi 30 ngày. 30 ngày đầu sau khi được duyệt không tính.
 - Nếu thiếu, bạn có 14 ngày ân hạn. Hết ân hạn, tư cách thành viên bị tạm ngưng và quyền truy cập repository bị thu hồi.
 - Kỳ nghỉ được duyệt, tối đa 90 ngày trong 12 tháng, tạm dừng cả mức sàn lẫn hạng.
 - Bạn có thể xin rời chương trình bất cứ lúc nào.
 
+### Quy tắc hoạt động hằng tuần (đã công bố cho v2, đang xem trước)
+
+Một quy tắc hằng tuần đã được công bố để thay mức sàn điểm. Hiện nó chỉ chạy ở chế độ xem trước; mức sàn ở trên vẫn áp dụng cho đến khi quy tắc hằng tuần được bật.
+
+- Mỗi tuần một đóng góp hợp lệ, ví dụ một bài nộp trên bảng task hoặc một pull request được merge từ tài khoản GitHub đã xác minh của bạn.
+- Việc đếm bắt đầu 7 ngày sau khi quyền truy cập repository của bạn dùng được. Lời mời còn chờ thì chưa tính.
+- Số tuần không đạt được đếm trong 8 tuần gần nhất. Lần 1 đến 3 là cảnh báo; lần thứ 4 bị tạm ngưng tư cách thành viên.
+- Kỳ nghỉ được duyệt tạm dừng việc đếm tuần.
+- Chi tiết về ngoại lệ, khiếu nại và phục hồi sẽ được công bố cùng quy tắc.
+
 ## Quyền truy cập repository
 
-Quyền truy cập được cấp theo từng repository, ở mức một task được duyệt cần, và được thu hồi khi không còn cần, khi bạn bị tạm ngưng hoặc khi bạn rời chương trình. Quyền truy cập không bao giờ được đảm bảo. Chỉ dùng tài khoản GitHub đã xác minh của chính bạn, bật xác thực hai lớp, và không bao giờ chia sẻ quyền truy cập hay thông tin bí mật. Báo lỗ hổng bảo mật riêng qua hi@nextlevelbuilder.io; đừng mở issue công khai.
+Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ mời bạn với quyền Read vào các repository cần thiết và bạn tự chấp nhận lời mời trên GitHub. Quyền cao hơn Read cần thêm một người duyệt. Quyền được thu hồi khi không còn cần, khi bạn bị tạm ngưng hoặc khi bạn rời chương trình. Quyền truy cập không bao giờ được đảm bảo. Chỉ dùng tài khoản GitHub đã xác minh của chính bạn, bật xác thực hai lớp, và không bao giờ chia sẻ quyền truy cập hay thông tin bí mật. Báo lỗ hổng bảo mật riêng qua hi@nextlevelbuilder.io; đừng mở issue công khai.
 
 ## Quyền lợi
 
+- **Developer License miễn phí.** Khi mở đăng ký v2, việc phê duyệt dự kiến kèm một Developer License Tự cài đặt miễn phí 90 ngày, chỉ dùng cho phát triển, không dùng cho production. License này tách riêng với ưu đãi license trả phí bên dưới; license bạn đang có không bị thay đổi.
 - **Thưởng giới thiệu.** Giới thiệu dewee bằng liên kết Advocates (xem [hướng dẫn Advocates](/vi/docs/resources/dewee-advocates)). Mỗi giao dịch chỉ thưởng một lần: khi hạng Builders trả cao hơn cho sản phẩm đó, giao dịch được thưởng theo hạng ấy và được tính vào số khách hàng của bạn. Hoa hồng theo luật Advocates về điều kiện, tiền mặt, credits và đợt chi trả.
 - **Ưu đãi license cá nhân.** Một license Tự cài đặt cá nhân mỗi 12 tháng, giảm theo mức của hạng, tối đa bằng trần 30% của sản phẩm. License dành cho bạn: không chuyển nhượng, không bán lại và không cộng dồn với ưu đãi khác. Không tính hoa hồng, điểm hay tiến độ lên hạng. Đến kỳ gia hạn, điều kiện ưu đãi được xét lại; license đã mua không bị thu hồi khi bạn rời chương trình.
 
