@@ -3,7 +3,7 @@ title: Tự cài đặt dewee
 description: Cài dewee trên máy của bạn bằng một script, dưới dạng binary độc lập hoặc Docker, rồi thiết lập trong dashboard cục bộ và thêm license để kết nối kênh.
 section: get-started
 order: 4
-updated: 2026-12-06
+updated: 2026-12-20
 ---
 
 Tự cài đặt (Self-install) đưa dewee lên máy tính hoặc máy chủ do bạn quản lý, và bạn tự thiết lập mọi thứ. Việc cài đặt và dùng agent, provider, skill đều miễn phí. Bạn chỉ cần license khi muốn kết nối kênh. [Trang cài đặt](/install) gom đủ các lệnh bên dưới vào một chỗ.
@@ -45,6 +45,43 @@ Trên Windows, mở PowerShell khi Docker Desktop đang chạy:
 iwr https://dewee.sh/docker-compose.yml -OutFile docker-compose.yml
 docker compose up -d
 ```
+
+## Dùng thử bản beta
+
+Bản beta có tính năng mới sớm hơn, trước khi vào bản ổn định (stable). Bản beta có thể còn lỗi, và có thể đổi cơ sở dữ liệu theo cách bản stable chưa đọc được. Đừng dùng beta cho máy đang chạy thật (production) hoặc dữ liệu bạn không thể mất: hãy dùng một máy riêng, hoặc sao lưu trước.
+
+> [!WARNING]
+> Khi bản beta đã chạy trên dữ liệu của bạn, bạn không thể quay về bản stable trên chính dữ liệu đó. Trình cài bản stable sẽ dừng với lỗi "This database is newer than this binary". Muốn quay về, hãy khôi phục bản sao lưu đã tạo trước khi cài beta, hoặc chờ bản stable tiếp theo, vốn đã gồm các thay đổi của bản beta.
+
+**Binary độc lập (chỉ Linux).** Thêm `--channel beta` vào lệnh cài:
+
+```bash
+curl -fsSL https://dewee.sh/install.sh | bash -s -- --channel beta
+```
+
+Muốn cài đúng một bản beta cụ thể thay vì bản mới nhất, dùng `--version`, ví dụ `--version 3.73.0-beta.28`. Bản beta chỉ phát hành cho Linux, trên amd64 và arm64; trên macOS, hãy dùng cách Docker bên dưới.
+
+**Docker (macOS, Linux và Windows).** Ghi `DEWEE_VERSION=beta` vào file `.env` cạnh `docker-compose.yml`, rồi khởi động dewee. File `.env` giữ bạn ở kênh beta khi cập nhật sau này bằng `docker compose pull && docker compose up -d`.
+
+Trên macOS hoặc Linux:
+
+```bash
+curl -fsSL https://dewee.sh/docker-compose.yml -o docker-compose.yml
+echo "DEWEE_VERSION=beta" > .env
+docker compose up -d
+```
+
+Trên Windows, mở PowerShell khi Docker Desktop đang chạy:
+
+```powershell
+iwr https://dewee.sh/docker-compose.yml -OutFile docker-compose.yml
+Set-Content .env "DEWEE_VERSION=beta"
+docker compose up -d
+```
+
+Để dùng lại bản stable, khi cài mới hoặc sau khi đã khôi phục bản sao lưu, chạy lệnh cài bình thường không có `--channel beta`, hoặc xoá dòng đó trong `.env` rồi chạy `docker compose pull && docker compose up -d`.
+
+Gặp lỗi ở bản beta? Báo tại [dewee-feedback](https://github.com/nextlevelbuilder/dewee-feedback/issues), kèm phiên bản (`dewee version`), cách bạn đã cài và các bước gây ra lỗi.
 
 ## Mở dashboard
 

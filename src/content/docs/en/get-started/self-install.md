@@ -3,7 +3,7 @@ title: Install dewee yourself
 description: Install dewee on your machine with one script, as a standalone binary or with Docker, then set it up in the local dashboard and add a licence for channels.
 section: get-started
 order: 4
-updated: 2026-12-06
+updated: 2026-12-20
 ---
 
 Self-install puts dewee on a computer or server you control, and you do the setup yourself. Installing it and using agents, providers and skills is free. You need a licence only when you want to connect channels. The public [install page](/install) has the same commands in one place.
@@ -45,6 +45,43 @@ On Windows, open PowerShell with Docker Desktop running:
 iwr https://dewee.sh/docker-compose.yml -OutFile docker-compose.yml
 docker compose up -d
 ```
+
+## Try a beta version
+
+Beta versions get new features first, before they reach the stable release. They can have bugs, and a beta can change the database in ways the stable release cannot read yet. Do not use a beta for a production install or for data you cannot lose: use a separate machine, or back up first.
+
+> [!WARNING]
+> Once a beta has run on your data, you cannot go back to the stable release on that same data. The stable installer stops with "This database is newer than this binary". To go back, restore the backup you made before the beta, or wait for the next stable release, which includes the beta's changes.
+
+**Standalone binary (Linux only).** Add `--channel beta` to the install command:
+
+```bash
+curl -fsSL https://dewee.sh/install.sh | bash -s -- --channel beta
+```
+
+To install one exact beta instead of the newest, use `--version`, for example `--version 3.73.0-beta.28`. Beta versions ship for Linux only, on amd64 and arm64; on macOS, use the Docker route below.
+
+**Docker (macOS, Linux and Windows).** Put `DEWEE_VERSION=beta` in an `.env` file next to `docker-compose.yml`, then start dewee. The `.env` file keeps you on beta when you update later with `docker compose pull && docker compose up -d`.
+
+On macOS or Linux:
+
+```bash
+curl -fsSL https://dewee.sh/docker-compose.yml -o docker-compose.yml
+echo "DEWEE_VERSION=beta" > .env
+docker compose up -d
+```
+
+On Windows, in PowerShell with Docker Desktop running:
+
+```powershell
+iwr https://dewee.sh/docker-compose.yml -OutFile docker-compose.yml
+Set-Content .env "DEWEE_VERSION=beta"
+docker compose up -d
+```
+
+To stay on the stable release again, for a fresh install or after restoring your backup, run the normal install command without `--channel beta`, or delete the `.env` line and run `docker compose pull && docker compose up -d`.
+
+Found a bug in a beta? Report it in [dewee-feedback](https://github.com/nextlevelbuilder/dewee-feedback/issues) with the version (`dewee version`), how you installed it, and the steps that cause the problem.
 
 ## Open the dashboard
 
