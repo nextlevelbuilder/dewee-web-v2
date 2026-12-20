@@ -51,7 +51,7 @@ docker compose up -d
 Bản beta có tính năng mới sớm hơn, trước khi vào bản ổn định (stable). Bản beta có thể còn lỗi, và có thể đổi cơ sở dữ liệu theo cách bản stable chưa đọc được. Đừng dùng beta cho máy đang chạy thật (production) hoặc dữ liệu bạn không thể mất: hãy dùng một máy riêng, hoặc sao lưu trước.
 
 > [!WARNING]
-> Khi bản beta đã chạy trên dữ liệu của bạn, bạn không thể quay về bản stable trên chính dữ liệu đó. Trình cài bản stable sẽ dừng với lỗi "This database is newer than this binary". Muốn quay về, hãy khôi phục bản sao lưu đã tạo trước khi cài beta, hoặc chờ bản stable tiếp theo, vốn đã gồm các thay đổi của bản beta.
+> Khi bản beta đã chạy trên dữ liệu của bạn, bạn không thể quay về bản stable trên chính dữ liệu đó. Bản stable sẽ từ chối cập nhật cơ sở dữ liệu và báo rằng cơ sở dữ liệu "is newer than this binary" (mới hơn bản đang chạy). Muốn quay về, hãy khôi phục bản sao lưu đã tạo trước khi cài beta, hoặc chờ bản stable tiếp theo, vốn đã gồm các thay đổi của bản beta.
 
 **Binary độc lập (chỉ Linux).** Thêm `--channel beta` vào lệnh cài:
 
@@ -81,7 +81,7 @@ docker compose up -d
 
 Để dùng lại bản stable, khi cài mới hoặc sau khi đã khôi phục bản sao lưu, chạy lệnh cài bình thường không có `--channel beta`, hoặc xoá dòng đó trong `.env` rồi chạy `docker compose pull && docker compose up -d`.
 
-Gặp lỗi ở bản beta? Báo tại [dewee-feedback](https://github.com/nextlevelbuilder/dewee-feedback/issues), kèm phiên bản (`dewee version`), cách bạn đã cài và các bước gây ra lỗi.
+Gặp lỗi ở bản beta? Báo tại [dewee-feedback](https://github.com/nextlevelbuilder/dewee-feedback/issues), kèm phiên bản (`dewee version`, hoặc `docker compose exec dewee dewee version` nếu cài bằng Docker), cách bạn đã cài và các bước gây ra lỗi.
 
 ## Mở dashboard
 

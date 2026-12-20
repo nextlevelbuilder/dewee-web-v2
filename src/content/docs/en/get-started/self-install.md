@@ -51,7 +51,7 @@ docker compose up -d
 Beta versions get new features first, before they reach the stable release. They can have bugs, and a beta can change the database in ways the stable release cannot read yet. Do not use a beta for a production install or for data you cannot lose: use a separate machine, or back up first.
 
 > [!WARNING]
-> Once a beta has run on your data, you cannot go back to the stable release on that same data. The stable installer stops with "This database is newer than this binary". To go back, restore the backup you made before the beta, or wait for the next stable release, which includes the beta's changes.
+> Once a beta has run on your data, you cannot go back to the stable release on that same data. The stable release refuses to run its database update and reports that the database "is newer than this binary". To go back, restore the backup you made before the beta, or wait for the next stable release, which includes the beta's changes.
 
 **Standalone binary (Linux only).** Add `--channel beta` to the install command:
 
@@ -81,7 +81,7 @@ docker compose up -d
 
 To stay on the stable release again, for a fresh install or after restoring your backup, run the normal install command without `--channel beta`, or delete the `.env` line and run `docker compose pull && docker compose up -d`.
 
-Found a bug in a beta? Report it in [dewee-feedback](https://github.com/nextlevelbuilder/dewee-feedback/issues) with the version (`dewee version`), how you installed it, and the steps that cause the problem.
+Found a bug in a beta? Report it in [dewee-feedback](https://github.com/nextlevelbuilder/dewee-feedback/issues) with the version (`dewee version`, or `docker compose exec dewee dewee version` with Docker), how you installed it, and the steps that cause the problem.
 
 ## Open the dashboard
 
