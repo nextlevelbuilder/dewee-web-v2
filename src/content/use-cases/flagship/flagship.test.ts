@@ -215,7 +215,8 @@ for (const f of FLAGSHIPS) {
 }
 
 describe("flagship try-it link", () => {
-  /** Starter Recipe ids the app (apps/dewee-app starter-recipes.ts) accepts in `?starter=`. */
+  /** Starter Recipe ids the app (apps/dewee-app starter-recipes.ts) accepts in `?starter=`.
+   * A hand-kept copy: update it whenever the app renames or removes one of these recipes. */
   const APP_STARTERS = ["software-factory", "creator-studio", "social-agency"];
 
   it("opens the app with the flagship's own Starter Recipe", () => {
@@ -229,7 +230,8 @@ describe("flagship try-it link", () => {
   });
 
   it("labels the link in both languages", () => {
-    expect(FLAGSHIP_UI.en.tryFree).toBeTruthy();
-    expect(FLAGSHIP_UI.vi.tryFree).toBeTruthy();
+    expect(FLAGSHIP_UI.en.tryIt).toBeTruthy();
+    expect(FLAGSHIP_UI.vi.tryIt).toBeTruthy();
+    expect(`${FLAGSHIP_UI.en.tryIt} ${FLAGSHIP_UI.vi.tryIt}`).not.toMatch(/free|miễn phí/i);
   });
 });

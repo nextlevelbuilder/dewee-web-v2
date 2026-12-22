@@ -8,8 +8,9 @@ import type { Availability } from "./types";
 export type FlagshipUi = {
   back: string;
   crumb: string;
-  /** Self-serve call to action: opens the app with this scenario's Starter Recipe ready in the first chat. */
-  tryFree: string;
+  /** Self-serve call to action: opens the app with this scenario's Starter Recipe ready in the first chat.
+   * It does not say "free": the full team needs more agents and channels than the Free plan has. */
+  tryIt: string;
   availability: Record<Availability, string>;
   /** Legend shown once per page, next to the first block that uses the tags. */
   legend: { title: string; items: Record<Availability, string> };
@@ -45,7 +46,7 @@ export const FLAGSHIP_UI: Bi<FlagshipUi> = {
   en: {
     back: "All use cases",
     crumb: "Use cases",
-    tryFree: "Try this setup free",
+    tryIt: "Start with this setup",
     availability: { available: "Available", partial: "Partly shipped", "in-development": "In development" },
     legend: {
       title: "How to read the tags",
@@ -82,7 +83,7 @@ export const FLAGSHIP_UI: Bi<FlagshipUi> = {
   vi: {
     back: "Tất cả tình huống",
     crumb: "Ứng dụng",
-    tryFree: "Dùng thử miễn phí",
+    tryIt: "Bắt đầu với thiết lập này",
     availability: { available: "Đã có", partial: "Đã có một phần", "in-development": "Đang phát triển" },
     legend: {
       title: "Cách đọc các nhãn",

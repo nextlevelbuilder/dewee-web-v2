@@ -101,12 +101,12 @@ type Head = { eyebrow: string; title: string; lede: string };
 /** Page copy around the three blocks. Titles and ledes accept inline markup. */
 export type FlagshipPageCopy = {
   meta: { title: string; description: string; crumb: string };
-  hero: Head & { note: string; primary: string; secondary: string; audience: string };
+  hero: Head & { note: string; primary: string; audience: string };
   honesty: { title: string; body: string };
   sim: Head;
   mockups: Head;
   telemetry: Head;
-  cta: { title: string; body: string; primary: string; secondary: string; note: string };
+  cta: { title: string; body: string; secondary: string; note: string };
 };
 
 export type FlagshipScenario = { page: FlagshipPageCopy; sim: SimScenario; mockups: MockupTab[]; telemetry: TelemetryScenario };

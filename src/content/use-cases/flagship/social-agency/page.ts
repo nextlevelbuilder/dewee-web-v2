@@ -22,7 +22,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
       lede: "In your agency room the team plans the calendar, writes the posts and sends the weekly report. In the client's room it waits for a sign-off. On the client's page it answers comments and inbox messages, and hands complaints to your account manager.",
       note: "nothing goes out unsigned",
       primary: "Build this with us",
-      secondary: "Watch the simulation",
       audience: "For creative, digital marketing and social agencies",
     },
     honesty: {
@@ -47,7 +46,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     cta: {
       title: "Want this team for *your* clients?",
       body: "Tell us which chat your account managers live in and which pages you look after. We set up the agents, the limits and the sign-offs with you, one client at a time.",
-      primary: "Talk to the team",
       secondary: "Ask dewee first",
       note: "your clients stay yours",
     },
@@ -65,7 +63,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
       lede: "Trong phòng của agency, đội agent lên lịch nội dung, viết bài và gửi báo cáo tuần. Trong phòng của khách, đội chờ khách chốt. Trên trang của khách, đội trả lời bình luận, tin nhắn hộp thư và chuyển khiếu nại cho account manager của bạn.",
       note: "chưa chốt thì chưa đăng",
       primary: "Cùng chúng tôi dựng đội này",
-      secondary: "Xem mô phỏng",
       audience: "Dành cho agency sáng tạo, digital marketing và mạng xã hội",
     },
     honesty: {
@@ -90,7 +87,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     cta: {
       title: "Muốn có đội này cho khách hàng *của bạn*?",
       body: "Hãy cho chúng tôi biết các quản lý khách hàng của bạn làm việc trong nhóm chat nào và bạn đang chăm những trang nào. Chúng tôi cùng bạn thiết lập agent, giới hạn và các bước chốt, lần lượt từng khách hàng.",
-      primary: "Trao đổi với đội ngũ",
       secondary: "Hỏi dewee trước",
       note: "khách của bạn vẫn là của bạn",
     },
