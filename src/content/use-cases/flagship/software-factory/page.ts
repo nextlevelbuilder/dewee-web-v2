@@ -21,7 +21,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
       lede: "In your internal Telegram room the team triages, fixes, tests and deploys to staging. In your public Discord it answers questions and files issues, and can touch nothing else. A person approves every production release.",
       note: "same agents, different house rules",
       primary: "Build this with us",
-      secondary: "Watch the simulation",
       audience: "For outsourcing firms, SaaS and software companies",
     },
     honesty: {
@@ -46,7 +45,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     cta: {
       title: "Want this team in *your* rooms?",
       body: "Tell us which chat your engineers live in and where your community asks for help. We set up the agents, the limits and the approvals with you.",
-      primary: "Talk to the team",
       secondary: "Ask dewee first",
       note: "you keep the merge button",
     },
@@ -64,7 +62,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
       lede: "Trong phòng Telegram nội bộ, đội agent phân loại, sửa lỗi, chạy test và deploy lên staging. Trong Discord công khai, chính đội đó trả lời câu hỏi, tạo issue và không chạm được vào thứ gì khác. Mỗi bản phát hành production đều do con người duyệt.",
       note: "cùng agent, khác nội quy",
       primary: "Cùng chúng tôi dựng đội này",
-      secondary: "Xem mô phỏng",
       audience: "Dành cho công ty outsourcing, SaaS và công ty phần mềm",
     },
     honesty: {
@@ -89,7 +86,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     cta: {
       title: "Muốn có đội này trong phòng *của bạn*?",
       body: "Hãy cho chúng tôi biết kỹ sư của bạn làm việc trong nhóm chat nào và cộng đồng của bạn hỏi ở đâu. Chúng tôi cùng bạn thiết lập agent, giới hạn và các bước phê duyệt.",
-      primary: "Trao đổi với đội ngũ",
       secondary: "Hỏi dewee trước",
       note: "nút merge vẫn là của bạn",
     },
