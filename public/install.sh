@@ -217,6 +217,7 @@ detect_platform() {
     MINGW*|MSYS*|CYGWIN*|Windows_NT)
       say "Windows is supported through Docker Desktop." >&2
       say "  PowerShell: iwr https://dewee.sh/docker-compose.yml -OutFile docker-compose.yml; docker compose up -d" >&2
+      say "  Then create your owner account: docker compose exec dewee dewee selfhost access-link --purpose setup" >&2
       exit 2 ;;
     *)
       printf 'Error: unsupported operating system: %s\n' "$kernel" >&2
@@ -950,12 +951,23 @@ finish() {
 
 # ── Docker mode ───────────────────────────────────────────────────────────
 
+# docker_compose_in_home runs `docker compose` from the install directory
+# without changing the caller's working directory.
+docker_compose_in_home() {
+  (cd "$OPT_HOME" && docker compose "$@")
+}
+
 install_docker() {
   command -v docker >/dev/null 2>&1 || die 1 "Docker is not installed; see https://docs.docker.com/get-docker/"
   docker compose version >/dev/null 2>&1 || die 1 "the Docker Compose plugin is required (docker compose)"
   mkdir -p "$OPT_HOME"
-  local compose="$OPT_HOME/docker-compose.yml" first=1 prefix="" tag="latest"
-  [ -f "$compose" ] && first=0
+  local compose="$OPT_HOME/docker-compose.yml" prefix="" tag="latest"
+  # Same rule as the native install: a pending marker survives until the setup
+  # link was shown, so a run that stopped half way still prints it next time.
+  FIRST_INSTALL_MARKER="$OPT_HOME/.first-install-pending"
+  FIRST_INSTALL=1
+  [ -f "$compose" ] && [ ! -e "$FIRST_INSTALL_MARKER" ] && FIRST_INSTALL=0
+  [ "$FIRST_INSTALL" = 1 ] && : >"$FIRST_INSTALL_MARKER"
   [ "$OPT_CHANNEL" = beta ] && prefix="beta/" && tag="beta"
   [ -n "$OPT_VERSION" ] && tag="v$OPT_VERSION"
 
@@ -984,8 +996,18 @@ install_docker() {
     fi
     sleep 3
   done
-  FIRST_INSTALL="$first"
-  (cd "$OPT_HOME" && finish docker compose exec -T dewee dewee selfhost access-link --purpose setup --base-url "http://localhost:$OPT_PORT")
+  if [ "$FIRST_INSTALL" = 1 ] && owner_exists; then
+    FIRST_INSTALL=0
+    rm -f "$FIRST_INSTALL_MARKER"
+  fi
+  # finish runs in this shell (not a subshell) so SETUP_LINK_SHOWN reaches the
+  # marker cleanup below; the access-link command itself runs from $OPT_HOME.
+  finish docker_compose_in_home exec -T dewee dewee selfhost access-link --purpose setup --base-url "http://localhost:$OPT_PORT"
+  if [ "$SETUP_LINK_SHOWN" = 1 ]; then
+    rm -f "$FIRST_INSTALL_MARKER"
+  elif [ "$FIRST_INSTALL" = 1 ]; then
+    say "Could not create the setup link yet. Run: cd $OPT_HOME && docker compose exec dewee dewee selfhost access-link --purpose setup"
+  fi
   say "Setup link again later: cd $OPT_HOME && docker compose exec dewee dewee selfhost access-link --purpose setup"
   say "Upgrade: cd $OPT_HOME && docker compose pull && docker compose up -d"
 }

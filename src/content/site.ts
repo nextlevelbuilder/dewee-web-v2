@@ -149,6 +149,7 @@ export const FOOTER_COLUMNS: NavGroup[] = [
       { href: "/privacy", label: { en: "Privacy", vi: "Quyền riêng tư" } },
       { href: "/cookies", label: { en: "Cookies", vi: "Cookie" } },
       { href: "/gdpr", label: { en: "GDPR", vi: "GDPR" } },
+      { href: "/delete-account", label: { en: "Delete account", vi: "Xoá tài khoản" } },
     ],
   },
 ];

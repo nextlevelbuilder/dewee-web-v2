@@ -145,6 +145,7 @@ describe("SEO paths and sections", () => {
     expect(sectionOf("/roadmap")).toBe("product");
     expect(sectionOf("/docs/install")).toBe("docs");
     expect(sectionOf("/blog/hello")).toBe("blog");
+    expect(sectionOf("/delete-account")).toBe("legal");
     expect(sectionOf("/p/landing")).toBe("pages");
     expect(sectionOf("/somewhere")).toBe("other");
     expect(fullTextRank("docs")).toBeLessThan(fullTextRank("product"));
