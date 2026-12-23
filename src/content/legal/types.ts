@@ -1,5 +1,5 @@
 /**
- * Shapes shared by the legal pages (/terms, /policy, /privacy, /cookies, /gdpr).
+ * Shapes shared by the legal pages (/terms, /policy, /privacy, /cookies, /gdpr, /delete-account).
  * Bodies are a short list of typed blocks instead of Markdown, so every page renders through
  * the same safe inline markup (*em*, [text](/path), `code`) and content never carries HTML.
  */
@@ -33,4 +33,4 @@ export type LegalDoc = {
   sections: LegalSection[];
 };
 
-export type LegalSlug = "terms" | "policy" | "privacy" | "cookies" | "gdpr";
+export type LegalSlug = "terms" | "policy" | "privacy" | "cookies" | "gdpr" | "delete-account";

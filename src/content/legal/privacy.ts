@@ -179,7 +179,7 @@ export const PRIVACY: Bi<LegalDoc> = {
         short: "You can see, correct, delete, restrict, move or object to the use of your data, and complain to a regulator. Email us to start.",
         body: [
           "Depending on where you live, you have the right to access your personal data, correct it, have it deleted, restrict or object to how we use it, receive it in a portable format, and withdraw consent you have given. You can also complain to your data protection authority.",
-          "Email " + mail + " to use any of these rights. Our [GDPR page](/gdpr) explains each right and how we handle requests.",
+          "Email " + mail + " to use any of these rights. Our [GDPR page](/gdpr) explains each right and how we handle requests. To delete your account yourself, see [Delete your Dewee account](/delete-account).",
         ],
       },
       {
@@ -378,7 +378,7 @@ export const PRIVACY: Bi<LegalDoc> = {
         short: "Bạn có quyền được biết, xem, sửa, xoá, hạn chế xử lý hoặc phản đối việc dùng dữ liệu của mình, và khiếu nại tới cơ quan có thẩm quyền.",
         body: [
           "Theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, bạn có quyền được biết về việc xử lý dữ liệu, đồng ý hoặc rút lại sự đồng ý, truy cập, chỉnh sửa, yêu cầu xoá, hạn chế xử lý, nhận dữ liệu của mình, phản đối việc xử lý, và khiếu nại, tố cáo hoặc khởi kiện theo quy định. Nếu bạn ở Liên minh châu Âu, bạn còn có các quyền theo GDPR.",
-          "Hãy gửi email tới " + mail + " để thực hiện bất kỳ quyền nào ở trên. [Trang GDPR](/vi/gdpr) giải thích từng quyền và cách chúng tôi xử lý yêu cầu.",
+          "Hãy gửi email tới " + mail + " để thực hiện bất kỳ quyền nào ở trên. [Trang GDPR](/vi/gdpr) giải thích từng quyền và cách chúng tôi xử lý yêu cầu. Nếu muốn tự xoá tài khoản, xem trang [Xoá tài khoản Dewee](/vi/delete-account).",
         ],
       },
       {

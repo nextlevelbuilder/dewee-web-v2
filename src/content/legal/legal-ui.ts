@@ -1,6 +1,6 @@
 /**
  * Words shared by every legal page: the revision date, the "short version" label, the closing
- * "still have a question?" band and the index of all five documents (used for the next step).
+ * "still have a question?" band and the index of all legal documents (used for the next step).
  * "On this page" and "Last updated" come from src/i18n/ui.ts.
  */
 import type { Bi } from "~/i18n/config";
@@ -18,15 +18,21 @@ const ANALYTICS_REVISION: LegalRevision = {
   en: { date: "29 November 2026", notebook: "Sunday, 29 November 2026" },
   vi: { date: "29 tháng 11 năm 2026", notebook: "Chủ Nhật, ngày 29 tháng 11 năm 2026" },
 };
+const ACCOUNT_DELETION_REVISION: LegalRevision = {
+  iso: "2026-12-23",
+  en: { date: "23 December 2026", notebook: "Wednesday, 23 December 2026" },
+  vi: { date: "23 tháng 12 năm 2026", notebook: "Thứ Tư, ngày 23 tháng 12 năm 2026" },
+};
 export const LEGAL_REVISIONS: Record<LegalSlug, LegalRevision> = {
   terms: ORIGINAL_REVISION,
   policy: ORIGINAL_REVISION,
   privacy: ANALYTICS_REVISION,
   cookies: ANALYTICS_REVISION,
   gdpr: ANALYTICS_REVISION,
+  "delete-account": ACCOUNT_DELETION_REVISION,
 };
 export const LEGAL_EMAIL = "hi@nextlevelbuilder.io";
-export const LEGAL_ORDER: LegalSlug[] = ["terms", "policy", "privacy", "cookies", "gdpr"];
+export const LEGAL_ORDER: LegalSlug[] = ["terms", "policy", "privacy", "cookies", "gdpr", "delete-account"];
 
 export type LegalUi = {
   shortLabel: string;
@@ -50,6 +56,7 @@ export const LEGAL_UI: Bi<LegalUi> = {
       privacy: { title: "Privacy Policy", meta: "What we collect and why", icon: "fingerprint" },
       cookies: { title: "Cookie Policy", meta: "Essential storage; analytics only if you accept", icon: "cookie" },
       gdpr: { title: "GDPR", meta: "Your rights and how to use them", icon: "shield-check" },
+      "delete-account": { title: "Delete your account", meta: "The steps, what goes and what stays", icon: "trash-2" },
     },
   },
   vi: {
@@ -67,6 +74,7 @@ export const LEGAL_UI: Bi<LegalUi> = {
       privacy: { title: "Quyền riêng tư", meta: "Chúng tôi thu thập gì, vì sao", icon: "fingerprint" },
       cookies: { title: "Chính sách cookie", meta: "Lưu trữ thiết yếu; phân tích chỉ khi bạn đồng ý", icon: "cookie" },
       gdpr: { title: "GDPR", meta: "Quyền của bạn và cách thực hiện", icon: "shield-check" },
+      "delete-account": { title: "Xoá tài khoản", meta: "Các bước, những gì bị xoá và được giữ", icon: "trash-2" },
     },
   },
 };
