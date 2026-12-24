@@ -75,7 +75,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
     },
     calculatorCappedOption: "{name} · {cap}% ({rate}% on current products)",
     statusDetail: "Applications will open from your dewee account when the pilot starts. Until then, nothing on this page is an offer.",
-    statusOpenDetail: "Applications are open. Applying starts in your dewee account; this website keeps no application of its own.",
+    statusOpenDetail: "Applications are open. Applying starts in your dewee account; this website keeps no application of its own. The task board, Advocates links and the license discount open separately and may not be available yet.",
     faqApplyOpen: {
       q: "Can I apply now?",
       a: "Yes. Applying starts in your dewee account: verify your GitHub account, accept the contributor agreement, CLA and NDA, and submit once. A named person at dewee decides; nothing is accepted automatically, and access and earnings are never guaranteed.",
@@ -98,7 +98,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
         { title: "Verify your GitHub account", body: "Sign in to your dewee account and prove the GitHub account you contribute with. The website keeps no application or profile of its own." },
         { title: "Accept and submit once", body: "One page in your account shows the contributor agreement, the CLA and the NDA. Accept each one and submit. There is no CV, questionnaire, screening or trial task." },
         { title: "A person decides", body: "A named person at dewee approves or declines, with a reason you can read. Nothing is approved automatically." },
-        { title: "Accept the invitation", body: "When v2 enrollment opens, approval is planned to send a GitHub Read invitation to the repositories you need. Accept it to get access; a pending invitation is not access." },
+        { title: "Accept the invitation", body: "Approval is planned to send a GitHub Read invitation to the repositories you need. Accept it to get access; a pending invitation is not access." },
       ],
     },
     tiers: {
@@ -125,8 +125,8 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       eyebrow: "What you get",
       title: "A share of sales, and a *license* of your own.",
       items: [
-        { icon: "code", title: "Free Developer License", body: `When v2 enrollment opens, approval is planned to include a free ${w.developerLicenseDays}-day Developer License for self-install, for development only. It is separate from the paid license discount below and is not for production use.` },
-        { icon: "link", title: "Referral share", body: "Recommend dewee with an Advocates link. When Builders pays more for a product, the sale is rewarded at your Builders tier, once, and counts toward your customers." },
+        { icon: "code", title: "Free Developer License", body: `Approval is planned to include a free ${w.developerLicenseDays}-day Developer License for self-install, for development only. It is separate from the paid license discount below and is not for production use.` },
+        { icon: "link", title: "Referral share", body: "Once Advocates opens, recommend dewee with an Advocates link. When Builders pays more for a product, the sale is rewarded at your Builders tier, once, and counts toward your customers." },
         { icon: "key-round", title: "Personal license discount", body: `One personal Self-install license every ${b.licenseCycleMonths} months, discounted at your tier's rate, up to the product's ${r.advocatesProductCapPct}% cap. Not transferable, not resellable, no stacking, and it earns no commission or points.` },
         { icon: "wallet", title: "Cash or credits", body: `Commission follows the Advocates rules and needs a qualified customer: a first purchase that is still standing after ${r.qualificationDays} days. It is paid in cash from $${r.minCashUsd} in a batch on days ${r.payoutDays.first}–${r.payoutDays.last} of the next month, Vietnam time, or converted to credits from $${r.minCreditsUsd}.` },
       ],
@@ -141,9 +141,9 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       title: "Before you *apply*.",
       items: [
         { q: "Can I apply now?", a: "Not yet. Applications open from your dewee account when the pilot starts. Until then this page and the guide set out the rules." },
-        { q: "Do I need to pay or buy anything?", a: "No. Builders is free, with no deposit. When v2 enrollment opens, a free Developer License for development is planned on approval; the personal license discount for a paid license is optional." },
+        { q: "Do I need to pay or buy anything?", a: "No. Builders is free, with no deposit. A free Developer License for development is planned on approval; the personal license discount for a paid license is optional." },
         { q: "Do I need a CV or a test task?", a: "No. You verify your GitHub account, accept the contributor documents and submit once. A named person reviews the application; there is no screening, trial or automatic acceptance." },
-        { q: "Will I get access to the private source?", a: "When v2 enrollment opens, approval is planned to invite you with Read access to the repositories you need, and you accept the invitation on GitHub. More than Read needs a second person. Access is removed when it is no longer needed and is never guaranteed." },
+        { q: "Will I get access to the private source?", a: "Approval is planned to invite you with Read access to the repositories you need, and you accept the invitation on GitHub. More than Read needs a second person. Access is removed when it is no longer needed and is never guaranteed." },
         { q: "What earns points?", a: "Work that a maintainer accepts on the task board. Points are reversed if accepted work is reverted. Points are not money: they move you up the tiers and keep your membership active, and are never paid out or converted to cash." },
         { q: "Is there a leaderboard or bounty marketplace?", a: "No. There is no public leaderboard, no bounties and no deposit in the pilot." },
         { q: "Can I be both an Advocate and a Builder?", a: "Yes. A sale earns once, under whichever program pays more for that product." },
@@ -180,7 +180,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
     },
     calculatorCappedOption: "{name} · {cap}% ({rate}% với sản phẩm hiện tại)",
     statusDetail: "Đơn đăng ký sẽ mở từ tài khoản dewee khi đợt thí điểm bắt đầu. Trước đó, nội dung trang này chưa phải là một đề nghị.",
-    statusOpenDetail: "Đơn đăng ký đã mở. Việc đăng ký bắt đầu từ tài khoản dewee của bạn; trang này không lưu giữ đơn đăng ký nào.",
+    statusOpenDetail: "Đơn đăng ký đã mở. Việc đăng ký bắt đầu từ tài khoản dewee của bạn; trang này không lưu giữ đơn đăng ký nào. Bảng task, liên kết Advocates và ưu đãi license mở riêng, có thể chưa dùng được ngay.",
     faqApplyOpen: {
       q: "Tôi đăng ký ngay được không?",
       a: "Được. Việc đăng ký bắt đầu từ tài khoản dewee: xác minh tài khoản GitHub, chấp nhận thoả thuận đóng góp, CLA và NDA, rồi gửi một lần. Một người cụ thể ở dewee quyết định; không có chuyện tự động duyệt, và quyền truy cập hay thu nhập không bao giờ được đảm bảo.",
@@ -203,7 +203,7 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
         { title: "Xác minh GitHub", body: "Đăng nhập tài khoản dewee và chứng minh tài khoản GitHub bạn dùng để đóng góp. Website không lưu đơn hay hồ sơ nào riêng." },
         { title: "Đồng ý và gửi một lần", body: "Một trang trong tài khoản hiển thị thoả thuận đóng góp, CLA và NDA. Bạn đồng ý từng văn bản rồi gửi. Không CV, không bảng hỏi, không sàng lọc, không task thử." },
         { title: "Một người quyết định", body: "Một người cụ thể ở dewee duyệt hoặc từ chối, kèm lý do bạn đọc được. Không có gì được duyệt tự động." },
-        { title: "Chấp nhận lời mời", body: "Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ gửi lời mời GitHub quyền Read vào các repository bạn cần. Bạn chấp nhận lời mời thì mới có quyền; lời mời còn chờ chưa phải là quyền truy cập." },
+        { title: "Chấp nhận lời mời", body: "Việc phê duyệt dự kiến sẽ gửi lời mời GitHub quyền Read vào các repository bạn cần. Bạn chấp nhận lời mời thì mới có quyền; lời mời còn chờ chưa phải là quyền truy cập." },
       ],
     },
     tiers: {
@@ -230,8 +230,8 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       eyebrow: "Bạn nhận gì",
       title: "Một phần doanh thu, và *license* của riêng bạn.",
       items: [
-        { icon: "code", title: "Developer License miễn phí", body: `Khi mở đăng ký v2, việc phê duyệt dự kiến kèm một Developer License Tự cài đặt miễn phí ${w.developerLicenseDays} ngày, chỉ dùng cho phát triển. License này tách riêng với ưu đãi license trả phí bên dưới và không dùng cho production.` },
-        { icon: "link", title: "Thưởng giới thiệu", body: "Giới thiệu dewee bằng liên kết Advocates. Khi Builders trả cao hơn cho sản phẩm đó, giao dịch được thưởng theo hạng Builders, một lần, và được tính vào số khách hàng của bạn." },
+        { icon: "code", title: "Developer License miễn phí", body: `Việc phê duyệt dự kiến kèm một Developer License Tự cài đặt miễn phí ${w.developerLicenseDays} ngày, chỉ dùng cho phát triển. License này tách riêng với ưu đãi license trả phí bên dưới và không dùng cho production.` },
+        { icon: "link", title: "Thưởng giới thiệu", body: "Khi chương trình Advocates mở, bạn giới thiệu dewee bằng liên kết Advocates. Nếu Builders trả cao hơn cho sản phẩm đó, giao dịch được thưởng theo hạng Builders, một lần, và được tính vào số khách hàng của bạn." },
         { icon: "key-round", title: "Ưu đãi license cá nhân", body: `Một license Tự cài đặt cá nhân mỗi ${b.licenseCycleMonths} tháng, giảm theo mức của hạng, tối đa bằng trần ${r.advocatesProductCapPct}% của sản phẩm. Không chuyển nhượng, không bán lại, không cộng dồn, và không tính hoa hồng hay điểm.` },
         { icon: "wallet", title: "Tiền mặt hoặc credits", body: `Hoa hồng theo luật Advocates: khả dụng sau ${r.qualificationDays} ngày, chi trả tiền mặt từ $${r.minCashUsd} theo đợt vào ngày ${r.payoutDays.first}–${r.payoutDays.last} tháng sau, giờ Việt Nam, hoặc quy đổi credits từ $${r.minCreditsUsd}.` },
       ],
@@ -246,9 +246,9 @@ export const CONTRIBUTORS: Bi<ContributorsPage> = {
       title: "Trước khi *đăng ký*.",
       items: [
         { q: "Tôi đăng ký ngay được không?", a: "Chưa. Đơn đăng ký sẽ mở từ tài khoản dewee khi đợt thí điểm bắt đầu. Trong lúc chờ, trang này và hướng dẫn trình bày đầy đủ luật chơi." },
-        { q: "Tôi có phải trả tiền hay mua gì không?", a: "Không. Builders miễn phí, không đặt cọc. Khi mở đăng ký v2, Developer License để phát triển dự kiến được cấp miễn phí khi bạn được duyệt; ưu đãi khi mua license trả phí là tuỳ chọn." },
+        { q: "Tôi có phải trả tiền hay mua gì không?", a: "Không. Builders miễn phí, không đặt cọc. Developer License để phát triển dự kiến được cấp miễn phí khi bạn được duyệt; ưu đãi khi mua license trả phí là tuỳ chọn." },
         { q: "Tôi có cần CV hay làm bài thử không?", a: "Không. Bạn xác minh tài khoản GitHub, chấp nhận các văn bản đóng góp và gửi một lần. Một người cụ thể xét đơn; không có sàng lọc, task thử hay duyệt tự động." },
-        { q: "Tôi có được truy cập mã nguồn đóng không?", a: "Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ mời bạn với quyền Read vào các repository cần thiết và bạn tự chấp nhận lời mời trên GitHub. Quyền cao hơn Read cần thêm một người duyệt. Quyền được thu hồi khi không còn cần và không bao giờ được đảm bảo." },
+        { q: "Tôi có được truy cập mã nguồn đóng không?", a: "Việc phê duyệt dự kiến sẽ mời bạn với quyền Read vào các repository cần thiết và bạn tự chấp nhận lời mời trên GitHub. Quyền cao hơn Read cần thêm một người duyệt. Quyền được thu hồi khi không còn cần và không bao giờ được đảm bảo." },
         { q: "Điểm đến từ đâu?", a: "Từ công việc được maintainer chấp nhận trên bảng task. Điểm bị trừ nếu công việc đã duyệt bị hoàn tác. Điểm không phải tiền: điểm giúp bạn lên hạng và duy trì tư cách thành viên, và không bao giờ được trả tiền hay quy đổi thành tiền mặt." },
         { q: "Có bảng xếp hạng hay sàn tiền thưởng không?", a: "Không. Giai đoạn thí điểm không có bảng xếp hạng công khai, không có bounty và không đặt cọc." },
         { q: "Tôi vừa là Advocate vừa là Builder được không?", a: "Được. Mỗi giao dịch chỉ thưởng một lần, theo chương trình trả cao hơn cho sản phẩm đó." },
