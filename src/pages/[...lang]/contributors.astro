@@ -1,8 +1,8 @@
 ---
 /**
  * /contributors: Dewee Builders. Copy in src/content/pages/contributors.ts, shared program copy in
- * programs-shared.ts. Explains the program and hands off to the hosted account; applying, the trial, repository
- * access, points and the personal licence live there.
+ * programs-shared.ts. Explains the program and hands off to the hosted account; applying (GitHub proof, consent,
+ * one submit), approval, repository access, points and both licences live there.
  *
  * Server-rendered so the status, the call to action and the numbers come from the hosted offer rather than from a
  * copy of it: `loadProgramOffer` reads `GET /api/public/programs` and fails closed, so this page only offers to
@@ -12,7 +12,7 @@
 import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { localePath, pick, type Locale } from "~/i18n/config";
-import { CONTRIBUTORS } from "~/content/pages/contributors";
+import { CONTRIBUTORS, contributorsFaq } from "~/content/pages/contributors";
 import { EXAMPLE_LIST_USD, PROGRAMS_SHARED } from "~/content/pages/programs-shared";
 import { BUILDERS_TIERS, PROGRAM_RULES } from "~/content/programs";
 import { canApply, loadProgramOffer, offerTiers } from "~/lib/server/program-offer";
@@ -46,9 +46,7 @@ const guide = href("/docs/resources/dewee-builders");
 const offer = await loadProgramOffer(env);
 const open = canApply(offer.builders);
 // The "can I apply now?" answer must agree with the status above, so it follows the same flag.
-const faqItems = open
-  ? t.faq.items.map((item, index) => (index === 0 ? t.faqApplyOpen : item))
-  : t.faq.items;
+const faqItems = contributorsFaq(t, open);
 // Only an absolute URL on the configured app origin is ever linked; the offer never carries a request-derived host.
 const applyUrl = open ? offer.builders.handoff?.url ?? null : null;
 
@@ -117,7 +115,7 @@ const tiers = offered.map((tier) =>
   <section class="section band" id="benefits">
     <div class="container prog-stack">
       <SectionHead eyebrow={t.benefits.eyebrow} title={t.benefits.title} />
-      <FeatureGrid items={t.benefits.items} columns={3} />
+      <FeatureGrid items={t.benefits.items} columns={2} />
     </div>
   </section>
 
@@ -141,7 +139,8 @@ const tiers = offered.map((tier) =>
   <section class="section section--tight" id="faq">
     <div class="container prog-faq">
       <SectionHead eyebrow={t.faq.eyebrow} title={t.faq.title} />
-      <Faq items={t.faq.items} />
+      {/* The same items as the FAQPage JSON-LD, so the open-state answer and the structured data never disagree. */}
+      <Faq items={faqItems} />
     </div>
   </section>
 

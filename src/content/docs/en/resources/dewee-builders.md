@@ -1,9 +1,9 @@
 ---
 title: Dewee Builders guide
-description: "The rules of Dewee Builders, explained: applying with GitHub, the trial task, points, dual-path tiers, the activity floor, repository access and the licence."
+description: "The rules of Dewee Builders: applying with GitHub and one consent, approval by a person, points, tiers, the weekly activity preview, access and licenses."
 section: resources
 order: 7
-updated: 2026-12-06
+updated: 2026-12-20
 ---
 
 Dewee Builders is a free program for engineers who contribute to dewee. There is no deposit and no fee. You earn by accepted contributions and by the customers you bring. The program page is [dewee.sh/contributors](/contributors).
@@ -12,12 +12,12 @@ Dewee Builders is a free program for engineers who contribute to dewee. There is
 
 ## Applying
 
-1. Sign in to your dewee account and verify your GitHub account. The website keeps no application or profile of its own.
-2. Do a trial task: a small, real piece of work. A maintainer other than you reviews it.
-3. Read and accept the contributor agreement in your account.
-4. An operator approves your membership.
+1. Sign in to your dewee account and verify the GitHub account you contribute with. The website keeps no application or profile of its own; when applications open, the [program page](/contributors) links to the page in your account.
+2. Read the documents in force on one page: the contributor agreement, the CLA and the NDA. Accept each one explicitly and submit once. You can withdraw an open application and apply again later.
+3. A named person at dewee approves or declines it, with a reason you can read. Nothing is approved automatically.
+4. When v2 enrollment opens, approval is planned to send you a GitHub Read invitation to the repositories you need. Accept it; a pending invitation is not access.
 
-There is no public leaderboard, no bounty marketplace and no deposit.
+There is no CV, questionnaire, screening or trial task. There is no public leaderboard, no bounty marketplace and no deposit.
 
 ## Tasks and points
 
@@ -42,23 +42,36 @@ If you fall below what your tier needs, a 14-day grace starts. Recover within it
 
 ## Staying active
 
+The rule in force today:
+
 - Keep at least 5 accepted points every 30 days. Your first 30 days after approval are exempt.
 - If you miss it, a 14-day grace starts. If the grace runs out, your membership is suspended and your repository access is removed.
 - Approved leave, up to 90 days in any 12 months, pauses both the floor and your tier.
 - You can ask to leave at any time.
 
+### The weekly activity rule (announced for v2, in preview)
+
+A weekly rule is announced to replace the points floor. It runs only as a preview for now; the floor above applies until the weekly rule is switched on.
+
+- One valid contribution a week, such as a hand-in on the task board or a merged pull request from your verified GitHub account.
+- The count starts 7 days after your repository access works. A pending invitation does not start it.
+- Misses are counted over a rolling 8 weeks. Misses 1 to 3 bring a warning; the 4th suspends your membership.
+- Approved leave pauses the weekly count.
+- Details on exceptions, appeals and recovery will be published with the rule.
+
 ## Repository access
 
-Access is granted per repository, at the level an approved task needs, and removed when it is no longer needed, when you are suspended or when you leave. It is never guaranteed. Use only your own verified GitHub account, keep two-factor authentication on, and never share access or secrets. Report a vulnerability privately to hi@nextlevelbuilder.io; do not open a public issue for it.
+When v2 enrollment opens, approval is planned to invite you with Read access to the repositories you need, and you accept the invitation on GitHub. Anything above Read needs a second person to approve it. Access is removed when it is no longer needed, when you are suspended or when you leave. It is never guaranteed. Use only your own verified GitHub account, keep two-factor authentication on, and never share access or secrets. Report a vulnerability privately to hi@nextlevelbuilder.io; do not open a public issue for it.
 
 ## Benefits
 
+- **Free Developer License.** When v2 enrollment opens, approval is planned to include a free 90-day Developer License for self-install, for development only and not for production. It is separate from the paid license discount below; a license you already hold is not changed.
 - **Referral share.** Recommend dewee with an Advocates link (see the [Advocates guide](/docs/resources/dewee-advocates)). A sale earns once: when your Builders tier pays more for that product, it is rewarded at that tier and counts toward your customers. Commission follows the Advocates rules for qualification, cash, credits and payout batches.
-- **Personal licence discount.** One personal Self-install licence every 12 months, discounted at your tier's rate, up to the product's 30% cap. It is for you: not transferable, not resellable and not combined with another discount. It earns no commission, points or tier progress. At renewal the discount is checked again; a licence you paid for is not revoked if you leave.
+- **Personal license discount.** One personal Self-install license every 12 months, discounted at your tier's rate, up to the product's 30% cap. It is for you: not transferable, not resellable and not combined with another discount. It earns no commission, points or tier progress. At renewal the discount is checked again; a license you paid for is not revoked if you leave.
 
 ## CLI, MCP and API
 
-Builders commands for the dewee CLI and the personal MCP tools are not in a released dewee version yet. This section will list them when they ship. Until then, use your hosted account.
+This guide does not cover the Builders commands of the dewee CLI or the personal MCP tools yet. For now, use your hosted account.
 
 ## Support
 

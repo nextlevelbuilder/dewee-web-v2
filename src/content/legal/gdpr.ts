@@ -82,6 +82,7 @@ export const GDPR: Bi<LegalDoc> = {
             ],
           },
           "Using your rights is free. We may only charge a reasonable fee, or decline, if a request is clearly unfounded or excessive, and we will explain why.",
+          "To delete your Dewee account, you can also do it yourself: see [Delete your Dewee account](/delete-account).",
         ],
       },
       {
@@ -215,6 +216,7 @@ export const GDPR: Bi<LegalDoc> = {
             ],
           },
           "Việc thực hiện quyền là miễn phí. Chúng tôi chỉ thu một khoản phí hợp lý, hoặc từ chối, khi yêu cầu rõ ràng không có căn cứ hoặc quá mức, và sẽ giải thích lý do.",
+          "Nếu muốn xoá tài khoản Dewee, bạn cũng có thể tự thực hiện: xem trang [Xoá tài khoản Dewee](/vi/delete-account).",
         ],
       },
       {

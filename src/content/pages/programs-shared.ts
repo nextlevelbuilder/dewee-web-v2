@@ -7,7 +7,7 @@ import type { Bi } from "~/i18n/config";
 import type { SplitCalculatorCopy } from "~/components/blocks/programs/split-calculator-types";
 import { illustrateSplit, PROGRAM_RULES, SPLIT_EXAMPLES_PCT } from "~/content/programs";
 
-/** The example list price: the yearly Self-install licence (src/content/plans.ts), shown in both locales. */
+/** The example list price: the yearly Self-install license (src/content/plans.ts), shown in both locales. */
 export const EXAMPLE_LIST_USD = 500;
 const EXAMPLE_CAP_PCT = 20;
 
@@ -44,7 +44,7 @@ export const PROGRAMS_SHARED: Bi<ProgramsShared> = {
       note: "An illustration, not a quote. The hosted checkout prices the real purchase, before tax and payment fees; a product's own cap can be lower than the tier's.",
     },
     examples: {
-      caption: `Splitting a 20% cap on a ${usd(EXAMPLE_LIST_USD, "en")} licence`,
+      caption: `Splitting a 20% cap on a ${usd(EXAMPLE_LIST_USD, "en")} license`,
       head: ["Split (buyer/you)", "Buyer's discount", "Your commission", "Buyer pays"],
       rows: exampleRows("en", { 10: "Default", 15: "More for the buyer", 20: "All to the buyer", 0: "All to you" }),
       note: "Same pre-tax list price in every row. You choose the split for each link, in whole points, up to your cap.",
@@ -61,9 +61,9 @@ export const PROGRAMS_SHARED: Bi<ProgramsShared> = {
       head: ["", "Advocates", "Builders", "Partners"],
       rows: [
         ["Who it's for", "Customers and fans who recommend dewee", "Engineers who contribute to dewee", "Companies that deploy or sell dewee for clients"],
-        ["Cost to join", "Free", "Free, no deposit", "Deposit, by tier"],
+        ["Cost to join", "Free", "Free, no deposit; verified GitHub and accepted agreements, approved by a person", "Deposit, by tier"],
         ["How you move up", "Qualified customers", "Accepted contribution points or qualified customers", "Partner tier and deal volume"],
-        ["What you earn", "Share of a first purchase", "Share of a first purchase and a personal licence discount", "Licence margin"],
+        ["What you earn", "Share of a first purchase", "Share of a first purchase, a paid license discount and, when v2 enrollment opens, a free Developer License for development", "License margin"],
         ["Paid", `Cash from $${minCashUsd}, batched on days ${payoutDays.first}–${payoutDays.last} of the next month, or credits from $${minCreditsUsd}`, "Same as Advocates", "Partner agreement"],
       ],
     },
@@ -98,9 +98,9 @@ export const PROGRAMS_SHARED: Bi<ProgramsShared> = {
       head: ["", "Advocates", "Builders", "Đối tác"],
       rows: [
         ["Dành cho", "Khách hàng và người yêu thích dewee muốn giới thiệu", "Kỹ sư đóng góp cho dewee", "Doanh nghiệp triển khai hoặc phân phối dewee"],
-        ["Phí tham gia", "Miễn phí", "Miễn phí, không đặt cọc", "Đặt cọc theo hạng"],
+        ["Phí tham gia", "Miễn phí", "Miễn phí, không đặt cọc; xác minh GitHub, chấp nhận các thoả thuận, do một người duyệt", "Đặt cọc theo hạng"],
         ["Cách lên hạng", "Khách hàng đủ điều kiện", "Điểm đóng góp được duyệt hoặc khách hàng đủ điều kiện", "Hạng đối tác và doanh số"],
-        ["Bạn nhận gì", "Một phần giá trị lần mua đầu", "Một phần giá trị lần mua đầu và ưu đãi license cá nhân", "Biên lợi nhuận license"],
+        ["Bạn nhận gì", "Một phần giá trị lần mua đầu", "Một phần giá trị lần mua đầu, ưu đãi khi mua license và, khi mở đăng ký v2, Developer License miễn phí để phát triển", "Biên lợi nhuận license"],
         ["Chi trả", `Tiền mặt từ $${minCashUsd}, gom đợt ngày ${payoutDays.first}–${payoutDays.last} tháng sau, hoặc credits từ $${minCreditsUsd}`, "Như Advocates", "Theo hợp đồng đối tác"],
       ],
     },

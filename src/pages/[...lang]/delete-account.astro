@@ -1,0 +1,13 @@
+---
+/** How to delete a Dewee account; app stores link here (EN + VI). Copy: src/content/legal/delete-account.ts; layout: LegalLayout. */
+import LegalLayout from "~/layouts/LegalLayout.astro";
+import { langPaths, type Locale } from "~/i18n/config";
+import { DELETE_ACCOUNT } from "~/content/legal/delete-account";
+
+export const prerender = true;
+export const getStaticPaths = () => langPaths();
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<LegalLayout locale={locale} slug="delete-account" doc={DELETE_ACCOUNT} />

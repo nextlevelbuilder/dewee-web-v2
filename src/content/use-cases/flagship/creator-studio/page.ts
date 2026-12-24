@@ -22,7 +22,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
       lede: "In one Discord room an agent team watches trends, writes the script, builds the video in a DevBox and prepares the posts. In a second room it answers comments inside a policy you set. Nothing goes public without you.",
       note: "you stay the face of the channel",
       primary: "Build this with us",
-      secondary: "Watch the simulation",
       audience: "For creators, influencers, KOLs and KOCs",
     },
     honesty: {
@@ -47,7 +46,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     cta: {
       title: "Want this studio behind *your* channel?",
       body: "Tell us where you publish and how you like to work. We set up the agents, the limits and the approvals with you, on the accounts you already have.",
-      primary: "Talk to the team",
       secondary: "Ask dewee first",
       note: "you keep the publish button",
     },
@@ -65,7 +63,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
       lede: "Trong một phòng Discord, đội agent theo dõi xu hướng, viết kịch bản, dựng video trong DevBox và chuẩn bị bài đăng. Ở phòng thứ hai, chính đội đó trả lời bình luận theo chính sách bạn đặt. Không gì được công khai khi chưa có bạn.",
       note: "bạn vẫn là gương mặt của kênh",
       primary: "Cùng chúng tôi dựng đội này",
-      secondary: "Xem mô phỏng",
       audience: "Dành cho creator, influencer, KOL và KOC",
     },
     honesty: {
@@ -90,7 +87,6 @@ export const PAGE: Bi<FlagshipPageCopy> = {
     cta: {
       title: "Muốn có studio này phía sau kênh *của bạn*?",
       body: "Hãy cho chúng tôi biết bạn đăng ở đâu và thích làm việc thế nào. Chúng tôi cùng bạn thiết lập agent, giới hạn và các bước phê duyệt, trên chính những tài khoản bạn đang có.",
-      primary: "Trao đổi với đội ngũ",
       secondary: "Hỏi dewee trước",
       note: "nút đăng bài vẫn là của bạn",
     },
