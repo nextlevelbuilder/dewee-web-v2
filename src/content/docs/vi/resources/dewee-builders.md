@@ -71,7 +71,7 @@ Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ mời bạn với q
 
 ## CLI, MCP và API
 
-Các lệnh Builders cho dewee CLI và công cụ MCP cá nhân chưa được bật. Mục này sẽ liệt kê khi chúng hoạt động. Trong lúc chờ, hãy dùng tài khoản hosted.
+Hướng dẫn này chưa đề cập đến các lệnh Builders của dewee CLI và công cụ MCP cá nhân. Hiện tại, hãy dùng tài khoản hosted.
 
 ## Hỗ trợ
 

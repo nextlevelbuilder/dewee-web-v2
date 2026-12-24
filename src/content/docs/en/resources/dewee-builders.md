@@ -71,7 +71,7 @@ When v2 enrollment opens, approval is planned to invite you with Read access to 
 
 ## CLI, MCP and API
 
-Builders commands for the dewee CLI and the personal MCP tools are not switched on yet. This section will list them when they are. Until then, use your hosted account.
+This guide does not cover the Builders commands of the dewee CLI or the personal MCP tools yet. For now, use your hosted account.
 
 ## Support
 
