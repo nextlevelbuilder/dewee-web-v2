@@ -166,7 +166,7 @@ export const PRIVACY: Bi<LegalDoc> = {
             list: [
               "Enquiries and chat conversations: while we are talking with you, and for a reasonable time afterwards in case you come back to us.",
               "Customer details: for as long as you are a customer, and afterwards for as long as accounting and tax law requires.",
-              "Workspace content: for as long as your workspace exists, unless you delete it sooner.",
+              "Workspace content: for as long as your workspace exists, unless you delete it sooner. If the workspace closes with your account, its content stays until we remove it; see [Delete your account](/delete-account#kept).",
               "Technical logs: for a short period, for security and troubleshooting.",
             ],
           },
@@ -366,6 +366,7 @@ export const PRIVACY: Bi<LegalDoc> = {
             list: [
               "Yêu cầu tư vấn và nội dung chat: trong thời gian chúng tôi trao đổi với bạn, và thêm một khoảng thời gian hợp lý phòng khi bạn quay lại.",
               "Thông tin khách hàng: trong suốt thời gian bạn là khách hàng, và sau đó theo thời hạn mà pháp luật kế toán, thuế yêu cầu.",
+              "Nội dung trong workspace: trong suốt thời gian workspace của bạn tồn tại, trừ khi bạn xoá sớm hơn. Nếu workspace đóng cùng tài khoản của bạn, nội dung được giữ cho tới khi chúng tôi xoá; xem [Xoá tài khoản](/vi/delete-account#kept).",
               "Nhật ký kỹ thuật: trong thời gian ngắn, phục vụ bảo mật và xử lý sự cố.",
             ],
           },
