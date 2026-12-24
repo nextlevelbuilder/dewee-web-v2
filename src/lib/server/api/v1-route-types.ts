@@ -46,7 +46,7 @@ export type RouteDef = {
   /** Request body schema (documentation; services validate with their own schemas and error paths). */
   body?: z.ZodType;
   bodyRequired?: boolean;
-  /** `media` accepts a raw image body (or JSON base64) up to the media limit. */
+  /** `media` accepts a raw image or video body (or JSON with base64 or a link) up to the media limits. */
   bodyKind?: "json" | "media";
   /** Honours If-Match for optimistic concurrency. */
   ifMatch?: boolean;

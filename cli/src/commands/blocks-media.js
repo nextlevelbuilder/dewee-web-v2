@@ -5,8 +5,10 @@ import { stringFlag } from "../args.js";
 import { apiRequest } from "../http.js";
 import { info, printJson, printTable } from "../output.js";
 
-const IMAGE_TYPES = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".avif": "image/avif" };
-const MAX_BYTES = 10 * 1024 * 1024;
+const MEDIA_TYPES = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".avif": "image/avif", ".mp4": "video/mp4", ".webm": "video/webm" };
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
+const MEDIA_USAGE = "Usage: dewee-web media upload <file> | --from-url <https link> [--filename name]";
 
 /**
  * @param {{ url: string, apiKey: string | null }} config
@@ -42,19 +44,34 @@ export async function blocksCommand(config, [action, type], flags) {
 }
 
 /**
+ * The request for one upload: the file's bytes, or a link the site downloads itself.
+ * @param {string | undefined} file
+ * @param {Record<string, string | true>} flags
+ */
+async function mediaRequest(file, flags) {
+  const sourceUrl = stringFlag(flags, "from-url");
+  const filename = stringFlag(flags, "filename");
+  if (Boolean(file) === (sourceUrl !== undefined)) throw new Error(MEDIA_USAGE);
+  if (sourceUrl !== undefined) return { path: "/media", options: { json: { source_url: sourceUrl, ...(filename ? { filename } : {}) } } };
+  const path = /** @type {string} */ (file);
+  const type = MEDIA_TYPES[/** @type {keyof typeof MEDIA_TYPES} */ (extname(path).toLowerCase())];
+  if (!type) throw new Error(`Only these files can be uploaded: ${Object.keys(MEDIA_TYPES).join(", ")}.`);
+  const limit = type.startsWith("video/") ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+  const size = (await stat(path)).size;
+  if (size > limit) throw new Error(`${path} is ${(size / 1048576).toFixed(1)} MB; the limit for ${type.startsWith("video/") ? "videos" : "images"} is ${limit / 1048576} MB.${type.startsWith("video/") ? " A public link can be up to 50 MB: use --from-url." : ""}`);
+  const bytes = new Uint8Array(await readFile(path));
+  return { path: `/media?filename=${encodeURIComponent(filename ?? basename(path))}`, options: { bytes, contentType: type } };
+}
+
+/**
  * @param {{ url: string, apiKey: string | null }} config
  * @param {string[]} args
  * @param {Record<string, string | true>} flags
  */
 export async function mediaCommand(config, [action, file], flags) {
-  if (action !== "upload" || !file) throw new Error("Usage: dewee-web media upload <image-file>");
-  const type = IMAGE_TYPES[/** @type {keyof typeof IMAGE_TYPES} */ (extname(file).toLowerCase())];
-  if (!type) throw new Error(`Only images can be uploaded: ${Object.keys(IMAGE_TYPES).join(", ")}.`);
-  const size = (await stat(file)).size;
-  if (size > MAX_BYTES) throw new Error(`${file} is ${(size / 1048576).toFixed(1)} MB; the limit is 10 MB.`);
-  const bytes = new Uint8Array(await readFile(file));
-  const name = stringFlag(flags, "filename") ?? basename(file);
-  const res = await apiRequest(config, "POST", `/media?filename=${encodeURIComponent(name)}`, { bytes, contentType: type });
+  if (action !== "upload") throw new Error(MEDIA_USAGE);
+  const { path, options } = await mediaRequest(file, flags);
+  const res = await apiRequest(config, "POST", path, options);
   if (flags.json) return printJson(res.data);
   info(`Uploaded ${res.data.data.size} bytes.`);
   process.stdout.write(`${res.data.data.url}\n`);

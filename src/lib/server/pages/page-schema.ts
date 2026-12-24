@@ -115,6 +115,8 @@ export type PageRecord = Omit<PageRow, "blocks" | "seo" | "tags" | "layout"> & {
   tags: string[];
   /** Public path once published (drafts are only visible in the admin preview). */
   url: string;
+  /** Set on a post create or update when the content will break later; the write still happened. */
+  warnings?: string[];
 };
 
 function parseJson<T>(text: string | null, fallback: T): T {

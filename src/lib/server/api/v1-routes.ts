@@ -5,7 +5,8 @@
 import { z } from "zod";
 import { validatePostContent } from "../../blocks/post-widgets/post-body";
 import { blockJsonSchema, listBlocks, validateBlocks } from "../../blocks/registry";
-import { decodeBase64Image, mediaJsonBody, uploadMedia } from "../media/media-upload";
+import { temporaryMediaWarnings } from "../../blocks/temporary-media";
+import { mediaJsonBody, uploadFromJson, uploadMedia } from "../media/media-upload";
 import { badRequest, json, notFound, validationFailed } from "./api-errors";
 import { leadsQuerySchema, listLeads } from "./leads-query";
 import { contentRoutes } from "./v1-content-routes";
@@ -86,7 +87,8 @@ export const V1_ROUTES: readonly RouteDef[] = [
       const result = validateBlocks(blocks, { context });
       if (!result.ok) return json({ data: { valid: false, issues: result.issues } });
       const issues = context === "post" && body_md !== undefined ? validatePostContent(body_md, result.blocks) : [];
-      return json({ data: { valid: issues.length === 0, issues } });
+      const warnings = context === "post" ? temporaryMediaWarnings({ blocks: result.blocks, body_md }) : [];
+      return json({ data: { valid: issues.length === 0, issues, ...(warnings.length ? { warnings } : {}) } });
     },
   }),
   ...contentRoutes("page"),
@@ -96,10 +98,11 @@ export const V1_ROUTES: readonly RouteDef[] = [
     path: "/media",
     operationId: "uploadMedia",
     tag: "Media",
-    summary: "Upload an image (PNG, JPEG, WebP, GIF or AVIF, up to 10 MB)",
+    summary: "Upload an image (PNG, JPEG, WebP, GIF or AVIF, up to 10 MB) or a video (MP4 or WebM, up to 50 MB)",
     description:
-      "Send the raw bytes with the image's Content-Type (optional `?filename=`), or JSON `{ data_base64, content_type?, filename? }`. " +
-      "Returns the CDN URL and a same-origin `/media/…` fallback; use either as an image `src` in blocks.",
+      "Send the raw bytes with the file's Content-Type (optional `?filename=`), or JSON with exactly one of `data_base64` or `source_url`, plus optional `content_type` and `filename`. " +
+      "Limits: images 10 MB; video 50 MB by `source_url`, 25 MB as raw bytes, 10 MB as base64. `source_url` must be a public https:// link to the file (up to 3 redirects, 20 seconds). " +
+      "The type is read from the file's bytes. Returns the CDN URL and a same-origin `/media/…` fallback; use either as a `src` in blocks.",
     auth: "media:write",
     query: mediaQuery,
     body: mediaJsonBody,
@@ -114,9 +117,7 @@ export const V1_ROUTES: readonly RouteDef[] = [
       if (type.startsWith("application/json")) {
         const parsed = mediaJsonBody.safeParse(body ?? {});
         if (!parsed.success) throw validationFailed(parsed.error);
-        const data = decodeBase64Image(parsed.data.data_base64);
-        const result = await uploadMedia(env, { bytes: data, contentType: parsed.data.content_type ?? null, filename: parsed.data.filename }, principal.actor);
-        return json({ data: result }, { status: 201 });
+        return json({ data: await uploadFromJson(env, parsed.data, principal.actor) }, { status: 201 });
       }
       const result = await uploadMedia(env, { bytes, contentType: type || null, filename: query.filename }, principal.actor);
       return json({ data: result }, { status: 201 });
