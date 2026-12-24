@@ -49,6 +49,12 @@ describe("pricing and legal content", () => {
       expect(kept("vi")).toMatch(/không tự động bị xoá.*gửi email/);
     });
 
+    it("names every kept record that can hold the person's name or email", () => {
+      const kept = (locale: "en" | "vi") => JSON.stringify(DELETE_ACCOUNT[locale].sections.find((s) => s.id === "kept")?.body);
+      for (const record of ["Order and billing", "invitations", "Referral payout", "Gifts", "Activity log"]) expect(kept("en")).toContain(record);
+      for (const record of ["Lời mời", "nhận tiền giới thiệu", "Quà tặng", "Nhật ký hoạt động"]) expect(kept("vi")).toContain(record);
+    });
+
     it("says a cancelled subscription still blocks deletion until the paid period ends, and that billing records keep the email", () => {
       expect(text.en).toMatch(/active until the period you paid for ends/);
       expect(text.vi).toMatch(/đang hoạt động cho tới hết kỳ đã trả tiền/);
