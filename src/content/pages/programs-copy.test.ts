@@ -95,8 +95,10 @@ describe("Builders enrollment copy", () => {
         expect(text).toContain(locale === "en" ? `${b.floorPoints} accepted points every ${b.floorWindowDays} days` : `${b.floorPoints} điểm được duyệt mỗi ${b.floorWindowDays} ngày`);
         expect(text).toMatch(locale === "en" ? /v2, in preview/ : /v2, đang (ở bản )?xem trước/);
         expect(text).toContain(locale === "en" ? `rolling ${w.weeklyWindowWeeks} weeks` : `${w.weeklyWindowWeeks} tuần gần nhất`);
-        expect(text).toMatch(locale === "en" ? /When v2 enrollment opens[^.]*Read/ : /Khi mở đăng ký v2[^.]*Read/);
-        expect(text).toMatch(locale === "en" ? /When v2 enrollment opens[^.]*Developer License/ : /Khi mở đăng ký v2[^.]*Developer License/);
+        expect(text).toMatch(locale === "en" ? /Approval is planned[^.]*Read/ : /[Pp]hê duyệt dự kiến[^.]*Read/);
+        expect(text).toMatch(locale === "en" ? /Approval is planned[^.]*Developer License/ : /[Pp]hê duyệt dự kiến[^.]*Developer License/);
+        // Applying is itself the v2 flow, so the copy must not call that enrollment a future event.
+        expect(text).not.toMatch(/When v2 enrollment opens|Khi mở đăng ký v2/i);
       });
     }
 

@@ -3,19 +3,19 @@ title: Dewee Builders guide
 description: "The rules of Dewee Builders: applying with GitHub and one consent, approval by a person, points, tiers, the weekly activity preview, access and licenses."
 section: resources
 order: 7
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 Dewee Builders is a free program for engineers who contribute to dewee. There is no deposit and no fee. You earn by accepted contributions and by the customers you bring. The program page is [dewee.sh/contributors](/contributors).
 
-> **Status:** a pilot that is not open for applications yet. It starts with 10 to 20 contributors for 90 days. Applications will open from your own dewee account. Nothing in this guide guarantees acceptance, access, tasks or earnings.
+> **Status:** a pilot. It starts with 10 to 20 contributors for 90 days. You apply from your own dewee account, and the [program page](/contributors) shows whether applications are open. The task board, Advocates links and the license discount open separately and may not be available yet. Nothing in this guide guarantees acceptance, access, tasks or earnings.
 
 ## Applying
 
-1. Sign in to your dewee account and verify the GitHub account you contribute with. The website keeps no application or profile of its own; when applications open, the [program page](/contributors) links to the page in your account.
+1. Sign in to your dewee account and verify the GitHub account you contribute with. The website keeps no application or profile of its own; while applications are open, the [program page](/contributors) links to the page in your account.
 2. Read the documents in force on one page: the contributor agreement, the CLA and the NDA. Accept each one explicitly and submit once. You can withdraw an open application and apply again later.
 3. A named person at dewee approves or declines it, with a reason you can read. Nothing is approved automatically.
-4. When v2 enrollment opens, approval is planned to send you a GitHub Read invitation to the repositories you need. Accept it; a pending invitation is not access.
+4. Approval is planned to send you a GitHub Read invitation to the repositories you need. Accept it; a pending invitation is not access.
 
 There is no CV, questionnaire, screening or trial task. There is no public leaderboard, no bounty marketplace and no deposit.
 
@@ -61,12 +61,12 @@ A weekly rule is announced to replace the points floor. It runs only as a previe
 
 ## Repository access
 
-When v2 enrollment opens, approval is planned to invite you with Read access to the repositories you need, and you accept the invitation on GitHub. Anything above Read needs a second person to approve it. Access is removed when it is no longer needed, when you are suspended or when you leave. It is never guaranteed. Use only your own verified GitHub account, keep two-factor authentication on, and never share access or secrets. Report a vulnerability privately to hi@nextlevelbuilder.io; do not open a public issue for it.
+Approval is planned to invite you with Read access to the repositories you need, and you accept the invitation on GitHub. Anything above Read needs a second person to approve it. Access is removed when it is no longer needed, when you are suspended or when you leave. It is never guaranteed. Use only your own verified GitHub account, keep two-factor authentication on, and never share access or secrets. Report a vulnerability privately to hi@nextlevelbuilder.io; do not open a public issue for it.
 
 ## Benefits
 
-- **Free Developer License.** When v2 enrollment opens, approval is planned to include a free 90-day Developer License for self-install, for development only and not for production. It is separate from the paid license discount below; a license you already hold is not changed.
-- **Referral share.** Recommend dewee with an Advocates link (see the [Advocates guide](/docs/resources/dewee-advocates)). A sale earns once: when your Builders tier pays more for that product, it is rewarded at that tier and counts toward your customers. Commission follows the Advocates rules for qualification, cash, credits and payout batches.
+- **Free Developer License.** Approval is planned to include a free 90-day Developer License for self-install, for development only and not for production. It is separate from the paid license discount below; a license you already hold is not changed.
+- **Referral share.** Once Advocates opens, recommend dewee with an Advocates link (see the [Advocates guide](/docs/resources/dewee-advocates)). A sale earns once: when your Builders tier pays more for that product, it is rewarded at that tier and counts toward your customers. Commission follows the Advocates rules for qualification, cash, credits and payout batches.
 - **Personal license discount.** One personal Self-install license every 12 months, discounted at your tier's rate, up to the product's 30% cap. It is for you: not transferable, not resellable and not combined with another discount. It earns no commission, points or tier progress. At renewal the discount is checked again; a license you paid for is not revoked if you leave.
 
 ## CLI, MCP and API
