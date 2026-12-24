@@ -18,8 +18,14 @@ import { ANONYMOUS_MAX_BODY_BYTES, callsPrivateTool, isAnonymous, wantsSignIn } 
 
 export const prerender = false;
 
-/** Base64 image uploads (10 MB) plus the JSON-RPC envelope. */
+/** Base64 media uploads (10 MB) plus the JSON-RPC envelope. */
 const MAX_BODY_BYTES = 14_500_000;
+
+const bodyTooLarge = () =>
+  json(
+    { error: { code: "payload_too_large", message: "The request body is too large. A file sent as base64 is limited to 10 MB; send a larger video (up to 50 MB) with source_url." } },
+    { status: 413 },
+  );
 
 const noStream = () =>
   json(
@@ -50,10 +56,10 @@ export const POST: APIRoute = async (ctx) => {
 
     const maxBytes = anonymous ? ANONYMOUS_MAX_BODY_BYTES : MAX_BODY_BYTES;
     if (Number(request.headers.get("content-length") ?? "0") > maxBytes) {
-      return json({ error: { code: "payload_too_large", message: "The request body is too large." } }, { status: 413 });
+      return bodyTooLarge();
     }
     const text = await request.text();
-    if (text.length > maxBytes) return json({ error: { code: "payload_too_large", message: "The request body is too large." } }, { status: 413 });
+    if (text.length > maxBytes) return bodyTooLarge();
 
     let payload: unknown;
     try {

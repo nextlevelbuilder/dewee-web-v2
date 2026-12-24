@@ -4,12 +4,19 @@
  * is written to D1.
  */
 import { ApiError, zodIssues } from "../api/api-errors";
+import { temporaryMediaWarnings } from "../../blocks/temporary-media";
 import { findRow } from "./page-queries";
-import { createPageInput, updatePageInput, type PageKind } from "./page-schema";
+import { createPageInput, toRecord, updatePageInput, type PageKind, type PageRow } from "./page-schema";
 import { assertTranslationSlotFree, checkVersion, createState, patchState, requireRow, type Editable } from "./page-service";
 
 export type ContentIssue = { path: string; message: string };
-export type ContentValidation = { valid: boolean; mode: "create" | "update"; issues: ContentIssue[]; current_version?: number };
+export type ContentValidation = { valid: boolean; mode: "create" | "update"; issues: ContentIssue[]; current_version?: number; warnings?: string[] };
+
+/** Warnings for the state a post write would leave; they never change `valid`. */
+function warningsFor(kind: PageKind, state: Editable): { warnings?: string[] } {
+  const warnings = kind === "post" ? temporaryMediaWarnings(toRecord({ ...state, kind } as PageRow)) : [];
+  return warnings.length ? { warnings } : {};
+}
 
 /** Turns a thrown service error into issues; anything that is not an ApiError is a real failure. */
 function issuesOf(err: unknown, fallbackPath: string): ContentIssue[] {
@@ -44,7 +51,7 @@ export async function validateContent(db: D1Database, kind: PageKind, raw: unkno
     } catch (err) {
       issues.push(...issuesOf(err, "translation_key"));
     }
-    return { valid: issues.length === 0, mode: "create", issues };
+    return { valid: issues.length === 0, mode: "create", issues, ...warningsFor(kind, state) };
   }
 
   const current = await requireRow(db, kind, ref);
@@ -70,5 +77,5 @@ export async function validateContent(db: D1Database, kind: PageKind, raw: unkno
   } catch (err) {
     issues.push(...issuesOf(err, "translation_key"));
   }
-  return { valid: issues.length === 0, ...base, issues };
+  return { valid: issues.length === 0, ...base, issues, ...warningsFor(kind, state) };
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { publicPath, RESERVED_TOP_LEVEL, slugError, slugify } from "../../src/lib/server/pages/slug-rules";
 import { parseIfMatch } from "../../src/lib/server/pages/page-service";
 import { createPageInput, toRecord, updatePageInput, type PageRow } from "../../src/lib/server/pages/page-schema";
-import { checkUpload, decodeBase64Image, mediaKey, sniffImageType } from "../../src/lib/server/media/media-upload";
+import { checkUpload, decodeBase64, mediaKey, sniffMediaType } from "../../src/lib/server/media/media-upload";
 import { ApiError } from "../../src/lib/server/api/api-errors";
 
 describe("slug rules", () => {
@@ -105,13 +105,13 @@ describe("media uploads", () => {
   const svg = new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
 
   it("sniffs raster types and refuses SVG and HTML", () => {
-    expect(sniffImageType(png)).toBe("image/png");
-    expect(sniffImageType(jpeg)).toBe("image/jpeg");
-    expect(sniffImageType(new TextEncoder().encode("GIF89a......"))).toBe("image/gif");
-    expect(sniffImageType(new TextEncoder().encode("RIFF\0\0\0\0WEBPVP8 "))).toBe("image/webp");
-    expect(sniffImageType(new TextEncoder().encode("\0\0\0\x1cftypavif\0\0"))).toBe("image/avif");
-    expect(sniffImageType(svg)).toBeNull();
-    expect(sniffImageType(new TextEncoder().encode("<!doctype html>"))).toBeNull();
+    expect(sniffMediaType(png)).toBe("image/png");
+    expect(sniffMediaType(jpeg)).toBe("image/jpeg");
+    expect(sniffMediaType(new TextEncoder().encode("GIF89a......"))).toBe("image/gif");
+    expect(sniffMediaType(new TextEncoder().encode("RIFF\0\0\0\0WEBPVP8 "))).toBe("image/webp");
+    expect(sniffMediaType(new TextEncoder().encode("\0\0\0\x1cftypavif\0\0"))).toBe("image/avif");
+    expect(sniffMediaType(svg)).toBeNull();
+    expect(sniffMediaType(new TextEncoder().encode("<!doctype html>"))).toBeNull();
   });
 
   it("checks the declared type against the bytes", () => {
@@ -129,8 +129,8 @@ describe("media uploads", () => {
   it("builds dated keys and decodes base64 or data URLs", () => {
     expect(mediaKey("png", new Date("2026-09-05T10:00:00Z"), "abc")).toBe("media/2026/09/abc.png");
     const b64 = btoa(String.fromCharCode(...png));
-    expect(decodeBase64Image(b64)).toEqual(png);
-    expect(decodeBase64Image(`data:image/png;base64,${b64}`)).toEqual(png);
-    expect(() => decodeBase64Image("%%%")).toThrow(/base64/);
+    expect(decodeBase64(b64)).toEqual(png);
+    expect(decodeBase64(`data:image/png;base64,${b64}`)).toEqual(png);
+    expect(() => decodeBase64("%%%")).toThrow(/base64/);
   });
 });

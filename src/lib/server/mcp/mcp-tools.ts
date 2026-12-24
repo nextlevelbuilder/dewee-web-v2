@@ -8,7 +8,7 @@ import { blockJsonSchema, listBlocks } from "../../blocks/registry";
 import { notFound } from "../api/api-errors";
 import { leadsQuerySchema, listLeads } from "../api/leads-query";
 import { requireScope } from "../auth/request-auth";
-import { decodeBase64Image, mediaJsonBody, uploadMedia } from "../media/media-upload";
+import { mediaJsonBody, uploadFromJson } from "../media/media-upload";
 import { getPage, listPages, listQuerySchema } from "../pages/page-queries";
 import { listRevisions, restoreRevision } from "../pages/page-revisions";
 import { createPageInput, kindSchema, updatePageInput, type PageKind } from "../pages/page-schema";
@@ -125,15 +125,12 @@ export const MCP_TOOLS: readonly Tool[] = [
   ...contentTools("post"),
   {
     name: "upload_media",
-    title: "Upload an image",
-    description: "Upload a PNG, JPEG, WebP, GIF or AVIF image (base64, up to 10 MB). Returns a CDN url and a /media/ fallback to use as an image src in blocks or as a post cover.",
+    title: "Upload an image or video",
+    description: "Store a PNG, JPEG, WebP, GIF or AVIF image (up to 10 MB) or an MP4 or WebM video (up to 50 MB by source_url, 10 MB as base64). Prefer source_url, a public https link to the file, over data_base64. Returns a CDN url and a /media/ fallback to use as a src in blocks (Video for videos) or, for images, as a post cover.",
     input: mediaJsonBody,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
     enabled: has("media:write"),
-    run: async (args, ctx) => {
-      const a = mediaJsonBody.parse(args);
-      return uploadMedia(ctx.env, { bytes: decodeBase64Image(a.data_base64), contentType: a.content_type ?? null, filename: a.filename }, ctx.principal.actor);
-    },
+    run: async (args, ctx) => uploadFromJson(ctx.env, mediaJsonBody.parse(args), ctx.principal.actor),
   },
   {
     name: "list_leads",
