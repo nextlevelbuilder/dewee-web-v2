@@ -3,16 +3,16 @@ title: Hướng dẫn Dewee Builders
 description: "Luật chơi Dewee Builders: đăng ký bằng GitHub và một lần đồng ý, một người duyệt, điểm, hạng, quy tắc hằng tuần (xem trước), quyền truy cập và license."
 section: resources
 order: 7
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 Dewee Builders là chương trình miễn phí cho kỹ sư đóng góp vào dewee. Không đặt cọc, không phí. Bạn nhận thưởng từ đóng góp được duyệt và từ khách hàng bạn giới thiệu. Trang chương trình: [dewee.sh/vi/contributors](/vi/contributors).
 
-> **Trạng thái:** đang thí điểm, chưa nhận đơn. Đợt đầu gồm 10 đến 20 người trong 90 ngày. Đơn đăng ký sẽ mở từ tài khoản dewee của bạn. Hướng dẫn này không đảm bảo bạn được nhận, được cấp quyền truy cập, có task hay có thu nhập.
+> **Trạng thái:** đang thí điểm. Đợt đầu gồm 10 đến 20 người trong 90 ngày. Bạn nộp đơn từ tài khoản dewee của mình, và [trang chương trình](/vi/contributors) cho biết hiện có nhận đơn hay không. Hướng dẫn này không đảm bảo bạn được nhận, được cấp quyền truy cập, có task hay có thu nhập.
 
 ## Đăng ký
 
-1. Đăng nhập tài khoản dewee và xác minh tài khoản GitHub bạn dùng để đóng góp. Website không lưu đơn hay hồ sơ nào riêng; khi mở đơn, [trang chương trình](/vi/contributors) sẽ dẫn tới trang đăng ký trong tài khoản của bạn.
+1. Đăng nhập tài khoản dewee và xác minh tài khoản GitHub bạn dùng để đóng góp. Website không lưu đơn hay hồ sơ nào riêng; khi đang nhận đơn, [trang chương trình](/vi/contributors) sẽ dẫn tới trang đăng ký trong tài khoản của bạn.
 2. Đọc các văn bản đang có hiệu lực trên một trang: thoả thuận đóng góp, CLA và NDA. Đồng ý rõ ràng với từng văn bản và gửi một lần. Bạn có thể rút đơn đang mở và đăng ký lại sau.
 3. Một người cụ thể ở dewee duyệt hoặc từ chối, kèm lý do bạn đọc được. Không có gì được duyệt tự động.
 4. Khi mở đăng ký v2, việc phê duyệt dự kiến sẽ gửi bạn lời mời GitHub quyền Read vào các repository cần thiết. Bạn chấp nhận lời mời; lời mời còn chờ chưa phải là quyền truy cập.

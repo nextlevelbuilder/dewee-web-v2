@@ -3,16 +3,16 @@ title: Dewee Builders guide
 description: "The rules of Dewee Builders: applying with GitHub and one consent, approval by a person, points, tiers, the weekly activity preview, access and licenses."
 section: resources
 order: 7
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 
 Dewee Builders is a free program for engineers who contribute to dewee. There is no deposit and no fee. You earn by accepted contributions and by the customers you bring. The program page is [dewee.sh/contributors](/contributors).
 
-> **Status:** a pilot that is not open for applications yet. It starts with 10 to 20 contributors for 90 days. Applications will open from your own dewee account. Nothing in this guide guarantees acceptance, access, tasks or earnings.
+> **Status:** a pilot. It starts with 10 to 20 contributors for 90 days. You apply from your own dewee account, and the [program page](/contributors) shows whether applications are open. Nothing in this guide guarantees acceptance, access, tasks or earnings.
 
 ## Applying
 
-1. Sign in to your dewee account and verify the GitHub account you contribute with. The website keeps no application or profile of its own; when applications open, the [program page](/contributors) links to the page in your account.
+1. Sign in to your dewee account and verify the GitHub account you contribute with. The website keeps no application or profile of its own; while applications are open, the [program page](/contributors) links to the page in your account.
 2. Read the documents in force on one page: the contributor agreement, the CLA and the NDA. Accept each one explicitly and submit once. You can withdraw an open application and apply again later.
 3. A named person at dewee approves or declines it, with a reason you can read. Nothing is approved automatically.
 4. When v2 enrollment opens, approval is planned to send you a GitHub Read invitation to the repositories you need. Accept it; a pending invitation is not access.
