@@ -158,7 +158,8 @@ const newer = around?.newer ?? null;
 
 <style>
   .post { padding-block-start: 0; }
-  .post__wrap { display: grid; gap: var(--space-6); }
+  .post__wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .post__wrap > * { min-inline-size: 0; }
   .post__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding-block-end: var(--space-4); border-block-end: 1px solid var(--rule); }
   .post__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--step--1); color: var(--ink-3); }
   .post__fact { display: inline-flex; align-items: center; gap: 0.4em; }

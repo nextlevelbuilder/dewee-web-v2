@@ -356,7 +356,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); inlin
 .prose li + li { margin-block-start: 0.4em; }
 .prose li::marker { color: var(--accent-ink); }
 .prose blockquote { border-inline-start: 3px solid var(--bronze); padding-inline-start: var(--space-4); font-family: var(--font-display-stack); font-size: var(--step-1); color: var(--ink); font-style: italic; }
-.prose pre { padding: var(--space-4); border-radius: var(--radius-2); background: var(--paper-3); overflow-x: auto; font-size: var(--step--1); line-height: 1.6; color: var(--ink); }
+.prose pre { padding: var(--space-4); border-radius: var(--radius-2); background: var(--paper-3); overflow-x: auto; max-inline-size: 100%; font-size: var(--step--1); line-height: 1.6; color: var(--ink); }
 .prose img { border-radius: var(--radius-2); border: 1px solid var(--rule); }
 .prose table { inline-size: 100%; font-size: var(--step--1); display: block; overflow-x: auto; }
 .prose th, .prose td { border-block-end: 1px solid var(--rule); padding: 0.55rem 0.75rem; text-align: start; vertical-align: top; }
