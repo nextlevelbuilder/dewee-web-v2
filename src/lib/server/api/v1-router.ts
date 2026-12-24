@@ -6,7 +6,7 @@
 import type { APIContext } from "astro";
 import { authenticate, requireScope, type Principal } from "../auth/request-auth";
 import { toHex } from "../auth/crypto-helpers";
-import { base64TooLarge, MAX_BASE64_BYTES, MAX_RAW_VIDEO_BYTES, videoTooLarge } from "../media/media-upload";
+import { base64TooLarge, MAX_BASE64_BYTES, MAX_RAW_VIDEO_BYTES, rawTooLarge } from "../media/media-upload";
 import { readLimited } from "../media/read-limited";
 import { parseIfMatch } from "../pages/page-service";
 import { ApiError, badRequest, errorResponse, notFound, validationFailed } from "./api-errors";
@@ -122,7 +122,7 @@ async function dispatch(ctx: APIContext): Promise<Response> {
   const hasBody = def.method !== "GET";
   const rawMedia = isMedia && !contentType.startsWith("application/json");
   const limit = isMedia ? (rawMedia ? MAX_RAW_VIDEO_BYTES : MAX_MEDIA_JSON_BYTES) : MAX_JSON_BYTES;
-  const overLimit = !isMedia ? () => new ApiError(413, "payload_too_large", `The request body is limited to ${limit} bytes.`) : rawMedia ? videoTooLarge : base64TooLarge;
+  const overLimit = !isMedia ? () => new ApiError(413, "payload_too_large", `The request body is limited to ${limit} bytes.`) : rawMedia ? rawTooLarge : base64TooLarge;
   const bytes = hasBody ? await readBytes(request, limit, overLimit) : new Uint8Array();
   if (isMedia && !bytes.length) throw badRequest("Send the file bytes as the request body.");
   const body = hasBody && (!isMedia || contentType.startsWith("application/json")) ? parseJsonBody(bytes, contentType, def) : undefined;

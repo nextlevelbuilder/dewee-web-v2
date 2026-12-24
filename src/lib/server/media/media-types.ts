@@ -15,7 +15,7 @@ export const VIDEO_TYPES: Readonly<Record<string, string>> = { "video/mp4": "mp4
 export const MEDIA_TYPES: Readonly<Record<string, string>> = { ...IMAGE_TYPES, ...VIDEO_TYPES };
 
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-/** Raw request bodies and links. */
+/** Links only: a linked file is stored as it arrives. */
 export const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
 /** A raw request body is held in memory whole, and visitors of the site share that memory. */
 export const MAX_RAW_VIDEO_BYTES = 25 * 1024 * 1024;
@@ -32,6 +32,8 @@ const ascii = (bytes: Uint8Array, start: number, end: number) => String.fromChar
 
 export const tooLarge = (message: string) => new ApiError(413, "payload_too_large", message);
 export const imageTooLarge = () => tooLarge("Images are limited to 10 MB. Make the image smaller, for example as WebP, then retry.");
+/** The type of a raw body is not known yet when its size is refused. */
+export const rawTooLarge = () => tooLarge("The raw request body is limited to 25 MB for a video and 10 MB for an image. Send a video of up to 50 MB with source_url, or make the file smaller, then retry.");
 export const videoTooLarge = () => tooLarge("Videos are limited to 50 MB with source_url, 25 MB as the raw request body and 10 MB as base64. Send a link with source_url or compress the video, then retry.");
 
 /** Reads one EBML variable-length integer; `keepMarker` for element ids, which include the length bit. */

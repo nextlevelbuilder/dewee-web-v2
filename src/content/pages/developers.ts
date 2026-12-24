@@ -467,7 +467,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         {
           term: "Thao tác ghi",
           code: "Content-Type: application/json",
-          body: "Luôn gửi header này khi ghi, kể cả khi body rỗng. Riêng upload tệp thô (ảnh, video) thì gửi đúng loại của tệp. Request dạng form sẽ bị từ chối.",
+          body: "Luôn gửi header này khi ghi, kể cả khi body rỗng. Riêng upload file thô (ảnh, video) thì gửi đúng loại của file. Request dạng form sẽ bị từ chối.",
         },
         {
           term: "Version",

@@ -1,7 +1,8 @@
 /**
  * Downloads a file the caller linked to (`source_url`). Only public https hosts are reached, every
  * redirect hop is checked like the first link, nothing of the caller's is sent, and no error
- * repeats the link, the remote body or its headers. A Worker has no route to private networks, so
+ * repeats the link, the remote body or its headers. One exception: a link to this site's own media
+ * is named, because it can be used as it is. A Worker has no route to private networks, so
  * checking the name is what is left to do here.
  */
 import { SITE } from "../../../content/site";
@@ -42,7 +43,7 @@ export function checkSourceUrl(raw: string, env: Pick<Env, "SITE_URL" | "CDN_URL
 }
 
 const unreachable = () => new ApiError(502, "upstream_error", "The link could not be downloaded. Check that it is public and still works, then retry.");
-const timedOut = () => new ApiError(504, "upstream_error", `The download did not finish within ${FETCH_TIMEOUT_MS / 1000} seconds. Use a faster host or send the file as the raw request body.`);
+const timedOut = () => new ApiError(504, "upstream_error", `The download did not finish within ${FETCH_TIMEOUT_MS / 1000} seconds. Use a faster host or make the file smaller. The REST API also takes the file as the raw request body, videos up to 25 MB.`);
 
 export type Download = { url: URL; chunks: AsyncIterable<Uint8Array>; close: () => void };
 

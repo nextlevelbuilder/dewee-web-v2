@@ -339,7 +339,7 @@ describe("REST and MCP", () => {
     for (const headers of [{}, { "content-length": "5" }] as Record<string, string>[]) {
       const over = await api(t, "/media", chunked(sized(mp4, 25 * MB + 1)).stream, { "content-type": "video/mp4", ...headers });
       expect(over.status).toBe(413);
-      expect(over.body.error?.message).toMatch(/Videos are limited to 50 MB/);
+      expect(over.body.error?.message).toMatch(/limited to 25 MB for a video and 10 MB for an image.*source_url/);
       const odd = sized(mp4, 3 * MB + 7);
       const stored = await api(t, "/media", chunked(odd, 100_000).stream, { "content-type": "video/mp4", ...headers });
       expect(same(t.r2.objects.get(stored.body.data!.key)!.bytes, odd)).toBe(true);
