@@ -17,6 +17,8 @@ export const MEDIA_TYPES: Readonly<Record<string, string>> = { ...IMAGE_TYPES, .
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 /** Raw request bodies and links. */
 export const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+/** A raw request body is held in memory whole, and visitors of the site share that memory. */
+export const MAX_RAW_VIDEO_BYTES = 25 * 1024 * 1024;
 /** Base64 is held as text and again as bytes, so the Worker's memory sets a lower limit for every type. */
 export const MAX_BASE64_BYTES = 10 * 1024 * 1024;
 
@@ -29,8 +31,8 @@ const MP4_BRANDS = new Set(["isom", "iso2", "iso4", "iso5", "iso6", "mp41", "mp4
 const ascii = (bytes: Uint8Array, start: number, end: number) => String.fromCharCode(...bytes.subarray(start, end));
 
 export const tooLarge = (message: string) => new ApiError(413, "payload_too_large", message);
-export const imageTooLarge = () => tooLarge("Images are limited to 10 MB.");
-export const videoTooLarge = () => tooLarge("Videos are limited to 50 MB (10 MB when sent as base64).");
+export const imageTooLarge = () => tooLarge("Images are limited to 10 MB. Make the image smaller, for example as WebP, then retry.");
+export const videoTooLarge = () => tooLarge("Videos are limited to 50 MB with source_url, 25 MB as the raw request body and 10 MB as base64. Send a link with source_url or compress the video, then retry.");
 
 /** Reads one EBML variable-length integer; `keepMarker` for element ids, which include the length bit. */
 function vint(bytes: Uint8Array, at: number, keepMarker: boolean): { value: number; length: number } | null {
@@ -80,7 +82,7 @@ export function sniffMediaType(bytes: Uint8Array): string | null {
 export function checkType(head: Uint8Array, declared: string | null): string {
   const sniffed = sniffMediaType(head);
   if (!sniffed) {
-    throw new ApiError(415, "unsupported_media_type", `Only ${Object.keys(MEDIA_TYPES).join(", ")} files are accepted (images up to 10 MB, videos up to 50 MB).`);
+    throw new ApiError(415, "unsupported_media_type", `Only ${Object.keys(MEDIA_TYPES).join(", ")} files are accepted, and this is none of them. A link may have opened a web or sign-in page: use the direct download link.`);
   }
   const type = (declared ?? "").split(";")[0].trim().toLowerCase();
   if (type && type !== "application/octet-stream" && type !== sniffed && !(type === "image/jpg" && sniffed === "image/jpeg")) {
@@ -96,6 +98,6 @@ export const tooLargeFor = (type: string) => (type in VIDEO_TYPES ? videoTooLarg
 export function checkUpload(bytes: Uint8Array, declared: string | null): string {
   if (bytes.length === 0) throw badRequest("The upload is empty.");
   const type = checkType(bytes.subarray(0, SNIFF_BYTES), declared);
-  if (bytes.length > maxBytesFor(type)) throw tooLargeFor(type);
+  if (bytes.length > (type in VIDEO_TYPES ? MAX_RAW_VIDEO_BYTES : MAX_IMAGE_BYTES)) throw tooLargeFor(type);
   return type;
 }

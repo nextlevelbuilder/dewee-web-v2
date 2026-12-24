@@ -68,7 +68,7 @@ pages are out of scope.
    `--version <n>` on updates; a `409 conflict` means someone saved first: re-read, merge, retry.
 6. **Media:** `media upload <file>` or `media upload --from-url <https link>` (MCP:
    `upload_media`) returns a `cdn.dewee.sh` URL. Images: PNG, JPEG, WebP, GIF, AVIF up to 10 MB.
-   Videos: MP4 or WebM, up to 50 MB as a file or from a link. Over MCP prefer `source_url`: the
+   Videos: MP4 or WebM, up to 25 MB as a file or 50 MB from a link. Over MCP prefer `source_url`: the
    site downloads the file, so you never paste base64 (`data_base64` stops at 10 MB). The link
    must be public https. Never leave a temporary link in a post (for example
    `media.zernio.com/temp/…`): the file gets deleted. Upload it first; post writes and

@@ -114,12 +114,12 @@ describe("video types come from the bytes", () => {
     await expect(uploadMedia(t.env, { bytes: png, contentType: "video/mp4" }, "a")).rejects.toThrow(/declared/);
   });
 
-  it("applies 10 MB to images and 50 MB to video bytes", async () => {
+  it("applies 10 MB to images and 25 MB to video bytes", async () => {
     const t = setup();
     await expect(uploadMedia(t.env, { bytes: sized(png, 10 * MB), contentType: null }, "a")).resolves.toMatchObject({ size: 10 * MB });
     await expect(uploadMedia(t.env, { bytes: sized(png, 10 * MB + 1), contentType: null }, "a")).rejects.toThrow("Images are limited to 10 MB.");
-    await expect(uploadMedia(t.env, { bytes: sized(mp4, 50 * MB), contentType: null }, "a")).resolves.toMatchObject({ size: 50 * MB });
-    await expect(uploadMedia(t.env, { bytes: sized(mp4, 50 * MB + 1), contentType: null }, "a")).rejects.toThrow(/Videos are limited to 50 MB/);
+    await expect(uploadMedia(t.env, { bytes: sized(mp4, 25 * MB), contentType: null }, "a")).resolves.toMatchObject({ size: 25 * MB });
+    await expect(uploadMedia(t.env, { bytes: sized(mp4, 25 * MB + 1), contentType: null }, "a")).rejects.toThrow(/25 MB as the raw request body.*source_url/);
   });
 
   it("stops base64 at 10 MB for video too, and says what to do instead", async () => {
@@ -143,6 +143,7 @@ describe("source_url rules", () => {
   const env = { SITE_URL: "https://staging.example-site.com", CDN_URL: "https://files.example-cdn.com" };
 
   it("takes a public https link, also with the default port written out", () => {
+    expect(checkSourceUrl("https://notdewee.sh/a.mp4", env).hostname).toBe("notdewee.sh");
     expect(checkSourceUrl("https://files.example.com:443/a.mp4", env).href).toBe("https://files.example.com/a.mp4");
   });
 
@@ -163,11 +164,13 @@ describe("source_url rules", () => {
     ["https://printer.local/a", /local or internal/],
     ["https://db.internal./a", /local or internal/],
     ["https://intranet/a", /local or internal/],
-    ["https://dewee.sh/media/a.png", /already stored here/],
-    ["https://www.dewee.sh/a.png", /already stored here/],
-    ["https://cdn.dewee.sh./a.png", /already stored here/],
-    ["https://files.example-cdn.com/a.png", /already stored here/],
-    ["https://staging.example-site.com/a.png", /already stored here/],
+    ["https://dewee.sh/media/a.png?x=1", /already stored here. Use https:\/\/dewee.sh\/media\/a.png as it is/],
+    ["https://files.example-cdn.com/media/a.png", /already stored here/],
+    ["https://staging.example-site.com/a.png", /itself cannot be imported/],
+    ["https://dewee.sh/vi/blog", /itself cannot be imported/],
+    ["https://staging.dewee.sh/media/a.png", /itself cannot be imported/],
+    ["https://app.dewee.sh/a.png", /itself cannot be imported/],
+    ["https://API.dewee.sh./a.png", /itself cannot be imported/],
   ])("refuses %s", (url, why) => {
     expect(() => checkSourceUrl(url, env)).toThrow(why);
   });
@@ -181,7 +184,7 @@ describe("importing from a link", () => {
     expect(stored).toMatchObject({ content_type: "video/mp4", size: mp4.length });
     expect(requests).toHaveLength(1);
     expect(requests[0].init.redirect).toBe("manual");
-    expect(requests[0].init.headers).toBeUndefined();
+    expect(requests[0].init.headers).toEqual({ "user-agent": "dewee-web (+https://dewee.sh)" });
     expect(requests[0].init.method).toBeUndefined();
     const object = t.r2.objects.get(stored.key)!;
     expect(object.customMetadata).toEqual({ uploadedBy: "key:test", sourceHost: "files.example.com" });
@@ -222,11 +225,11 @@ describe("importing from a link", () => {
     });
     const stored = await fromLink(t);
     expect(requests).toHaveLength(4);
-    expect(t.r2.objects.get(stored.key)?.customMetadata.sourceHost).toBe("cdn.example.net");
+    expect(t.r2.objects.get(stored.key)?.customMetadata.sourceHost).toBe("files.example.com > cdn.example.net");
 
     for (const target of ["https://db.internal/a", "http://files.example.com/a", "https://10.0.0.1/a", "https://cdn.dewee.sh/a.mp4"]) {
       const seen = host({ [LINK]: redirect(target) });
-      await expect(fromLink(t), target).rejects.toThrow(/https|IP address|internal|already stored/);
+      await expect(fromLink(t), target).rejects.toThrow(/https|IP address|internal|itself cannot/);
       expect(seen).toHaveLength(1);
     }
   });
@@ -266,6 +269,15 @@ describe("importing from a link", () => {
         expect(parts!.at(-1)).toBeGreaterThan(0);
       }
     }
+  });
+
+  it("removes the parts when the storage cannot join them", async () => {
+    const t = setup();
+    const create = t.r2.bucket.createMultipartUpload.bind(t.r2.bucket);
+    t.r2.bucket.createMultipartUpload = async (key, options) => Object.assign(await create(key, options), { complete: () => Promise.reject(new Error("R2 is down")) });
+    host({ [LINK]: file(sized(mp4, PART_BYTES + 5)) });
+    await expect(fromLink(t)).rejects.toThrow("R2 is down");
+    expect([t.r2.aborted.length, t.r2.objects.size, t.audit().length]).toEqual([1, 0, 0]);
   });
 
   it("counts what arrives, not what content-length claims, and stops at the limit", async () => {
@@ -318,20 +330,23 @@ describe("REST and MCP", () => {
     return { status: res.status, replayed: res.headers.get("idempotency-replayed"), body: (await res.json()) as { data?: { key: string; size: number; content_type: string }; error?: { message: string } } };
   }
 
-  it("takes a raw video up to 50 MB and names the limit beyond it", async () => {
+  it("takes a raw video up to 25 MB and names the limit beyond it", async () => {
     const t = setup();
-    const bytes = sized(mp4, 50 * MB);
+    const bytes = sized(mp4, 25 * MB);
     const ok = await api(t, "/media?filename=a.mp4", bytes, { "content-type": "video/mp4" });
     expect(ok.status).toBe(201);
     expect(same(t.r2.objects.get(ok.body.data!.key)!.bytes, bytes)).toBe(true);
     for (const headers of [{}, { "content-length": "5" }] as Record<string, string>[]) {
-      const over = await api(t, "/media", chunked(sized(mp4, 50 * MB + 1)).stream, { "content-type": "video/mp4", ...headers });
+      const over = await api(t, "/media", chunked(sized(mp4, 25 * MB + 1)).stream, { "content-type": "video/mp4", ...headers });
       expect(over.status).toBe(413);
       expect(over.body.error?.message).toMatch(/Videos are limited to 50 MB/);
+      const odd = sized(mp4, 3 * MB + 7);
+      const stored = await api(t, "/media", chunked(odd, 100_000).stream, { "content-type": "video/mp4", ...headers });
+      expect(same(t.r2.objects.get(stored.body.data!.key)!.bytes, odd)).toBe(true);
     }
     const image = await api(t, "/media", sized(png, 10 * MB + 1), { "content-type": "image/png" });
     expect(image.status).toBe(413);
-    expect(image.body.error?.message).toBe("Images are limited to 10 MB.");
+    expect(image.body.error?.message).toMatch(/Images are limited to 10 MB.*then retry/);
   });
 
   it("names the base64 limit when a JSON body is too large", async () => {
@@ -353,6 +368,27 @@ describe("REST and MCP", () => {
     expect(await send(mp4)).toEqual({ status: 201, replayed: "true" });
     expect((await send(sized(mp4, 64))).status).toBe(422);
     expect(t.r2.objects.size).toBe(1);
+  });
+
+  it("compares the whole file under an Idempotency-Key, not only its start", async () => {
+    const t = setup();
+    const key = await createApiKey(t.d1, { name: "k", scopes: ["media:write"], ownerEmail: "hi@nextlevelbuilder.io", expiresAt: null });
+    const first = sized(mp4, 20_000);
+    const second = first.slice();
+    second[19_999] ^= 1;
+    const statuses = [];
+    for (const body of [first, second]) {
+      const request = new Request("https://dewee.sh/api/v1/media", { method: "POST", headers: { authorization: `Bearer ${key.key}`, "content-type": "video/mp4", "idempotency-key": "once" }, body: body as BodyInit });
+      statuses.push((await handleV1({ request, url: new URL(request.url), cookies: { get: () => undefined }, locals: {}, clientAddress: "203.0.113.1" } as unknown as APIContext)).status);
+    }
+    expect(statuses).toEqual([201, 422]);
+  });
+
+  it("warns about temporary media when only blocks are checked", async () => {
+    const t = setup();
+    const blocks = [{ id: "v", type: "Video", props: { title: "Demo", sources: [{ src: "https://media.zernio.com/temp/a.mp4", type: "video/mp4" }] } }];
+    const res = await api(t, "/blocks/validate", JSON.stringify({ blocks, context: "post" }), { "content-type": "application/json" });
+    expect((res.body.data as unknown as { warnings: string[] }).warnings).toHaveLength(1);
   });
 
   it("imports by source_url over JSON and refuses both or neither", async () => {
@@ -426,10 +462,13 @@ describe("serving /media", () => {
     const { get } = await stored(bytes, "video/mp4", "mp4");
     for (const range of ["bytes=10-", "bytes=20-30", "bytes=-0"]) {
       const res = await get({ range });
-      expect([res.status, res.headers.get("content-range")], range).toEqual([416, "bytes */10"]);
+      expect([res.status, res.headers.get("content-range"), res.headers.get("cache-control")], range).toEqual([416, "bytes */10", "no-store"]);
     }
     for (const range of ["bytes=0-1,4-5", "items=0-1", "bytes=5-2", "bytes=-"]) expect((await get({ range })).status, range).toBe(200);
     expect((await get({ range: "bytes=0-1", "if-range": '"old"' })).status).toBe(200);
+    const etag = (await get()).headers.get("etag")!;
+    expect((await get({ range: "bytes=0-1", "if-range": etag })).status).toBe(206);
+    expect((await get({ range: "bytes=0-1", "if-none-match": etag })).status).toBe(304);
     expect(parseRange("bytes=0-0", 0)).toBe("unsatisfiable");
   });
 
@@ -468,6 +507,12 @@ describe("temporary media warnings", () => {
         blocks: [{ type: "CodeBlock", props: { code: temp("d.png") } }],
       }),
     ).toEqual([]);
+  });
+
+  it("covers the share image, and stays quiet instead of failing on text that cannot be parsed", () => {
+    expect(temporaryMediaWarnings({ seo: { ogImage: temp("og.png") } })).toHaveLength(1);
+    expect(temporaryMediaWarnings({ body_md: ">".repeat(20_000) })).toEqual([]);
+    expect(temporaryMediaWarnings({ body_md: `${">".repeat(20_000)} ![x](${temp("a.png")})` })).toEqual([]);
   });
 
   it("is returned by create_post, update_post and validate_post, and never blocks the write", async () => {

@@ -18,10 +18,16 @@ function temporaryUrl(value: string): URL | null {
 }
 
 function markdownImages(markdown: string): string[] {
+  const lower = markdown.toLowerCase();
+  if (!TEMPORARY_MEDIA_PLACES.some((place) => lower.includes(place.host))) return [];
   const found: string[] = [];
-  marked.walkTokens(marked.lexer(markdown), (token) => {
-    if (token.type === "image") found.push((token as Tokens.Image).href);
-  });
+  try {
+    marked.walkTokens(marked.lexer(markdown), (token) => {
+      if (token.type === "image") found.push((token as Tokens.Image).href);
+    });
+  } catch {
+    // Text nested too deeply to parse. The post is already saved by now: a warning must not fail it.
+  }
   return found;
 }
 
@@ -41,9 +47,10 @@ function linksIn(value: unknown, key: string, out: string[]): void {
 }
 
 /** No warning, or one that counts the temporary links and names the first by host and file only. */
-export function temporaryMediaWarnings(post: { cover?: string | null; body_md?: string | null; blocks?: unknown }): string[] {
+export function temporaryMediaWarnings(post: { cover?: string | null; body_md?: string | null; blocks?: unknown; seo?: { ogImage?: string | null } | null }): string[] {
   const links: string[] = [];
   linksIn(post.cover ?? "", "cover", links);
+  linksIn(post.seo?.ogImage ?? "", "ogImage", links);
   if (post.body_md) links.push(...markdownImages(post.body_md));
   linksIn(post.blocks ?? [], "blocks", links);
   const temporary = [...new Set(links)].map(temporaryUrl).filter((url) => url !== null);

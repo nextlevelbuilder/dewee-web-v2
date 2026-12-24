@@ -28,7 +28,7 @@ Usage: dewee-web <command> [options]
 
   blocks list [--context page|post]                   block types (public, no key needed)
   blocks schema <Type>                                JSON Schema of one block's props
-  media upload <file> [--filename name]               image (PNG, JPEG, WebP, GIF, AVIF, 10 MB) or video (MP4, WebM, 50 MB)
+  media upload <file> [--filename name]               image (PNG, JPEG, WebP, GIF, AVIF, 10 MB) or video (MP4, WebM, 25 MB)
   media upload --from-url <https link>                the site downloads the file itself
   docs list [--locale en|vi] [--section s] [--q text]  docs files in Git with their blob SHAs
   docs get <section/slug> [--locale en|vi [--out file.md]]

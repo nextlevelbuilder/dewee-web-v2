@@ -7,7 +7,7 @@ import { info, printJson, printTable } from "../output.js";
 
 const MEDIA_TYPES = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".avif": "image/avif", ".mp4": "video/mp4", ".webm": "video/webm" };
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
 const MEDIA_USAGE = "Usage: dewee-web media upload <file> | --from-url <https link> [--filename name]";
 
 /**
@@ -58,7 +58,7 @@ async function mediaRequest(file, flags) {
   if (!type) throw new Error(`Only these files can be uploaded: ${Object.keys(MEDIA_TYPES).join(", ")}.`);
   const limit = type.startsWith("video/") ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
   const size = (await stat(path)).size;
-  if (size > limit) throw new Error(`${path} is ${(size / 1048576).toFixed(1)} MB; the limit for ${type.startsWith("video/") ? "videos" : "images"} is ${limit / 1048576} MB.`);
+  if (size > limit) throw new Error(`${path} is ${(size / 1048576).toFixed(1)} MB; the limit for ${type.startsWith("video/") ? "videos" : "images"} is ${limit / 1048576} MB.${type.startsWith("video/") ? " A public link can be up to 50 MB: use --from-url." : ""}`);
   const bytes = new Uint8Array(await readFile(path));
   return { path: `/media?filename=${encodeURIComponent(filename ?? basename(path))}`, options: { bytes, contentType: type } };
 }

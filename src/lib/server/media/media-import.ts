@@ -18,7 +18,9 @@ export async function importMedia(
   actor: string,
 ): Promise<MediaResult> {
   const download = await openDownload(input.sourceUrl, env);
-  const origin: MediaOrigin = { actor, filename: input.filename, sourceHost: download.url.hostname };
+  // Both ends of a redirect: the host the caller named and the one that sent the file.
+  const hosts = new Set([new URL(input.sourceUrl).hostname, download.url.hostname]);
+  const origin: MediaOrigin = { actor, filename: input.filename, sourceHost: [...hosts].join(" > ") };
   const part = new Uint8Array(PART_BYTES);
   const parts: R2UploadedPart[] = [];
   let upload: R2MultipartUpload | undefined;

@@ -101,7 +101,7 @@ export const V1_ROUTES: readonly RouteDef[] = [
     summary: "Upload an image (PNG, JPEG, WebP, GIF or AVIF, up to 10 MB) or a video (MP4 or WebM, up to 50 MB)",
     description:
       "Send the raw bytes with the file's Content-Type (optional `?filename=`), or JSON with exactly one of `data_base64` or `source_url`, plus optional `content_type` and `filename`. " +
-      "Limits: images 10 MB; video 50 MB as raw bytes or by `source_url`, 10 MB as base64. `source_url` must be a public https:// link to the file (up to 3 redirects, 20 seconds). " +
+      "Limits: images 10 MB; video 50 MB by `source_url`, 25 MB as raw bytes, 10 MB as base64. `source_url` must be a public https:// link to the file (up to 3 redirects, 20 seconds). " +
       "The type is read from the file's bytes. Returns the CDN URL and a same-origin `/media/…` fallback; use either as a `src` in blocks.",
     auth: "media:write",
     query: mediaQuery,

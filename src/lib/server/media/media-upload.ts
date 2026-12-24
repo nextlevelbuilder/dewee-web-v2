@@ -23,7 +23,7 @@ export const mediaJsonBody = z
   .strict()
   .refine((body) => (body.data_base64 === undefined) !== (body.source_url === undefined), { message: "Send exactly one of data_base64 or source_url." });
 
-export const base64TooLarge = () => tooLarge("Files sent as base64 are limited to 10 MB. Send a video of up to 50 MB as the raw request body or with source_url.");
+export const base64TooLarge = () => tooLarge("Files sent as base64 are limited to 10 MB. Send a larger video with source_url (up to 50 MB) or as the raw request body (up to 25 MB).");
 
 /** Decodes base64 (optionally a data: URL) with a size check before allocating. */
 export function decodeBase64(input: string): Uint8Array<ArrayBuffer> {

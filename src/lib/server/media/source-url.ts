@@ -13,14 +13,10 @@ export const FETCH_TIMEOUT_MS = 20_000;
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 const PRIVATE_SUFFIXES = [".localhost", ".local", ".internal"];
 
-/** The site and the CDN: a file there is already stored. */
-function ownHosts(env: Pick<Env, "SITE_URL" | "CDN_URL">): Set<string> {
-  const hosts = new Set(["dewee.sh", "www.dewee.sh", "docs.dewee.sh", "staging.dewee.sh", "cdn.dewee.sh"]);
-  for (const url of [SITE.url, env.SITE_URL, env.CDN_URL]) {
-    if (url) hosts.add(new URL(url).hostname);
-  }
-  return hosts;
-}
+/** The site's own domain. Its hosts are not fetched: such a request would skip the protections in front of them. */
+const OWN_DOMAIN = "dewee.sh";
+/** Sent with every download: some public hosts refuse a request that does not say who asks. */
+const DOWNLOAD_HEADERS = { "user-agent": `dewee-web (+https://${OWN_DOMAIN})` };
 
 const refused = (why: string) => badRequest(`${why} Use a public https:// link to the file itself.`);
 
@@ -39,7 +35,9 @@ export function checkSourceUrl(raw: string, env: Pick<Env, "SITE_URL" | "CDN_URL
   // The URL parser has already turned every spelling of an IPv4 address into four dotted numbers.
   if (host.startsWith("[") || /^\d+(\.\d+){3}$/.test(host)) throw refused("Links to an IP address cannot be imported.");
   if (!host.includes(".") || PRIVATE_SUFFIXES.some((suffix) => host.endsWith(suffix))) throw refused("Links to a local or internal host cannot be imported.");
-  if (ownHosts(env).has(host)) throw badRequest("That file is already stored here. Use its address as it is.");
+  const own = [SITE.url, env.SITE_URL, env.CDN_URL].filter(Boolean).map((address) => new URL(address).hostname);
+  if (own.includes(host) && url.pathname.startsWith("/media/")) throw badRequest(`That file is already stored here. Use https://${host}${url.pathname} as it is.`);
+  if (own.includes(host) || host === OWN_DOMAIN || host.endsWith(`.${OWN_DOMAIN}`)) throw badRequest(`Links to ${OWN_DOMAIN} itself cannot be imported. Send the file itself, or a link on another host.`);
   return url;
 }
 
@@ -73,7 +71,7 @@ export async function openDownload(sourceUrl: string, env: Pick<Env, "SITE_URL" 
   };
   try {
     for (let hops = 0; ; hops++) {
-      const response = await within(fetch(url.href, { redirect: "manual", signal: abort.signal }));
+      const response = await within(fetch(url.href, { redirect: "manual", signal: abort.signal, headers: DOWNLOAD_HEADERS }));
       if (REDIRECTS.has(response.status)) {
         response.body?.cancel().catch(() => {});
         const location = response.headers.get("location");

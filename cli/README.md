@@ -108,7 +108,7 @@ dewee-web media upload demo.mp4
 dewee-web media upload --from-url https://example.com/clip.mp4   # the site downloads it
 ```
 
-Prints the CDN URL (`https://cdn.dewee.sh/media/yyyy/mm/<uuid>.png`). PNG, JPEG, WebP, GIF and AVIF images up to 10 MB and MP4 and WebM videos up to 50 MB are accepted. `--from-url` takes a public https:// link to the file.
+Prints the CDN URL (`https://cdn.dewee.sh/media/yyyy/mm/<uuid>.png`). PNG, JPEG, WebP, GIF and AVIF images up to 10 MB and MP4 and WebM videos up to 25 MB are accepted. `--from-url` takes a public https:// link to the file; a video may then be up to 50 MB.
 
 ## Docs
 
