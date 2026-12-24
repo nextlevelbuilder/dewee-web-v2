@@ -97,6 +97,7 @@ export async function contentCommand(kind, config, [action, ...args], flags) {
     if (flags.json) return printJson(res.data);
     const r = res.data.data;
     info(`${verb} ${kind} ${r.id} (v${r.version}, ${r.status}) ${config.url}${r.url}`);
+    for (const warning of r.warnings ?? []) info(`Warning: ${warning}`);
   };
 
   switch (action) {

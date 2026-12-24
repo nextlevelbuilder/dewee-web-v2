@@ -1,6 +1,6 @@
 ---
 name: dewee-web-content
-description: Create or update dewee.sh custom pages (/p/<slug>), blog posts and media, and propose changes to the bilingual docs (/docs) as GitHub pull requests, through the dewee-web CLI or the remote MCP server at https://dewee.sh/mcp. Use when asked to publish an announcement, write a blog post, build a landing page from blocks, upload an image to cdn.dewee.sh, or fix or add a docs page.
+description: Create or update dewee.sh custom pages (/p/<slug>), blog posts, images and videos, and propose changes to the bilingual docs (/docs) as GitHub pull requests, through the dewee-web CLI or the remote MCP server at https://dewee.sh/mcp. Use when asked to publish an announcement, write a blog post, build a landing page from blocks, upload an image or video to cdn.dewee.sh, or fix or add a docs page.
 ---
 
 # dewee.sh content operator
@@ -66,9 +66,14 @@ pages are out of scope.
 5. **Save as a draft** (drafts are not public; a super-admin can open the live preview in
    `/admin`). Publish, then check the public URL at 375 px and 1440 px in light and dark. Pass
    `--version <n>` on updates; a `409 conflict` means someone saved first: re-read, merge, retry.
-6. **Media:** `media upload <file>` (PNG, JPEG, WebP, GIF, AVIF, up to 10 MB) returns a
-   `cdn.dewee.sh` URL. Every image needs real alt text, gallery images included. Videos are
-   `.mp4`/`.webm` files on https or `/media/`, with `.vtt` captions when there is speech.
+6. **Media:** `media upload <file>` or `media upload --from-url <https link>` (MCP:
+   `upload_media`) returns a `cdn.dewee.sh` URL. Images: PNG, JPEG, WebP, GIF, AVIF up to 10 MB.
+   Videos: MP4 or WebM, up to 25 MB as a file or 50 MB from a link. Over MCP prefer `source_url`: the
+   site downloads the file, so you never paste base64 (`data_base64` stops at 10 MB). The link
+   must be public https. Never leave a temporary link in a post (for example
+   `media.zernio.com/temp/…`): the file gets deleted. Upload it first; post writes and
+   `validate_post` return `warnings` when one is left. Every image needs real alt text, gallery
+   images included. Show a video with the `Video` widget, with `.vtt` captions when there is speech.
 7. **Report** the published URLs (EN and VI) and anything you could not verify.
 
 ## Docs (pull requests, not publishing)

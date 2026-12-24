@@ -20,7 +20,7 @@ export const OAUTH_UI = {
     "pages:write": "Create, edit, publish and delete landing pages",
     "posts:read": "Read blog posts",
     "posts:write": "Create, edit, publish and delete blog posts",
-    "media:write": "Upload images",
+    "media:write": "Upload images and videos, also from a link",
     "leads:read": "Read leads (names and emails from the site's forms)",
     "docs:read": "Read the /docs pages",
     "docs:write": "Propose /docs changes as GitHub pull requests",

@@ -19,7 +19,7 @@ Create an API key in the admin at `https://dewee.sh/admin/keys`. The key is show
 |---|---|
 | `pages:read` / `pages:write` | Read / create, edit and publish custom pages |
 | `posts:read` / `posts:write` | Read / create, edit and publish blog posts |
-| `media:write` | Upload images |
+| `media:write` | Upload images and videos |
 | `leads:read` | Read contact and partner form submissions |
 
 ```sh
@@ -104,9 +104,11 @@ Widgets you do not place show after the body. A directive inside a code block st
 
 ```sh
 dewee-web media upload diagram.png
+dewee-web media upload demo.mp4
+dewee-web media upload --from-url https://example.com/clip.mp4   # the site downloads it
 ```
 
-Prints the CDN URL (`https://cdn.dewee.sh/media/yyyy/mm/<uuid>.png`). PNG, JPEG, WebP, GIF and AVIF up to 10 MB are accepted.
+Prints the CDN URL (`https://cdn.dewee.sh/media/yyyy/mm/<uuid>.png`). PNG, JPEG, WebP, GIF and AVIF images up to 10 MB and MP4 and WebM videos up to 25 MB are accepted. `--from-url` takes a public https:// link to the file; a video may then be up to 50 MB.
 
 ## Docs
 
