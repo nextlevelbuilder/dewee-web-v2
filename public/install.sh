@@ -461,7 +461,7 @@ write_env() {
   env_set GOCLAW_HOST 127.0.0.1
   env_set GOCLAW_PORT "$DEWEE_RUNTIME_PORT"
   # The runtime listens on loopback only; its one client is the local CCP
-  # server, whose /_runtime proxy sets X-Forwarded-* for the real browser.
+  # server, whose runtime proxy sets X-Forwarded-* for the real browser.
   env_set GOCLAW_TRUSTED_PROXIES "127.0.0.1,::1"
   env_set GOCLAW_DATA_DIR "$OPT_HOME/data"
   env_set GOCLAW_WORKSPACE "$OPT_HOME/workspace"
@@ -477,8 +477,6 @@ write_env() {
   env_set DEWEE_DEPLOYMENT_MODE on_prem
   env_set DEWEE_LICENSE_MODE channels_license
   env_set DEWEE_RUNTIME_URL "http://127.0.0.1:$DEWEE_RUNTIME_PORT"
-  env_set DEWEE_RUNTIME_HTTP_URL /_runtime
-  env_set DEWEE_CUSTOMER_BUNDLE_DIR "$cur/ccp/app-assets"
   env_set DEWEE_SETUP_TOKEN_MODE required
   env_set DEWEE_PUBLISHED_BIND_ADDR "$OPT_BIND" "$bind_mode"
   env_set HOST "$OPT_BIND" "$bind_mode"
