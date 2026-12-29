@@ -107,7 +107,12 @@ const CODE = {
   media: `curl -s -X POST "https://dewee.sh/api/v1/media?filename=hero.png" \\
   -H "Authorization: Bearer $DEWEE_WEB_API_KEY" \\
   -H "Content-Type: image/png" \\
-  --data-binary @hero.png`,
+  --data-binary @hero.png
+
+curl -s -X POST "https://dewee.sh/api/v1/media" \\
+  -H "Authorization: Bearer $DEWEE_WEB_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "source_url": "https://example.com/demo.mp4" }'`,
   cliSession: `npm install -g dewee-web          # or: npx -y dewee-web <command>
 dewee-web auth login --key ${KEY}
 dewee-web auth status
@@ -115,6 +120,7 @@ dewee-web pages list --status published
 dewee-web pages publish launch-week --locale en
 dewee-web posts create ./launch-week.md --publish
 dewee-web media upload ./hero.png
+dewee-web media upload --from-url https://example.com/demo.mp4
 dewee-web blocks schema FeatureGrid --json`,
   post: `---
 title: Launch week
@@ -245,7 +251,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         {
           term: "Writes",
           code: "Content-Type: application/json",
-          body: "Send it on every write, even with an empty body. Image uploads send the image type instead. Form-encoded requests are refused.",
+          body: "Send it on every write, even with an empty body. Raw media uploads send the file's own type instead. Form-encoded requests are refused.",
         },
         {
           term: "Versions",
@@ -281,7 +287,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
           "pages:write": "Create, edit, publish, unpublish, archive, delete and restore pages",
           "posts:read": "Read blog posts, drafts included, and their revisions",
           "posts:write": "Create, edit, publish, unpublish, archive, delete and restore posts",
-          "media:write": "Upload PNG, JPEG, WebP, GIF or AVIF images up to 10 MB",
+          "media:write": "Upload images (PNG, JPEG, WebP, GIF, AVIF) up to 10 MB and videos (MP4, WebM) up to 50 MB from a link, 25 MB as a file or 10 MB as base64",
           "leads:read": "Read messages from the contact and partner forms",
           "docs:read": "Read the /docs pages from Git and check a proposed change",
           "docs:write": "Propose docs changes as a GitHub pull request into dev; never merges or publishes",
@@ -295,7 +301,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         { label: "Create a draft page (safe to retry)", code: CODE.create },
         { label: "Edit it, but only if nobody else did", code: CODE.update },
         { label: "Publish it", code: CODE.publish },
-        { label: "Upload an image", code: CODE.media },
+        { label: "Upload an image, or import a video from a link", code: CODE.media },
       ],
       openapi: "Download openapi.json",
     },
@@ -307,7 +313,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       steps: [
         { title: "Install", body: "Install it globally with npm, or run any command once with npx." },
         { title: "Sign in with a key", body: "auth login checks the key and saves it to ~/.config/dewee-web/config.json, readable only by you." },
-        { title: "Work", body: "List, create, update and publish pages and posts, upload images and read block schemas. Every command can print the raw API response as JSON." },
+        { title: "Work", body: "List, create, update and publish pages and posts, upload images and videos and read block schemas. Every command can print the raw API response as JSON." },
       ],
       snippets: [
         { label: "A short session", code: CODE.cliSession },
@@ -357,7 +363,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         delete_post: "Delete a post for good (prefer archive)",
         list_blocks: "Every block type with an example",
         get_block_schema: "The JSON Schema of one block",
-        upload_media: "Upload an image, get its URL",
+        upload_media: "Store an image or video, from bytes or a link, and get its URL",
         list_leads: "Read contact and partner messages",
         list_revisions: "The saved history of a page or post",
         get_revision: "Read one saved version in full",
@@ -461,7 +467,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         {
           term: "Thao tác ghi",
           code: "Content-Type: application/json",
-          body: "Luôn gửi header này khi ghi, kể cả khi body rỗng. Riêng upload ảnh thì gửi đúng loại ảnh. Request dạng form sẽ bị từ chối.",
+          body: "Luôn gửi header này khi ghi, kể cả khi body rỗng. Riêng upload file thô (ảnh, video) thì gửi đúng loại của file. Request dạng form sẽ bị từ chối.",
         },
         {
           term: "Version",
@@ -497,7 +503,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
           "pages:write": "Tạo, sửa, xuất bản, gỡ xuất bản, lưu trữ, xoá và khôi phục trang",
           "posts:read": "Đọc bài blog, kể cả bản nháp, và lịch sử bản sửa",
           "posts:write": "Tạo, sửa, xuất bản, gỡ xuất bản, lưu trữ, xoá và khôi phục bài viết",
-          "media:write": "Upload ảnh PNG, JPEG, WebP, GIF hoặc AVIF, tối đa 10 MB",
+          "media:write": "Upload ảnh (PNG, JPEG, WebP, GIF, AVIF) tối đa 10 MB và video (MP4, WebM) tối đa 50 MB khi gửi link, 25 MB khi gửi file, 10 MB khi gửi dạng base64",
           "leads:read": "Đọc tin nhắn từ form liên hệ và form đối tác",
           "docs:read": "Đọc các trang /docs từ Git và kiểm tra một thay đổi đề xuất",
           "docs:write": "Đề xuất thay đổi docs bằng pull request GitHub vào dev; không bao giờ merge hay xuất bản",
@@ -511,7 +517,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         { label: "Tạo trang nháp (gửi lại vẫn an toàn)", code: CODE.create },
         { label: "Sửa trang, chỉ khi chưa ai sửa trước", code: CODE.update },
         { label: "Xuất bản", code: CODE.publish },
-        { label: "Upload ảnh", code: CODE.media },
+        { label: "Upload ảnh, hoặc nhập video từ một liên kết", code: CODE.media },
       ],
       openapi: "Tải openapi.json",
     },
@@ -523,7 +529,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       steps: [
         { title: "Cài đặt", body: "Cài toàn cục bằng npm, hoặc chạy một lệnh bất kỳ qua npx." },
         { title: "Đăng nhập bằng key", body: "auth login kiểm tra key rồi lưu vào ~/.config/dewee-web/config.json, chỉ mình bạn đọc được." },
-        { title: "Làm việc", body: "Liệt kê, tạo, sửa và xuất bản trang, bài viết; upload ảnh và xem schema của block. Lệnh nào cũng có thể in nguyên phản hồi từ API dưới dạng JSON." },
+        { title: "Làm việc", body: "Liệt kê, tạo, sửa và xuất bản trang, bài viết; upload ảnh, video và xem schema của block. Lệnh nào cũng có thể in nguyên phản hồi từ API dưới dạng JSON." },
       ],
       snippets: [
         { label: "Một phiên làm việc ngắn", code: CODE.cliSession },
@@ -573,7 +579,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         delete_post: "Xoá hẳn một bài viết (nên lưu trữ thay vì xoá)",
         list_blocks: "Mọi loại block, kèm ví dụ",
         get_block_schema: "JSON Schema của một block",
-        upload_media: "Upload ảnh, nhận lại URL",
+        upload_media: "Lưu ảnh hoặc video, từ dữ liệu hoặc liên kết, rồi nhận URL",
         list_leads: "Đọc tin nhắn liên hệ và đối tác",
         list_revisions: "Lịch sử các bản đã lưu",
         get_revision: "Đọc đầy đủ một bản đã lưu",

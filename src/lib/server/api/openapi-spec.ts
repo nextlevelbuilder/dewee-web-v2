@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { API_SCOPES } from "../auth/api-key-format";
+import { MEDIA_TYPES } from "../media/media-types";
 import type { ResponseShape, RouteDef } from "./v1-route-types";
 import { V1_ROUTES } from "./v1-routes";
 
@@ -68,7 +69,15 @@ const COMPONENT_SCHEMAS: Json = {
     },
   },
   PageSummary: { type: "object", properties: PAGE_FIELDS },
-  Page: { type: "object", properties: { ...PAGE_FIELDS, blocks: { type: "array", items: ref("Block") }, body_md: { type: ["string", "null"] } } },
+  Page: {
+    type: "object",
+    properties: {
+      ...PAGE_FIELDS,
+      blocks: { type: "array", items: ref("Block") },
+      body_md: { type: ["string", "null"] },
+      warnings: { type: "array", items: { type: "string" }, description: "Only on a post create or update, and only when something will break later (a temporary media link). The write succeeded." },
+    },
+  },
   DocFile: {
     type: ["object", "null"],
     properties: { path: { type: "string" }, sha: { type: "string", description: "Git blob SHA; send it back as expected_sha." }, url: { type: "string" }, source_url: { type: "string" }, content: { type: "string" }, front_matter: { type: "object" }, body: { type: "string" } },
@@ -113,7 +122,7 @@ const RESPONSES: Record<ResponseShape, Json> = {
       example: ref("Block"),
     },
   }),
-  BlockValidation: dataOf({ type: "object", properties: { valid: { type: "boolean" }, issues: { type: "array", items: { type: "object", properties: { path: { type: "string" }, message: { type: "string" } } } } } }),
+  BlockValidation: dataOf({ type: "object", properties: { valid: { type: "boolean" }, issues: { type: "array", items: { type: "object", properties: { path: { type: "string" }, message: { type: "string" } } } }, warnings: { type: "array", items: { type: "string" } } } }),
   Media: dataOf({ type: "object", properties: { key: { type: "string" }, url: { type: "string", format: "uri" }, fallback_url: { type: "string" }, content_type: { type: "string" }, size: { type: "integer" } } }),
   LeadList: listOf({ type: "object", properties: { id: { type: "integer" }, kind: { type: "string" }, email: { type: ["string", "null"] }, name: { type: ["string", "null"] }, company: { type: ["string", "null"] }, locale: { type: ["string", "null"] }, source: { type: ["string", "null"] }, payload: { type: "object" }, created_at: { type: "string" } } }),
   DocList: dataOf({
@@ -179,7 +188,7 @@ function requestBody(def: RouteDef): Json | undefined {
   if (!def.body) return undefined;
   const content: Json = { "application/json": { schema: jsonSchema(def.body) } };
   if (def.bodyKind === "media") {
-    for (const type of ["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"]) content[type] = { schema: { type: "string", format: "binary" } };
+    for (const type of Object.keys(MEDIA_TYPES)) content[type] = { schema: { type: "string", format: "binary" } };
   }
   return { required: Boolean(def.bodyRequired), content };
 }

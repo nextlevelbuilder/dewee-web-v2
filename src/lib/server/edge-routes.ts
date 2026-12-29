@@ -8,7 +8,7 @@
  *  - /api/dewee/* → the website chat widget backend (CCP webchat ingress), see webchat/webchat-backend
  *  - /api/chat/lead → a lead the visitor confirmed in the chat, see webchat/webchat-lead
  *  - /ingest/* → PostHog (first-party analytics proxy), see posthog-proxy
- *  - /media/<key> → R2 bucket MEDIA
+ *  - /media/<key> → R2 bucket MEDIA, see media/serve-media
  *  - <any page>.md → the page's Markdown twin
  *  - /oauth/token → MCP OAuth token endpoint, see auth/oauth-token-route
  *  - /_seo/* (build manifest for the discovery routes) → 404
@@ -23,6 +23,7 @@ import { handleOAuthToken, OAUTH_TOKEN_PATH } from "./auth/oauth-token-route";
 import { isLegacyDocsHost, legacyDocsRedirect } from "./legacy-docs-redirect";
 import { referralLinkRedirect } from "./referral-link-redirect";
 import { blueprintRoute } from "./blueprint-share";
+import { serveMedia } from "./media/serve-media";
 
 type Render = (req: Request) => Promise<Response>;
 
@@ -65,17 +66,4 @@ export async function handleEdge(request: Request, env: Env, ctx: ExecutionConte
   }
 
   return null;
-}
-
-async function serveMedia(request: Request, env: Env, key: string): Promise<Response> {
-  if (!key || key.includes("..")) return new Response("Not found", { status: 404 });
-  const object = await env.MEDIA.get(key, { onlyIf: request.headers, range: request.headers });
-  if (!object) return new Response("Not found", { status: 404 });
-  const headers = new Headers();
-  object.writeHttpMetadata(headers);
-  headers.set("etag", object.httpEtag);
-  headers.set("cache-control", /[.-][0-9a-f]{8,}\./.test(key) ? "public, max-age=31536000, immutable" : "public, max-age=86400");
-  if (!("body" in object)) return new Response(null, { status: 304, headers });
-  const status = request.headers.has("range") && object.range ? 206 : 200;
-  return new Response(request.method === "HEAD" ? null : object.body, { status, headers });
 }

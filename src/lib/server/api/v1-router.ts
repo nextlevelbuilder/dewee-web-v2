@@ -6,7 +6,8 @@
 import type { APIContext } from "astro";
 import { authenticate, requireScope, type Principal } from "../auth/request-auth";
 import { toHex } from "../auth/crypto-helpers";
-import { MAX_MEDIA_BYTES } from "../media/media-upload";
+import { base64TooLarge, MAX_BASE64_BYTES, MAX_RAW_VIDEO_BYTES, rawTooLarge } from "../media/media-upload";
+import { readLimited } from "../media/read-limited";
 import { parseIfMatch } from "../pages/page-service";
 import { ApiError, badRequest, errorResponse, notFound, validationFailed } from "./api-errors";
 import { withIdempotency } from "./idempotency";
@@ -17,7 +18,7 @@ import { V1_ROUTES } from "./v1-routes";
 const API_PREFIX = "/api/v1";
 const MAX_JSON_BYTES = 1_000_000;
 /** Base64 inflates by 4/3; leave room for the JSON wrapper. */
-const MAX_MEDIA_JSON_BYTES = Math.ceil((MAX_MEDIA_BYTES * 4) / 3) + 4096;
+const MAX_MEDIA_JSON_BYTES = Math.ceil((MAX_BASE64_BYTES * 4) / 3) + 4096;
 
 type Compiled = { def: RouteDef; segments: string[] };
 const COMPILED: Compiled[] = V1_ROUTES.map((def) => ({ def, segments: def.path.split("/").filter(Boolean) }));
@@ -62,12 +63,10 @@ function findRoute(method: string, segments: string[]): { def: RouteDef; params:
   return { def: hit.c.def, params: hit.params };
 }
 
-async function readBytes(request: Request, limit: number): Promise<Uint8Array> {
+async function readBytes(request: Request, limit: number, overLimit: () => Error): Promise<Uint8Array> {
   const declared = Number(request.headers.get("content-length") ?? "0");
-  if (declared > limit) throw new ApiError(413, "payload_too_large", `The request body is limited to ${limit} bytes.`);
-  const bytes = new Uint8Array(await request.arrayBuffer());
-  if (bytes.length > limit) throw new ApiError(413, "payload_too_large", `The request body is limited to ${limit} bytes.`);
-  return bytes;
+  if (declared > limit) throw overLimit();
+  return request.body ? readLimited(request.body, limit, declared, overLimit) : new Uint8Array();
 }
 
 function parseJsonBody(bytes: Uint8Array, contentType: string, def: RouteDef): unknown {
@@ -85,12 +84,16 @@ function parseJsonBody(bytes: Uint8Array, contentType: string, def: RouteDef): u
   }
 }
 
-async function fingerprint(method: string, path: string, ifMatch: string | null, bytes: Uint8Array): Promise<string> {
+const sha256 = async (bytes: Uint8Array) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as Uint8Array<ArrayBuffer>));
+
+/** `largeBody` hashes a media file on its own, so it is never copied next to the request line. */
+async function fingerprint(method: string, path: string, ifMatch: string | null, body: Uint8Array, largeBody: boolean): Promise<string> {
   const head = new TextEncoder().encode(`${method} ${path} ${ifMatch ?? ""}\n`);
+  const bytes = largeBody ? await sha256(body) : body;
   const all = new Uint8Array(head.length + bytes.length);
   all.set(head);
   all.set(bytes, head.length);
-  return toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", all)));
+  return toHex(await sha256(all));
 }
 
 async function dispatch(ctx: APIContext): Promise<Response> {
@@ -117,9 +120,11 @@ async function dispatch(ctx: APIContext): Promise<Response> {
   const contentType = (request.headers.get("content-type") ?? "").toLowerCase();
   const isMedia = def.bodyKind === "media";
   const hasBody = def.method !== "GET";
-  const limit = isMedia ? (contentType.startsWith("application/json") ? MAX_MEDIA_JSON_BYTES : MAX_MEDIA_BYTES + 1) : MAX_JSON_BYTES;
-  const bytes = hasBody ? await readBytes(request, limit) : new Uint8Array();
-  if (isMedia && !bytes.length) throw badRequest("Send the image bytes as the request body.");
+  const rawMedia = isMedia && !contentType.startsWith("application/json");
+  const limit = isMedia ? (rawMedia ? MAX_RAW_VIDEO_BYTES : MAX_MEDIA_JSON_BYTES) : MAX_JSON_BYTES;
+  const overLimit = !isMedia ? () => new ApiError(413, "payload_too_large", `The request body is limited to ${limit} bytes.`) : rawMedia ? rawTooLarge : base64TooLarge;
+  const bytes = hasBody ? await readBytes(request, limit, overLimit) : new Uint8Array();
+  if (isMedia && !bytes.length) throw badRequest("Send the file bytes as the request body.");
   const body = hasBody && (!isMedia || contentType.startsWith("application/json")) ? parseJsonBody(bytes, contentType, def) : undefined;
 
   const ifMatchHeader = request.headers.get("if-match");
@@ -133,7 +138,7 @@ async function dispatch(ctx: APIContext): Promise<Response> {
   if (!def.idempotent || !idemKey || !principal) return run();
   return withIdempotency(
     env.DB,
-    { key: idemKey, actor: principal.actor, method: def.method, path: url.pathname, fingerprint: await fingerprint(def.method, url.pathname + url.search, ifMatchHeader, bytes) },
+    { key: idemKey, actor: principal.actor, method: def.method, path: url.pathname, fingerprint: await fingerprint(def.method, url.pathname + url.search, ifMatchHeader, bytes, rawMedia) },
     run,
   );
 }

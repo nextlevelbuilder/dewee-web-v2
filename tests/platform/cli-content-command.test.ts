@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { mediaCommand } from "../../cli/src/commands/blocks-media.js";
 import { contentCommand } from "../../cli/src/commands/content.js";
 
 afterEach(() => {
@@ -72,5 +73,19 @@ describe("CLI docs command", () => {
   it("refuses a page name without a section", async () => {
     const { docsCommand } = await import("../../cli/src/commands/docs.js");
     await expect(docsCommand({ url: "https://dewee.sh", apiKey: "dwk_test" }, ["get", "quickstart"], {})).rejects.toThrow("<section>/<slug>");
+  });
+});
+
+describe("CLI media and warnings", () => {
+  it("sends the link as source_url", async () => {
+    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+    const bodies: unknown[] = [];
+    vi.stubGlobal("fetch", async (_: RequestInfo | URL, init?: RequestInit) => {
+      bodies.push(JSON.parse(String(init?.body)));
+      return Response.json({ data: { size: 1, url: "https://cdn.dewee.sh/media/a.mp4", fallback_url: "/media/a.mp4" } });
+    });
+    await mediaCommand({ url: "https://dewee.sh", apiKey: "dwk_test" }, ["upload"], { "from-url": "https://files.example.com/a.mp4", json: true });
+    expect(bodies).toEqual([{ source_url: "https://files.example.com/a.mp4" }]);
   });
 });

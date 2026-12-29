@@ -5,6 +5,7 @@
  */
 import { validatePostContent } from "../../blocks/post-widgets/post-body";
 import { validateBlocks } from "../../blocks/registry";
+import { temporaryMediaWarnings } from "../../blocks/temporary-media";
 import { ApiError, badRequest, conflict, notFound, validationFailed } from "../api/api-errors";
 import { createPageInput, toRecord, updatePageInput, type CreatePageInput, type PageKind, type PageRecord, type PageRow, type UpdatePageInput } from "./page-schema";
 import { findRow } from "./page-queries";
@@ -27,6 +28,12 @@ export function checkVersion(kind: PageKind, current: PageRow, expected: number 
   if (expected != null && expected !== current.version) {
     throw new ApiError(409, "version_conflict", `This ${kind} changed since you loaded it (you have version ${expected}, current is ${current.version}). Reload and retry.`, { current_version: current.version });
   }
+}
+
+/** The written record, with a warning when a post links to media that its host will delete. */
+function withWarnings(record: PageRecord): PageRecord {
+  const warnings = record.kind === "post" ? temporaryMediaWarnings(record) : [];
+  return warnings.length ? { ...record, warnings } : record;
 }
 
 /** Validates the full editable state; returns column values ready for D1. */
@@ -99,7 +106,7 @@ export async function createPage(db: D1Database, kind: PageKind, raw: unknown, c
   } catch (err) {
     rethrowUnique(err, kind);
   }
-  return toRecord(row);
+  return withWarnings(toRecord(row));
 }
 
 /**
@@ -153,7 +160,7 @@ export async function updatePage(db: D1Database, kind: PageKind, ref: string, ra
   checkVersion(kind, current, version ?? ctx.ifMatch);
   const next = patchState(kind, current, patch);
   await assertTranslationSlotFree(db, kind, next, current.id);
-  return commitVersion(db, current, next, { ...ctx, note: note ?? ctx.note }, "update", { fields: Object.keys(patch) });
+  return withWarnings(await commitVersion(db, current, next, { ...ctx, note: note ?? ctx.note }, "update", { fields: Object.keys(patch) }));
 }
 
 export type StatusAction = "publish" | "unpublish" | "archive";
