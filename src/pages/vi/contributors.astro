@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { useTranslations } from '../../../i18n/utils';
+
+const t = useTranslations('vi');
+const portalUrl = import.meta.env.PUBLIC_DEWEE_BUILDERS_PORTAL_ENABLED === 'true' 
+  ? 'https://app.dewee.sh/account/contributors' 
+  : '#disabled';
+---
+
+<BaseLayout title="Dewee Builders & Contributors" description="Trang thông tin công khai song ngữ, định hướng chương trình và chuyển tiếp an toàn cho Dewee Builders.">
+  <main class="max-w-5xl mx-auto px-4 py-12">
+    <header class="mb-12 text-center">
+      <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium mb-4">
+        Chương trình Dewee Builders (Thí điểm)
+      </span>
+      <h1 class="text-4xl font-extrabold tracking-tight mb-4">Đóng Góp, Xây Dựng và Phát Triển cùng Dewee</h1>
+      <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+        Tham gia hệ sinh thái builder hoàn toàn miễn phí, không ký quỹ, minh bạch chứng minh đóng góp và cơ chế tiến độ linh hoạt.
+      </p>
+    </header>
+
+    <section class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="border rounded-xl p-6 bg-card">
+        <h3 class="font-semibold text-xl mb-2">Advocates</h3>
+        <p class="text-sm text-muted-foreground">Tập trung chia sẻ cộng đồng, liên kết giới thiệu và lan tỏa ban đầu.</p>
+      </div>
+      <div class="border-2 border-primary rounded-xl p-6 bg-card shadow-sm">
+        <span class="text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded font-bold uppercase">Chương trình này</span>
+        <h3 class="font-semibold text-xl mt-2 mb-2">Builders</h3>
+        <p class="text-sm text-muted-foreground">Nhiệm vụ kỹ thuật, đóng góp trực tiếp, tiến độ mã nguồn và thưởng mốc.</p>
+      </div>
+      <div class="border rounded-xl p-6 bg-card">
+        <h3 class="font-semibold text-xl mb-2">Partners</h3>
+        <p class="text-sm text-muted-foreground">Tích hợp thương mại chiến lược, quy mô doanh nghiệp và hỗ trợ riêng.</p>
+      </div>
+    </section>
+
+    <section class="border rounded-xl p-8 mb-12 bg-muted/30">
+      <h2 class="text-2xl font-bold mb-4">Truy Cập Được Bảo Mật</h2>
+      <p class="text-muted-foreground mb-6">
+        Dewee quản lý hồ sơ và đóng góp an toàn thông qua nền tảng chính. Website không lưu trữ cơ sở dữ liệu tài chính hay quản trị GitHub riêng biệt.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        {portalUrl !== '#disabled' ? (
+          <a href={portalUrl} class="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition">
+            Truy Cập Cổng Contributor (SSO)
+          </a>
+        ) : (
+          <div class="space-y-2">
+            <button disabled class="bg-muted text-muted-foreground px-6 py-3 rounded-lg font-medium cursor-not-allowed">
+              Cổng Hiện Đang Tạm Khóa Trong Thí Điểm / Chờ Phát Hành
+            </button>
+            <p class="text-xs text-muted-foreground">Đăng ký yêu cầu cổng phát hành từ parent và cấu hình thí điểm hợp lệ.</p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold">Cơ Cấu Cấp Bậc & Chính Sách</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b">
+              <th class="py-3 px-4">Cấp bậc</th>
+              <th class="py-3 px-4">Hạn mức biên lợi nhuận</th>
+              <th class="py-3 px-4">Yêu cầu ban đầu (90 ngày cuộn)</th>
+              <th class="py-3 px-4">Duy trì</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr class="border-b">
+              <td class="py-3 px-4 font-semibold">Builder</td>
+              <td class="py-3 px-4">20%</td>
+              <td class="py-3 px-4">0 / 0</td>
+              <td class="py-3 px-4">0 / 0</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4 font-semibold">Craftsman</td>
+              <td class="py-3 px-4">30%</td>
+              <td class="py-3 px-4">4 khách hàng / 25 điểm</td>
+              <td class="py-3 px-4">2 / 18</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4 font-semibold">Architect</td>
+              <td class="py-3 px-4">40%</td>
+              <td class="py-3 px-4">12 khách hàng / 50 điểm</td>
+              <td class="py-3 px-4">8 / 35</td>
+            </tr>
+            <tr class="border-b text-muted-foreground">
+              <td class="py-3 px-4 font-semibold">Vanguard (Khóa trong thí điểm)</td>
+              <td class="py-3 px-4">45%</td>
+              <td class="py-3 px-4">30 khách hàng / 100 điểm</td>
+              <td class="py-3 px-4">20 / 70</td>
+            </tr>
+            <tr class="border-b text-muted-foreground">
+              <td class="py-3 px-4 font-semibold">Legend (Khóa trong thí điểm)</td>
+              <td class="py-3 px-4">50%</td>
+              <td class="py-3 px-4">75 khách hàng / 180 điểm</td>
+              <td class="py-3 px-4">50 / 125</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
