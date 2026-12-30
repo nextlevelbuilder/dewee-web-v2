@@ -4,15 +4,15 @@ description: Từ lúc đăng nhập tới câu trả lời đầu tiên của a
 section: get-started
 order: 5
 screens: [sign-in, providers, chat]
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
-Có hai cách để bắt đầu. Phần lớn đội ngũ đi theo **con đường console**: đăng nhập, kết nối một model provider và trò chuyện với agent mà dewee tạo sẵn cho bạn. Người vận hành muốn thử runtime ngay trên máy mình có thể đi theo **con đường tự vận hành** ở phía dưới. Cả hai đều kết thúc bằng việc một agent trả lời tin nhắn của bạn.
+Bạn có thể bắt đầu trên trang quản lý của dewee hoặc chạy dewee trên máy của mình. Cả hai cách đều giúp bạn nhận câu trả lời đầu tiên từ trợ lý.
 
 ## Trước khi bắt đầu
 
 - Một email công việc, hoặc tài khoản GitHub hay Google, để đăng nhập.
-- Tài khoản ở ít nhất một model provider, ví dụ API key của Anthropic, OpenAI, Google Gemini hoặc OpenRouter. dewee không kèm sẵn credit cho model; nó gọi tới provider mà bạn kết nối.
+- Nếu tự cài đặt hoặc chưa có lượt dùng thử, hãy chuẩn bị tài khoản AI riêng. Bạn có thể kết nối Anthropic, OpenAI, Google Gemini hoặc OpenRouter.
 - Với con đường tự vận hành: Docker, hoặc Go cùng PostgreSQL 18 có pgvector.
 
 ## Con đường console
@@ -22,6 +22,10 @@ Có hai cách để bắt đầu. Phần lớn đội ngũ đi theo **con đư�
 Mở `app.dewee.sh` và chọn **Tiếp tục với GitHub**, **Tiếp tục với Google**, hoặc nhập email để nhận đường link đăng nhập dùng một lần. Bạn không phải quản lý mật khẩu nào cả.
 
 ::shot{id="sign-in"}
+
+Nếu đang xem một [ứng dụng thực tế](/vi/use-cases), chọn **Mở trong chat** để giữ bản nháp qua bước đăng nhập. Việc mở liên kết không gửi tin nhắn, đổi tài khoản AI hay cho phép thanh toán.
+
+Trên dịch vụ do dewee vận hành, không gian làm việc đầu tiên có thể mở thẳng vào **Chat**. Nếu thấy lựa chọn dùng thử Dewee AI, hãy kiểm tra tin nhắn và nơi nhận. Bỏ thông tin riêng tư trước khi gửi. Chọn **Đồng ý và gửi miễn phí** để dùng một lượt thử hoặc kết nối tài khoản AI riêng. Khi kết nối lỗi, dewee không tự chuyển sang tài khoản trả phí. Để thiết lập thủ công, làm theo các bước bên dưới.
 
 ### 2. Chờ runtime sẵn sàng
 
