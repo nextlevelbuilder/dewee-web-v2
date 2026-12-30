@@ -79,6 +79,8 @@ services:
     image: ghcr.io/nextlevelbuilder/dewee-selfhost:${DEWEE_VERSION:-latest}
     environment:
       DEWEE_LICENSE_GATE: channels
+      # File restore from the control panel is refused unless the runtime knows its deployment mode.
+      DEWEE_DEPLOYMENT_MODE: on_prem
       DEWEE_RGD_MOUNT: hidden
       # dewee-app's runtime proxy sets X-Forwarded-For/-Host/-Proto for the
       # real browser; the runtime believes them only from this peer.
@@ -109,8 +111,6 @@ services:
       DEWEE_DEPLOYMENT_MODE: on_prem
       DEWEE_LICENSE_MODE: channels_license
       DEWEE_RUNTIME_URL: http://dewee:18790
-      DEWEE_RUNTIME_HTTP_URL: /_runtime
-      DEWEE_CUSTOMER_BUNDLE_DIR: /app/app-assets
       DEWEE_SETUP_TOKEN_MODE: loopback
       DEWEE_PUBLISHED_BIND_ADDR: ${DEWEE_BIND_ADDR:-127.0.0.1}
       # Reverse proxies in front of the control panel whose X-Forwarded-For/-Proto

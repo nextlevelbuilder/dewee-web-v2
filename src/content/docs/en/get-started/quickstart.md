@@ -4,15 +4,15 @@ description: Go from sign-in to your first agent reply in the console, or start 
 section: get-started
 order: 5
 screens: [sign-in, providers, chat]
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
-There are two ways to start. Most teams use **the console path**: sign in, connect a model provider, and chat with the agent dewee creates for you. Operators who want to try the runtime on their own machine can take **the self-hosted path** further down. Both end with an agent answering a message.
+Start in the hosted console or run dewee on your own machine. Both paths end with a reply from your agent.
 
 ## Before you start
 
 - A work email, or a GitHub or Google account, to sign in.
-- An account with at least one model provider, for example an API key from Anthropic, OpenAI, Google Gemini or OpenRouter. dewee does not include model credits; it calls the provider you connect.
+- For a self-hosted workspace or a workspace without a trial offer, bring your own AI account. You can connect Anthropic, OpenAI, Google Gemini or OpenRouter.
 - For the self-hosted path: Docker, or Go and PostgreSQL 18 with pgvector.
 
 ## The console path
@@ -22,6 +22,10 @@ There are two ways to start. Most teams use **the console path**: sign in, conne
 Open `app.dewee.sh` and choose **Continue with GitHub**, **Continue with Google**, or enter your email to receive a one-time sign-in link. There are no passwords to manage.
 
 ::shot{id="sign-in"}
+
+If you open a [use case](/use-cases) first, its **Open in chat** button takes an editable example through sign-in. Opening the link never sends a message, changes your AI account or authorizes a payment.
+
+On the hosted service, a first workspace can open directly in **Chat**. If you see the Dewee AI trial, review the message and where it will be sent. Leave out private data. Choose **Agree and send for free** to use a trial task, or connect your own AI account. A failed connection never switches to a paid account automatically. For manual setup, follow the steps below.
 
 ### 2. Wait for the runtime
 
