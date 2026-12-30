@@ -4,7 +4,7 @@ description: Turn built-in tools on or off for the workspace, connect MCP server
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-12-06
+updated: 2026-12-30
 ---
 
 Tools are how agents act: search the web, read files, call an API. dewee starts from default-deny, so an agent can only use a tool once you allow it. This page covers the three areas that decide what agents can call and what runs around those calls, plus the **Runtime packages** and **Voice** areas.
@@ -259,11 +259,39 @@ Select an installed package to open its page, with the tabs **Overview**, **Acce
 
 For an agent with restricted package access, an oversized or overly complex command can be refused when the runtime cannot check it safely. Split it into smaller, explicit commands; see [Tools and permissions](/docs/concepts/tools-and-permissions) for the execution rules. A refusal does not cause the command to run by another route.
 
+For host-wide packages, the platform operator can inspect `dewee packages list`, install a reviewed source with `dewee packages install <source:name>`, verify it with `dewee packages verify <source:name>`, and inspect `dewee packages logs <install-run-id>`. Supported source prefixes include `github:`, `apk:`, `pip:` and `npm:`, subject to the runtime and edition. `dewee packages remove <source:name>` affects the shared installation. In customer workspaces, submit a **Request a package** with the type, version and reason. The same master-tenant boundary applies to shared skill dependencies.
+
 ## Voice (TTS & STT)
 
-**Voice (TTS & STT)** sets how agents speak and listen on voice channels, in two tabs. On **Text-to-speech**, choose the active provider (OpenAI, ElevenLabs, Edge, MiniMax or Gemini), **Auto-speak** (**Off**, **When the user sent voice** or **Always**), **Max characters** and **Timeout**, and set each provider's key, voice and model. **Test voice** checks the connection and generates a preview with the saved settings. On **Speech-to-text**, which only workspace admins can see, choose the primary and fallback provider (Soniox or ElevenLabs) and set each provider's key, model and language hints. One **Save** bar saves both tabs. API keys are stored encrypted and can only be replaced, not viewed again.
+**Voice (TTS & STT)** sets how agents speak and listen on voice channels, in two tabs. On **Text-to-speech**, choose the active provider (OpenAI, ElevenLabs, Edge, MiniMax or Gemini), **Auto-speak** (**Off**, **When the user sent voice** or **Always**), **Max characters** and **Timeout**, and set each provider's key, voice and model. **Test voice** checks the connection and generates a preview with the saved settings. Select **Save** to apply changes on both tabs.
 
-For host-wide packages, the platform operator can inspect `dewee packages list`, install a reviewed source with `dewee packages install <source:name>`, verify it with `dewee packages verify <source:name>`, and inspect `dewee packages logs <install-run-id>`. Supported source prefixes include `github:`, `apk:`, `pip:` and `npm:`, subject to the runtime and edition. `dewee packages remove <source:name>` affects the shared installation. In customer workspaces, submit a **Request a package** with the type, version and reason. The same master-tenant boundary applies to shared skill dependencies.
+### Transcribe a voice note with TinyASR
+
+On gateway builds that include **TinyASR** (beta), a workspace without a configured speech provider or key can transcribe short voice notes on the Dewee server. Existing workspace settings still apply. Each recording can be up to **2 minutes and 25 MiB**. Use one language per recording, either Vietnamese or English.
+
+A workspace admin can choose how Dewee handles recordings on the **Speech-to-text** tab.
+
+1. Select **Built-in · TinyASR** under **Provider**. No API key is required.
+2. Under **Spoken language**, choose **Detect Vietnamese or English** or select the language you speak. If short clips come back in the wrong language, set it explicitly.
+3. Set **Fallback** to **None** to keep speech recognition on the server. Choosing an external fallback allows Dewee to send it the recording if the built-in engine fails.
+4. Select **Save** and send a short voice note on a [connected channel](/docs/integrations/channels). On WhatsApp, an admin must first enable voice transcription separately.
+
+You can also attach a recording in chat and ask “Transcribe this audio.” The agent uses `read_audio` in transcription mode. Asking it to identify sounds or describe music uses a separate audio analysis provider. The speech setting only controls transcription.
+
+If TinyASR is unavailable, choose a configured provider such as Soniox or ElevenLabs. For recordings with speakers to label or frequent language switches, choose Soniox and enable the appropriate options. Dewee stores API keys encrypted and only lets you replace them.
+
+To apply the same built-in settings from the CLI and check the result, run these commands in your workspace.
+
+```sh
+dewee stt config set --provider tinyasr --tinyasr-language auto --fallback ''
+dewee stt config get
+```
+
+### Dictate a draft in your browser
+
+In supported browsers, choose **Dictate on this device** (beta) in chat. Pick Vietnamese or English, select **Start dictation** and allow microphone access. The first use downloads about 38 MB from GitHub. Speak for up to two minutes and review the text before sending.
+
+Dictation keeps the recording on your device and inserts text in the draft. **Record voice message** attaches audio instead. The workspace's speech-to-text provider applies to server transcription.
 
 ## Related
 

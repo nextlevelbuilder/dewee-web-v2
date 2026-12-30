@@ -4,7 +4,7 @@ description: Bật hoặc tắt tool tích hợp cho workspace, kết nối MCP 
 section: console
 order: 7
 screens: [tools, mcp-servers, hooks]
-updated: 2026-12-06
+updated: 2026-12-30
 ---
 
 Tool là cách agent hành động: tìm kiếm trên web, đọc file, gọi một API. dewee mặc định từ chối mọi thứ, nên agent chỉ dùng được một tool sau khi bạn cho phép. Trang này nói về ba khu vực quyết định agent được gọi những gì và điều gì chạy quanh các lần gọi đó, cùng hai khu vực **Gói runtime** và **Giọng nói**.
@@ -259,11 +259,39 @@ Chọn một gói đã cài để mở trang của gói, với các tab **Tổng
 
 Với agent có quyền truy cập package bị giới hạn, lệnh quá lớn hoặc phức tạp có thể bị từ chối khi runtime không kiểm tra an toàn được. Hãy chia thành các lệnh nhỏ, rõ ràng; xem [Tool và quyền hạn](/vi/docs/concepts/tools-and-permissions) để biết quy tắc thực thi. Việc bị từ chối không khiến lệnh được chạy qua đường khác.
 
+Với package dùng chung trên máy chạy runtime, người vận hành nền tảng có thể xem `dewee packages list`, cài nguồn đã duyệt qua `dewee packages install <source:name>`, kiểm tra bằng `dewee packages verify <source:name>` và xem `dewee packages logs <install-run-id>`. Các tiền tố nguồn gồm `github:`, `apk:`, `pip:` và `npm:`, tùy runtime và phiên bản. `dewee packages remove <source:name>` tác động tới bản cài chung. Trong workspace khách hàng, chọn **Yêu cầu package** và ghi loại, phiên bản, lý do. Việc cài dependency chung của skill cũng cần quyền trên tenant nền tảng.
+
 ## Giọng nói (TTS & STT)
 
-Trang **Giọng nói (TTS & STT)** quyết định cách agent nói và nghe trên các kênh thoại, gồm hai tab. Ở tab **Văn bản thành giọng nói**, bạn chọn nhà cung cấp đang dùng (OpenAI, ElevenLabs, Edge, MiniMax hoặc Gemini), **Tự động đọc** (**Tắt**, **Khi người dùng gửi tin nhắn thoại** hoặc **Luôn luôn**), **Số ký tự tối đa** và **Thời gian chờ**, rồi đặt khóa, giọng và mô hình cho từng nhà cung cấp. Thẻ **Thử giọng** kiểm tra kết nối và tạo bản nghe thử với cài đặt đã lưu. Tab **Giọng nói thành văn bản** chỉ dành cho quản trị viên workspace: chọn nhà cung cấp chính và nhà cung cấp dự phòng (Soniox hoặc ElevenLabs), rồi đặt khóa, mô hình và gợi ý ngôn ngữ cho từng nhà cung cấp. Một thanh **Lưu** lưu thay đổi của cả hai tab. API key được lưu mã hoá, không thể xem lại mà chỉ có thể thay thế.
+Trang **Giọng nói (TTS & STT)** quyết định cách agent nói và nghe trên các kênh thoại, gồm hai tab. Ở tab **Văn bản thành giọng nói**, bạn chọn nhà cung cấp đang dùng (OpenAI, ElevenLabs, Edge, MiniMax hoặc Gemini), **Tự động đọc** (**Tắt**, **Khi người dùng gửi tin nhắn thoại** hoặc **Luôn luôn**), **Số ký tự tối đa** và **Thời gian chờ**, rồi đặt khóa, giọng và mô hình cho từng nhà cung cấp. Thẻ **Thử giọng** kiểm tra kết nối và tạo bản nghe thử với cài đặt đã lưu. Chọn **Lưu** để áp dụng thay đổi trên cả hai tab.
 
-Với package dùng chung trên máy chạy runtime, người vận hành nền tảng có thể xem `dewee packages list`, cài nguồn đã duyệt qua `dewee packages install <source:name>`, kiểm tra bằng `dewee packages verify <source:name>` và xem `dewee packages logs <install-run-id>`. Các tiền tố nguồn gồm `github:`, `apk:`, `pip:` và `npm:`, tùy runtime và phiên bản. `dewee packages remove <source:name>` tác động tới bản cài chung. Trong workspace khách hàng, chọn **Yêu cầu package** và ghi loại, phiên bản, lý do. Việc cài dependency chung của skill cũng cần quyền trên tenant nền tảng.
+### Chép tin nhắn thoại bằng TinyASR
+
+Trên các bản Gateway có **TinyASR** (beta), workspace chưa cấu hình nhà cung cấp hoặc khóa nhận dạng giọng nói có thể chép tin nhắn thoại ngay trên máy chủ Dewee. Workspace đã cấu hình vẫn giữ nguyên lựa chọn cũ. Mỗi bản ghi dài tối đa **2 phút**, dung lượng tối đa **25 MiB**. Hãy dùng một ngôn ngữ trong mỗi bản ghi, tiếng Việt hoặc tiếng Anh.
+
+Quản trị viên workspace có thể chọn cách xử lý bản ghi trong tab **Giọng nói thành văn bản**.
+
+1. Ở mục **Nhà cung cấp**, chọn **Tích hợp sẵn · TinyASR**. Bạn không cần API key.
+2. Ở mục **Ngôn ngữ nói**, chọn **Tự nhận diện tiếng Việt hoặc tiếng Anh** hoặc chọn ngôn ngữ cụ thể. Nếu hệ thống hay nhận nhầm ngôn ngữ của các đoạn ngắn, hãy chọn trực tiếp ngôn ngữ bạn nói.
+3. Đặt **Dự phòng** thành **Không có** để chỉ nhận dạng giọng nói trên máy chủ. Nếu bạn chọn nhà cung cấp bên ngoài làm phương án dự phòng, Dewee có thể gửi bản ghi cho họ khi TinyASR gặp lỗi.
+4. Chọn **Lưu** rồi gửi thử một tin nhắn thoại ngắn qua [kênh đã kết nối](/vi/docs/integrations/channels). Riêng WhatsApp cần quản trị viên bật thêm tính năng chuyển tin nhắn thoại thành văn bản.
+
+Bạn cũng có thể đính kèm bản ghi trong chat và yêu cầu “Chép lại lời nói trong tệp này”. Agent dùng công cụ `read_audio` ở chế độ chép lời. Khi bạn yêu cầu nhận diện âm thanh hoặc mô tả nhạc, agent dùng nhà cung cấp phân tích âm thanh riêng. Cài đặt giọng nói chỉ áp dụng cho việc chép lời.
+
+Nếu máy chủ chưa hỗ trợ TinyASR, hãy chọn nhà cung cấp đã cấu hình như Soniox hoặc ElevenLabs. Với bản ghi cần phân biệt người nói hoặc thường xuyên chuyển ngôn ngữ, hãy chọn Soniox và bật các tùy chọn tương ứng. Dewee lưu API key dưới dạng mã hóa và chỉ cho phép thay thế.
+
+Để áp dụng cùng cài đặt cho TinyASR từ CLI và kiểm tra kết quả, chạy hai lệnh sau trong workspace.
+
+```sh
+dewee stt config set --provider tinyasr --tinyasr-language auto --fallback ''
+dewee stt config get
+```
+
+### Soạn tin nhắn bằng giọng nói trong trình duyệt
+
+Nếu trình duyệt hỗ trợ, hãy chọn **Nhập bằng giọng nói trên thiết bị** (beta) trong ô chat. Chọn tiếng Việt hoặc tiếng Anh, bấm **Bắt đầu đọc** và cho phép dùng micrô. Lần đầu trình duyệt tải khoảng 38 MB từ GitHub. Bạn có thể đọc tối đa hai phút và sửa bản nháp trước khi gửi.
+
+Khi bạn đọc để soạn tin, âm thanh chỉ ở trên thiết bị và văn bản được chèn vào bản nháp. Nút **Ghi âm tin nhắn thoại** đính kèm tệp âm thanh. Nhà cung cấp đã chọn trong workspace chỉ xử lý việc chép lời trên máy chủ.
 
 ## Liên quan
 
