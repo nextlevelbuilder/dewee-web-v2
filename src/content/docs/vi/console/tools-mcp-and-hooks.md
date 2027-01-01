@@ -99,6 +99,16 @@ Từ Gateway v3.68.0, khi bật feature flag `mcp_shared_oauth_confirm` (mặc �
 
 Từ Gateway v3.66.0, công tắc `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) áp dụng quy tắc giám sát của agent cho công cụ MCP bên ngoài. Công tắc mặc định tắt. Hãy xem lại các quy tắc có phạm vi rộng trước khi bật. Khi một thao tác cần phê duyệt, kiểm tra đúng nội dung thao tác trong hộp thư phê duyệt trước khi agent tiếp tục. Thao tác đã thay đổi cần được duyệt riêng. Nếu thao tác bị gián đoạn và chưa rõ kết quả, hãy kiểm tra dịch vụ bên ngoài trước khi thử lại.
 
+### Cho agent tải tệp lên công cụ đăng bài
+
+Một số công cụ đăng bài dùng liên kết tải lên tạm thời. Khi bật tải lên cho một server, Gateway giữ liên kết đó và agent gửi tệp trong workspace lên mà không nhìn thấy liên kết. Tính năng tắt ở từng server cho tới khi quản trị viên bật:
+
+```bash
+dewee mcp update <server> --file-uploads --upload-host <storage-host>
+```
+
+`<storage-host>` là địa chỉ lưu trữ mà dịch vụ đăng bài nhận tệp. Chỉ thêm host thuộc riêng dịch vụ đó, ví dụ tên bucket của họ. Lặp lại `--upload-host` để thêm host khác. Sau đó nhờ agent đăng tệp. Bạn cần bản Gateway đã có tính năng này.
+
 ## Kết nối máy chủ MCP từ cuộc trò chuyện
 
 Từ Gateway v3.66.0, bạn có thể nhờ agent kết nối một máy chủ MCP từ xa ngay trong cuộc trò chuyện. Không có gì được cài cho tới khi một người có quyền phê duyệt chấp thuận đúng yêu cầu đó, và khóa không bao giờ được gõ vào chat. Mọi phần của luồng này mặc định đều tắt; chủ workspace hoặc quản trị viên bật những gì workspace cần, theo mục [Thiết lập](#thiết-lập).

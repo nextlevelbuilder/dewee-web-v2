@@ -99,6 +99,16 @@ Personal sign-ins and sign-ins renewed from chat are not affected. With this fla
 
 From Gateway v3.66.0, the `mcp_tool_oversight` (`DEWEE_MCP_TOOL_OVERSIGHT_ENABLED=1`) feature switch applies an agent’s **Human Oversight** rules to external MCP tools. It is off by default. Review existing broad rules before enabling it. If an action requires approval, review the exact action in the approval inbox before the agent proceeds. A changed action requires its own review. After an interrupted action with an unknown outcome, check the external service before attempting it again.
 
+### Let agents upload files to a publishing tool
+
+Some publishing tools work with a temporary upload link. With uploads turned on for a server, the Gateway keeps that link, and your agent sends a workspace file to it without ever seeing the link. This is off for each server until an admin turns it on:
+
+```bash
+dewee mcp update <server> --file-uploads --upload-host <storage-host>
+```
+
+`<storage-host>` is the storage address the publisher uploads to. Add only a host that belongs to that publisher alone, such as its own bucket name. Repeat `--upload-host` to add more. Then ask your agent to publish the file. It needs a Gateway release that includes this feature.
+
 ## Connect MCP servers from chat
 
 From Gateway v3.66.0, a person can ask an agent in a conversation to connect a remote MCP server. Nothing is installed until an authorized approver approves the exact request, and keys are never typed into the chat. Every part of this is off by default; an owner or admin turns on what the workspace needs, as described in [Set it up](#set-it-up).
