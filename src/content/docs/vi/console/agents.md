@@ -4,7 +4,7 @@ description: "Tạo và quản lý các agent trong workspace: mô hình, chỉ 
 section: console
 order: 3
 screens: [agents]
-updated: 2026-12-04
+updated: 2027-01-02
 ---
 
 Agent là một trợ lý đã được cấu hình và chạy trên runtime của workspace. Mỗi agent có mô hình riêng, chỉ dẫn và tệp ngữ cảnh riêng, cùng một bộ skill và công cụ mà nó được phép dùng. Mọi người làm việc với agent qua Trò chuyện, các kênh đã kết nối, lịch chạy, workflow hoặc API. Trang **Agent** là nơi bạn tạo agent và giữ cho chúng hoạt động đúng ý.
@@ -88,6 +88,21 @@ Trang đầy đủ của agent có phần đầu với **Trò chuyện** và men
 - **Định tuyến**: chỉ xuất hiện với agent định tuyến qua một nhóm tài khoản OAuth ChatGPT/Codex.
 - **Hoạt động**: các thay đổi gần đây của agent, kèm đường dẫn tới trace và sự kiện của nó.
 - **Nâng cao**: thiết lập riêng của agent, chia theo nhóm: **Mô hình và suy luận**, **Ngữ cảnh và công cụ**, **Hành vi**, **Bộ nhớ và tri thức** và **Khả năng**. Thiết lập nào runtime chưa báo cáo thì vẫn hiện nhưng không đổi được. Cài đặt sandbox, advisor và thư mục làm việc do nhà vận hành nền tảng quản lý.
+
+## Quy tắc quyết định và quyền cấu hình (beta)
+
+Trong bảng điều khiển beta, chủ sở hữu hoặc quản trị viên workspace có thể mở một agent để chỉnh các mục sau.
+
+### Xem lại quy tắc trước khi áp dụng
+
+1. Trong menu của agent, chọn **Mở trang đầy đủ → Quyết định → Mở bản nháp**. Viết điều kiện và hành động cụ thể, chẳng hạn “Trong nhóm, bỏ qua lời chào xã giao”. Mọi quản trị viên của workspace dùng chung bản nháp này. Hãy bỏ mật khẩu và thông tin cá nhân trước khi chọn **Lưu bản nháp**.
+2. Chọn **Biên dịch và xem lại**. Jev sẽ nhận bản nháp để phân tích. Kiểm tra các quy tắc đã thêm hoặc bỏ, phần định tuyến và những câu sẽ không có hiệu lực.
+3. Sửa câu chưa rõ và biên dịch lại nếu cần. Chọn **Xuất bản quy tắc đã xem** rồi xác nhận. Nếu phiên bản đã thay đổi, hãy tải lại và xem lại trước khi xuất bản.
+4. Lần đầu xuất bản, chế độ định tuyến tin nhắn vẫn tắt. Chọn **Shadow** để xem agent sẽ quyết định thế nào mà vẫn giữ nguyên cách trả lời. Chạy lại các tin nhắn mẫu đã gắn nhãn và kiểm tra kết quả trước khi chuyển sang **Active**. Quy tắc định tuyến cần đạt yêu cầu khi chạy lại. Xuất bản không bật phê duyệt tự động.
+
+### Kiểm tra quyền của một người
+
+Từ danh sách **Agent**, mở menu của agent rồi chọn **Xem nhanh → Quyền cấp**. Trong **Quyền cấu hình**, nhập ID người dùng trên kênh, chọn cài đặt và phạm vi rồi chọn **Kiểm tra quyền hiện tại**. Ví dụ, dùng phạm vi `agent` cho tin nhắn riêng và chọn **Tác vụ theo lịch**. Chọn **Cho phép** hoặc **Từ chối**, **Lưu quy tắc** rồi kiểm tra lại. Thao tác này thay thế quy tắc có cùng người dùng, cài đặt và phạm vi. **Mọi cài đặt** bao gồm cả quyền ghi tệp. Sau khi xóa quy tắc, hãy kiểm tra lại vì quy tắc khác vẫn có thể áp dụng.
 
 ## Chế độ Proactive
 

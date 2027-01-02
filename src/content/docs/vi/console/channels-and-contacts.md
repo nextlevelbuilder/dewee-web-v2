@@ -4,7 +4,7 @@ description: Kết nối nền tảng nhắn tin với agent, quyết định ai
 section: console
 order: 9
 screens: [channels, connectivity, contacts, pending-messages]
-updated: 2026-12-06
+updated: 2027-01-02
 ---
 
 Kênh đưa agent tới đúng nơi khách hàng và đồng nghiệp của bạn đang trò chuyện: Telegram, Zalo, Slack và các ứng dụng nhắn tin khác. Trang này nói về bốn khu vực trong nhóm **Kết nối** của menu: **Kênh**, nơi bạn kết nối nền tảng, **Hộp ghép nối**, nơi bạn phê duyệt người gửi mới, **Danh bạ**, nơi bạn xem ai đã nhắn tới, và **Tin nhắn đang chờ**, nơi các tin nhắn đang xếp hàng.
@@ -69,6 +69,14 @@ Qua [Workspace MCP](/docs/api/workspace-mcp), dùng `channels_writers_read` vớ
 Với `dewee channels writers`, dùng `groups <instance-id>` để xem nhóm và số writer, `list <instance-id> --group <scope>` để xem writer, hoặc `test <instance-id> --group <scope> --user <id>` để kiểm tra một người. Thêm bằng `add <instance-id> --group <scope> --user <id>` (có thể thêm `--display-name`, `--username` hoặc `--dry-run`); xóa với cùng cờ nhóm và người dùng cùng `--yes` hoặc `--dry-run`. Lệnh xóa không hỏi lại. Phạm vi là `group:<channel>:<chatId>`, hoặc `guild:<guildId>:*` cho Discord. Mọi lệnh hỗ trợ `-o json`; danh sách writer trống trả `[]`, còn kết quả kiểm tra có `allowed` và `reason`.
 
 Thêm hoặc xóa cần quyền admin. Mã thoát 2 nghĩa là dữ liệu không hợp lệ, 4 là không đủ quyền, 5 là không tìm thấy instance hoặc writer, và 6 là lệnh xóa sẽ xóa writer cuối cùng của nhóm. Xem liên kết API ở trên để biết các trường phản hồi khi thay đổi và lỗi HTTP.
+
+### Thiết lập kênh và duyệt ký ức (beta)
+
+Chủ sở hữu và quản trị viên workspace có quyền quản lý kênh có thể dùng các mục sau trong bảng điều khiển beta.
+
+- **Telegram**. Trong **Định danh & chính sách → Nhóm và chủ đề Telegram**, thêm nhóm bằng ID âm của nhóm. Với diễn đàn, chọn nhóm rồi nhập ID dương của chủ đề và chọn **Thêm chủ đề**. Thiết lập riêng của chủ đề được ưu tiên trước thiết lập của nhóm, rồi đến mặc định cho tất cả nhóm và cuối cùng là chính sách kênh. Chọn **Kế thừa thiết lập** để dùng quy tắc cấp trên. Lưu kênh và thử gửi một tin nhắn trong chủ đề.
+- **Bitrix24 Cloud**. Trong **Định danh & chính sách**, chọn cổng có sẵn hoặc **Thêm cổng**. Nhập tên cổng, tên miền, ID ứng dụng và khóa bí mật. Chọn **Tạo cổng**, sao chép URL cài đặt vào ứng dụng Bitrix24 rồi cài đặt. Quay lại, chọn **Làm mới**, kiểm tra trạng thái **Đã cài đặt** và lưu kênh. Việc thêm hoặc xóa cổng có hiệu lực ngay. Nếu kênh vẫn dùng cổng, hãy chọn cổng khác và lưu trước khi xóa. Người vận hành quản lý các cổng có tên miền riêng.
+- **Bộ nhớ thụ động**. Trong **Ký ức chờ duyệt**, chọn **Duyệt** để lưu một đề xuất hoặc **Từ chối** để bỏ qua. **Xóa** sẽ xóa cả đề xuất lẫn ký ức liên quan. Kiểm tra nội dung trước khi xác nhận. Mỗi lần danh sách hiển thị tối đa 100 mục và tự cập nhật khi bạn duyệt.
 
 ## Hộp ghép nối
 
