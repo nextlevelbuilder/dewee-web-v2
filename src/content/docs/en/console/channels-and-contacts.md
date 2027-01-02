@@ -4,7 +4,7 @@ description: Connect messaging platforms to your agents, decide who may talk to 
 section: console
 order: 9
 screens: [channels, connectivity, contacts, pending-messages]
-updated: 2026-12-06
+updated: 2027-01-02
 ---
 
 Channels put your agents where your customers and colleagues already talk: Telegram, Zalo, Slack and other messaging apps. This page covers four areas in the **Connect** group of the menu: **Channels**, where you connect platforms, **Pairing inbox**, where you approve new senders, **Contacts**, where you see who has written in, and **Pending messages**, where queued messages wait.
@@ -69,6 +69,14 @@ Adding or removing requires an admin. Exit code 2 means invalid input, 4 means p
 
 > [!WARNING]
 > Zalo Personal uses an unofficial protocol, and the Zalo account it signs in with may be locked or banned. Prefer Zalo OA or Zalo Bot where you can.
+
+### Channel setup and memory review (beta)
+
+Workspace owners and admins with channel access can use these controls in the beta console.
+
+- **Telegram**. In **Identity & Policies → Telegram groups and topics**, add a group using its negative group ID. For a forum, select the group, enter the positive topic ID and choose **Add topic**. Topic settings take priority over the group's settings, then defaults for all groups, then the channel policy. Choose **Inherit settings** to use the next level up. Save the channel and try a message in the topic.
+- **Bitrix24 Cloud**. In **Identity & Policies**, choose an existing portal or **Add portal**. Enter the portal name, domain, application ID and secret. Choose **Create portal**, copy the installation URL into your Bitrix24 app and install it. Return, select **Refresh**, check for **Installed** and save the channel. Adding or removing a portal takes effect immediately. Switch any channels using it to another portal and save before removal. Your operator manages custom domains.
+- **Passive Memory**. Under **Memories awaiting review**, choose **Approve** to save a suggestion or **Reject** to skip it. **Delete** removes the suggestion and any associated memory. Read the suggestion before confirming. The queue shows up to 100 entries at a time and refreshes as you review them.
 
 ## Pairing inbox
 

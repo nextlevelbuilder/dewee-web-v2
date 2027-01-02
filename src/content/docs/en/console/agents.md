@@ -4,7 +4,7 @@ description: "Create and manage the agents in a workspace: their model, instruct
 section: console
 order: 3
 screens: [agents]
-updated: 2026-12-04
+updated: 2027-01-02
 ---
 
 An agent is a configured assistant that runs on the workspace runtime. It has its own model, instructions and context files, and a set of skills and tools it is allowed to use. People reach it through Chat, connected channels, schedules, workflows or the API. The **Agents** page is where you create agents and keep them in shape.
@@ -88,6 +88,21 @@ The agent's full page has a header with **Chat** and a **More** menu with **Paus
 - **Routing**: shown only for agents that route through a ChatGPT/Codex OAuth account pool.
 - **Activities**: recent changes to the agent, with links to its traces and events.
 - **Advanced**: per-agent settings in groups: **Model and reasoning**, **Context and tools**, **Behavior**, **Memory and knowledge** and **Capabilities**. Settings the runtime doesn't report are shown but can't be changed. Sandbox, advisor and workspace-path settings are managed by the platform operator.
+
+## Decision rules and configuration permissions (beta)
+
+In the beta workspace console, owners and admins can open an agent to use these controls.
+
+### Review rules before applying them
+
+1. From the agent’s menu, choose **Quick peek → Open full page → Decisions → Open draft**. Describe when the agent should act, for example “Ignore small talk in group chats.” Workspace admins share this draft. Remove passwords and personal details before selecting **Save draft**.
+2. Choose **Compile and review**. Jev receives the draft for analysis. Check added and removed rules, routing changes and statements that will have no effect.
+3. Rewrite ambiguous statements and compile again as needed. Choose **Publish reviewed rules** and confirm. If the version changed, reload and review the latest changes before publishing.
+4. Message routing starts off on first publication. Choose **Shadow** to see what the agent would do while keeping replies unchanged. Run a replay with labelled messages and inspect the results before switching to **Active**. Message rules need a passing replay. Publishing does not enable automatic approvals.
+
+### Check one person's access
+
+From the **Agents** list, open the agent’s menu and choose **Quick peek → Grants**. In **Configuration permissions**, enter the channel user ID, choose a setting and scope, then select **Check current access**. For example, use `agent` for direct messages and pick **Scheduled jobs**. Choose **Allow** or **Deny**, **Save rule**, then check again. Saving replaces a rule for the same user, setting and scope. **All settings** includes permission to write files. After removing a rule, check again because other rules may still apply.
 
 ## Proactive mode
 
