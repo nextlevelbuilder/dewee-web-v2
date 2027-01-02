@@ -76,6 +76,13 @@ export async function getPublishedTranslation(db: D1Database, page: PageRecord):
   return row ? toRecord(row) : null;
 }
 
+export async function featuredPosts(db: D1Database, locale: "en" | "vi") {
+  const { results } = await db.prepare(
+    "SELECT id, slug, title, description, cover, published_at, created_at FROM pages WHERE kind = 'post' AND status = 'published' AND locale = ? AND json_extract(seo, '$.featured') = 1 ORDER BY published_at DESC, id LIMIT 6",
+  ).bind(locale).all<Pick<PageRow, "id" | "slug" | "title" | "description" | "cover" | "published_at" | "created_at">>();
+  return results;
+}
+
 export async function listPublishedPosts(db: D1Database, locale: "en" | "vi", opts: { limit: number; offset?: number; tag?: string }): Promise<{ posts: PageRecord[]; total: number }> {
   const tagClause = opts.tag ? " AND EXISTS (SELECT 1 FROM json_each(pages.tags) WHERE json_each.value = ?)" : "";
   const args: unknown[] = ["post", locale, ...(opts.tag ? [opts.tag] : [])];

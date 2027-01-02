@@ -3,7 +3,7 @@ title: API overview
 description: "The runtime's REST API, WebSocket RPC, OpenAI-compatible chat, public MCP server and webhooks: what each is for, where the reference lives, how errors look."
 section: api
 order: 1
-updated: 2026-11-30
+updated: 2027-01-02
 ---
 
 The runtime's API covers what agents do and how they are configured: agents, sessions, providers, channels, tools, memory and more, so that work can be automated as well as clicked. Console-only matters such as members, billing and support stay in the console. The gateway serves all of it on one port: a REST API under `/v1`, a WebSocket for live sessions, and a few endpoints built for other tools to call. This page maps them out; [Authentication](/docs/api/authentication) explains the keys, and [Webhooks and MCP](/docs/api/webhooks-and-mcp) covers the two integration endpoints.
@@ -30,6 +30,10 @@ The reference on your gateway always matches the version you run, so prefer it o
 | Public MCP server | `POST /mcp/server` | Letting Claude Code, Cursor, VS Code or Gemini CLI use a workspace's knowledge and workflows |
 | Webhooks | `POST /v1/webhooks/llm`, `POST /v1/webhooks/message` | Letting another system trigger an agent or send a message on a channel |
 | Health | `/health`, `/livez`, `/readyz` | Load balancer and orchestrator checks; no authentication |
+
+## Check for upcoming removals
+
+An authenticated `GET /v1/runtime/status` returns a `deprecations` array. It is empty (`[]`) when no notices apply. Each notice has a stable `id` (`rgd_root_mount` or `sqlite_backend`), a `message` explaining the change and an `action` describing [what to do next](/docs/runtime/install-and-run). Match on `id` in scripts.
 
 ## Chat with an agent
 

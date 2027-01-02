@@ -171,6 +171,7 @@ const otherLocale = doc.locale === "en" ? "vi" : "en";
             <div class="field">
               <label for="ed-cover">{E.cover}</label>
               <input id="ed-cover" name="cover" value={doc.cover} class="adm-mono" />
+              <label class="adm-check"><input type="checkbox" role="switch" name="seo.featured" checked={doc.seo.featured === true} />{E.featured}</label>
             </div>
           </div>
         )}

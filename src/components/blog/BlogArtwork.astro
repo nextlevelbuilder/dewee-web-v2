@@ -1,0 +1,41 @@
+---
+interface Props { post: { slug: string; title: string; cover: string | null }; lead?: boolean }
+const { post, lead = false } = Astro.props;
+const seed = Array.from(post.slug).reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
+---
+<div class="art" aria-hidden="true" data-tone={seed % 6} data-shape={Math.floor(seed / 6) % 3}>
+  <div class="art__plate">
+    <svg viewBox="0 0 320 320" fill="none" stroke="currentColor">
+      {Array.from({ length: 16 }, (_, i) => (
+        <ellipse cx="160" cy="160" rx={65 + i * 5} ry={103 + i * 3} transform={`rotate(${i * 8} 160 160)`} />
+      ))}
+    </svg>
+    <span>dewee</span>
+    <strong class:list={{ long: post.title.length > 64 }}>{post.title}</strong>
+  </div>
+  {post.cover && <img src={post.cover} alt="" width="800" height="450" loading={lead ? "eager" : "lazy"} decoding="async" />}
+</div>
+<script>
+  for (const img of document.querySelectorAll<HTMLImageElement>(".art img")) {
+    if (img.complete && !img.naturalWidth) img.remove();
+    else img.addEventListener("error", () => img.remove(), { once: true });
+  }
+</script>
+<style>
+  .art { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 16/9; border-radius: var(--radius-3); background: var(--brand-navy); color: var(--art-paper); }
+  .art__plate, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .art__plate { display: flex; flex-direction: column; justify-content: space-between; padding: 6cqi 7cqi; isolation: isolate;
+    background: radial-gradient(ellipse at 100% 0%, var(--glow), transparent 55%), radial-gradient(ellipse at 85% 110%, var(--bloom), transparent 62%), linear-gradient(115deg,var(--brand-navy),var(--base)); }
+  [data-tone="0"] { --base: var(--brand-iris); --glow: var(--brand-magenta); --bloom: var(--brand-sky); }
+  [data-tone="1"] { --base: var(--art-plum); --glow: var(--art-coral); --bloom: var(--brand-violet); }
+  [data-tone="2"] { --base: var(--art-pine); --glow: var(--art-mint); --bloom: var(--brand-blue); }
+  [data-tone="3"] { --base: var(--art-copper); --glow: var(--art-gold); --bloom: var(--art-plum); }
+  [data-tone="4"] { --base: var(--brand-blue); --glow: var(--art-mint); --bloom: var(--brand-magenta); }
+  [data-tone="5"] { --base: var(--art-wine); --glow: var(--brand-magenta); --bloom: var(--art-coral); }
+  svg { position: absolute; z-index: -1; width: 77%; right: -19%; top: -35%; opacity: .44; }
+  [data-shape="1"] svg { transform: rotate(70deg) scale(1.4); top: 22%; right: -22%; }
+  [data-shape="2"] svg { transform: rotate(120deg) scale(.87); top: -23%; right: -9%; }
+  span { font: 600 4cqi/1 var(--font-display-stack); }
+  strong { font: 550 7.1cqi/1.1 var(--font-display-stack); letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; max-width: 94%; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 6px var(--brand-navy); }
+  strong.long { font-size: 5.7cqi; -webkit-line-clamp: 5; }
+</style>
