@@ -8,6 +8,7 @@
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { SITE } from "~/content/site";
 import { LOCALE_META, langPaths, localePath, pick, type Locale } from "~/i18n/config";
+import { starterHref } from "~/content/use-cases/starter-links";
 import { USE_CASE_DETAIL_UI } from "~/content/pages/use-cases";
 import { CHANNEL_MARKS, USE_CASES, USE_CASES_REVIEWED, areaLabel, useCaseBySlug } from "~/content/use-cases";
 import { articleJsonLd } from "~/lib/json-ld";
@@ -46,6 +47,7 @@ const channels = uc.channels.map((c) => CHANNEL_MARKS[c]);
 const agents = pick(d.agents, locale);
 const accent = areaStyle(uc.area);
 const position = USE_CASES.findIndex((u) => u.slug === uc.slug) + 1;
+const tryHref = starterHref(SITE.appUrl, uc.slug);
 const contactHref = href("/contact?topic=use-case");
 
 const related = d.related.map((relatedSlug) => {
@@ -93,7 +95,7 @@ const jsonLd = [
     eyebrow={team}
     title={title}
     lede={pick(uc.summary, locale)}
-    actions={[{ label: ui.build, href: contactHref }]}
+    actions={[{ label: ui.cta.primary, href: tryHref }, { label: ui.build, href: contactHref, variant: "ghost" }]}
   >
     <NotebookLabel
       slot="aside"
@@ -186,7 +188,7 @@ const jsonLd = [
   <CtaBand
     title={ui.cta.title}
     body={ui.cta.body}
-    primary={{ label: ui.cta.primary, href: contactHref }}
+    primary={{ label: ui.cta.primary, href: tryHref }}
     secondary={{ label: ui.cta.secondary, chat: true }}
     note={ui.cta.note}
   />

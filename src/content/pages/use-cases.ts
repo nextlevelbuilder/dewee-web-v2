@@ -200,10 +200,10 @@ export const USE_CASE_DETAIL_UI: Bi<{
     related: { eyebrow: "Keep reading", title: "Next on the *timetable*." },
     cta: {
       title: "Want this on *your* team's timetable?",
-      body: "Tell us how your team works today. We will shape the agents, tools and approvals around it and set it up with you.",
-      primary: "Build this with us",
+      body: "Open a draft in your workspace. Add a detail about your team, then send the message when you’re ready.",
+      primary: "Open in chat",
       secondary: "Ask dewee about it",
-      note: "On-Premises includes five custom workflows",
+      note: "You choose which AI account to use.",
     },
   },
   vi: {
@@ -241,10 +241,10 @@ export const USE_CASE_DETAIL_UI: Bi<{
     related: { eyebrow: "Đọc tiếp", title: "Tiết *tiếp theo*." },
     cta: {
       title: "Muốn việc này có trong *thời khoá biểu* của đội bạn?",
-      body: "Kể chúng tôi nghe đội bạn đang làm việc thế nào. Chúng tôi sẽ thiết kế agent, công cụ và bước phê duyệt theo đúng cách đó, rồi cùng bạn triển khai.",
-      primary: "Dựng việc này cùng chúng tôi",
+      body: "Mở bản nháp trong không gian làm việc. Bạn có thể thêm thông tin về đội mình rồi gửi khi đã sẵn sàng.",
+      primary: "Mở trong chat",
       secondary: "Hỏi dewee ngay",
-      note: "gói On-Premises đã gồm năm quy trình tuỳ chỉnh",
+      note: "Bạn tự chọn tài khoản AI muốn dùng.",
     },
   },
 };

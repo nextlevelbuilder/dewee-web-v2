@@ -58,7 +58,7 @@ const auditRows = (raw: ReturnType<typeof sqliteD1>["raw"]) =>
 describe("MCP OAuth consent", () => {
   it("offers every scope when the client names none, ticking only the read scopes", async () => {
     const { d1, request } = await setup();
-    expect(request.scopes).toHaveLength(8);
+    expect(request.scopes).toHaveLength(15);
     const ticked = defaultTickedScopes(request.scopes);
     expect(ticked).toEqual(["pages:read", "posts:read", "docs:read"]);
     const tokens = await approve(d1, request, ticked);
@@ -83,7 +83,7 @@ describe("MCP OAuth consent", () => {
 
   it("ignores unknown scope names, and offers every scope when none is known", async () => {
     const { request: onlyUnknown } = await setup("openid profile mcp");
-    expect(onlyUnknown.scopes).toHaveLength(8);
+    expect(onlyUnknown.scopes).toHaveLength(15);
     const { d1, request } = await setup("openid pages:read");
     expect(request.scopes).toEqual(["pages:read"]);
     await expect(issueCode(d1, request, ADMIN, ["pages:write"])).rejects.toSatisfy((e: unknown) => e instanceof OAuthError && e.code === "invalid_scope");

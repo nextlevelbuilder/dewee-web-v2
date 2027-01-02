@@ -54,7 +54,7 @@ Agents can listen and speak when a voice provider is set up:
 
 | Direction | Providers |
 |---|---|
-| Speech to text, for voice notes in chat | Soniox, ElevenLabs, or a proxy service you run |
+| Speech to text, for voice notes in chat | Built-in TinyASR on the Dewee gateway, Soniox, ElevenLabs, or a proxy service you run |
 | Text to speech, for spoken replies | OpenAI, ElevenLabs, Edge, MiniMax, Gemini |
 
 Voice notes are transcribed on Telegram, Discord and Feishu; WhatsApp stays off until an admin turns it on. See [Chat channels](/docs/integrations/channels).

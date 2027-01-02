@@ -9,7 +9,7 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import { SITE } from "~/content/site";
 import { LOCALE_META, localePath, pick, type Locale } from "~/i18n/config";
 import { FLAGSHIPS_REVIEWED, FLAGSHIP_UI, flagshipBySlug } from "~/content/use-cases/flagship";
-import { flagshipTryHref } from "~/content/use-cases/flagship/cards";
+import { starterHref } from "~/content/use-cases/starter-links";
 import { articleJsonLd } from "~/lib/json-ld";
 import PageHero from "~/components/blocks/PageHero.astro";
 import SectionHead from "~/components/blocks/SectionHead.astro";
@@ -29,7 +29,7 @@ const ui = pick(FLAGSHIP_UI, locale);
 const href = (p: string) => localePath(locale, p);
 const path = `/use-cases/${flagship.slug}`;
 const contactHref = href("/contact?topic=use-case");
-const tryHref = flagshipTryHref(SITE.appUrl, flagship.slug);
+const tryHref = starterHref(SITE.appUrl, flagship.slug);
 const jsonLd = [
   {
     ...articleJsonLd({ title: page.meta.title, description: page.meta.description, url: `${SITE.url}${href(path)}`, published: FLAGSHIPS_REVIEWED, modified: FLAGSHIPS_REVIEWED }),

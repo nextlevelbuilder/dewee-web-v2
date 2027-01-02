@@ -3,7 +3,7 @@ title: Chat channels
 description: "The chat apps dewee agents work in, from Telegram and Slack to Zalo, Pancake and Bitrix24: what each supports, who can talk to an agent, and how mature each is."
 section: integrations
 order: 1
-updated: 2026-12-01
+updated: 2026-12-30
 ---
 
 A channel connects an agent to a chat app, so people talk to it where they already work. Each connection belongs to one tenant and points at one agent, and a workspace can connect several accounts of the same app. This page is the catalogue; connecting a channel step by step is in [Channels, pairing and contacts](/docs/console/channels-and-contacts).
@@ -61,7 +61,7 @@ In groups, the agent answers only when it is mentioned, unless you turn mention 
 
 - **Long answers** are split to fit each app: 4,096 characters on Telegram, 4,000 on Slack and Feishu, 2,000 on Discord and Zalo.
 - **Media**: images and files go both ways within each app's limits. Telegram groups several images or files into albums of up to 10.
-- **Voice notes** on Telegram, Discord and Feishu are transcribed before the agent reads them, using the speech-to-text providers you configure. WhatsApp transcription stays off until an admin turns it on. Telegram can route voice messages to a separate agent.
+- **Voice notes** on Telegram, Discord and Feishu use the workspace’s [speech-to-text settings](/docs/console/tools-mcp-and-hooks#transcribe-a-voice-note-with-tinyasr). On gateways with TinyASR (beta), short Vietnamese or English recordings can be transcribed without an API key. WhatsApp transcription stays off until an admin turns it on. Telegram can route voice messages to a separate agent.
 - **Link previews**: on Telegram, turn a channel's **Link Preview** setting off to stop the app showing a preview card for links in the agent's answers. A message that carries a single-use link, such as a link to connect an account or to enter a credential, is always sent with previews off on Telegram, Slack, Discord and Bitrix24, so the app's preview fetcher never opens the link before the person does.
 - **Replies out loud**: agents can answer with synthesised speech when a voice provider is set up. See [LLM and voice providers](/docs/integrations/llm-providers).
 

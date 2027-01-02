@@ -70,7 +70,7 @@ export async function widgetReport(db: D1Database, postId: string, widgetId: str
 
   const props = block.props as unknown as SurveyProps;
   const { results } = await db
-    .prepare("SELECT answers, created_at FROM widget_responses WHERE post_id = ? AND widget_id = ? AND widget_type = 'Survey' ORDER BY created_at DESC LIMIT ?")
+    .prepare("SELECT answers, created_at FROM widget_responses WHERE post_id = ? AND widget_id = ? AND widget_type = 'Survey' ORDER BY created_at DESC, voter LIMIT ?")
     .bind(postId, widgetId, REPORT_ROW_LIMIT)
     .all<{ answers: string | null; created_at: string }>();
   const rows = results.map((r) => {

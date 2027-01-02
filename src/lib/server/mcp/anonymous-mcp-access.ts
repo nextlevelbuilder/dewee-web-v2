@@ -22,6 +22,15 @@ export function wantsSignIn(url: URL): boolean {
   return url.searchParams.has("login");
 }
 
+const PUBLISH_SCOPES = ["posts:read", "posts:write"] as const;
+
+// An explicit publishing URL requests both permissions. Only the client's actual grant authorizes calls.
+export function publisherChallenge(url: URL, granted?: readonly string[]): string {
+  if (url.searchParams.get("login") !== "posts") return "";
+  if (granted && PUBLISH_SCOPES.every((s) => granted.includes(s))) return "";
+  return (granted ? ', error="insufficient_scope"' : "") + `, scope="${PUBLISH_SCOPES.join(" ")}"`;
+}
+
 /** True when any JSON-RPC message calls a tool that only signed-in callers have. */
 export function callsPrivateTool(payload: unknown): boolean {
   const messages = Array.isArray(payload) ? payload : [payload];

@@ -14,6 +14,7 @@ class Statement {
     return new Statement(this.db, this.sql, params as SQLInputValue[]);
   }
   async run() {
+    if (/^\s*SELECT\b/i.test(this.sql)) return { ...await this.all(), meta: {} };
     const r = this.db.prepare(this.sql).run(...this.params);
     return { success: true, meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) }, results: [] };
   }

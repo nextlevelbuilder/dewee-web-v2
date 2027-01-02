@@ -54,7 +54,7 @@ Agent có thể nghe và nói khi đã cấu hình provider giọng nói:
 
 | Chiều | Provider |
 |---|---|
-| Giọng nói thành văn bản, cho tin nhắn thoại trong chat | Soniox, ElevenLabs, hoặc một dịch vụ proxy bạn tự chạy |
+| Giọng nói thành văn bản, cho tin nhắn thoại trong chat | TinyASR tích hợp trên máy chủ Dewee, Soniox, ElevenLabs, hoặc một dịch vụ proxy bạn tự chạy |
 | Văn bản thành giọng nói, cho câu trả lời bằng giọng | OpenAI, ElevenLabs, Edge, MiniMax, Gemini |
 
 Tin nhắn thoại được chuyển thành văn bản trên Telegram, Discord và Feishu; trên WhatsApp, việc này tắt cho tới khi admin bật lên. Xem [Kênh chat](/docs/integrations/channels).
