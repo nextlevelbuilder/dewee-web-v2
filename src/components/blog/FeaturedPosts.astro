@@ -27,7 +27,7 @@ const title = curated ? (vi ? "Bài viết nổi bật" : "Featured stories") : 
         <BlogArtwork post={post} lead={i === 0} />
         <div class="copy">
           <time datetime={post.published_at ?? post.created_at}>{formatDate(post.published_at ?? post.created_at, locale)}</time>
-          {post.cover && <h3>{post.title}</h3>}
+          <h3 class:list={{ "sr-only": !post.cover }}>{post.title}</h3>
           <p>{post.description || post.title}</p>
           <strong>{vi ? "Đọc bài viết" : "Read story"} <Icon name="arrow-right" /></strong>
         </div>

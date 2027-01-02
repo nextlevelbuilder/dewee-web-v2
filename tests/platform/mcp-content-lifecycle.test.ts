@@ -60,7 +60,9 @@ describe("Blog discovery", () => {
     expect(new Set([...first.posts, ...last.posts].map((p) => p.id)).size).toBe(7);
     await call("update_post", { id: post.id, version: 2, seo: { description: "New" } });
     expect(await featuredPosts(d1, "en")).toHaveLength(1);
-    await call("update_post", { id: post.id, version: 3, seo: { featured: false } });
+    const cleared = await call("update_post", { id: post.id, version: 3, seo: { featured: true, noindex: false } });
+    expect(cleared.structuredContent.seo).toEqual({ featured: true, noindex: false });
+    await call("update_post", { id: post.id, version: 4, seo: { featured: false } });
     expect(await featuredPosts(d1, "en")).toEqual([]);
   });
 });

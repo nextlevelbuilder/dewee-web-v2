@@ -51,6 +51,8 @@ export function payloadFromForm(form: HTMLFormElement, kind: "page" | "post", is
     body.body_md = String(data.get("body_md") ?? "");
     body.author = text("author") || null;
     body.cover = text("cover") || null;
+    // A full form can clear every SEO field. Distinguish it from a feature-only patch.
+    seo.noindex = data.has("seo.noindex");
     seo.featured = data.has("seo.featured");
   }
   return { body, jsonError };
