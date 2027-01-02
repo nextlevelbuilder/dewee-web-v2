@@ -3,7 +3,9 @@ import type { ApiScope } from "../../src/lib/server/auth/api-key-format";
 import { handleMessage } from "../../src/lib/server/mcp/json-rpc";
 import { MCP_SERVER, type McpCtx } from "../../src/lib/server/mcp/mcp-tools";
 import { createPage } from "../../src/lib/server/pages/page-service";
-import { sqliteD1 } from "../helpers/sqlite-d1";
+import { survey } from "../blog/interactive-fixtures";
+import { readHandoff, keyRequest, previewRequest } from "../../src/lib/server/mcp/admin-handoff";
+import { memoryKv, sqliteD1 } from "../helpers/sqlite-d1";
 
 // The media module reads bindings through cloudflare:workers; these tests pass the database in.
 vi.mock("cloudflare:workers", () => ({ env: {} }));
@@ -12,7 +14,8 @@ type ToolResult = { isError?: boolean; content: { text: string }[]; structuredCo
 
 function setup(scopes: ApiScope[]) {
   const { d1, raw } = sqliteD1();
-  const ctx = { env: { DB: d1 }, principal: { kind: "api_key", email: "agent@dewee.sh", scopes, actor: "key:test" } } as unknown as McpCtx;
+  const { kv } = memoryKv();
+  const ctx = { env: { DB: d1, KV: kv }, principal: { kind: "api_key", email: "agent@dewee.sh", scopes, actor: "key:test" } } as unknown as McpCtx;
   const list = async () => {
     const res = (await handleMessage(MCP_SERVER, { jsonrpc: "2.0", id: 1, method: "tools/list" }, ctx)) as { result: { tools: { name: string; annotations?: Record<string, boolean> }[] } };
     return res.result.tools;
@@ -22,7 +25,7 @@ function setup(scopes: ApiScope[]) {
     return res.result;
   };
   const count = (table: string) => (raw.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get() as { n: number }).n;
-  return { d1, list, call, count, raw };
+  return { d1, list, call, count, raw, kv };
 }
 
 describe("Website admin MCP", () => {
@@ -38,6 +41,36 @@ describe("Website admin MCP", () => {
     }
   });
 
+  it("binds temporary previews and key proposals to the current admin", async () => {
+    const { call, kv } = setup(["keys:write", "posts:read"]);
+    const key = await call("prepare_api_key", { name: "review", scopes: ["posts:read"] });
+    const id = String(key.structuredContent.url).split("=")[1];
+    expect(await readHandoff(kv, "keys", id, "other@example.org", keyRequest)).toBeNull();
+    expect(await readHandoff(kv, "keys", id, "agent@dewee.sh", keyRequest)).toMatchObject({ name: "review", expires_days: "90" });
+    const preview = await call("preview_post", { content: { title: "Draft" } });
+    const ref = String(preview.structuredContent.url).split("=")[1];
+    expect(await readHandoff(kv, "preview", ref, "agent@dewee.sh", previewRequest)).toMatchObject({ kind: "post", content: { title: "Draft" } });
+  });
+
+  it("paginates survey text and CSV without exposing retired questions", async () => {
+    const { d1, raw, call } = setup(["widgets:read"]);
+    const post = await seedPost(d1, { blocks: [survey], body_md: 'Intro\n\n::widget{id="survey-1"}' });
+    for (const voter of ["a", "b"]) {
+      raw.prepare("INSERT INTO widget_responses (post_id,widget_id,widget_type,voter,answers) VALUES (?,?,?,?,?)")
+        .run(post.id, "survey-1", "Survey", voter, JSON.stringify({ wish: "wish-" + voter, removed: "hidden-answer" }));
+    }
+    for (const name of ["get_widget_report", "export_survey_csv"]) {
+      const args = { post_id: post.id, widget_id: "survey-1", limit: 1 };
+      const first = await call(name, args);
+      expect(first.structuredContent.next_offset).toBe(1);
+      expect(JSON.stringify(first)).not.toContain("hidden-answer");
+      const last = await call(name, { ...args, offset: 1 });
+      expect(last.structuredContent.next_offset).toBeNull();
+      expect(JSON.stringify(last)).toContain("wish-");
+      expect(last.structuredContent).not.toEqual(first.structuredContent);
+    }
+  });
+
   it("reads counts, previews and key metadata, requires confirmation and records revocations", async () => {
     const { d1, call, raw } = setup(["dashboard:read", "audit:read", "keys:read", "keys:write", "connections:read", "connections:write", "widgets:read", "posts:read"]);
     const post = await seedPost(d1);
@@ -47,7 +80,7 @@ describe("Website admin MCP", () => {
       .run(id, "review", "abcdefgh", "never-return-this", "pages:read", "admin@example.org");
     expect((await call("get_dashboard", {})).structuredContent.active_keys).toBe(1);
     expect(JSON.stringify(await call("list_api_keys", {}))).not.toContain("never-return-this");
-    expect((await call("prepare_api_key", {})).structuredContent.status).toBe("requires_admin");
+    expect((await call("prepare_api_key", { name: "demo", scopes: ["pages:write"] })).structuredContent.error?.code).toBe("forbidden");
     expect((await call("revoke_api_key", { id })).isError).toBe(true);
     expect((await call("revoke_api_key", { id, confirm: true })).structuredContent.revoked).toBe(true);
     expect((await call("get_dashboard", {})).structuredContent.active_keys).toBe(0);

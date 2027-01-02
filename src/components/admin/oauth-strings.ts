@@ -9,7 +9,7 @@ export const OAUTH_UI = {
     unverified: "The app chose its own name, so trust the address above, not the name.",
     signedInAs: "Signing in as",
     scopes: "Allow this app to",
-    writeNote: "Read access is ticked for you. Write access, uploads and leads stay off unless you tick them.",
+    writeNote: "Only reading pages, posts and docs is selected by default. Other permissions require your choice.",
     ttl: "Access tokens last one hour and refresh for up to 30 days. Revoke the connection any time under Connected apps; removing your address from the admin allowlist also cuts the app off.",
     allow: "Allow",
     deny: "Deny",

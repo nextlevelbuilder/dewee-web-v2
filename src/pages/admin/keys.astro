@@ -4,6 +4,7 @@
  * Both actions are same-origin form POSTs carrying the session's CSRF token. Each create form
  * carries a one-time nonce, so refreshing the page (which re-posts the form) cannot mint a second key.
  */
+import { keyRequest, readHandoff } from "~/lib/server/mcp/admin-handoff";
 import AdminLayout from "~/components/admin/AdminLayout.astro";
 import Icon from "~/components/ui/Icon.astro";
 import { ADMIN } from "~/components/admin/admin-strings";
@@ -19,6 +20,9 @@ const auth = await requireAdmin(Astro);
 if (auth instanceof Response) return auth;
 const db = platformEnv().DB;
 const K = ADMIN.keys;
+const requestId = Astro.url.searchParams.get("request");
+const proposal = await readHandoff(platformEnv().KV, "keys", requestId, auth.session.email, keyRequest);
+if (requestId && !proposal) return new Response("Request unavailable. Ask for a new key link.", { status: 404 });
 let created: { key: string; name: string } | null = null;
 let message: { kind: "error" | "success"; text: string } | null = null;
 
@@ -95,20 +99,20 @@ const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "—");
     <input type="hidden" name="nonce" value={crypto.randomUUID()} />
     <div class="field">
       <label for="key-name">{K.name}</label>
-      <input id="key-name" name="name" required maxlength="80" />
+      <input id="key-name" name="name" value={proposal?.name} required maxlength="80" />
       <p class="hint">{K.nameHint}</p>
     </div>
     <fieldset class="adm-scopes">
       <legend class="label">{K.scopes}</legend>
       {API_SCOPES.map((s) => (
-        <label class="adm-check"><input type="checkbox" name="scopes" value={s} checked={["pages:read", "posts:read", "leads:read", "docs:read"].includes(s)} /> <code>{s}</code></label>
+        <label class="adm-check"><input type="checkbox" name="scopes" value={s} checked={proposal ? proposal.scopes.includes(s) : ["pages:read", "posts:read", "leads:read", "docs:read"].includes(s)} /> <code>{s}</code></label>
       ))}
     </fieldset>
     <div class="field adm-expiry">
       <label for="key-expires">{K.expires}</label>
       <select id="key-expires" name="expires">
-        <option value="">{K.never}</option>
-        {EXPIRY_DAYS.map((d) => <option value={d} selected={d === 90}>{d} {K.days}</option>)}
+        <option value="" selected={proposal?.expires_days === "never"}>{K.never}</option>
+        {EXPIRY_DAYS.map((d) => <option value={d} selected={d === Number(proposal?.expires_days ?? 90)}>{d} {K.days}</option>)}
       </select>
     </div>
     <button class="btn btn--primary" type="submit"><Icon name="key" />{K.create}</button>
