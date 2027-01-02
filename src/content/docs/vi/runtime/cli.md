@@ -3,7 +3,7 @@ title: Tham chiếu CLI
 description: "Dòng lệnh dewee: global flag, cách CLI tìm gateway và key của bạn, định dạng đầu ra, và mọi nhóm lệnh cho agent, skill, workflow, bộ nhớ và quản trị."
 section: runtime
 order: 2
-updated: 2026-12-06
+updated: 2027-01-02
 ---
 
 Chính binary `dewee` dùng để chạy gateway cũng là client dòng lệnh của nó. Phần lớn lệnh nói chuyện với một gateway đang chạy qua HTTP hoặc WebSocket, trên máy hay từ xa, nên người vận hành có thể viết script cho gần như mọi việc làm được trong console. Một vài lệnh bảo trì làm việc trực tiếp với cơ sở dữ liệu và chỉ dùng trên máy chủ.
@@ -105,6 +105,8 @@ dewee mcp list --json
 | <code id="dewee-doctor">dewee doctor</code> | In phiên bản, đường dẫn cấu hình và trạng thái cơ sở dữ liệu |
 | <code id="dewee-config">dewee config</code> | `show` (đã che secret), `path`, `validate` |
 | <code id="dewee-auth">dewee auth</code> | `status` và `logout` cho tài khoản ChatGPT kết nối qua gateway. `settings-authority` (beta, từ v3.68.0-beta.4; thêm `-o json` khi viết script) cho biết thông tin xác thực hiện tại có được đổi các cài đặt agent chỉ người thật được đổi hay không, nếu không thì vì sao. Lệnh gọi `GET /v1/auth/settings-authority` và không thay đổi gì; xem [Những cài đặt chỉ người thật được đổi](/docs/console/agents#những-cài-đặt-chỉ-người-thật-được-đổi) |
+
+Hai mục trong `dewee doctor` cảnh báo về [thành phần sắp ngừng hỗ trợ](/docs/runtime/install-and-run). Mục `gateway.deprecations` hiển thị thông báo từ gateway đang chạy. Với bản tự biên dịch dùng SQLite, mục `database.deprecation` cảnh báo về cơ sở dữ liệu trên máy. Cả hai cảnh báo đều không làm lệnh thất bại.
 
 ## Agent và hội thoại
 

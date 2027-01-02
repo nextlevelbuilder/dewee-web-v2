@@ -3,7 +3,7 @@ title: Tổng quan API
 description: "REST API, WebSocket RPC, chat tương thích OpenAI, MCP server công khai và webhook của runtime: mỗi phần để làm gì, tài liệu ở đâu, lỗi trông ra sao."
 section: api
 order: 1
-updated: 2026-11-30
+updated: 2027-01-02
 ---
 
 API của runtime bao quát những gì agent làm và cách cấu hình chúng: agent, session, provider, channel, tool, bộ nhớ và nhiều thứ khác, nên các việc này tự động hoá được chứ không chỉ bấm tay. Những phần riêng của console như thành viên, thanh toán và hỗ trợ thì vẫn nằm trong console. Gateway phục vụ tất cả trên cùng một cổng: REST API dưới `/v1`, một WebSocket cho các phiên trực tiếp, và vài endpoint dành cho phần mềm khác gọi vào. Trang này vẽ bản đồ tổng thể; [Xác thực](/docs/api/authentication) giải thích về key, còn [Webhook và MCP](/docs/api/webhooks-and-mcp) nói về hai endpoint tích hợp.
@@ -30,6 +30,10 @@ Tài liệu trên gateway luôn khớp đúng phiên bản bạn đang chạy, n
 | MCP server công khai | `POST /mcp/server` | Cho Claude Code, Cursor, VS Code hoặc Gemini CLI dùng tri thức và workflow của workspace |
 | Webhook | `POST /v1/webhooks/llm`, `POST /v1/webhooks/message` | Cho hệ thống khác kích hoạt agent hoặc gửi tin nhắn qua một channel |
 | Kiểm tra sức khoẻ | `/health`, `/livez`, `/readyz` | Cho load balancer và orchestrator; không cần xác thực |
+
+## Kiểm tra thành phần sắp ngừng hỗ trợ
+
+Sau khi xác thực, gọi `GET /v1/runtime/status` để nhận mảng `deprecations`. Mảng này rỗng (`[]`) khi không có cảnh báo. Mỗi cảnh báo có mã cố định `id` (`rgd_root_mount` hoặc `sqlite_backend`), trường `message` giải thích thay đổi và trường `action` hướng dẫn [bước tiếp theo](/docs/runtime/install-and-run). Khi viết script, hãy dựa vào `id` để phân loại cảnh báo.
 
 ## Trò chuyện với agent
 

@@ -3,7 +3,7 @@ title: Cài đặt và chạy gateway
 description: Chạy runtime dewee bằng Docker hoặc từ mã nguồn, đặt các biến môi trường cần thiết, chọn edition, và giữ hệ thống ổn định với nâng cấp, sao lưu và khôi phục.
 section: runtime
 order: 1
-updated: 2026-11-08
+updated: 2027-01-02
 ---
 
 Runtime là phần làm việc thật sự của dewee: agent, tool, channel, lịch chạy và workflow đều chạy bên trong một tiến trình gateway duy nhất. Tại Việt Nam, dewee được cung cấp dưới hình thức Tự cài đặt và On-Premises; với On-Premises, bạn vận hành gateway này trên hạ tầng của mình. Nếu bạn tự cài đặt, hãy làm theo [Tự cài đặt dewee](/docs/get-started/self-install). Trang này dành cho người vận hành: cài đặt, trỏ tới cơ sở dữ liệu và giữ cho nó chạy ổn định.
@@ -15,6 +15,13 @@ Runtime là phần làm việc thật sự của dewee: agent, tool, channel, l�
 - **Hai secret tạo một lần**: gateway token, mà client gửi kèm dưới dạng bearer token, và khoá mã hoá cho các secret được lưu trữ.
 
 Các biến môi trường vẫn giữ tiền tố gốc `GOCLAW_` của runtime. Điều này là bình thường; hãy dùng đúng tên như trong trang này.
+
+## Khi có cảnh báo sắp ngừng hỗ trợ
+
+Gateway vẫn hoạt động. Mở trang **Tình trạng runtime** trong bảng điều khiển Dewee (CCP) hoặc chạy [`dewee doctor`](/docs/runtime/cli#dewee-doctor). Nhật ký khởi động cho biết thành phần nào sắp ngừng được hỗ trợ.
+
+- **`deprecation.rgd_root_mount`** xuất hiện khi gateway hiển thị bảng điều khiển tích hợp (RGD) tại `/`. Hãy chuyển sang CCP nếu bạn cần giao diện web. Bạn vẫn có thể quản lý gateway qua API, CLI `dewee` và MCP khi không dùng bảng điều khiển. Hãy thử cách quản lý này trước khi đặt `DEWEE_RGD_MOUNT=off`.
+- **`deprecation.sqlite_backend`** xuất hiện khi bản tự biên dịch dùng SQLite để lưu dữ liệu. Hãy sao lưu tệp cơ sở dữ liệu và giữ một bản sao `GOCLAW_ENCRYPTION_KEY` ở nơi an toàn trước khi chuyển sang PostgreSQL. Các bản phát hành chính thức đã dùng PostgreSQL.
 
 ## Chạy bằng Docker
 

@@ -3,7 +3,7 @@ title: Biến môi trường
 description: Toàn bộ biến môi trường mà trình cài đặt, gateway và bảng điều khiển dewee đọc, kèm giá trị mặc định, tác dụng, điều kiện đi kèm và biến nào cần giữ bí mật.
 section: runtime
 order: 4
-updated: 2026-12-06
+updated: 2027-01-02
 ---
 
 Trang này liệt kê các biến môi trường dewee đọc, chia theo thành phần đọc chúng. Nếu bạn cần các bước cài đặt, hãy bắt đầu từ [Cài đặt và chạy gateway](/docs/runtime/install-and-run) hoặc [Tự cài đặt](/docs/get-started/self-install).
@@ -86,7 +86,7 @@ Gateway đọc các biến này (lệnh `dewee` không kèm lệnh con).
 | Biến | Mặc định | Tác dụng |
 |---|---|---|
 | `GOCLAW_POSTGRES_DSN` | chưa đặt | Chuỗi kết nối PostgreSQL. Bản build chuẩn bắt buộc phải có. **Bí mật.** |
-| `GOCLAW_STORAGE_BACKEND` | `postgres` | `postgres` hoặc `sqlite`. SQLite cần bản build có hỗ trợ SQLite và chỉ chạy trên một máy. |
+| `GOCLAW_STORAGE_BACKEND` | `postgres` | Các bản chính thức dùng PostgreSQL. Chỉ bản tự biên dịch mới dùng được `sqlite` trên một máy. Tuỳ chọn này sắp ngừng được hỗ trợ. |
 | `GOCLAW_SQLITE_PATH` | `<thư mục dữ liệu>/dewee.db` | File SQLite, khi dùng `sqlite`. |
 | `GOCLAW_REDIS_DSN` | chưa đặt | Chuỗi kết nối Redis, chỉ cho bản build có hỗ trợ Redis. **Bí mật.** |
 | `GOCLAW_EDITION` | `lite` khi dùng SQLite, còn lại `standard` | Ép dùng `standard` hoặc `lite`. Giá trị lạ chỉ bị cảnh báo và dùng `standard`. |
@@ -426,7 +426,7 @@ Xem yêu cầu của máy chủ và cách lưu dữ liệu trong [Môi trường
 | `DEWEE_ROUTER_URL`, `ROUTER_OPERATOR_TOKEN` | chưa đặt | Địa chỉ Router (HTTPS) và token vận hành (**bí mật**) để mở tài khoản. Token là tùy chọn khi bật liên kết bằng token tài khoản. |
 | `DEWEE_ROUTER_TOKEN_LINK_ENABLED` | tắt | Cho phép chủ sở hữu và quản trị viên workspace liên kết tài khoản có sẵn. |
 | `DEWEE_ROUTER_TOPUP_URL` | chưa đặt | Trang thanh toán HTTPS mà `dewee router topup` hiển thị. Xem [Dewee Router](/vi/docs/integrations/dewee-router). |
-| `DEWEE_RGD_MOUNT` | `root` | Nơi phục vụ dashboard của runtime: `root`, `hidden` hoặc `off`. Bản tự cài đặt đặt `hidden`, vì bảng điều khiển là cửa vào chính. |
+| `DEWEE_RGD_MOUNT` | `root` | Bảng điều khiển tích hợp sắp ngừng được hỗ trợ. Bản tự cài đặt dùng `hidden` và mở CCP. Hai tuỳ chọn khác là `root` và `off`. |
 
 ## Bảng điều khiển
 

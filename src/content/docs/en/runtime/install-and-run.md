@@ -3,7 +3,7 @@ title: Install and run the gateway
 description: Run the dewee runtime with Docker or from source, set the environment it needs, choose an edition, and keep it healthy with upgrades, backups and restores.
 section: runtime
 order: 1
-updated: 2026-11-08
+updated: 2027-01-02
 ---
 
 The runtime is the part of dewee that does the work: agents, tools, channels, schedules and workflows all run inside one gateway process. Every deployment runs the same gateway, whether we host it or you do. This page is for the operator who installs it, points it at a database and keeps it running.
@@ -15,6 +15,13 @@ The runtime is the part of dewee that does the work: agents, tools, channels, sc
 - **Two secrets you generate once**: the gateway token, which clients send as a bearer token, and the encryption key for stored secrets.
 
 The environment variables keep the runtime's original `GOCLAW_` prefix. That is expected; use the names exactly as shown here.
+
+## If you see a retirement warning
+
+The gateway still works. Check **Runtime health** in the Dewee control panel (CCP) or run [`dewee doctor`](/docs/runtime/cli#dewee-doctor). The startup log tells you which part to replace.
+
+- **`deprecation.rgd_root_mount`** means the gateway serves its built-in dashboard (RGD) at `/`. That dashboard is deprecated. Move to CCP for a web interface. Running without a dashboard remains supported through the API, the `dewee` CLI and MCP. Check that you can manage the gateway this way before setting `DEWEE_RGD_MOUNT=off`.
+- **`deprecation.sqlite_backend`** means a custom build stores data in SQLite. This option is deprecated. Back up the database file and keep a secure copy of `GOCLAW_ENCRYPTION_KEY` before moving to PostgreSQL. Official builds already use PostgreSQL.
 
 ## Run with Docker
 
