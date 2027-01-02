@@ -82,6 +82,7 @@ export const ADMIN = {
     author: "Author",
     authorHint: "A founder id (duy, cuong, viet) links to their profile. Empty means the dewee team.",
     cover: "Cover image URL",
+    featured: "Feature in the blog carousel",
     seo: "Search and sharing",
     seoTitle: "SEO title",
     seoDescription: "SEO description",

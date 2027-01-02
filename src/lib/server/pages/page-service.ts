@@ -38,6 +38,7 @@ function withWarnings(record: PageRecord): PageRecord {
 
 /** Validates the full editable state; returns column values ready for D1. */
 export function prepare(kind: PageKind, state: Omit<Editable, "blocks" | "seo" | "tags"> & { blocks: unknown[]; seo: object; tags: string[] }): Editable {
+  if (kind !== "post" && "featured" in state.seo) throw badRequest("Only posts can be featured.");
   const slugProblem = slugError(state.slug, kind);
   if (slugProblem) throw new ApiError(422, "validation_failed", slugProblem, [{ path: "slug", message: slugProblem }]);
   const blocks = validateBlocks(state.blocks, { context: kind });
@@ -147,7 +148,10 @@ export function patchState(kind: PageKind, current: PageRow, patch: Omit<UpdateP
     ...editableOf(current),
     ...patch,
     blocks: patch.blocks ?? base.blocks,
-    seo: patch.seo ?? base.seo,
+    // A feature-only edit preserves search metadata. SEO replacements preserve curation.
+    seo: patch.seo === undefined ? base.seo
+      : Object.keys(patch.seo).length === 1 && patch.seo.featured !== undefined ? { ...base.seo, ...patch.seo }
+      : { ...(base.seo.featured !== undefined ? { featured: base.seo.featured } : {}), ...patch.seo },
     tags: patch.tags ?? base.tags,
   });
 }

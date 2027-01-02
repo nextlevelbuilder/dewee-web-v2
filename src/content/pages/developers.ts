@@ -3,7 +3,7 @@
  * Markdown twins). Every fact here is read from the code that implements it:
  * src/lib/server/api/* (routes, errors, If-Match, Idempotency-Key, pagination, media limits),
  * src/lib/server/auth/api-key-format.ts (key format and scopes), src/pages/mcp.ts and
- * src/lib/server/mcp/mcp-tools.ts (44 tools), src/components/webmcp/* (browser tools),
+ * src/lib/server/mcp/mcp-tools.ts (45 tools), src/components/webmcp/* (browser tools),
  * cli/ (the dewee-web CLI) and SeoHead.astro (the `.md` twin and llms.txt links).
  * Code samples are shared by both languages; only the words around them are translated.
  */
@@ -163,10 +163,11 @@ poll, quiz, survey, sandboxed demo, callout, steps.`,
 }`,
 };
 
-/** The 44 MCP tool names, in the order tools/list returns them. */
+/** The 45 MCP tool names, in the order tools/list returns them. */
 const MCP_NAMES = [
   "list_blocks",
   "get_block_schema",
+  "get_blog_writing_skill",
   "get_admin_capabilities",
   "get_dashboard",
   "preview_page",
@@ -241,7 +242,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       items: [
         { title: "REST API", meta: "/api/v1 · OpenAPI 3.1", href: "#api", icon: "braces" },
         { title: "CLI", meta: "dewee-web · Node 22+", href: "#cli", icon: "square-terminal" },
-        { title: "MCP server", meta: "dewee.sh/mcp · 44 tools", href: "#mcp", icon: "plug" },
+        { title: "MCP server", meta: "dewee.sh/mcp · 45 tools", href: "#mcp", icon: "plug" },
         { title: "WebMCP", meta: "tools in the browser tab", href: "#webmcp", icon: "mouse-pointer-click" },
         { title: "Markdown and llms.txt", meta: "any page as .md", href: "#markdown", icon: "file-text" },
       ],
@@ -361,9 +362,10 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         body: "For clients that only launch local servers. The CLI bridges stdio to the remote server, so nothing else runs on your machine.",
         snippets: [{ label: "Any client that reads mcpServers", code: CODE.stdio }],
       },
-      toolsTitle: "The 44 tools",
+      toolsTitle: "The 45 tools",
       toolsNote: "get_page, list_revisions, get_revision and restore_revision work on blog posts too: pass kind: post. Pass the version you last read on every update and status change; delete needs it, plus the slug typed back. Publish, unpublish and archive are safe to repeat; create, update, restore and delete are not, so re-read before you retry one. The docs editing tools read Git and open a pull request for review; nothing in /docs changes until it is merged and deployed. search_docs and fetch_doc read the published docs and need no scope; they also answer without sign-in: a request to /mcp with no credentials gets just these two. Add ?login to the URL (https://dewee.sh/mcp?login) to sign in. For blog publishing add a new connection at https://dewee.sh/mcp?login=posts and approve posts:read and posts:write. If the client requests only read access, set both scopes in the client before reconnecting.",
       tools: mcpTools({
+        get_blog_writing_skill: "Read skill://dewee-blog-writing/SKILL.md for SEO, research and visuals. Use update_post with seo.featured to curate the blog.",
         get_admin_capabilities: "Check granted and missing scopes",
         get_dashboard: "View site totals",
         preview_page: "Preview a saved page as admin",
@@ -477,7 +479,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       items: [
         { title: "REST API", meta: "/api/v1 · OpenAPI 3.1", href: "#api", icon: "braces" },
         { title: "CLI", meta: "dewee-web · Node 22+", href: "#cli", icon: "square-terminal" },
-        { title: "MCP server", meta: "dewee.sh/mcp · 44 công cụ", href: "#mcp", icon: "plug" },
+        { title: "MCP server", meta: "dewee.sh/mcp · 45 công cụ", href: "#mcp", icon: "plug" },
         { title: "WebMCP", meta: "công cụ ngay trong tab", href: "#webmcp", icon: "mouse-pointer-click" },
         { title: "Markdown và llms.txt", meta: "trang nào cũng có .md", href: "#markdown", icon: "file-text" },
       ],
@@ -597,9 +599,10 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         body: "Cho các client chỉ khởi chạy server cục bộ. CLI làm cầu nối stdio tới server từ xa, nên máy bạn không phải chạy thêm gì.",
         snippets: [{ label: "Mọi client đọc cấu hình mcpServers", code: CODE.stdio }],
       },
-      toolsTitle: "44 công cụ",
+      toolsTitle: "45 công cụ",
       toolsNote: "get_page, list_revisions, get_revision và restore_revision dùng được cho cả bài blog: chỉ cần truyền kind: post. Hãy gửi version bạn đọc gần nhất mỗi lần sửa hay đổi trạng thái; lệnh xoá bắt buộc có version và slug gõ lại để xác nhận. Publish, unpublish và archive gọi lại nhiều lần vẫn an toàn; create, update, restore và delete thì không, nên đọc lại trước khi thử lại. Các công cụ sửa docs đọc từ Git và mở pull request để review; /docs chỉ thay đổi sau khi PR được merge và deploy. search_docs và fetch_doc đọc docs đã phát hành, không cần scope nào, và dùng được không cần đăng nhập: request tới /mcp không kèm thông tin xác thực chỉ thấy hai công cụ này. Thêm ?login vào URL (https://dewee.sh/mcp?login) để đăng nhập. Để đăng bài, tạo kết nối mới tại https://dewee.sh/mcp?login=posts và chọn posts:read cùng posts:write. Nếu ứng dụng chỉ yêu cầu quyền đọc, hãy chọn cả hai quyền trong ứng dụng trước khi kết nối lại.",
       tools: mcpTools({
+        get_blog_writing_skill: "Đọc skill://dewee-blog-writing/SKILL.md để nghiên cứu, viết bài SEO và minh họa. Dùng update_post với seo.featured để chọn bài nổi bật.",
         get_admin_capabilities: "Kiểm tra quyền đã cấp và còn thiếu",
         get_dashboard: "Xem số liệu tổng quan",
         preview_page: "Xem trước trang đã lưu trong quản trị",

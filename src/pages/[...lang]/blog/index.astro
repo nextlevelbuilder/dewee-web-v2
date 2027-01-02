@@ -13,11 +13,13 @@ import { t } from "~/i18n/ui";
 import { BLOG } from "~/content/pages/blog";
 import { readingMinutes } from "~/lib/blocks/safe-markdown";
 import { platformEnv } from "~/lib/server/api/platform-env";
-import { listPublishedPosts } from "~/lib/server/pages/page-queries";
+import BlogArtwork from "~/components/blog/BlogArtwork.astro";
+import FeaturedPosts from "~/components/blog/FeaturedPosts.astro";
+import { featuredPosts, listPublishedPosts } from "~/lib/server/pages/page-queries";
 
 export const prerender = false;
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 6;
 const { lang } = Astro.params;
 if (lang !== undefined && lang !== "vi") return new Response(null, { status: 404 });
 const locale = lang === "vi" ? "vi" : "en";
@@ -31,8 +33,13 @@ if (!Number.isInteger(pageNo) || pageNo < 1 || pageNo > 1000 || (tagParam && tag
 }
 
 let result;
+let featured: Awaited<ReturnType<typeof featuredPosts>> = [];
 try {
-  result = await listPublishedPosts(platformEnv().DB, locale, { limit: PAGE_SIZE, offset: (pageNo - 1) * PAGE_SIZE, tag: tagParam });
+  const db = platformEnv().DB;
+  [result, featured] = await Promise.all([
+    listPublishedPosts(db, locale, { limit: PAGE_SIZE, offset: (pageNo - 1) * PAGE_SIZE, tag: tagParam }),
+    !tagParam && pageNo === 1 ? featuredPosts(db, locale) : [],
+  ]);
 } catch (err) {
   console.error("blog index: query failed", err instanceof Error ? err.message : err);
   return new Response(null, { status: 503, headers: { "retry-after": "30" } });
@@ -52,6 +59,8 @@ const listUrl = (n: number) => {
 };
 const L = BLOG.labels;
 const filtered = Boolean(tagParam) || pageNo > 1;
+const start = Math.max(1, Math.min(pageNo - 1, lastPage - 2));
+const numbers = Array.from({ length: Math.min(3, lastPage) }, (_, i) => start + i);
 ---
 
 <BaseLayout
@@ -73,6 +82,10 @@ const filtered = Boolean(tagParam) || pageNo > 1;
 
   <section class="section band">
     <div class="container blog">
+      {!filtered && posts.length > 0 && (
+        <FeaturedPosts locale={locale} curated={featured.length > 0} posts={featured.length ? featured : posts.slice(0, 3)} />
+      )}
+      {posts.length > 0 && <h2 class="blog__heading">{locale === "vi" ? "Tất cả bài viết" : "All articles"} <small>({total})</small></h2>}
       {tagParam && (
         <p class="blog__filter">
           <span>{pick(L.tagged, locale)} <strong class="chip chip--accent">{tagParam}</strong></span>
@@ -86,6 +99,7 @@ const filtered = Boolean(tagParam) || pageNo > 1;
           {posts.map((post) => (
             <li>
               <article class="card card--link blog-card">
+                <BlogArtwork post={post} />
                 <p class="blog-card__meta">
                   <time datetime={post.published_at ?? post.created_at}>{formatDate(post.published_at ?? post.created_at, locale)}</time>
                   <span aria-hidden="true">·</span>
@@ -107,9 +121,9 @@ const filtered = Boolean(tagParam) || pageNo > 1;
       )}
       {lastPage > 1 && (
         <nav class="blog__pages" aria-label={pick(L.pagination, locale)}>
-          {pageNo > 1 ? <a class="btn" href={listUrl(pageNo - 1)}><Icon name="arrow-left" />{pick(L.newerPage, locale)}</a> : <span />}
-          <span class="blog__page-no">{pageNo} / {lastPage}</span>
-          {pageNo < lastPage ? <a class="btn" href={listUrl(pageNo + 1)}>{pick(L.olderPage, locale)}<Icon name="arrow-right" /></a> : <span />}
+          {pageNo > 1 && <a rel="prev" class="btn" aria-label={pick(L.newerPage, locale)} href={listUrl(pageNo - 1)}><Icon name="arrow-left" /></a>}
+          {numbers.map((n) => <a class="btn" aria-current={n === pageNo ? "page" : undefined} href={listUrl(n)}>{n}</a>)}
+          {pageNo < lastPage && <a rel="next" class="btn" aria-label={pick(L.olderPage, locale)} href={listUrl(pageNo + 1)}><Icon name="arrow-right" /></a>}
         </nav>
       )}
     </div>
@@ -124,7 +138,9 @@ const filtered = Boolean(tagParam) || pageNo > 1;
 </BaseLayout>
 
 <style>
-  .blog { display: grid; gap: var(--space-6); }
+  .blog__heading { font-size: var(--step-3); }
+  .blog__heading small { font: 400 var(--step-0) var(--font-body-stack); color: var(--ink-3); }
+  .blog { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-6); }
   .blog__filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); color: var(--ink-2); }
   .blog__filter a { color: var(--accent-ink); }
   .blog__empty { color: var(--ink-3); font-size: var(--step-1); }
@@ -145,6 +161,8 @@ const filtered = Boolean(tagParam) || pageNo > 1;
   @media (pointer: coarse), (max-width: 960px) {
     .blog-card__tags a { min-block-size: 2.75rem; padding-inline: 0.9rem; }
   }
-  .blog__pages { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-  .blog__page-no { color: var(--ink-3); font-size: var(--step--1); }
+  .blog__pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); }
+  .blog__pages .btn { min-width: 2.75rem; padding-inline: var(--space-2); }
+  .blog__pages [aria-current] { color: var(--paper); background: var(--ink); }
+
 </style>

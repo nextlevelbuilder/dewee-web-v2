@@ -18,6 +18,7 @@ export const seoSchema = z
     description: z.string().trim().max(200).optional(),
     ogImage: imageSrc.optional(),
     noindex: z.boolean().optional(),
+    featured: z.boolean().optional().describe("Posts only. Include this published post in the featured carousel for its language."),
   })
   .strict();
 
