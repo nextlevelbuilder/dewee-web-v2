@@ -23,6 +23,13 @@ export const OAUTH_UI = {
     "media:write": "Upload images and videos, also from a link",
     "leads:read": "Read leads (names and emails from the site's forms)",
     "docs:read": "Read the /docs pages",
+    "dashboard:read": "Read site-wide content, lead and active key counts",
+    "audit:read": "Read the site-wide admin audit log",
+    "widgets:read": "Read widget responses and export private survey answers",
+    "keys:read": "List all admins’ API key metadata",
+    "keys:write": "Start key creation in the browser and revoke any site API key",
+    "connections:read": "List all admins’ connected apps",
+    "connections:write": "Disconnect any site admin’s authorized app",
     "docs:write": "Propose /docs changes as GitHub pull requests",
   } as Record<string, string>,
   connections: {

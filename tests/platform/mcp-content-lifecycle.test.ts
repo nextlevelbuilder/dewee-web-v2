@@ -22,8 +22,47 @@ function setup(scopes: ApiScope[]) {
     return res.result;
   };
   const count = (table: string) => (raw.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get() as { n: number }).n;
-  return { d1, list, call, count };
+  return { d1, list, call, count, raw };
 }
+
+describe("Website admin MCP", () => {
+  it("does not grant sensitive tools to existing content readers", async () => {
+    const { list, call } = setup(["posts:read"]);
+    const names = (await list()).map((t) => t.name);
+    expect(names).toContain("preview_post");
+    expect((await call("get_admin_capabilities", {})).structuredContent.granted).toEqual(["posts:read"]);
+    for (const name of ["get_dashboard", "preview_page", "list_audit", "list_widget_responses", "get_widget_report",
+      "export_survey_csv", "list_api_keys", "prepare_api_key", "revoke_api_key", "list_connections", "revoke_connection"]) {
+      expect(names).not.toContain(name);
+      expect((await call(name, {})).structuredContent.error?.code).toBe("forbidden");
+    }
+  });
+
+  it("reads counts, previews and key metadata, requires confirmation and records revocations", async () => {
+    const { d1, call, raw } = setup(["dashboard:read", "audit:read", "keys:read", "keys:write", "connections:read", "connections:write", "widgets:read", "posts:read"]);
+    const post = await seedPost(d1);
+    expect((await call("preview_post", { id: post.id })).structuredContent.url).toBe("/admin/preview/" + post.id);
+    const id = crypto.randomUUID();
+    raw.prepare("INSERT INTO api_keys (id,name,prefix,hash,scopes,owner_email) VALUES (?,?,?,?,?,?)")
+      .run(id, "review", "abcdefgh", "never-return-this", "pages:read", "admin@example.org");
+    expect((await call("get_dashboard", {})).structuredContent.active_keys).toBe(1);
+    expect(JSON.stringify(await call("list_api_keys", {}))).not.toContain("never-return-this");
+    expect((await call("prepare_api_key", {})).structuredContent.status).toBe("requires_admin");
+    expect((await call("revoke_api_key", { id })).isError).toBe(true);
+    expect((await call("revoke_api_key", { id, confirm: true })).structuredContent.revoked).toBe(true);
+    expect((await call("get_dashboard", {})).structuredContent.active_keys).toBe(0);
+    const target = { client_id: "client", email: "admin@example.org" };
+    raw.prepare("INSERT INTO oauth_clients (id,name,redirect_uris) VALUES (?,?,?)").run("client", "Review", '["https://example.org/return"]');
+    raw.prepare("INSERT INTO oauth_grants (hash,kind,client_id,email,scopes,expires_at) VALUES (?,?,?,?,?,?)")
+      .run("grant", "access", "client", target.email, "posts:read", "2099-01-01");
+    expect((await call("revoke_connection", target)).isError).toBe(true);
+    expect((await call("list_connections", {})).structuredContent.connections).toHaveLength(1);
+    expect((await call("revoke_connection", { ...target, confirm: true })).structuredContent.revoked).toBe(true);
+    expect((await call("list_connections", {})).structuredContent.connections).toEqual([]);
+    expect((await call("list_audit", { limit: 1 })).structuredContent.rows).toMatchObject([{ action: "oauth.revoke" }]);
+    expect((await call("list_widget_responses", {})).structuredContent.widgets).toEqual([]);
+  });
+});
 
 const seedPost = (d1: D1Database, extra: Record<string, unknown> = {}) =>
   createPage(d1, "post", { title: "Launch notes", slug: "launch-notes", status: "published", body_md: "Hello.", ...extra }, { actor: "seed" });

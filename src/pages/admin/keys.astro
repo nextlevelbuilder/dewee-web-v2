@@ -101,7 +101,7 @@ const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "—");
     <fieldset class="adm-scopes">
       <legend class="label">{K.scopes}</legend>
       {API_SCOPES.map((s) => (
-        <label class="adm-check"><input type="checkbox" name="scopes" value={s} checked={s.endsWith(":read")} /> <code>{s}</code></label>
+        <label class="adm-check"><input type="checkbox" name="scopes" value={s} checked={["pages:read", "posts:read", "leads:read", "docs:read"].includes(s)} /> <code>{s}</code></label>
       ))}
     </fieldset>
     <div class="field adm-expiry">

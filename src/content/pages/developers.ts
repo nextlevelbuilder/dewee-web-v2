@@ -3,7 +3,7 @@
  * Markdown twins). Every fact here is read from the code that implements it:
  * src/lib/server/api/* (routes, errors, If-Match, Idempotency-Key, pagination, media limits),
  * src/lib/server/auth/api-key-format.ts (key format and scopes), src/pages/mcp.ts and
- * src/lib/server/mcp/mcp-tools.ts (31 tools), src/components/webmcp/* (browser tools),
+ * src/lib/server/mcp/mcp-tools.ts (44 tools), src/components/webmcp/* (browser tools),
  * cli/ (the dewee-web CLI) and SeoHead.astro (the `.md` twin and llms.txt links).
  * Code samples are shared by both languages; only the words around them are translated.
  */
@@ -163,10 +163,23 @@ poll, quiz, survey, sandboxed demo, callout, steps.`,
 }`,
 };
 
-/** The 31 MCP tool names, in the order tools/list returns them. */
+/** The 44 MCP tool names, in the order tools/list returns them. */
 const MCP_NAMES = [
   "list_blocks",
   "get_block_schema",
+  "get_admin_capabilities",
+  "get_dashboard",
+  "preview_page",
+  "preview_post",
+  "list_audit",
+  "list_widget_responses",
+  "get_widget_report",
+  "export_survey_csv",
+  "list_api_keys",
+  "prepare_api_key",
+  "list_connections",
+  "revoke_api_key",
+  "revoke_connection",
   "list_pages",
   "get_page",
   "create_page",
@@ -201,7 +214,7 @@ const MCP_NAMES = [
 type McpName = (typeof MCP_NAMES)[number];
 const mcpTools = (body: Record<McpName, string>): DevTool[] => MCP_NAMES.map((name) => ({ name, body: body[name] }));
 
-const SCOPES = ["pages:read", "pages:write", "posts:read", "posts:write", "media:write", "leads:read", "docs:read", "docs:write"] as const;
+const SCOPES = ["pages:read", "pages:write", "posts:read", "posts:write", "media:write", "leads:read", "docs:read", "docs:write", "dashboard:read", "audit:read", "widgets:read", "keys:read", "keys:write", "connections:read", "connections:write"] as const;
 type Scope = (typeof SCOPES)[number];
 const scopeRows = (body: Record<Scope, string>): string[][] => SCOPES.map((s) => [s, body[s]]);
 
@@ -228,7 +241,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       items: [
         { title: "REST API", meta: "/api/v1 · OpenAPI 3.1", href: "#api", icon: "braces" },
         { title: "CLI", meta: "dewee-web · Node 22+", href: "#cli", icon: "square-terminal" },
-        { title: "MCP server", meta: "dewee.sh/mcp · 31 tools", href: "#mcp", icon: "plug" },
+        { title: "MCP server", meta: "dewee.sh/mcp · 44 tools", href: "#mcp", icon: "plug" },
         { title: "WebMCP", meta: "tools in the browser tab", href: "#webmcp", icon: "mouse-pointer-click" },
         { title: "Markdown and llms.txt", meta: "any page as .md", href: "#markdown", icon: "file-text" },
       ],
@@ -290,6 +303,13 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
           "media:write": "Upload images (PNG, JPEG, WebP, GIF, AVIF) up to 10 MB and videos (MP4, WebM) up to 50 MB from a link, 25 MB as a file or 10 MB as base64",
           "leads:read": "Read messages from the contact and partner forms",
           "docs:read": "Read the /docs pages from Git and check a proposed change",
+          "dashboard:read": "Read site totals",
+          "audit:read": "Read admin activity",
+          "widgets:read": "Read and export private survey answers",
+          "keys:read": "Read metadata for all keys",
+          "keys:write": "Start key creation and revoke keys",
+          "connections:read": "List all admin connections",
+          "connections:write": "Disconnect apps for any admin",
           "docs:write": "Propose docs changes as a GitHub pull request into dev; never merges or publishes",
         }),
         note: "No key needed for GET /api/v1/blocks, GET /api/v1/blocks/{type} and /api/v1/openapi.json.",
@@ -341,9 +361,22 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         body: "For clients that only launch local servers. The CLI bridges stdio to the remote server, so nothing else runs on your machine.",
         snippets: [{ label: "Any client that reads mcpServers", code: CODE.stdio }],
       },
-      toolsTitle: "The 31 tools",
+      toolsTitle: "The 44 tools",
       toolsNote: "get_page, list_revisions, get_revision and restore_revision work on blog posts too: pass kind: post. Pass the version you last read on every update and status change; delete needs it, plus the slug typed back. Publish, unpublish and archive are safe to repeat; create, update, restore and delete are not, so re-read before you retry one. The docs editing tools read Git and open a pull request for review; nothing in /docs changes until it is merged and deployed. search_docs and fetch_doc read the published docs and need no scope; they also answer without sign-in: a request to /mcp with no credentials gets just these two. Add ?login to the URL (https://dewee.sh/mcp?login) so an OAuth client signs in for the rest.",
       tools: mcpTools({
+        get_admin_capabilities: "Check granted and missing scopes",
+        get_dashboard: "View site totals",
+        preview_page: "Preview a saved page as admin",
+        preview_post: "Preview a saved post as admin",
+        list_audit: "Read the activity log",
+        list_widget_responses: "Find widgets with answers",
+        get_widget_report: "Read results and survey text",
+        export_survey_csv: "Export survey CSV",
+        list_api_keys: "List key metadata",
+        prepare_api_key: "Finish creating a key privately in the browser",
+        list_connections: "List OAuth apps",
+        revoke_api_key: "Confirm and revoke a key",
+        revoke_connection: "Confirm and disconnect an app for one admin",
         list_pages: "List or search custom pages",
         get_page: "Read one page or post in full",
         create_page: "Create a page from blocks",
@@ -444,7 +477,7 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
       items: [
         { title: "REST API", meta: "/api/v1 · OpenAPI 3.1", href: "#api", icon: "braces" },
         { title: "CLI", meta: "dewee-web · Node 22+", href: "#cli", icon: "square-terminal" },
-        { title: "MCP server", meta: "dewee.sh/mcp · 31 công cụ", href: "#mcp", icon: "plug" },
+        { title: "MCP server", meta: "dewee.sh/mcp · 44 công cụ", href: "#mcp", icon: "plug" },
         { title: "WebMCP", meta: "công cụ ngay trong tab", href: "#webmcp", icon: "mouse-pointer-click" },
         { title: "Markdown và llms.txt", meta: "trang nào cũng có .md", href: "#markdown", icon: "file-text" },
       ],
@@ -506,6 +539,13 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
           "media:write": "Upload ảnh (PNG, JPEG, WebP, GIF, AVIF) tối đa 10 MB và video (MP4, WebM) tối đa 50 MB khi gửi link, 25 MB khi gửi file, 10 MB khi gửi dạng base64",
           "leads:read": "Đọc tin nhắn từ form liên hệ và form đối tác",
           "docs:read": "Đọc các trang /docs từ Git và kiểm tra một thay đổi đề xuất",
+          "dashboard:read": "Đọc số liệu toàn website",
+          "audit:read": "Xem nhật ký quản trị",
+          "widgets:read": "Đọc và xuất phản hồi khảo sát riêng tư",
+          "keys:read": "Xem thông tin mọi khóa",
+          "keys:write": "Bắt đầu tạo và thu hồi khóa",
+          "connections:read": "Xem kết nối của mọi quản trị viên",
+          "connections:write": "Ngắt kết nối ứng dụng của bất kỳ quản trị viên nào",
           "docs:write": "Đề xuất thay đổi docs bằng pull request GitHub vào dev; không bao giờ merge hay xuất bản",
         }),
         note: "Không cần key với GET /api/v1/blocks, GET /api/v1/blocks/{type} và /api/v1/openapi.json.",
@@ -557,9 +597,22 @@ export const DEVELOPERS: Bi<DevelopersPage> = {
         body: "Cho các client chỉ khởi chạy server cục bộ. CLI làm cầu nối stdio tới server từ xa, nên máy bạn không phải chạy thêm gì.",
         snippets: [{ label: "Mọi client đọc cấu hình mcpServers", code: CODE.stdio }],
       },
-      toolsTitle: "31 công cụ",
+      toolsTitle: "44 công cụ",
       toolsNote: "get_page, list_revisions, get_revision và restore_revision dùng được cho cả bài blog: chỉ cần truyền kind: post. Hãy gửi version bạn đọc gần nhất mỗi lần sửa hay đổi trạng thái; lệnh xoá bắt buộc có version và slug gõ lại để xác nhận. Publish, unpublish và archive gọi lại nhiều lần vẫn an toàn; create, update, restore và delete thì không, nên đọc lại trước khi thử lại. Các công cụ sửa docs đọc từ Git và mở pull request để review; /docs chỉ thay đổi sau khi PR được merge và deploy. search_docs và fetch_doc đọc docs đã phát hành, không cần scope nào, và dùng được không cần đăng nhập: request tới /mcp không kèm thông tin xác thực chỉ thấy hai công cụ này. Thêm ?login vào URL (https://dewee.sh/mcp?login) để OAuth client đăng nhập và dùng các công cụ còn lại.",
       tools: mcpTools({
+        get_admin_capabilities: "Kiểm tra quyền đã cấp và còn thiếu",
+        get_dashboard: "Xem số liệu tổng quan",
+        preview_page: "Xem trước trang đã lưu trong quản trị",
+        preview_post: "Xem trước bài đã lưu trong quản trị",
+        list_audit: "Xem nhật ký quản trị",
+        list_widget_responses: "Tìm widget có phản hồi",
+        get_widget_report: "Đọc kết quả và câu trả lời khảo sát",
+        export_survey_csv: "Xuất khảo sát ra CSV",
+        list_api_keys: "Xem thông tin khóa",
+        prepare_api_key: "Hoàn tất tạo khóa trên trang quản trị",
+        list_connections: "Xem ứng dụng đã kết nối qua OAuth",
+        revoke_api_key: "Xác nhận và thu hồi khóa",
+        revoke_connection: "Xác nhận và ngắt kết nối ứng dụng của một quản trị viên",
         list_pages: "Liệt kê hoặc tìm trang tuỳ chỉnh",
         get_page: "Đọc đầy đủ một trang hoặc bài viết",
         create_page: "Tạo trang từ các block",
