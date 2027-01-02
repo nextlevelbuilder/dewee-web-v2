@@ -3,7 +3,7 @@ title: Environment variables
 description: Every environment variable the dewee installer, gateway and control panel read, with defaults, what each one does, what it needs and which ones are secrets.
 section: runtime
 order: 4
-updated: 2026-12-06
+updated: 2027-01-02
 ---
 
 This page lists the environment variables dewee reads, grouped by the part that reads them. For the steps to install and run, start with [Install and run the gateway](/docs/runtime/install-and-run) or [Self-install](/docs/get-started/self-install).
@@ -86,7 +86,7 @@ Read by the gateway (`dewee` with no subcommand).
 | Variable | Default | What it does |
 |---|---|---|
 | `GOCLAW_POSTGRES_DSN` | unset | PostgreSQL connection string. Required by the standard build. **Secret.** |
-| `GOCLAW_STORAGE_BACKEND` | `postgres` | `postgres` or `sqlite`. SQLite needs a build with SQLite support and runs on one machine only. |
+| `GOCLAW_STORAGE_BACKEND` | `postgres` | Official builds use PostgreSQL. Only a custom build can use `sqlite` on a single machine. That option is deprecated. |
 | `GOCLAW_SQLITE_PATH` | `<data dir>/dewee.db` | SQLite file, when the backend is `sqlite`. |
 | `GOCLAW_REDIS_DSN` | unset | Redis connection string, only for builds with Redis support. **Secret.** |
 | `GOCLAW_EDITION` | `lite` on SQLite, otherwise `standard` | Forces `standard` or `lite`. An unknown value logs a warning and uses `standard`. |
@@ -426,7 +426,7 @@ For host requirements and the persistent home, see [DevBox environments](/docs/r
 | `DEWEE_ROUTER_URL`, `ROUTER_OPERATOR_TOKEN` | unset | Router service address (HTTPS) and operator token (**secret**) for creating accounts. The token is optional when account-token linking is enabled. |
 | `DEWEE_ROUTER_TOKEN_LINK_ENABLED` | off | Lets workspace owners and admins link an existing account. |
 | `DEWEE_ROUTER_TOPUP_URL` | unset | HTTPS payment page shown by `dewee router topup`. See [Dewee Router](/docs/integrations/dewee-router). |
-| `DEWEE_RGD_MOUNT` | `root` | Where the runtime dashboard is served: `root`, `hidden` or `off`. Self-install sets `hidden`, because the control panel is the front door. |
+| `DEWEE_RGD_MOUNT` | `root` | The built-in dashboard is deprecated. Self-install uses `hidden` and opens the control panel. Other options are `root` and `off`. |
 
 ## Control panel
 
