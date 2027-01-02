@@ -68,7 +68,7 @@ const title = curated ? (vi ? "Bài viết nổi bật" : "Featured stories") : 
   button:hover { background: var(--surface-hover); }
   .rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; border-radius: var(--radius-4); }
   header:has(.controls:not([hidden])) + .rail { scrollbar-width: none; }
-  .story { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; scroll-snap-align: start; background: var(--surface); color: var(--ink); text-decoration: none; }
+  .story { position: relative; flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; scroll-snap-align: start; background: var(--surface); color: var(--ink); text-decoration: none; }
   .story:focus-visible { outline-offset: -4px; }
   .copy { display: grid; gap: var(--space-3); padding: var(--space-5); overflow-wrap: anywhere; }
   time { font-size: var(--step--1); color: var(--ink-3); }
