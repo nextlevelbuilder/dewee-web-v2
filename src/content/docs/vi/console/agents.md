@@ -95,7 +95,7 @@ Trong bảng điều khiển beta, chủ sở hữu hoặc quản trị viên wo
 
 ### Xem lại quy tắc trước khi áp dụng
 
-1. Trong menu của agent, chọn **Mở trang đầy đủ → Quyết định → Mở bản nháp**. Viết điều kiện và hành động cụ thể, chẳng hạn “Trong nhóm, bỏ qua lời chào xã giao”. Mọi quản trị viên của workspace dùng chung bản nháp này. Hãy bỏ mật khẩu và thông tin cá nhân trước khi chọn **Lưu bản nháp**.
+1. Trong menu của agent, chọn **Xem nhanh → Mở trang đầy đủ → Quyết định → Mở bản nháp**. Viết điều kiện và hành động cụ thể, chẳng hạn “Trong nhóm, bỏ qua lời chào xã giao”. Mọi quản trị viên của workspace dùng chung bản nháp này. Hãy bỏ mật khẩu và thông tin cá nhân trước khi chọn **Lưu bản nháp**.
 2. Chọn **Biên dịch và xem lại**. Jev sẽ nhận bản nháp để phân tích. Kiểm tra các quy tắc đã thêm hoặc bỏ, phần định tuyến và những câu sẽ không có hiệu lực.
 3. Sửa câu chưa rõ và biên dịch lại nếu cần. Chọn **Xuất bản quy tắc đã xem** rồi xác nhận. Nếu phiên bản đã thay đổi, hãy tải lại và xem lại trước khi xuất bản.
 4. Lần đầu xuất bản, chế độ định tuyến tin nhắn vẫn tắt. Chọn **Shadow** để xem agent sẽ quyết định thế nào mà vẫn giữ nguyên cách trả lời. Chạy lại các tin nhắn mẫu đã gắn nhãn và kiểm tra kết quả trước khi chuyển sang **Active**. Quy tắc định tuyến cần đạt yêu cầu khi chạy lại. Xuất bản không bật phê duyệt tự động.

@@ -95,7 +95,7 @@ In the beta workspace console, owners and admins can open an agent to use these 
 
 ### Review rules before applying them
 
-1. From the agent’s menu, choose **Open full page → Decisions → Open draft**. Describe when the agent should act, for example “Ignore small talk in group chats.” Workspace admins share this draft. Remove passwords and personal details before selecting **Save draft**.
+1. From the agent’s menu, choose **Quick peek → Open full page → Decisions → Open draft**. Describe when the agent should act, for example “Ignore small talk in group chats.” Workspace admins share this draft. Remove passwords and personal details before selecting **Save draft**.
 2. Choose **Compile and review**. Jev receives the draft for analysis. Check added and removed rules, routing changes and statements that will have no effect.
 3. Rewrite ambiguous statements and compile again as needed. Choose **Publish reviewed rules** and confirm. If the version changed, reload and review the latest changes before publishing.
 4. Message routing starts off on first publication. Choose **Shadow** to see what the agent would do while keeping replies unchanged. Run a replay with labelled messages and inspect the results before switching to **Active**. Message rules need a passing replay. Publishing does not enable automatic approvals.
