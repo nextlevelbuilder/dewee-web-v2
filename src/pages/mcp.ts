@@ -14,7 +14,7 @@ import { RESOURCE_METADATA_PATH } from "~/lib/server/auth/oauth-store";
 import { handlePayload, parseError, SUPPORTED_PROTOCOL_VERSIONS } from "~/lib/server/mcp/json-rpc";
 import { MCP_SERVER } from "~/lib/server/mcp/mcp-tools";
 import { PUBLIC_DOCS_MCP_SERVER } from "~/lib/server/docs/public-docs-mcp-tools";
-import { ANONYMOUS_MAX_BODY_BYTES, callsPrivateTool, isAnonymous, wantsSignIn } from "~/lib/server/mcp/anonymous-mcp-access";
+import { ANONYMOUS_MAX_BODY_BYTES, callsPrivateTool, isAnonymous, publisherChallenge, wantsSignIn } from "~/lib/server/mcp/anonymous-mcp-access";
 
 export const prerender = false;
 
@@ -54,6 +54,15 @@ export const POST: APIRoute = async (ctx) => {
       ? null
       : await authenticate({ request, cookies: ctx.cookies, locals: ctx.locals, clientAddress: ctx.clientAddress }, { allowSession: false, allowOAuth: true });
 
+    if (principal) {
+      const challenge = publisherChallenge(url, principal.scopes);
+      if (challenge) {
+        const res = errorResponse(forbidden("Publishing requires posts:read and posts:write. Authorize both or use /mcp for read-only access."));
+        res.headers.set("www-authenticate", `Bearer realm="dewee.sh", resource_metadata="${siteOrigin(platformEnv(), url)}${RESOURCE_METADATA_PATH}"${challenge}`);
+        return res;
+      }
+    }
+
     const maxBytes = anonymous ? ANONYMOUS_MAX_BODY_BYTES : MAX_BODY_BYTES;
     if (Number(request.headers.get("content-length") ?? "0") > maxBytes) {
       return bodyTooLarge();
@@ -80,7 +89,7 @@ export const POST: APIRoute = async (ctx) => {
   } catch (err) {
     const res = errorResponse(err);
     // RFC 9728: point OAuth clients (Claude, ChatGPT) at the protected resource metadata.
-    if (res.status === 401) res.headers.set("www-authenticate", `Bearer realm="dewee.sh", resource_metadata="${siteOrigin(platformEnv(), url)}${RESOURCE_METADATA_PATH}"`);
+    if (res.status === 401) res.headers.set("www-authenticate", `Bearer realm="dewee.sh", resource_metadata="${siteOrigin(platformEnv(), url)}${RESOURCE_METADATA_PATH}"${publisherChallenge(url)}`);
     return res;
   }
 };
