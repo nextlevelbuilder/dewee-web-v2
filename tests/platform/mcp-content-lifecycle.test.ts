@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { ApiScope } from "../../src/lib/server/auth/api-key-format";
 import { handleMessage } from "../../src/lib/server/mcp/json-rpc";
 import { MCP_SERVER, type McpCtx } from "../../src/lib/server/mcp/mcp-tools";
+import { featuredPosts, listPublishedPosts } from "../../src/lib/server/pages/page-queries";
 import { createPage } from "../../src/lib/server/pages/page-service";
 import { survey } from "../blog/interactive-fixtures";
 import { readHandoff, keyRequest, previewRequest } from "../../src/lib/server/mcp/admin-handoff";
@@ -25,8 +26,44 @@ function setup(scopes: ApiScope[]) {
     return res.result;
   };
   const count = (table: string) => (raw.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get() as { n: number }).n;
-  return { d1, list, call, count, raw, kv };
+  return { d1, list, call, count, raw, kv, ctx };
 }
+
+describe("Blog discovery", () => {
+  it("returns the same scoped skill as a resource and a tool", async () => {
+    const { call, ctx } = setup(["posts:read"]);
+    const result = (await call("get_blog_writing_skill", {})).structuredContent;
+    expect(result.markdown).toContain("::widget");
+    expect(result.markdown).toContain("backlinks");
+    const message = { jsonrpc: "2.0", id: 1, method: "resources/read", params: { uri: result.uri } };
+    expect(await handleMessage(MCP_SERVER, message, ctx)).toMatchObject({ result: { contents: [{ text: result.markdown }] } });
+    expect(await handleMessage(MCP_SERVER, { ...message, method: "resources/list" }, ctx)).toMatchObject({ result: { resources: [{ uri: result.uri }] } });
+    expect(await handleMessage(MCP_SERVER, message, setup(["pages:read"]).ctx)).toHaveProperty("error");
+    expect((await setup(["pages:read"]).call("get_blog_writing_skill", {})).isError).toBe(true);
+  });
+
+  it("curates published stories by locale without erasing search metadata or changing archive pages", async () => {
+    const { call, d1 } = setup(["posts:write", "posts:read"]);
+    const post = await seedPost(d1, { seo: { title: "Release" }, tags: ["news"] });
+    for (let i = 0; i < 6; ++i) await seedPost(d1, { slug: "post-" + i, tags: ["news"] });
+    await seedPost(d1, { slug: "draft", status: "draft", seo: { featured: true } });
+    await seedPost(d1, { slug: "viet", locale: "vi", seo: { featured: true } });
+    const saved = await call("update_post", { id: post.id, version: 1, seo: { featured: true } });
+    expect(saved.structuredContent.seo).toEqual({ featured: true, title: "Release" });
+    expect(await featuredPosts(d1, "en")).toMatchObject([{ id: post.id }]);
+    expect(await featuredPosts(d1, "vi")).toMatchObject([{ slug: "viet" }]);
+    const first = await listPublishedPosts(d1, "en", { tag: "news", limit: 6 });
+    const last = await listPublishedPosts(d1, "en", { tag: "news", limit: 6, offset: 6 });
+    expect(first.total).toBe(7);
+    expect(first.posts).toHaveLength(6);
+    expect(last.posts).toHaveLength(1);
+    expect(new Set([...first.posts, ...last.posts].map((p) => p.id)).size).toBe(7);
+    await call("update_post", { id: post.id, version: 2, seo: { description: "New" } });
+    expect(await featuredPosts(d1, "en")).toHaveLength(1);
+    await call("update_post", { id: post.id, version: 3, seo: { featured: false } });
+    expect(await featuredPosts(d1, "en")).toEqual([]);
+  });
+});
 
 describe("Website admin MCP", () => {
   it("does not grant sensitive tools to existing content readers", async () => {

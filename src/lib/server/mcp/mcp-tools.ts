@@ -3,6 +3,7 @@
  * A tool only appears in tools/list when the caller's API key has the scope it needs.
  */
 import { z } from "zod";
+import writingGuide from "../../../../docs/skills/dewee-blog-writing/SKILL.md?raw";
 import { POST_WIDGETS_HELP } from "../../blocks/post-widgets/widget-directives";
 import { blockJsonSchema, listBlocks } from "../../blocks/registry";
 import { notFound } from "../api/api-errors";
@@ -54,7 +55,7 @@ function contentTools(kind: PageKind): Tool[] {
     {
       name: `update_${kind}`,
       title: `Update a ${kind}`,
-      description: `Partially update a ${kind}: send only the fields to change, plus \`version\` from your last read to avoid overwriting someone else's edit. Every update keeps a revision.${kind === "post" ? " When you add ::widget{id} lines to body_md, send the matching blocks in the same call." : ""}`,
+      description: `Partially update a ${kind}: send only the fields to change, plus \`version\` from your last read to avoid overwriting someone else's edit. Every update keeps a revision.${kind === "post" ? " Set seo.featured to true or false to manage the carousel. When you add ::widget{id} lines to body_md, send the matching blocks in the same call." : ""}`,
       input: updateInput,
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
       enabled: has(write),
@@ -99,6 +100,15 @@ const blockTypeInput = z.object({ type: z.string().min(1).max(40).describe("A bl
 const revisionsInput = z.object({ kind: kindSchema.default("page"), id: idField, lookup_locale: lookupLocale }).strict();
 const restoreInput = revisionsInput.extend({ revision_id: z.number().int().positive(), version: z.number().int().positive().optional() }).strict();
 
+const blogSkill = {
+  uri: "skill://dewee-blog-writing/SKILL.md",
+  name: "dewee-blog-writing",
+  description: "Read the editorial workflow before writing a blog post. Covers research, SEO, GEO, backlinks, widgets, visual assets, translation and publishing checks.",
+  mimeType: "text/markdown",
+  text: writingGuide,
+  enabled: (ctx: McpCtx) => has("posts:read")(ctx) || has("posts:write")(ctx),
+};
+
 export const MCP_TOOLS: readonly Tool[] = [
   {
     name: "list_blocks",
@@ -121,6 +131,15 @@ export const MCP_TOOLS: readonly Tool[] = [
       if (!schema) throw notFound(`Unknown block type "${type}". Call list_blocks for the catalogue.`);
       return schema;
     },
+  },
+  {
+    name: "get_blog_writing_skill",
+    title: "Read the blog writing skill",
+    description: blogSkill.description,
+    input: z.object({}).strict(),
+    annotations: { readOnlyHint: true },
+    enabled: blogSkill.enabled,
+    run: async () => ({ uri: blogSkill.uri, markdown: blogSkill.text }),
   },
   ...adminTools,
   ...contentTools("page"),
@@ -183,9 +202,10 @@ export const MCP_SERVER: McpServer<McpCtx> = {
   instructions:
     "Manage dewee.sh custom pages (/p/<slug>) and blog posts (/blog/<slug>) in English (en) and Vietnamese (vi). " +
     "Call get_admin_capabilities to check permissions. Publishing requires posts:write or pages:write. Reconnect with the missing scope if necessary. " +
-    "Before composing a page, call list_blocks and get_block_schema. Posts are Markdown and may place widgets inline: call list_blocks with context post, then put ::widget{id} lines in body_md. New content is a draft until published. " +
+    "Before writing posts, call get_blog_writing_skill. Use seo.featured on a post to curate the carousel. Before composing a page, call list_blocks and get_block_schema. Posts are Markdown and may place widgets inline: call list_blocks with context post, then put ::widget{id} lines in body_md. New content is a draft until published. " +
     "Read one record with get_page (kind page or post). Check a write first with validate_page / validate_post (dry run, nothing saved). " +
     "Pass the `version` you last read when updating or changing status to avoid overwriting other edits; delete_* requires it. Prefer archive_* over delete_*. Link EN and VI versions with the same translation_key. " +
     "To answer questions from the published docs, use search_docs and fetch_doc (what is deployed on dewee.sh). To change docs, which live in Git: list_docs and get_doc read the Git source with blob SHAs, validate_doc previews a change, and create_doc / update_doc open a pull request for review instead of publishing.",
+  resource: blogSkill,
   tools: MCP_TOOLS,
 };

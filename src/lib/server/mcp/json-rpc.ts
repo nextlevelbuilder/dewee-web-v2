@@ -36,6 +36,7 @@ export type McpServer<C> = {
   version: string;
   instructions: string;
   tools: readonly ToolDef<C>[];
+  resource?: { uri: string; name: string; description: string; mimeType: string; text: string; enabled: (ctx: C) => boolean };
 };
 
 const rpcError = (id: JsonRpcId | null, code: number, message: string, data?: unknown): JsonRpcResponse => ({
@@ -109,13 +110,22 @@ export async function handleMessage<C>(server: McpServer<C>, message: unknown, c
       const params = (msg.params ?? {}) as { protocolVersion?: unknown };
       return rpcResult(id, {
         protocolVersion: negotiateProtocol(params.protocolVersion),
-        capabilities: { tools: { listChanged: false } },
+        capabilities: { tools: { listChanged: false }, ...(server.resource?.enabled(ctx) ? { resources: {} } : {}) },
         serverInfo: { name: server.name, title: server.title, version: server.version },
         instructions: server.instructions,
       });
     }
     case "ping":
       return rpcResult(id, {});
+    case "resources/list":
+    case "resources/read": {
+      const resource = server.resource;
+      if (!resource?.enabled(ctx)) return rpcError(id, RPC_ERRORS.methodNotFound, "Resources unavailable.");
+      const { uri, name, description, mimeType, text } = resource;
+      if (msg.method === "resources/list") return rpcResult(id, { resources: [{ uri, name, description, mimeType }] });
+      if ((msg.params as { uri?: unknown } | undefined)?.uri !== uri) return rpcError(id, -32002, "Resource not found.");
+      return rpcResult(id, { contents: [{ uri, mimeType, text }] });
+    }
     case "tools/list":
       return rpcResult(id, { tools: toolListing(server, ctx) });
     case "tools/call": {

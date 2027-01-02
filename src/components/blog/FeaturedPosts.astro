@@ -1,0 +1,84 @@
+---
+import Icon from "../ui/Icon.astro";
+import BlogArtwork from "./BlogArtwork.astro";
+import { formatDate, localePath } from "~/i18n/config";
+import type { PageRecord } from "~/lib/server/pages/page-schema";
+interface Props {
+  posts: Pick<PageRecord, "title" | "description" | "slug" | "cover" | "published_at" | "created_at">[];
+  locale: "en" | "vi";
+  curated: boolean;
+}
+const { posts, locale, curated } = Astro.props;
+const vi = locale === "vi";
+const title = curated ? (vi ? "Bài viết nổi bật" : "Featured stories") : (vi ? "Bài mới nhất" : "Latest stories");
+---
+<section class="feature" data-stories aria-label={title} aria-roledescription={vi ? "Trình chiếu" : "Carousel"}>
+  <header>
+    <h2>{title}</h2>
+    {posts.length > 1 && <div class="controls" hidden>
+      <button type="button" aria-label={vi ? "Bài trước" : "Previous story"} data-step="-1"><Icon name="arrow-left" /></button>
+      <span aria-live="polite" aria-atomic="true">1 / {posts.length}</span>
+      <button type="button" aria-label={vi ? "Bài tiếp theo" : "Next story"} data-step="1"><Icon name="arrow-right" /></button>
+    </div>}
+  </header>
+  <div class="rail">
+    {posts.map((post, i) => (
+      <a class="story" href={localePath(locale, "/blog/" + post.slug)} aria-label={post.title}>
+        <BlogArtwork post={post} lead={i === 0} />
+        <div class="copy">
+          <time datetime={post.published_at ?? post.created_at}>{formatDate(post.published_at ?? post.created_at, locale)}</time>
+          {post.cover && <h3>{post.title}</h3>}
+          <p>{post.description || post.title}</p>
+          <strong>{vi ? "Đọc bài viết" : "Read story"} <Icon name="arrow-right" /></strong>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-stories]")) {
+    const rail = root.querySelector<HTMLElement>(".rail")!;
+    const controls = root.querySelector<HTMLElement>(".controls");
+    if (!controls) continue;
+    controls.hidden = false;
+    const count = rail.children.length;
+    const current = () => Math.round(rail.scrollLeft / rail.clientWidth);
+    const move = (step: number) => {
+      const index = (current() + count + step) % count;
+      rail.scrollTo({ left: index * rail.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      if (rail.contains(document.activeElement)) (rail.children[index] as HTMLElement).focus({ preventScroll: true });
+    };
+    for (const btn of controls.querySelectorAll<HTMLButtonElement>("button")) btn.addEventListener("click", () => move(Number(btn.dataset.step)));
+    rail.addEventListener("scroll", () => { controls.querySelector("span")!.textContent = (current() + 1) + " / " + count; }, { passive: true });
+    root.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    });
+  }
+</script>
+<style>
+  .feature { min-width: 0; }
+  header, .controls, button, strong { display: flex; align-items: center; gap: var(--space-3); }
+  header { justify-content: space-between; margin-bottom: var(--space-4); }
+  h2 { font-size: var(--step-3); }
+  .controls[hidden] { display: none; }
+  .controls { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--step--1); }
+  button { background: var(--surface); border: 1px solid var(--rule); color: var(--accent-ink); width: 2.75rem; height: 2.75rem; border-radius: var(--radius-round); justify-content: center; cursor: pointer; }
+  button:hover { background: var(--surface-hover); }
+  .rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; border-radius: var(--radius-4); }
+  header:has(.controls:not([hidden])) + .rail { scrollbar-width: none; }
+  .story { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; scroll-snap-align: start; background: var(--surface); color: var(--ink); text-decoration: none; }
+  .story:focus-visible { outline-offset: -4px; }
+  .copy { display: grid; gap: var(--space-3); padding: var(--space-5); overflow-wrap: anywhere; }
+  time { font-size: var(--step--1); color: var(--ink-3); }
+  h3 { font-size: var(--step-2); }
+  p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); }
+  strong { color: var(--accent-ink); }
+  .story:hover strong { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .story { grid-template-columns: minmax(0,1fr); align-content: start; }
+    .copy { padding: var(--space-4); }
+    p { font-size: var(--step-0); }
+  }
+</style>

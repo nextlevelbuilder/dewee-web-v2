@@ -11,6 +11,15 @@
   color-scheme: light;
 
   /* ── Brand constants (theme-independent) ─────────────────────────── */
+  /* Fixed contrast editorial artwork in both themes. */
+  --art-paper: oklch(0.99 0.005 290);
+  --art-plum: oklch(0.32 0.14 315);
+  --art-coral: oklch(0.72 0.19 25);
+  --art-pine: oklch(0.36 0.09 185);
+  --art-mint: oklch(0.8 0.14 165);
+  --art-copper: oklch(0.41 0.12 44);
+  --art-gold: oklch(0.81 0.15 75);
+  --art-wine: oklch(0.33 0.14 350);
   --brand-iris: oklch(0.52 0.22 277);          /* #5446e8, dewee iris */
   --brand-magenta: oklch(0.74 0.19 322);       /* mascot highlight */
   --brand-violet: oklch(0.55 0.24 290);

@@ -51,6 +51,7 @@ export function payloadFromForm(form: HTMLFormElement, kind: "page" | "post", is
     body.body_md = String(data.get("body_md") ?? "");
     body.author = text("author") || null;
     body.cover = text("cover") || null;
+    seo.featured = data.has("seo.featured");
   }
   return { body, jsonError };
 }

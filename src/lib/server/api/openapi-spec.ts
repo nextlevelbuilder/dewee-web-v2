@@ -27,7 +27,7 @@ const PAGE_FIELDS: Json = {
   title: { type: "string" },
   description: { type: "string" },
   layout: { type: "string", enum: ["default", "landing", "article"] },
-  seo: { type: "object" },
+  seo: { type: "object", properties: { featured: { type: "boolean", description: "Posts only. Show in the featured carousel." }, title: { type: "string" }, description: { type: "string" }, noindex: { type: "boolean" }, ogImage: { type: "string" } } },
   cover: { type: ["string", "null"] },
   tags: { type: "array", items: { type: "string" } },
   author: { type: ["string", "null"] },
