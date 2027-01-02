@@ -60,10 +60,10 @@ contract is `/api/v1/openapi.json`. Rules that bind it:
 
 - One route table drives REST dispatch and the spec. Writes take an `Idempotency-Key`; admin
   browser calls send the session plus `X-CSRF-Token`; API keys never reach the browser, are
-  shown once and stored hashed. Scopes are `pages`, `posts` and `docs` (read and write),
-  `media:write` and `leads:read`; only super-admins create keys.
+  shown once and stored hashed. Scopes are defined in `src/lib/server/auth/api-key-format.ts`.
+  Only signed-in super-admins complete key creation. MCP proposals and previews expire after ten minutes.
 - Widget answers (`src/lib/server/post-widget-votes/`) store a salted voter hash only, never
-  the cookie or IP; survey results are visible only in `/admin/widgets`.
+  the cookie or IP; survey results are visible in `/admin/widgets` and through explicitly scoped `widgets:read` MCP tools.
 - Docs edits through the API open a branch and pull request, never a direct push. GitHub
   access comes only from worker secrets; without them the docs tools answer 503.
 - A live demo (`src/content/live-demos.ts`) appears only when `/api/dewee/config` lists its

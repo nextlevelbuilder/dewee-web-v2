@@ -4,6 +4,8 @@
  * CSRF token, targeting the preview iframe. Fields are validated with the same schema as an API
  * update; blocks are re-validated by BlockRenderer (pages) or PostBody (posts). Nothing is stored.
  */
+import { platformEnv } from "~/lib/server/api/platform-env";
+import { previewRequest, readHandoff } from "~/lib/server/mcp/admin-handoff";
 import AdminLayout from "~/components/admin/AdminLayout.astro";
 import { POST_PAGE_CSP } from "~/lib/blocks/media-urls";
 import PagePreview, { type PreviewDoc } from "~/components/admin/PagePreview.astro";
@@ -17,13 +19,20 @@ export const prerender = false;
 
 const auth = await requireAdmin(Astro);
 if (auth instanceof Response) return auth;
-if (Astro.request.method !== "POST") return Astro.redirect("/admin", 303);
+const prepared = Astro.request.method === "GET"
+  ? await readHandoff(platformEnv().KV, "preview", Astro.url.searchParams.get("request"), auth.session.email, previewRequest)
+  : null;
+if (Astro.request.method !== "POST" && !prepared) return Astro.redirect("/admin", 303);
 // Post previews may hold video players; frames are limited to the same hosts as the public post.
 Astro.response.headers.set("content-security-policy", POST_PAGE_CSP);
 
 let doc: PreviewDoc | null = null;
 let problems: string[] = [];
-const form = await adminForm(Astro, auth.session);
+const form = prepared ? new FormData() : await adminForm(Astro, auth.session);
+if (prepared && form) {
+  form.set("kind", prepared.kind);
+  form.set("doc", JSON.stringify(prepared.content));
+}
 if (!form) {
   Astro.response.status = 403;
   problems = [ADMIN.errors.csrf];

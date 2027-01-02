@@ -16,6 +16,7 @@ import { changeStatus, createPage, updatePage } from "../pages/page-service";
 import { DOCS_MCP_TOOLS } from "../docs/docs-mcp-tools";
 import { PUBLIC_DOCS_TOOLS } from "../docs/public-docs-mcp-tools";
 import type { McpServer } from "./json-rpc";
+import { adminTools } from "./mcp-admin-tools";
 import { getRevisionTool, lifecycleTools, statusInput } from "./mcp-lifecycle-tools";
 import { has, idField, lookupLocale, refInput, resolveId, scopeFor, type McpCtx, type Tool } from "./mcp-tool-kit";
 
@@ -121,6 +122,7 @@ export const MCP_TOOLS: readonly Tool[] = [
       return schema;
     },
   },
+  ...adminTools,
   ...contentTools("page"),
   ...contentTools("post"),
   {
@@ -180,6 +182,7 @@ export const MCP_SERVER: McpServer<McpCtx> = {
   version: "1.0.0",
   instructions:
     "Manage dewee.sh custom pages (/p/<slug>) and blog posts (/blog/<slug>) in English (en) and Vietnamese (vi). " +
+    "Call get_admin_capabilities to check permissions. Publishing requires posts:write or pages:write. Reconnect with the missing scope if necessary. " +
     "Before composing a page, call list_blocks and get_block_schema. Posts are Markdown and may place widgets inline: call list_blocks with context post, then put ::widget{id} lines in body_md. New content is a draft until published. " +
     "Read one record with get_page (kind page or post). Check a write first with validate_page / validate_post (dry run, nothing saved). " +
     "Pass the `version` you last read when updating or changing status to avoid overwriting other edits; delete_* requires it. Prefer archive_* over delete_*. Link EN and VI versions with the same translation_key. " +
