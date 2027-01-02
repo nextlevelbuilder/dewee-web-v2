@@ -82,7 +82,7 @@ const redirectHost = req ? new URL(req.redirectUri).host : "";
             </fieldset>
             {req.scopes.every((s) => s.endsWith(":read")) ? (
               <div class="hint"><p>{T.readOnly}</p><code>{issuer}/mcp?login=posts</code></div>
-            ) : <p class="hint">{T.writeNote}</p>
+            ) : <p class="hint">{T.writeNote}</p>}
             <button class="btn btn--primary" type="submit" name="decision" value="approve"><Icon name="check" />{T.allow}</button>
             <button class="btn" type="submit" name="decision" value="deny"><Icon name="x" />{T.deny}</button>
           </form>
