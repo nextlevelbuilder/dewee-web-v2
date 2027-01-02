@@ -17,10 +17,12 @@ export async function handoff(ctx: McpCtx, path: "keys" | "preview", data: unkno
   return { url: `/admin/${path}?request=${id}`, status: "requires_admin", expires_in: 600 };
 }
 
-export async function readHandoff<T extends z.ZodType>(kv: KVNamespace, path: "keys" | "preview", id: string | null, email: string, schema: T) {
-  if (!id || !z.string().uuid().safeParse(id).success) return null;
+export async function readHandoff<T extends z.ZodType>(kv: KVNamespace, path: "keys" | "preview", id: string | null, email: string, schema: T): Promise<z.output<T> | null> {
+  if (!id || !z.uuid().safeParse(id).success) return null;
   const raw = await kv.get(`admin:mcp:${path}:${id}`);
   if (!raw) return null;
-  const value = z.object({ email: z.literal(email), data: schema }).safeParse(JSON.parse(raw));
-  return value.success ? value.data.data : null;
+  const envelope = z.object({ email: z.literal(email), data: z.unknown() }).safeParse(JSON.parse(raw));
+  if (!envelope.success) return null;
+  const value = schema.safeParse(envelope.data.data);
+  return value.success ? value.data : null;
 }

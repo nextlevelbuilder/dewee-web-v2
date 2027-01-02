@@ -12,7 +12,7 @@ import { listWidgetSummaries, REPORT_ROW_LIMIT, surveyCsv, widgetReport } from "
 import { has, refInput, resolveId, type McpCtx, type Tool } from "./mcp-tool-kit";
 
 const empty = z.object({}).strict();
-const widget = z.object({ post_id: z.string().uuid(), widget_id: z.string().regex(WIDGET_ID_RE), offset: z.number().int().min(0).max(REPORT_ROW_LIMIT - 1).default(0), limit: z.number().int().min(1).max(50).default(10) }).strict();
+const widget = z.object({ post_id: z.uuid(), widget_id: z.string().regex(WIDGET_ID_RE), offset: z.number().int().min(0).max(REPORT_ROW_LIMIT - 1).default(0), limit: z.number().int().min(1).max(50).default(10) }).strict();
 
 function read<T extends z.ZodType>(
   name: string, description: string, scope: ApiScope | null, input: T,
@@ -91,7 +91,7 @@ export const adminTools: Tool[] = [
     async (_, { env }) => ({ connections: await listConnections(env.DB) })),
   {
     name: "revoke_api_key", title: "Revoke an API key", description: "Permanently revoke a site API key by ID after explicit confirmation.",
-    input: z.object({ id: z.string().uuid(), confirm: z.literal(true) }).strict(),
+    input: z.object({ id: z.uuid(), confirm: z.literal(true) }).strict(),
     annotations: { readOnlyHint: false, destructiveHint: true }, enabled: has("keys:write"),
     run: async (args, { env, principal }) => {
       const { id } = args as { id: string };
@@ -101,7 +101,7 @@ export const adminTools: Tool[] = [
   },
   {
     name: "revoke_connection", title: "Disconnect an app", description: "Invalidate every grant for this client and admin email after explicit confirmation.",
-    input: z.object({ client_id: z.string().min(1).max(64), email: z.string().email().max(254), confirm: z.literal(true) }).strict(),
+    input: z.object({ client_id: z.string().min(1).max(64), email: z.email().max(254), confirm: z.literal(true) }).strict(),
     annotations: { readOnlyHint: false, destructiveHint: true }, enabled: has("connections:write"),
     run: async (args, { env, principal }) => {
       const { client_id, email } = args as { client_id: string; email: string };
